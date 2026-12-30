@@ -736,6 +736,7 @@ import {
   packFilterCount,
   parsePackFilter,
 } from "./src/packs/pack-summary.js";
+import { packWrapper } from "./src/packs/pack-wrapper.js";
 import { pagedGrid, redrawKeepingImages } from "./src/deck/deck-paging.js";
 import { autoMore } from "./src/ui/auto-more.js";
 import { holdButton, installHoldButtons } from "./src/ui/hold-button.js";
@@ -1392,6 +1393,15 @@ const cardFrame = (id) => {
   );
 };
 // Pack info, including the Random Pack (random-cards.js), which is not a real booster in content.packs.
+// The picture of a pack (pack-wrapper.js): its name and how many different cards it can hold.
+const packPicture = (id) => {
+  const pack = packInfo(id);
+  return packWrapper(
+    id,
+    pack?.name,
+    new Set([...(pack?.common || []), ...(pack?.rare || [])]).size,
+  );
+};
 const packInfo = (id) =>
   content.packs.find((pack) => pack.id === id) ||
   (id === RANDOM_PACK.id ? RANDOM_PACK : undefined);
@@ -4170,7 +4180,7 @@ async function showCollectionSources(id, target) {
     if (!target.isConnected) return;
 
     loadActiveFavourites();
-    target.innerHTML = `<h4>Booster Packs</h4><div class="source-packs">${sources.packs.map((pack) => `<span class="source-pack"><img loading="lazy" src="assets/packs/${esc(pack.id)}.jpg" alt="${esc(pack.name)}" title="${esc(pack.name)}">${packStar(pack.id, pack.name)}</span>`).join("") || "<p>None in the current campaign.</p>"}</div><h4>Opponent Decks</h4><div class="source-opponents">${sources.opponents.map((opponent) => `<figure><img loading="lazy" src="assets/${esc(opponent.sprite)}" alt="${esc(opponent.name)}"><figcaption>${esc(opponent.name)}<small>${esc(opponent.label)}</small></figcaption></figure>`).join("") || "<p>None in the current campaign.</p>"}</div>`;
+    target.innerHTML = `<h4>Booster Packs</h4><div class="source-packs">${sources.packs.map((pack) => `<span class="source-pack"><img loading="lazy" src="${packPicture(pack.id)}" alt="${esc(pack.name)}" title="${esc(pack.name)}">${packStar(pack.id, pack.name)}</span>`).join("") || "<p>None in the current campaign.</p>"}</div><h4>Opponent Decks</h4><div class="source-opponents">${sources.opponents.map((opponent) => `<figure><img loading="lazy" src="assets/${esc(opponent.sprite)}" alt="${esc(opponent.name)}"><figcaption>${esc(opponent.name)}<small>${esc(opponent.label)}</small></figcaption></figure>`).join("") || "<p>None in the current campaign.</p>"}</div>`;
   } catch {
     if (target.isConnected)
       target.textContent = "Card sources could not be loaded.";
@@ -5551,7 +5561,7 @@ function renderCharacters() {
     ? packs
         .map(
           (pid, index) =>
-            `<img src="assets/packs/${pid}.jpg" style="--n:${index}" alt="${esc(packInfo(pid)?.name)}" title="${esc(packSummary(content, pid))}" data-do="inspect-pack" data-pack="${pid}" role="button" tabindex="0">`,
+            `<img src="${packPicture(pid)}" style="--n:${index}" alt="${esc(packInfo(pid)?.name)}" title="${esc(packSummary(content, pid))}" data-do="inspect-pack" data-pack="${pid}" role="button" tabindex="0">`,
         )
         .join("")
     : `<img src="assets/card-back.jpg" style="--n:1" alt="${duelist.copycat ? "Borrowed deck" : duelist.engine_deck ? "Victory deck choices" : "Random boosters"}"><span>${duelist.copycat ? "Borrowed deck" : duelist.engine_deck ? "Victory deck choices" : "4 random packs"}</span>`;
@@ -6969,7 +6979,7 @@ function routePackDetail(pid) {
   if (!pack) return "";
   const size = new Set([...(pack.common || []), ...(pack.rare || [])]).size,
     top = rarestPackCards(pack, 8);
-  return `<h3>${esc(pack.name)}</h3><div class="route-pack-detail"><img class="route-pack-art" src="assets/packs/${esc(pid)}.jpg" alt=""><div><small data-no-i18n>${esc(translateWith("{0} cards", size))}</small><p class="pack-details" data-no-i18n>${packDetailsHtml(packTermCounts(content, pid), packDescription(pack))}</p></div></div>${top.length ? `<div class="route-pack-cards">${top.map((id) => `<img src="${image(id)}" alt="" loading="lazy" decoding="async">`).join("")}</div>` : ""}`;
+  return `<h3>${esc(pack.name)}</h3><div class="route-pack-detail"><img class="route-pack-art" src="${packPicture(pid)}" alt=""><div><small data-no-i18n>${esc(translateWith("{0} cards", size))}</small><p class="pack-details" data-no-i18n>${packDetailsHtml(packTermCounts(content, pid), packDescription(pack))}</p></div></div>${top.length ? `<div class="route-pack-cards">${top.map((id) => `<img src="${image(id)}" alt="" loading="lazy" decoding="async">`).join("")}</div>` : ""}`;
 }
 
 let shopSelection = new Set(),
@@ -7187,7 +7197,7 @@ function renderShop() {
       img = "assets/decks/" + x.art + ".jpg";
     } else if (x.kind === "pack") {
       name = packInfo(x.id).name;
-      img = "assets/packs/" + x.id + ".jpg";
+      img = packPicture(x.id);
     } else if (x.kind === "mod") {
       ({ name, img, description } = modShopItem(x));
     } else {
@@ -7842,7 +7852,7 @@ function collectionPackRows() {
     ...content.packs.map((pack) => ({
       id: pack.id,
       name: pack.name,
-      img: `assets/packs/${pack.id}.jpg`,
+      img: packPicture(pack.id),
       group: isFavouritePack(pack.id) ? "Favourite packs" : packKind(pack),
       matches: collectionPackCards
         ? packFilterCount(content, pack.id, collectionPackCards)
@@ -24760,7 +24770,7 @@ function dualOffer(r, x) {
         name: p.name,
         type: "Booster pack",
         text: packSummary(content, p.id),
-        art: "assets/packs/" + x.id + ".jpg",
+        art: packPicture(x.id),
       };
   }
   if (x.kind === "artifact") {
