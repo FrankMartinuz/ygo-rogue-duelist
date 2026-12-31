@@ -303,7 +303,7 @@ boosts = []
 if "backrow_boost" in CE_SRC:
     # Live builds before 2026-12-31 add one step per reroll instead of doubling.
     steps = (
-        "doubles the weight of every card that removes Spells/Traps: x2 after the first reroll, then x4, x8, x16 and so on"
+        "doubles the weight of every card that removes Spells/Traps: x2 after the first reroll, then x4, x8 and at most x16"
         if has(S, "removal_reroll_weight")
         else "raises every card that removes Spells/Traps by one step: x2 after the first reroll, x3 after the second, and so on"
     )

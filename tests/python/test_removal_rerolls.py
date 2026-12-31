@@ -1,4 +1,4 @@
-"""Spell/Trap removal singles double in weight with every shop reroll (user, 2026-12-31: "2x, 4x, 8x, 16x")."""
+"""Spell/Trap removal singles double in weight with every shop reroll (user, 2026-12-31: "2x, 4x, 8x, 16x") and stop at x16."""
 
 import random
 
@@ -30,9 +30,9 @@ def test_the_weight_doubles_per_reroll():
 
 
 def test_the_weight_stops_at_its_limit():
-    top = shop_rewards.removal_reroll_weight(shop_rewards.MAX_REMOVAL_DOUBLINGS)
-    assert shop_rewards.removal_reroll_weight(1000) == top
+    assert shop_rewards.removal_reroll_weight(5) == 16
+    assert shop_rewards.removal_reroll_weight(1000) == 16
 
 
 def test_rerolls_bring_more_removal():
-    assert 1 <= removal_per_shop(1) < removal_per_shop(4) < removal_per_shop(7)
+    assert 1 <= removal_per_shop(1) < removal_per_shop(4)
