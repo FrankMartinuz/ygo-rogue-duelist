@@ -1780,7 +1780,7 @@
  "Duelists unlocked: {0}": "Duelist terbuka: {0}",
  "Duelists use their original Japanese names. Card names stay the same.": "Duelist memakai nama Jepang aslinya. Nama kartu tetap sama.",
  "Duels": "Duel",
- "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.": "Duel dimainkan dalam phase. Setiap giliran punya 6 phase, ditampilkan di bar di tengah lapangan.",
+ "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.": "Duel dimainkan dalam phase. Setiap giliran punya 6 phase, ditampilkan di bar yang menyala.",
  "Duels lost": "Duel kalah",
  "Duels play at 10× speed.": "Duel berjalan dengan kecepatan 10×.",
  "Duels play at {0}× now · next level {1}×.": "Duel berjalan {0}× sekarang · level berikutnya {1}×.",

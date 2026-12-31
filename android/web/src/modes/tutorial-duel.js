@@ -124,7 +124,7 @@ export const INTRO = [
   },
   {
     title: "Phases",
-    text: "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.",
+    text: "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.",
   },
 ];
 // Explanations by phase bit: 1 Draw, 2 Standby, 4 Main 1, 8 Battle, 256 Main 2, 512 End (the core's PHASE_* values).

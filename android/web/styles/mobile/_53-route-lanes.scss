@@ -169,9 +169,7 @@ $phone-on-side: "(orientation: landscape) and (max-height: 500px)";
   .windows {
     fill: palette.$purple;
   }
-  .black {
-    fill: #000;
-  }
+  .black,
   .ink {
     fill: palette.$ink;
   }

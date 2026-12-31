@@ -49,15 +49,15 @@
   "ko": "페이즈",
   "zh": "阶段"
  },
- "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.": {
-  "de": "Duelle werden in Phasen gespielt. Jeder Spielzug hat 6 Phasen. Du siehst sie auf der Leiste in der Mitte des Spielfelds.",
-  "es": "Los Duelos se juegan por fases. Cada turno tiene 6 fases. Se ven en la barra del centro del Campo.",
-  "fr": "Un Duel se joue en phases. Chaque tour a 6 phases, affichées sur la barre au milieu du Terrain.",
-  "it": "I Duelli si giocano a fasi. Ogni turno ha 6 fasi, mostrate sulla barra al centro del Terreno.",
-  "pt": "Os Duelos são jogados em fases. Cada turno tem 6 fases, mostradas na barra no meio do campo.",
-  "ja": "デュエルはフェイズごとに進みます。1ターンには6つのフェイズがあり、フィールド中央のバーに表示されます。",
-  "ko": "듀얼은 페이즈 순서로 진행됩니다. 한 턴에는 6개의 페이즈가 있으며, 필드 가운데의 바에 표시됩니다.",
-  "zh": "决斗按阶段进行。每个回合有6个阶段，显示在场地中间的栏上。"
+ "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.": {
+  "de": "Duelle werden in Phasen gespielt. Jeder Spielzug hat 6 Phasen. Du siehst sie auf der leuchtenden Leiste.",
+  "es": "Los Duelos se juegan por fases. Cada turno tiene 6 fases. Se ven en la barra iluminada.",
+  "fr": "Un Duel se joue en phases. Chaque tour a 6 phases, affichées sur la barre lumineuse.",
+  "it": "I Duelli si giocano a fasi. Ogni turno ha 6 fasi, mostrate sulla barra illuminata.",
+  "pt": "Os Duelos são jogados em fases. Cada turno tem 6 fases, mostradas na barra iluminada.",
+  "ja": "デュエルはフェイズごとに進みます。1ターンには6つのフェイズがあり、光っているバーに表示されます。",
+  "ko": "듀얼은 페이즈 순서로 진행됩니다. 한 턴에는 6개의 페이즈가 있으며, 빛나는 바에 표시됩니다.",
+  "zh": "决斗按阶段进行。每个回合有6个阶段，显示在发光的栏上。"
  },
  "Draw Phase": {
   "de": "Draw Phase",

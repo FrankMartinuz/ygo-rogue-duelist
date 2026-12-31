@@ -3464,7 +3464,7 @@
  "This short Duel teaches you how to play. Follow the glowing hints.": "この短いデュエルで遊び方を学びます。光るヒントに従ってください。",
  "How to win": "勝ち方",
  "Each player has Life Points (LP). Bring your opponent's LP down to 0 and you win.": "各プレイヤーにはライフポイント（LP）があります。相手のLPを0にすれば勝ちです。",
- "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.": "デュエルはフェイズごとに進みます。1ターンには6つのフェイズがあり、フィールド中央のバーに表示されます。",
+ "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.": "デュエルはフェイズごとに進みます。1ターンには6つのフェイズがあり、光っているバーに表示されます。",
  "This is when you draw 1 card.": "カードを1枚ドローするフェイズです。",
  "This one is skipped unless an effect mentions it.": "効果で指定されていない限り、このフェイズは何もせずに進みます。",
  "During your Main Phase you can Set, Summon and activate cards from your hand.": "メインフェイズでは、手札のカードをセット、召喚、発動できます。",

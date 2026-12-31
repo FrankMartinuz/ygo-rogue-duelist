@@ -47543,9 +47543,7 @@ button.main-action {
 .road-scene .windows {
   fill: #cfbff7;
 }
-.road-scene .black {
-  fill: #000;
-}
+.road-scene .black,
 .road-scene .ink {
   fill: #1c1e2b;
 }

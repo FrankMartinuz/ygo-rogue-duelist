@@ -22669,7 +22669,7 @@
  },
  {
   "group": "ui",
-  "en": "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.",
+  "en": "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.",
   "kind": "exact",
   "ctx": "tutorial-duel.js"
  },

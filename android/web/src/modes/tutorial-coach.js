@@ -87,7 +87,10 @@ export class LessonCoach {
     const rect = pageRect(mat),
       width = Math.min(BUBBLE_MAX_WIDTH, rect.width * BUBBLE_MAT_SHARE);
     // An explanation of the opponent'style own cards sits over the player'style back row instead, so their hand and field stay in view.
-    const low = this.waiting?.info.dock === "low";
+    // A question (Time Wizard's call) opens where the bubble usually is, so the bubble goes low there too.
+    const low =
+      this.waiting?.info.dock === "low" ||
+      !!document.querySelector(".duel-main .prompt");
     Object.assign(style, {
       left: Math.round(rect.left + rect.width / 2 - width / 2) + "px",
       right: "auto",
