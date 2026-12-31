@@ -8182,5 +8182,14 @@
  "Challenge Level {0} Completed!": "Livello Sfida {0} completato!",
  "{0} LOST · DUEL {1} OF {2}": "{0} PERSA · DUELLO {1} DI {2}",
  "Press {0} on {1} to lock in your deck and pick.": "Premi {0} su {1} per confermare il tuo Deck e la tua scelta.",
- "Reroll · Rerolls: {0}": "Cambia · Cambi: {0}"
+ "Reroll · Rerolls: {0}": "Cambia · Cambi: {0}",
+ "Every boss you beat gives you a mark, kept even when you lose the run.": "Ogni Boss battuto ti dà un marchio, che resta anche se perdi la partita.",
+ "{0} marks of {1}": "{0} marchi su {1}",
+ "Left after unlocking: {0}": "Dopo lo sblocco: {0}",
+ "Unlock with {0} marks": "Sblocca con {0} marchi",
+ "Boss marks: {0}": "Marchi dei Boss: {0}",
+ "Coins earned": "Monete guadagnate",
+ "Total": "Totale",
+ "Take {0}": "Prendi {0}",
+ "{0} defeated you": "{0} ti ha battuto"
 }

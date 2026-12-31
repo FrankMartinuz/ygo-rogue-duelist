@@ -8172,5 +8172,14 @@
  "Challenge Level {0} Completed!": "اكتمل مستوى التحدي {0}!",
  "{0} LOST · DUEL {1} OF {2}": "خسارة · {0} · المبارزة {1} من {2}",
  "Press {0} on {1} to lock in your deck and pick.": "اضغط {0} على {1} لتثبيت مجموعتك واختيارك.",
- "Reroll · Rerolls: {0}": "تجديد · مرات التجديد: {0}"
+ "Reroll · Rerolls: {0}": "تجديد · مرات التجديد: {0}",
+ "Every boss you beat gives you a mark, kept even when you lose the run.": "كل زعيم تهزمه يمنحك علامة، وتبقى حتى لو خسرت الجولة.",
+ "{0} marks of {1}": "{0} علامات من {1}",
+ "Left after unlocking: {0}": "المتبقي بعد الفتح: {0}",
+ "Unlock with {0} marks": "افتح بـ {0} علامات",
+ "Boss marks: {0}": "علامات الزعماء: {0}",
+ "Coins earned": "العملات المكتسبة",
+ "Total": "المجموع",
+ "Take {0}": "خذ {0}",
+ "{0} defeated you": "هزمك {0}"
 }

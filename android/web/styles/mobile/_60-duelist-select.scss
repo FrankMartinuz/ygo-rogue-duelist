@@ -1,0 +1,673 @@
+/* ==== Choosing a duelist, and the window that unlocks one (mockup of 2026-12-31) ====
+   src/campaign/duelist-select.js and boss-marks.js. The older layouts of this screen use !important and long selectors:
+   the two :not(#_#_) outweigh them. */
+@use "cut";
+@use "palette";
+
+$wide: "(min-width: 700px) and (orientation: landscape)";
+
+.character-select-page:not(#_#_) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: palette.$surface;
+
+  > header {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: 10px;
+    align-items: center;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 10px 16px;
+    justify-self: stretch;
+    margin: 0;
+    background: palette.$ink;
+    border: 0;
+
+    h2 {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .tools {
+      position: static;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: auto;
+    }
+    .tools > button,
+    .marks-chip {
+      @include cut.corners(9px);
+      min-width: 44px;
+      height: 44px;
+      background: palette.$raised;
+      border: 0;
+    }
+    .marks-chip {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      padding: 0 13px;
+      font-size: 16px;
+      background: palette.$gold-deep;
+    }
+  }
+  .mark-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  > .char-layout {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    padding: 12px 0 0;
+    margin: 0;
+    background: none;
+  }
+
+  /* ---- The duelists ---- */
+  .roster {
+    flex: none;
+    gap: 8px;
+    height: auto;
+    max-height: none;
+    padding: 0 16px;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+  .portrait {
+    @include cut.corners(9px);
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    background: palette.$raised;
+    border: 0;
+    box-shadow: none;
+
+    > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transform: none;
+    }
+    > span {
+      display: none;
+    }
+    &.selected {
+      background: palette.$action;
+    }
+    &.selected > img {
+      @include cut.corners(8px);
+      inset: 3px;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+      background: palette.$blue-deep;
+    }
+    &.golden-complete:not(.selected) {
+      background: palette.$gold-deep;
+    }
+    &.locked {
+      opacity: 1;
+      filter: none;
+    }
+    &.locked > img {
+      filter: grayscale(1) brightness(0.45);
+      opacity: 1;
+    }
+    /* The padlock. */
+    &.locked::after {
+      content: "";
+      position: absolute;
+      top: auto;
+      right: 7px;
+      bottom: 7px;
+      left: auto;
+      width: 16px;
+      height: 16px;
+      background: palette.$text;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2'%3E%3Crect width='18' height='11' x='3' y='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+  }
+
+  /* ---- The chosen one ---- */
+  .duelist-selection {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+  .char-details {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: flex-start;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0 16px 14px;
+    margin: 0;
+    overflow: hidden auto;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .duelist-hero {
+    @include cut.corners(13px);
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: clamp(120px, 19vh, 170px);
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background-color: palette.$ink;
+    background-position: center;
+    background-size: cover;
+    border: 0;
+    box-shadow: none;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+    > img {
+      position: absolute;
+      top: 6px;
+      right: 4%;
+      bottom: auto;
+      left: auto;
+      width: auto;
+      max-width: 60%;
+      height: 135%;
+      max-height: none;
+      object-fit: contain;
+      object-position: top;
+      transform: none;
+    }
+    > h2 {
+      position: absolute;
+      top: auto;
+      right: auto;
+      bottom: 0;
+      left: 0;
+      width: auto;
+      max-width: 75%;
+      padding: 10px 18px;
+      margin: 0;
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: palette.$text;
+      text-align: left;
+      text-shadow: none;
+      background: palette.$ink;
+      transform: none;
+    }
+    > .level-badge {
+      position: absolute;
+      top: 0;
+      right: auto;
+      bottom: auto;
+      left: 0;
+      display: flex;
+      flex-direction: row;
+      gap: 5px;
+      align-items: center;
+      width: auto;
+      min-width: 44px;
+      height: 40px;
+      min-height: 0;
+      padding: 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$text;
+      background: palette.$green-deep;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+
+      > strong {
+        font: inherit;
+        line-height: 1;
+        color: inherit;
+      }
+    }
+    > .char-settings-gear {
+      @include cut.corners(9px);
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: auto;
+      left: auto;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      background: palette.$raised;
+      border: 0;
+    }
+  }
+  .variant-selector {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    > button {
+      @include cut.corners(11px);
+      width: 100%;
+      height: 46px;
+      min-height: 0;
+      padding: 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: palette.$muted;
+      text-transform: none;
+      background: palette.$raised;
+      border: 0;
+      box-shadow: none;
+      opacity: 1;
+    }
+    > button.active {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+    > button:disabled {
+      color: palette.$edge;
+    }
+    > small {
+      grid-column: 1 / -1;
+      width: auto;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.3;
+      color: palette.$muted;
+      text-align: left;
+    }
+    > .loadout-challenge {
+      @include cut.corners(11px);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      background: palette.$raised;
+
+      > svg {
+        flex: none;
+        width: 20px;
+        height: 20px;
+      }
+      > span {
+        flex: 1;
+        min-width: 0;
+      }
+      b {
+        display: block;
+        font-size: 14px;
+        color: palette.$text;
+      }
+      em {
+        flex: none;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        color: palette.$gold;
+      }
+    }
+  }
+  /* Packs and cards in one row. */
+  .duelist-loadout {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    gap: 6px;
+    align-items: flex-end;
+    justify-content: flex-start;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    .draft-pack-fan,
+    .signature-cards {
+      display: contents;
+    }
+    .draft-pack-fan > span {
+      align-self: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .draft-pack-fan > img,
+    .signature-cards > button {
+      position: static;
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
+      max-width: 74px;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      padding: 0;
+      margin: 0;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+    }
+    .draft-pack-fan > img {
+      aspect-ratio: 4 / 7;
+      object-fit: fill;
+    }
+    .signature-cards > button > img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      aspect-ratio: 610 / 889;
+      object-fit: fill;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+  .starting-relic {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    gap: 13px;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    background: none;
+    border: 0;
+
+    .starting-relic-art {
+      @include cut.corners(9px);
+      flex: none;
+      width: 56px;
+      height: 56px;
+      min-height: 0;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      background: palette.$ink;
+      border: 0;
+
+      > * {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        object-fit: contain;
+      }
+    }
+    h3 {
+      margin: 0 0 2px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$text;
+      text-align: left;
+    }
+    p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: palette.$muted;
+      text-align: left;
+    }
+  }
+  .duelist-selection > .start-run {
+    @include cut.corners(13px);
+    display: flex;
+    flex: none;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    min-height: 58px;
+    padding: 8px 18px;
+    margin: 12px 16px calc(24px + var(--safe-bottom));
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$action-text;
+    text-transform: none;
+    letter-spacing: 0;
+    background: palette.$action;
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 0 0 100vmax palette.$ink;
+
+    &:disabled {
+      color: palette.$muted;
+      background: palette.$raised;
+      opacity: 1;
+    }
+    .start-swords {
+      display: block;
+      width: 22px;
+      height: 22px;
+    }
+  }
+}
+
+/* Upright: two rows of duelists that scroll sideways. */
+@media (orientation: portrait), (max-width: 699px) {
+  .character-select-page:not(#_#_) .roster {
+    display: grid;
+    grid-template: repeat(2, clamp(68px, 9.5vh, 110px)) / none;
+    grid-auto-columns: clamp(68px, 9.5vh, 110px);
+    grid-auto-flow: column;
+    width: 100%;
+    overflow: auto hidden;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+}
+
+/* On its side and on PC: every duelist on the left, the chosen one on the right. */
+@media #{$wide} {
+  .character-select-page:not(#_#_) {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(
+        300px,
+        33vw,
+        480px
+      );
+    background: palette.$ink;
+
+    > header {
+      grid-area: 1 / 2;
+      padding: clamp(8px, 2vh, 20px) 24px 10px;
+
+      h2 {
+        font-size: clamp(16px, 1.5vw, 21px);
+      }
+      .main-menu-button > .main-menu-label {
+        display: none;
+      }
+      .main-menu-button > svg {
+        display: block;
+      }
+    }
+    > .char-layout {
+      display: contents;
+    }
+    .roster {
+      display: grid;
+      grid-area: 1 / 1 / 3 / 2;
+      grid-template: none / repeat(6, minmax(0, 1fr));
+      grid-auto-rows: calc(
+        (100% - 12px * (var(--roster-rows) - 1)) / var(--roster-rows)
+      );
+      gap: 12px;
+      align-content: start;
+      width: auto;
+      height: 100%;
+      padding: clamp(10px, 3vh, 28px);
+      overflow: hidden auto;
+      background: palette.$surface;
+    }
+    .duelist-selection {
+      grid-area: 2 / 2;
+      height: 100%;
+    }
+    .char-details {
+      gap: 14px;
+      padding: 0 24px 14px;
+    }
+    .duelist-hero {
+      height: clamp(110px, 26vh, 260px);
+
+      > h2 {
+        font-size: clamp(18px, 1.9vw, 27px);
+      }
+    }
+    .duelist-selection > .start-run {
+      margin: 8px 24px clamp(10px, 3vh, 26px);
+      box-shadow: none;
+    }
+  }
+}
+@media #{$wide} and (max-height: 500px) {
+  .character-select-page:not(#_#_) {
+    .roster {
+      grid-auto-rows: 74px;
+      gap: 8px;
+    }
+    .duelist-selection > .start-run {
+      min-height: 46px;
+    }
+  }
+}
+
+/* ---- Unlocking a duelist with boss marks ---- */
+.unlock-duelist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+
+  .unlock-portrait {
+    @include cut.corners(9px);
+    width: 132px;
+    height: 132px;
+    object-fit: cover;
+    object-position: top;
+    background: palette.$red-deep;
+  }
+  h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  p {
+    max-width: 38ch;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.35;
+    color: palette.$muted;
+  }
+  .unlock-row {
+    @include cut.corners(11px);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    background: palette.$raised;
+
+    > img {
+      flex: none;
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: palette.$ink;
+    }
+    b {
+      display: block;
+      font-size: 16px;
+    }
+    small {
+      font-size: 14px;
+      line-height: 1.3;
+      color: palette.$muted;
+    }
+  }
+  .unlock-price {
+    justify-content: center;
+  }
+  .unlock-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    > i {
+      @include cut.corners(9px);
+      display: grid;
+      width: 44px;
+      height: 44px;
+      color: palette.$ink;
+      background: palette.$gold;
+      place-items: center;
+    }
+    .mark-icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}

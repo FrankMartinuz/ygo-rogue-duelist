@@ -1,0 +1,590 @@
+/* ==== The end of a run, and opening packs (mockups of 2026-12-31) ====
+   src/campaign/run-end-scene.js puts the parts of the end screen in place. The older layouts of both screens use long
+   selectors: the :not(#_) outweigh them. */
+@use "cut";
+@use "palette";
+
+$wide: "(min-width: 700px) and (orientation: landscape)";
+
+@mixin bar-button {
+  @include cut.corners(12px);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  max-width: 300px;
+  height: auto;
+  min-height: 54px;
+  padding: 6px 16px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: palette.$text;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  text-shadow: none;
+  background: palette.$raised;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.run-end-page:not(#_) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: palette.$surface !important; /* over the plain ground of _54-flat-look.scss */
+
+  > .game-vector-background {
+    display: none;
+  }
+  > header {
+    flex: none;
+    width: auto;
+    height: auto;
+    padding: 10px 16px;
+    margin: 0;
+    background: palette.$ink;
+    border: 0;
+
+    .tools > button {
+      @include cut.corners(9px);
+      border-radius: 0;
+    }
+  }
+  > .run-end {
+    flex: 1 1 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    padding: 16px;
+    margin: 0;
+    overflow: hidden auto;
+  }
+  .run-end-layout,
+  .run-end-left,
+  .end-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 620px;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    margin: 0 auto;
+    text-align: center;
+    background: none;
+  }
+
+  /* ---- Who won ---- */
+  .end-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+
+    > h1 {
+      margin: 10px 0 0;
+      font-family: inherit;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+    > p {
+      margin: 0;
+      font-size: 15px;
+      color: palette.$muted;
+
+      &:not(.end-cause) {
+        text-transform: lowercase;
+
+        &::first-letter {
+          text-transform: uppercase;
+        }
+      }
+    }
+    b {
+      color: palette.$text;
+    }
+  }
+  .end-stage {
+    @include cut.corners(16px);
+    position: relative;
+    width: 100%;
+    height: clamp(170px, 27vh, 300px);
+    overflow: hidden;
+    background: palette.$raised;
+
+    > img {
+      position: absolute;
+      inset: 4% 0 0;
+      width: 100%;
+      height: 96%;
+      object-fit: contain;
+      object-position: bottom;
+    }
+    > .end-name {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      padding: 10px 18px;
+      font-size: 20px;
+      background: palette.$surface;
+    }
+  }
+
+  /* ---- What it opened ---- */
+  .level-unlock {
+    @include cut.corners(12px);
+    padding: 14px 18px;
+    margin: 0;
+    background: palette.$green-deep;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    h2 {
+      margin: 0;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: palette.$text;
+      text-shadow: none;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: palette.$text;
+    }
+  }
+  .run-end-unlocks,
+  .run-end-records {
+    @include cut.corners(12px);
+    padding: 14px 16px;
+    margin: 0;
+    font-size: 14px;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$text;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      text-align: center;
+    }
+  }
+  .end-marks {
+    @include cut.corners(12px);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    text-align: left;
+    background: palette.$raised;
+
+    > i {
+      @include cut.corners(9px);
+      display: grid;
+      flex: none;
+      width: 48px;
+      height: 48px;
+      color: palette.$ink;
+      background: palette.$gold;
+      place-items: center;
+    }
+    svg {
+      width: 26px;
+      height: 26px;
+    }
+    b {
+      display: block;
+      font-size: 16px;
+    }
+    small {
+      font-size: 13px;
+      line-height: 1.3;
+      color: palette.$muted;
+    }
+  }
+
+  /* ---- The run in figures ---- */
+  .end-figures {
+    display: grid;
+    grid-template: none / repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+
+    > div {
+      @include cut.corners(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      justify-content: center;
+      min-height: 62px;
+      padding: 8px 6px;
+      background: palette.$raised;
+    }
+    dd {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    dt {
+      font-size: 13px;
+      line-height: 1.15;
+      color: palette.$muted;
+      text-transform: lowercase;
+
+      &::first-letter {
+        text-transform: uppercase;
+      }
+    }
+  }
+  .end-facts > h3 {
+    margin: 4px 0 -4px;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .end-duels {
+    display: grid;
+    grid-template: none / repeat(9, minmax(0, 1fr));
+    gap: 6px;
+
+    > img {
+      @include cut.corners(7px);
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: top;
+      background: palette.$blue-deep;
+
+      &.lost {
+        background: palette.$red;
+      }
+    }
+  }
+  .end-deck {
+    display: grid;
+    grid-template: none / repeat(10, minmax(0, 1fr));
+    gap: 4px;
+
+    > img {
+      width: 100%;
+      aspect-ratio: 59 / 86;
+    }
+  }
+
+  /* ---- The card to share ---- */
+  .run-card-share {
+    display: grid;
+    grid-template: none / 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+
+    > .run-card-actions {
+      display: contents;
+    }
+    button:not([hidden]) {
+      @include bar-button;
+      flex-direction: row;
+      gap: 8px;
+      max-width: none;
+      min-height: 48px;
+      font-size: 15px;
+    }
+    > .run-card-status {
+      grid-column: 1 / 3;
+      margin: 0;
+      font-size: 14px;
+
+      &:empty {
+        display: none;
+      }
+    }
+  }
+  .end-card {
+    @include cut.corners(12px);
+    background: palette.$raised;
+
+    > summary {
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    > .run-card {
+      width: 100%;
+      max-width: 520px;
+      padding: 0 12px 12px;
+      margin: 0 auto;
+      background: none;
+
+      > * {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+  .end-facts > p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: palette.$muted;
+  }
+
+  /* ---- What comes next ---- */
+  > .end-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    background: palette.$ink;
+    border: 0;
+
+    > button {
+      @include bar-button;
+
+      small {
+        font-size: 13px;
+        font-weight: 400;
+        color: inherit;
+      }
+      span {
+        font: inherit;
+        color: inherit;
+        text-shadow: none;
+        letter-spacing: 0;
+        padding: 0;
+        margin: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        -webkit-text-stroke: 0;
+
+        &::after {
+          display: none;
+        }
+      }
+    }
+    > .run-end-loop-button {
+      color: palette.$ink;
+      background: palette.$blue;
+    }
+    > :is(.primary, .run-end-next-level) {
+      order: 2;
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+    > .run-end-next-level > .next-level-name {
+      font-size: 13px;
+      font-weight: 400;
+    }
+  }
+}
+@media (orientation: portrait) and (max-width: 699px) {
+  .run-end-page:not(#_) > .end-actions > button {
+    flex-basis: 45%;
+    max-width: none;
+
+    &:is(.primary, .run-end-next-level) {
+      flex-basis: 100%;
+      order: 2;
+    }
+  }
+}
+@media #{$wide} {
+  .run-end-page:not(#_) {
+    > header {
+      padding-inline: 24px;
+    }
+    > .run-end {
+      padding: 24px;
+    }
+    .run-end-layout {
+      display: grid;
+      grid-template: none / minmax(0, 2fr) minmax(0, 3fr);
+      gap: 28px;
+      align-items: start;
+      max-width: 1320px;
+    }
+    .run-end-left {
+      grid-area: 1 / 1;
+      max-width: none;
+    }
+    .end-facts {
+      grid-area: 1 / 2;
+      max-width: none;
+    }
+    .end-stage {
+      height: clamp(150px, 48vh, 520px);
+    }
+    .end-deck {
+      grid-template: none / repeat(14, minmax(0, 1fr));
+    }
+  }
+}
+
+/* ---- Opening packs ---- */
+.pack-theatre:not(#_) {
+  background: palette.$surface !important;
+
+  > .game-vector-background {
+    display: none;
+  }
+
+  > header,
+  > footer {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: palette.$ink;
+    border: 0;
+  }
+  > header {
+    padding-top: calc(12px + env(safe-area-inset-top));
+
+    small {
+      font-size: 13px;
+      font-weight: 400;
+      color: palette.$muted;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: palette.$text;
+    }
+  }
+  > footer {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+
+    > .pack-progress {
+      flex: 1;
+      font-size: 14px;
+      color: palette.$muted;
+    }
+    > button:not([hidden]) {
+      @include bar-button;
+      flex: 0 1 260px;
+    }
+    > .primary {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+  }
+  .pack-close {
+    @include cut.corners(9px);
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: palette.$text;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+  }
+  .pack-open > strong,
+  .pack-open-all {
+    @include cut.corners(12px);
+    padding: 15px 28px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: palette.$action-text;
+    text-transform: none;
+    letter-spacing: 0;
+    text-shadow: none;
+    background: palette.$action;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .pack-open-all {
+    color: palette.$text;
+    background: palette.$raised;
+  }
+  .pack-pulls {
+    --pull-frame: 6px;
+    --pull-name: 28px;
+  }
+  .pack-pull {
+    padding: 0;
+
+    > img {
+      margin: 3px auto 0;
+    }
+    > span {
+      padding: 0 6px;
+      margin: 0;
+      line-height: 28px;
+    }
+    > b {
+      top: 0;
+      left: 0;
+      max-width: 100%;
+      padding: 3px 7px;
+      font-size: 12px;
+      color: palette.$ink;
+      background: palette.$gold;
+      border-radius: 0;
+    }
+    &:is(.ultra, .secret) > b {
+      background: palette.$purple;
+    }
+  }
+  .pack-pull,
+  .pack-summary-card {
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    > span {
+      font-weight: 700;
+      color: palette.$text;
+      background: palette.$edge;
+    }
+  }
+  :is(.pack-pull.turned, .pack-summary-card).rare > span {
+    color: palette.$ink;
+    background: palette.$gold;
+  }
+  :is(.pack-pull.turned, .pack-summary-card):is(.ultra, .secret) > span {
+    color: palette.$ink;
+    background: palette.$purple;
+  }
+}

@@ -198,6 +198,7 @@ import {
 } from "../cards/card-marks.js";
 import { searchMarks } from "../cards/card-search.js";
 import { isExtraDeckCard } from "../engine/extra-deck.js";
+import { mountShadowChoice } from "../relics/shadow-choice.js";
 import { mountRunProgress } from "../campaign/run-progress.js";
 import {
   mountRunCard,
@@ -624,6 +625,7 @@ export class TagUI {
       content: this.content,
       dialog: (title, html) => this.dialog(title, html),
     });
+    mountShadowChoice(this.root.querySelector(".cursed-reward"), { tr: t });
   }
 
   // Tells the host this player has seen a received trade.

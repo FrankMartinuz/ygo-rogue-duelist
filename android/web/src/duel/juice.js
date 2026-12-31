@@ -1059,6 +1059,9 @@ export function rewardText(box, rewards, onPop = () => {}) {
     .slice(0, lite ? MAX_REWARD_LINES_LITE : MAX_REWARD_LINES)
     .reverse();
   if (!rows.length) return;
+  // A window that fills the screen (phones) leaves no room around it, and its rows already say the same.
+  const { width: boxWidth, height: boxHeight } = pageRect(box);
+  if (boxWidth * boxHeight > 0.9 * pageWidth() * pageHeight()) return;
   const layer = temp("div", "reward-text-layer"),
     timers = [],
     top = rows.at(-1)[1],

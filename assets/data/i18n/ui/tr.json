@@ -8157,5 +8157,14 @@
  "Challenge Level {0} Completed!": "Meydan Okuma Seviyesi {0} tamamlandı!",
  "{0} LOST · DUEL {1} OF {2}": "{0} KAYBEDİLDİ · DÜELLO {1} / {2}",
  "Press {0} on {1} to lock in your deck and pick.": "Desteni ve seçimini kilitlemek için {1} üzerinde {0} düğmesine bas.",
- "Reroll · Rerolls: {0}": "Yenile · Yenilemeler: {0}"
+ "Reroll · Rerolls: {0}": "Yenile · Yenilemeler: {0}",
+ "Every boss you beat gives you a mark, kept even when you lose the run.": "Yendiğin her boss sana bir nişan verir; serüveni kaybetsen bile kalır.",
+ "{0} marks of {1}": "{1} nişandan {0} tanesi",
+ "Left after unlocking: {0}": "Kilit açıldıktan sonra kalan: {0}",
+ "Unlock with {0} marks": "{0} nişanla aç",
+ "Boss marks: {0}": "Boss nişanları: {0}",
+ "Coins earned": "Kazanılan altın",
+ "Total": "Toplam",
+ "Take {0}": "{0} al",
+ "{0} defeated you": "{0} seni yendi"
 }
