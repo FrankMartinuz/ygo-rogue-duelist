@@ -660,9 +660,15 @@ $low: "(orientation: landscape) and (max-height: 500px)";
       }
     }
     .deck-count-arrow:disabled {
-      color: palette.$edge;
+      color: palette.$muted;
       background: palette.$surface;
       opacity: 1;
+
+      > span:last-child,
+      .tag-next-label,
+      strong {
+        color: inherit;
+      }
     }
     .needs-fill {
       color: palette.$action-text;
