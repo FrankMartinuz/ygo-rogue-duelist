@@ -1,5 +1,5 @@
 {
- "_notes": "Two initial characters remain available. The 34 unlockable characters split evenly: 17 unique character victories and 17 distinct gameplay challenges. Existing unlocks are preserved. Starting relic IDs must be unique across all playable characters.",
+ "_notes": "Two initial characters remain available. The 34 unlockable characters split evenly: 17 bought with boss marks (\"marks\" is the price, game/progression/boss_marks.py) and 17 distinct gameplay challenges. Existing unlocks are preserved. Starting relic IDs must be unique across all playable characters.",
  "starting_relics": {
   "0": "mage",
   "1": "dragon",
@@ -40,89 +40,106 @@
  },
  "unlocks": {
   "2": {
-   "metric": "won_as:0",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Yami Yugi"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "3": {
-   "metric": "won_as:1",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Seto Kaiba"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "4": {
-   "metric": "won_as:2",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Joey Wheeler"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "5": {
-   "metric": "won_as:3",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Mai Valentine"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "6": {
-   "metric": "won_as:4",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Bandit Keith"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "7": {
-   "metric": "won_as:5",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Lumis and Umbra"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "8": {
-   "metric": "won_as:6",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Yami Bakura"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "9": {
-   "metric": "won_as:7",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Maximillion Pegasus"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "10": {
-   "metric": "won_as:8",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Rex Raptor"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "11": {
-   "metric": "won_as:9",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Bonz"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "12": {
-   "metric": "won_as:10",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Weevil Underwood"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "13": {
-   "metric": "won_as:11",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Yami Marik"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "14": {
-   "metric": "won_as:12",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Tristan Taylor"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "15": {
-   "metric": "won_as:13",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Yugi Muto"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "16": {
-   "metric": "won_as:14",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Ishizu Ishtar"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "17": {
-   "metric": "won_as:15",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Odion"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "18": {
-   "metric": "won_as:16",
+   "metric": "bought_with_marks",
    "target": 1,
-   "description": "Win a run with Espa Roba"
+   "description": "Costs 2 marks, one per boss beaten",
+   "marks": 2
   },
   "19": {
    "metric": "dice_and_coins",
