@@ -4,6 +4,7 @@ entries() is sent to the client with every state (android/mobile_backend.py) and
 campaign_expansion to find what a duel newly completed. Rows come from duelist unlocks, sleeve progress
 (sleeve_progress.py), the Shadow Betting unlock and mods (mod_hooks.achievements)."""
 
+import boss_marks
 import campaign as game
 import storage
 import unlocks
@@ -49,6 +50,9 @@ def entries(profile: Profile | None = None):
             if metric.startswith("won_as:")
             else p.get(metric, 0)
         )
+        # Bought with boss marks, or open since before marks existed.
+        if boss_marks.price(i):
+            value = int(i in p["unlocked"])
         if "character:" + str(i) in p.get("synced_achievements", []):
             value = max(value, target)
         rows.append(
@@ -64,6 +68,7 @@ def entries(profile: Profile | None = None):
                 cumulative=metric
                 in ("victories", "wins", "singles_bought", "dice_and_coins"),
                 testing=i in p["unlocked"] and value < target,
+                marks=boss_marks.price(i),
             )
         )
     import sleeve_progress

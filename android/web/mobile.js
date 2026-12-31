@@ -167,6 +167,7 @@ import {
   changesStats,
   mergeStatSources,
 } from "./src/cards/active-effects.js";
+import { marksButton } from "./src/campaign/boss-marks.js";
 import { openDuelCard } from "./src/campaign/duel-loading.js";
 import { relicEyeIcon } from "./src/relics/relic-eye-icon.js";
 import { installRelicSiteBridge } from "./src/relics/relic-site-bridge.js";
@@ -5575,7 +5576,7 @@ function renderCharacters() {
           .join(
             "",
           )}</div></div><div class="starting-relic"><div class="starting-relic-art">${info ? relicArtwork(relicImage(info.art)) : relic === "none" ? "" : '<img class="random-relic" src="assets/card-back.jpg" alt="Random relic">'}</div><div><h3>${esc(relicName)}</h3><p>${esc(relicText)}</p>${moreRelics.length ? `<p>Also starts with ${esc(moreRelics.join(", "))}.</p>` : ""}</div></div>`
-  }${duelist.copycat ? '<p class="duelist-special">Opponent deck + one Copycat. Relics only.</p>' : ""}</aside>${locked && row?.description ? btn(esc(row.description), "new", "disabled", "start-run start-run-unlock") : btn(locked ? "LOCKED" : "START RUN", "new", locked ? "disabled" : "", "start-run")}</div></div>`;
+  }${duelist.copycat ? '<p class="duelist-special">Opponent deck + one Copycat. Relics only.</p>' : ""}</aside>${locked && row?.marks ? marksButton(row, state.marks || 0, { btn, esc }) : locked && row?.description ? btn(esc(row.description), "new", "disabled", "start-run start-run-unlock") : btn(locked ? "LOCKED" : "START RUN", "new", locked ? "disabled" : "", "start-run")}</div></div>`;
   // Picking another duelist swaps only the details panel; rebuilding the roster reloaded every portrait and flickered the screen (2026-11-05).
   const layout =
       screen === "characters" &&
@@ -5587,11 +5588,16 @@ function renderCharacters() {
     const next = template.content.querySelector(".duelist-selection");
     if (next) {
       panel.replaceWith(next);
-      layout
-        .querySelectorAll(".roster .portrait")
-        .forEach((b) =>
-          b.classList.toggle("selected", +b.dataset.character === selected),
+      layout.querySelectorAll(".roster .portrait").forEach((b) => {
+        const character = +b.dataset.character;
+        b.classList.toggle("selected", character === selected);
+        // A duelist just bought with boss marks opens without a redraw.
+        b.classList.toggle(
+          "locked",
+          !state.profile.unlocked.includes(character),
         );
+        b.dataset.standing = duelistStanding(state.profile, character);
+      });
       return;
     }
   }
@@ -17635,6 +17641,12 @@ async function action(a, el = { dataset: {} }, silent = false) {
   }
   if (a === "roster-filter") {
     applyRosterFilter(el);
+    return;
+  }
+  // Spends boss marks on the selected locked duelist.
+  if (a === "unlock-duelist") {
+    await command("unlock-duelist", selected);
+    renderCharacters();
     return;
   }
   // Opens the challenge level list.

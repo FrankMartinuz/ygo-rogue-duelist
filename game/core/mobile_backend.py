@@ -78,6 +78,7 @@ def state():
     profile = storage.profile()
     # Sleeves whose rule the profile already meets (e.g. "win with N duelists" from wins before sleeves existed, or wins
     # merged from a linked device) are granted on load, not only when a run ends (user report, 2026-11-12).
+    import boss_marks
     import sleeve_progress
 
     if sleeve_progress.evaluate(profile):
@@ -97,6 +98,7 @@ def state():
         settings=storage.settings(),
         settingsDefaults=storage.default_settings(),
         achievements=achievement_model.entries(profile),
+        marks=boss_marks.balance(profile),
         randomCards=random_cards.client_key(run),
     )
 
@@ -441,6 +443,12 @@ def dispatch(raw):
     elif action == "unlock-cpu-viewer":
         profile = storage.profile()
         profile["cpu_viewer_unlocked"] = True
+        storage.write(storage.ROOT / "profile.json", profile)
+    elif action == "unlock-duelist":
+        import boss_marks
+
+        profile = storage.profile()
+        boss_marks.unlock(profile, int(value))
         storage.write(storage.ROOT / "profile.json", profile)
     elif action == "remember-level":
         import challenge_levels
@@ -963,6 +971,7 @@ def dispatch(raw):
             "settings",
             "notices",
             "remember-level",
+            "unlock-duelist",
             "unlock-cpu-viewer",
             "cheat",
         }

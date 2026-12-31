@@ -8168,5 +8168,8 @@
  "Pick a glowing card, or ✕ to activate this one.": "選擇發光的卡片，或按✕發動這張卡。",
  "✓ to confirm, ✕ to go back.": "✓確認，✕返回。",
  "Legacy Animations": "經典動畫",
- "Removes the animations added in version 0.2.72.": "移除0.2.72版本新增的動畫。"
+ "Removes the animations added in version 0.2.72.": "移除0.2.72版本新增的動畫。",
+ "Unlock with {0} marks (you have {1})": "用{0}個印記解鎖（擁有{1}個）",
+ "Boss marks: {0} / {1}": "首領印記：{0} / {1}",
+ "Costs 2 marks, one per boss beaten": "需要2個印記，每擊敗一個首領獲得1個"
 }
