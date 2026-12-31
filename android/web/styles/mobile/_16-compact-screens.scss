@@ -685,62 +685,6 @@
 .effect-presets > button[aria-pressed="true"] :is(b, small) {
   color: inherit;
 }
-/* The saved replays and the way to them (UI ideas 84.1). */
-.replay-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  margin: 12px 0 4px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: palette.$surface;
-}
-.replay-box strong {
-  font-size: 32px;
-  line-height: 1;
-  color: var(--ui-accent);
-}
-.replay-box .set-text {
-  flex: 1 1 160px;
-}
-.settings-pane .replay-box button {
-  flex: 0 1 auto;
-  padding-inline: 22px;
-}
-/* Tutorial Duel and How to Play as tiles with a card picture (UI ideas 85.1). */
-.help-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.settings-pane .help-tile {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  text-align: start;
-}
-.help-tile img {
-  flex: none;
-  width: 84px;
-  height: auto;
-}
-.help-tile > span {
-  display: grid;
-  gap: 4px;
-}
-.help-tile b {
-  font-size: 19px;
-}
-.help-tile small {
-  font-size: 14px;
-  font-weight: 400;
-  color: palette.$muted;
-}
 /* Toggles as switches: the checkbox keeps its role and keyboard behaviour. */
 input.switch {
   appearance: none;
@@ -995,12 +939,6 @@ input.switch:focus-visible {
   }
   .effect-presets b {
     font-size: 15px;
-  }
-  .settings-pane .replay-box button {
-    flex: 1 1 100%;
-  }
-  .help-tile img {
-    width: 64px;
   }
   .set-row select {
     max-width: 46%;

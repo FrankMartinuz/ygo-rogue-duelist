@@ -1,0 +1,770 @@
+/* ==== Settings (mockups 41-49; src/ui/settings-desk.js) ====
+   The Collection's frame: eight sections always on show, then the settings in boxes of related rows. Every rule weighs an
+   id (:not(#_)), as in _67-collection.scss. */
+@use "cut";
+@use "palette";
+@use "parts" as *;
+
+/* ---- Switches and sliders, on every screen ---- */
+input.switch:not(#_) {
+  width: 46px;
+  height: 26px;
+  background: palette.$line;
+  border: 0;
+  border-radius: 0;
+
+  &::after {
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    background: palette.$text;
+    border-radius: 0;
+  }
+  &:checked {
+    background: palette.$green-deep;
+
+    &::after {
+      background: palette.$green;
+      translate: 20px 0;
+    }
+  }
+}
+
+.page.settings-page:not(#_) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: palette.$ink !important;
+
+  > .game-vector-background,
+  > .settings-footer {
+    display: none;
+  }
+  > header {
+    position: relative;
+    flex: none;
+    height: auto;
+    min-height: 0;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .tools > button {
+      @include cut.corners(9px);
+    }
+  }
+  > .settings-v2 {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* ---- The sections ---- */
+  .settings-tabs {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 16px 14px;
+    margin: 0;
+    overflow: visible;
+
+    > button {
+      @include control;
+      @include glyph(20px);
+      @include centred;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 54px;
+      padding: 5px 3px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: palette.$muted;
+
+      > span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      > .tab-full {
+        display: none;
+      }
+      &.active {
+        @include chosen;
+      }
+    }
+  }
+
+  /* ---- The page ---- */
+  .settings-pane {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+    padding: 14px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    overflow: hidden auto;
+    background: palette.$surface;
+    border: 0;
+    border-radius: 0;
+    scrollbar-width: thin;
+
+    > * {
+      flex: none;
+      margin: 0;
+    }
+    > p {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    > p:empty {
+      display: none;
+    }
+    h3.saved-data-head {
+      padding: 0;
+      margin: 8px 0 -4px;
+      font-size: 17px;
+      font-weight: 700;
+      color: palette.$text;
+      border: 0;
+    }
+  }
+  /* On phones the lit tile names the page, and the reset button stands in the header beside the close button. */
+  .settings-pane-head {
+    display: contents;
+
+    > h2 {
+      @include unseen;
+    }
+  }
+  .settings-reset-icon {
+    @include control;
+    @include centred;
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: 70px;
+    width: $touch;
+    height: $touch;
+
+    &:disabled {
+      visibility: hidden;
+    }
+  }
+
+  /* ---- Rows ---- */
+  :is(.set-box, .set-group) {
+    @include cut.corners(9px);
+    padding: 0 14px;
+    background: palette.$raised;
+    border: 0;
+
+    > :is(.set-row, .sound-line) + :is(.set-row, .sound-line) {
+      border-top: 1px solid palette.$line;
+    }
+  }
+  .set-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 52px;
+    padding: 9px 0;
+    border: 0;
+
+    b,
+    label {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    small {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    > .set-text {
+      flex: 1;
+    }
+    :is(button, select) {
+      @include control;
+      @include centred;
+      flex: none;
+      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      background: palette.$line;
+    }
+    select {
+      max-width: 50%;
+    }
+    .setting-default {
+      min-width: $touch;
+      padding: 0 8px;
+      margin: 0;
+      color: palette.$muted;
+      background: none;
+
+      > span {
+        display: none;
+      }
+    }
+  }
+  .setting-changed .set-text b::after {
+    width: 7px;
+    height: 7px;
+    background: palette.$action;
+    border-radius: 0;
+  }
+  .keyboard-shortcuts {
+    cursor: default;
+  }
+
+  /* A slider: its name and value, then the bar over the whole width. */
+  .set-slider {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px 8px;
+
+    > .set-control {
+      display: contents;
+    }
+    > .set-text {
+      grid-area: 1 / 1;
+    }
+    > .setting-default {
+      grid-area: 1 / 2;
+      min-height: 34px;
+      margin-block: -5px;
+    }
+    output {
+      grid-area: 1 / 3;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: palette.$text;
+    }
+    input[type="range"] {
+      appearance: none;
+      grid-area: 2 / 1 / 3 / 4;
+      width: 100%;
+      height: 28px;
+      min-height: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      background: none;
+      border: 0;
+
+      /* The filled part: an inset shadow as wide as the way to the knob (--fill: settings-desk.js). */
+      &::-webkit-slider-runnable-track {
+        height: 8px;
+        background: palette.$line;
+        box-shadow: inset calc(var(--fill, 0) * (100cqw - 18px)) 0 palette.$blue;
+      }
+      &::-webkit-slider-thumb {
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        margin-top: -5px;
+        background: palette.$text;
+        border: 0;
+        border-radius: 0;
+      }
+      &::-moz-range-track {
+        height: 8px;
+        background: palette.$line;
+      }
+      &::-moz-range-progress {
+        height: 8px;
+        background: palette.$blue;
+      }
+      &::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        background: palette.$text;
+        border: 0;
+        border-radius: 0;
+      }
+      &:focus-visible {
+        outline: 2px solid palette.$blue;
+      }
+      &:disabled {
+        cursor: default;
+        opacity: 1;
+
+        &::-webkit-slider-thumb {
+          background: palette.$muted;
+        }
+      }
+    }
+  }
+  .deck-columns-auto {
+    display: flex;
+    grid-area: 1 / 3;
+    gap: 10px;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    color: palette.$muted;
+  }
+  .set-slider:has(.deck-columns-auto) output {
+    grid-column: 2;
+  }
+  .sound-line {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+
+    > .set-row {
+      flex: 1;
+      min-width: 0;
+    }
+    > .line-mute {
+      @include control;
+      flex: none;
+      width: $touch;
+      color: palette.$ink;
+      background: palette.$blue;
+    }
+    &.line-muted {
+      > .line-mute {
+        color: palette.$muted;
+        background: palette.$line;
+      }
+      .set-control {
+        opacity: 1;
+      }
+      input[type="range"]::-webkit-slider-runnable-track {
+        box-shadow: none;
+      }
+    }
+  }
+
+  /* ---- Choices ---- */
+  .set-steps {
+    flex-wrap: wrap;
+
+    > .set-text {
+      flex: 1 1 100px;
+    }
+    > .size-steps {
+      display: flex;
+      flex: 0 1 330px;
+      flex-wrap: nowrap;
+      gap: 6px;
+
+      > button {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0;
+      }
+    }
+  }
+  .size-steps > button[aria-pressed="true"] {
+    color: palette.$ink;
+    background: palette.$blue;
+  }
+  .size-example {
+    @include cut.corners(9px);
+    padding: 12px;
+    margin: 4px 0 14px;
+    background: palette.$surface;
+    border-radius: 0;
+  }
+  .size-example-button {
+    @include cut.corners(7px);
+    border: 0;
+    border-radius: 0;
+  }
+  .settings-language-button {
+    border-radius: 0;
+  }
+  .effect-presets {
+    gap: 8px;
+
+    > button {
+      @include control;
+      @include centred;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 58px;
+      padding: 6px 4px;
+      color: palette.$muted;
+
+      b {
+        font-size: 15px;
+      }
+      small {
+        font-size: 12px;
+        color: inherit;
+      }
+      &[aria-pressed="true"] {
+        @include chosen;
+      }
+    }
+  }
+
+  /* ---- Rows that open something ---- */
+  .desk-row {
+    @include control;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 62px;
+    padding: 9px 12px;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: palette.$line;
+    }
+    > .set-text {
+      flex: 1;
+      font-weight: 400;
+    }
+    b {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    small {
+      font-size: 13px;
+    }
+    > svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      color: palette.$muted;
+    }
+  }
+  .desk-tile {
+    @include cut.corners(8px);
+    @include glyph(22px);
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: palette.$ink;
+    background: palette.$blue;
+
+    &.purple {
+      background: palette.$purple;
+    }
+    &.red {
+      background: palette.$red;
+    }
+  }
+  .desk-fold {
+    padding: 0;
+    color: palette.$text;
+
+    > summary {
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+    &[open] > summary > svg {
+      rotate: 90deg;
+    }
+  }
+  .desk-fold-body {
+    display: grid;
+    gap: 10px;
+    padding: 4px 14px 14px;
+
+    > p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+  }
+  .settings-actions > button,
+  .desk-fold-body > button,
+  .cloud-status > button {
+    @include control;
+    @include centred;
+    width: 100%;
+    padding: 4px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    background: palette.$line;
+  }
+  .cloud-status > button {
+    @include chosen;
+    width: auto;
+  }
+  .desk-fold-body > button.danger {
+    color: palette.$ink;
+    background: palette.$red;
+  }
+  .set-group .settings-actions {
+    margin: 0 0 12px;
+  }
+  .set-group:not(.desk-fold) > details {
+    padding: 0 0 12px;
+
+    > summary {
+      min-height: 0;
+      padding: 8px 0;
+      font-size: 14px;
+      color: palette.$blue;
+      cursor: pointer;
+    }
+  }
+  .cloud-status {
+    @include cut.corners(9px);
+    background: palette.$surface;
+    border: 0;
+    border-radius: 0;
+  }
+  .settings-code > input {
+    min-height: $touch;
+    padding: 0 12px;
+    font-size: 16px;
+    background: palette.$surface;
+    border: 0;
+    border-radius: 0;
+  }
+  .settings-code > button {
+    @include control;
+    padding: 4px 16px;
+    font-weight: 700;
+    background: palette.$line;
+  }
+  .settings-about {
+    padding: 0;
+    text-align: start;
+    background: none;
+    border: 0;
+  }
+
+  /* ---- Replays ---- */
+  .replay-box {
+    display: grid;
+    gap: 12px;
+  }
+  .replay-count {
+    @include cut.corners(9px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+    padding: 13px 14px 15px;
+    font-size: 15px;
+    background: palette.$raised;
+
+    > :is(b, strong) {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    > progress {
+      @include bar;
+      grid-column: 1 / -1;
+      width: 100%;
+
+      &::-webkit-progress-value {
+        background: palette.$blue;
+      }
+      &::-moz-progress-bar {
+        background: palette.$blue;
+      }
+    }
+  }
+
+  /* ---- Hotkeys ---- */
+  .jump-bar {
+    --jump-bar-background: #{palette.$surface};
+    top: -14px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 14px 0 10px;
+    margin: -14px 0 -6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    > button {
+      @include control;
+      @include centred;
+      flex: 1 0 auto;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: palette.$muted;
+
+      &.active {
+        @include chosen;
+      }
+    }
+  }
+  .hotkey-group > h3 {
+    padding: 13px 0 3px;
+    margin: 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: palette.$blue;
+  }
+  .hotkey-row + .hotkey-row {
+    border-top: 1px solid palette.$line;
+  }
+  .hotkey-keys {
+    display: flex;
+    flex: none;
+    gap: 6px;
+
+    > .hotkey-key {
+      min-width: 56px;
+      font-family: inherit;
+      border: 0;
+      border-radius: 0;
+
+      &:is(.empty, :disabled) {
+        color: palette.$muted;
+      }
+      &.listening {
+        @include chosen;
+      }
+    }
+    > .hotkey-reset {
+      order: -1;
+      width: 34px;
+      min-width: 0;
+      padding: 0;
+      color: palette.$muted;
+      background: none;
+
+      &:disabled {
+        visibility: hidden;
+      }
+    }
+  }
+
+  @media #{$phone} {
+    .hotkey-row {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+
+      > .set-text {
+        flex: 1 0 100%;
+      }
+    }
+    .hotkey-row > .hotkey-keys > .hotkey-key {
+      min-width: 84px;
+    }
+  }
+
+  /* ---- Wide screens: the sections at the left, the settings in a column in the middle ---- */
+  @media #{$wide} {
+    > header {
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 32px 16px;
+
+      h2 {
+        font-size: 26px;
+      }
+    }
+    > .settings-v2 {
+      flex-direction: row;
+    }
+    .settings-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 332px;
+      padding: 8px 32px 24px;
+      overflow: hidden auto;
+
+      > button {
+        flex: none;
+        flex-direction: row;
+        gap: 14px;
+        justify-content: flex-start;
+        min-height: 50px;
+        padding: 0 18px;
+        font-size: 16px;
+        text-align: start;
+        background: palette.$surface;
+
+        > .tab-full {
+          display: block;
+        }
+        > .tab-short {
+          display: none;
+        }
+      }
+    }
+    .settings-pane {
+      gap: 14px;
+      padding: 26px max(32px, calc((100% - 332px - 820px) / 2)) 40px;
+    }
+    .settings-pane-head {
+      display: flex;
+      align-items: center;
+      min-height: $touch;
+
+      > h2 {
+        position: static;
+        flex: 1;
+        width: auto;
+        height: auto;
+        margin: 0;
+        font: inherit;
+        font-size: 22px;
+        font-weight: 700;
+        color: palette.$text;
+        clip-path: none;
+      }
+    }
+    .settings-reset-icon {
+      position: static;
+    }
+    :is(.set-box, .set-group:not(.desk-fold)) {
+      padding: 0 18px;
+    }
+    .jump-bar {
+      top: -26px;
+      padding-top: 26px;
+      margin-top: -26px;
+    }
+  }
+
+  /* ---- A phone held sideways ---- */
+  @media #{$low} {
+    > header {
+      padding-block: 6px;
+    }
+    .settings-tabs {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      padding-bottom: 8px;
+
+      > button {
+        min-height: $touch;
+        font-size: 12px;
+      }
+    }
+    .settings-reset-icon {
+      top: 6px;
+    }
+  }
+}

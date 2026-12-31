@@ -8278,5 +8278,12 @@
  "All achievements": "전체",
  "Runs won by duelist": "듀얼리스트별 승리한 런",
  "Mine": "내 기록",
- "Global": "전체"
+ "Global": "전체",
+ "Keys": "키",
+ "Devices": "기기",
+ "Guide": "가이드",
+ "Saved replays": "저장된 리플레이",
+ "Danger zone": "위험 구역",
+ "Shares unlocks, achievements, card sleeves and challenge levels.": "잠금 해제, 업적, 카드 슬리브, 챌린지 레벨을 공유합니다.",
+ "Brings your cloud save to this device.": "클라우드 저장을 이 기기로 가져옵니다."
 }

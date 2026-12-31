@@ -8282,5 +8282,12 @@
  "All achievements": "すべて",
  "Runs won by duelist": "決闘者別クリア回数",
  "Mine": "自分",
- "Global": "全体"
+ "Global": "全体",
+ "Keys": "キー",
+ "Devices": "端末",
+ "Guide": "ガイド",
+ "Saved replays": "保存したリプレイ",
+ "Danger zone": "注意が必要な操作",
+ "Shares unlocks, achievements, card sleeves and challenge levels.": "解放要素、実績、スリーブ、チャレンジレベルを共有します。",
+ "Brings your cloud save to this device.": "クラウドセーブをこの端末に読み込みます。"
 }

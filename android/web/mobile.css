@@ -16261,72 +16261,6 @@ button.encounter-reveal:disabled {
   color: inherit;
 }
 
-/* The saved replays and the way to them (UI ideas 84.1). */
-.replay-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  margin: 12px 0 4px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: #272a3b;
-}
-
-.replay-box strong {
-  font-size: 32px;
-  line-height: 1;
-  color: var(--ui-accent);
-}
-
-.replay-box .set-text {
-  flex: 1 1 160px;
-}
-
-.settings-pane .replay-box button {
-  flex: 0 1 auto;
-  padding-inline: 22px;
-}
-
-/* Tutorial Duel and How to Play as tiles with a card picture (UI ideas 85.1). */
-.help-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.settings-pane .help-tile {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  text-align: start;
-}
-
-.help-tile img {
-  flex: none;
-  width: 84px;
-  height: auto;
-}
-
-.help-tile > span {
-  display: grid;
-  gap: 4px;
-}
-
-.help-tile b {
-  font-size: 19px;
-}
-
-.help-tile small {
-  font-size: 14px;
-  font-weight: 400;
-  color: #bcc2da;
-}
-
 /* Toggles as switches: the checkbox keeps its role and keyboard behaviour. */
 input.switch {
   appearance: none;
@@ -16615,12 +16549,6 @@ input.switch:focus-visible {
   }
   .effect-presets b {
     font-size: 15px;
-  }
-  .settings-pane .replay-box button {
-    flex: 1 1 100%;
-  }
-  .help-tile img {
-    width: 64px;
   }
   .set-row select {
     max-width: 46%;
@@ -59175,4 +59103,914 @@ body.toss-animating .lesson-coach {
 }
 #modal:not(#_):has(> .relic-card):not(:has(> .window-body)) h3 {
   color: #f6f4fb;
+}
+
+/* ==== Settings (mockups 41-49; src/ui/settings-desk.js) ====
+   The Collection's frame: eight sections always on show, then the settings in boxes of related rows. Every rule weighs an
+   id (:not(#_)), as in _67-collection.scss. */
+/* ---- Switches and sliders, on every screen ---- */
+input.switch:not(#_) {
+  width: 46px;
+  height: 26px;
+  background: #4b5070;
+  border: 0;
+  border-radius: 0;
+}
+input.switch:not(#_)::after {
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  background: #f6f4fb;
+  border-radius: 0;
+}
+input.switch:not(#_):checked {
+  background: #3c6555;
+}
+input.switch:not(#_):checked::after {
+  background: #b2e5c4;
+  translate: 20px 0;
+}
+
+.page.settings-page:not(#_) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: #1c1e2b !important;
+}
+.page.settings-page:not(#_) > .game-vector-background,
+.page.settings-page:not(#_) > .settings-footer {
+  display: none;
+}
+.page.settings-page:not(#_) > header {
+  position: relative;
+  flex: none;
+  height: auto;
+  min-height: 0;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.page.settings-page:not(#_) > header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+}
+.page.settings-page:not(#_) > header .tools > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.page.settings-page:not(#_) > .settings-v2 {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+.page.settings-page:not(#_) {
+  /* ---- The sections ---- */
+}
+.page.settings-page:not(#_) .settings-tabs {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 16px 14px;
+  margin: 0;
+  overflow: visible;
+}
+.page.settings-page:not(#_) .settings-tabs > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.page.settings-page:not(#_) .settings-tabs > button > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.page.settings-page:not(#_) .settings-tabs > button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 54px;
+  padding: 5px 3px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #bcc2da;
+}
+.page.settings-page:not(#_) .settings-tabs > button > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page.settings-page:not(#_) .settings-tabs > button > .tab-full {
+  display: none;
+}
+.page.settings-page:not(#_) .settings-tabs > button.active {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.settings-page:not(#_) {
+  /* ---- The page ---- */
+}
+.page.settings-page:not(#_) .settings-pane {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden auto;
+  background: #272a3b;
+  border: 0;
+  border-radius: 0;
+  scrollbar-width: thin;
+}
+.page.settings-page:not(#_) .settings-pane > * {
+  flex: none;
+  margin: 0;
+}
+.page.settings-page:not(#_) .settings-pane > p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.page.settings-page:not(#_) .settings-pane > p:empty {
+  display: none;
+}
+.page.settings-page:not(#_) .settings-pane h3.saved-data-head {
+  padding: 0;
+  margin: 8px 0 -4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #f6f4fb;
+  border: 0;
+}
+.page.settings-page:not(#_) {
+  /* On phones the lit tile names the page, and the reset button stands in the header beside the close button. */
+}
+.page.settings-page:not(#_) .settings-pane-head {
+  display: contents;
+}
+.page.settings-page:not(#_) .settings-pane-head > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.page.settings-page:not(#_) .settings-reset-icon {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 70px;
+  width: 44px;
+  height: 44px;
+}
+.page.settings-page:not(#_) .settings-reset-icon:disabled {
+  visibility: hidden;
+}
+.page.settings-page:not(#_) {
+  /* ---- Rows ---- */
+}
+.page.settings-page:not(#_) :is(.set-box, .set-group) {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  padding: 0 14px;
+  background: #353950;
+  border: 0;
+}
+.page.settings-page:not(#_) :is(.set-box, .set-group) > :is(.set-row, .sound-line) + :is(.set-row, .sound-line) {
+  border-top: 1px solid #4b5070;
+}
+.page.settings-page:not(#_) .set-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 9px 0;
+  border: 0;
+}
+.page.settings-page:not(#_) .set-row b,
+.page.settings-page:not(#_) .set-row label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.page.settings-page:not(#_) .set-row small {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.page.settings-page:not(#_) .set-row > .set-text {
+  flex: 1;
+}
+.page.settings-page:not(#_) .set-row :is(button, select) {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: none;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #4b5070;
+}
+.page.settings-page:not(#_) .set-row select {
+  max-width: 50%;
+}
+.page.settings-page:not(#_) .set-row .setting-default {
+  min-width: 44px;
+  padding: 0 8px;
+  margin: 0;
+  color: #bcc2da;
+  background: none;
+}
+.page.settings-page:not(#_) .set-row .setting-default > span {
+  display: none;
+}
+.page.settings-page:not(#_) .setting-changed .set-text b::after {
+  width: 7px;
+  height: 7px;
+  background: #ffbf9f;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .keyboard-shortcuts {
+  cursor: default;
+}
+.page.settings-page:not(#_) {
+  /* A slider: its name and value, then the bar over the whole width. */
+}
+.page.settings-page:not(#_) .set-slider {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px 8px;
+}
+.page.settings-page:not(#_) .set-slider > .set-control {
+  display: contents;
+}
+.page.settings-page:not(#_) .set-slider > .set-text {
+  grid-area: 1/1;
+}
+.page.settings-page:not(#_) .set-slider > .setting-default {
+  grid-area: 1/2;
+  min-height: 34px;
+  margin-block: -5px;
+}
+.page.settings-page:not(#_) .set-slider output {
+  grid-area: 1/3;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f6f4fb;
+}
+.page.settings-page:not(#_) .set-slider input[type=range] {
+  appearance: none;
+  grid-area: 2/1/3/4;
+  width: 100%;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  /* The filled part: an inset shadow as wide as the way to the knob (--fill: settings-desk.js). */
+}
+.page.settings-page:not(#_) .set-slider input[type=range]::-webkit-slider-runnable-track {
+  height: 8px;
+  background: #4b5070;
+  box-shadow: inset calc(var(--fill, 0) * (100cqw - 18px)) 0 #a9cff9;
+}
+.page.settings-page:not(#_) .set-slider input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -5px;
+  background: #f6f4fb;
+  border: 0;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .set-slider input[type=range]::-moz-range-track {
+  height: 8px;
+  background: #4b5070;
+}
+.page.settings-page:not(#_) .set-slider input[type=range]::-moz-range-progress {
+  height: 8px;
+  background: #a9cff9;
+}
+.page.settings-page:not(#_) .set-slider input[type=range]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #f6f4fb;
+  border: 0;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .set-slider input[type=range]:focus-visible {
+  outline: 2px solid #a9cff9;
+}
+.page.settings-page:not(#_) .set-slider input[type=range]:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.page.settings-page:not(#_) .set-slider input[type=range]:disabled::-webkit-slider-thumb {
+  background: #bcc2da;
+}
+.page.settings-page:not(#_) .deck-columns-auto {
+  display: flex;
+  grid-area: 1/3;
+  gap: 10px;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  color: #bcc2da;
+}
+.page.settings-page:not(#_) .set-slider:has(.deck-columns-auto) output {
+  grid-column: 2;
+}
+.page.settings-page:not(#_) .sound-line {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+}
+.page.settings-page:not(#_) .sound-line > .set-row {
+  flex: 1;
+  min-width: 0;
+}
+.page.settings-page:not(#_) .sound-line > .line-mute {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  flex: none;
+  width: 44px;
+  color: #1c1e2b;
+  background: #a9cff9;
+}
+.page.settings-page:not(#_) .sound-line.line-muted > .line-mute {
+  color: #bcc2da;
+  background: #4b5070;
+}
+.page.settings-page:not(#_) .sound-line.line-muted .set-control {
+  opacity: 1;
+}
+.page.settings-page:not(#_) .sound-line.line-muted input[type=range]::-webkit-slider-runnable-track {
+  box-shadow: none;
+}
+.page.settings-page:not(#_) {
+  /* ---- Choices ---- */
+}
+.page.settings-page:not(#_) .set-steps {
+  flex-wrap: wrap;
+}
+.page.settings-page:not(#_) .set-steps > .set-text {
+  flex: 1 1 100px;
+}
+.page.settings-page:not(#_) .set-steps > .size-steps {
+  display: flex;
+  flex: 0 1 330px;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.page.settings-page:not(#_) .set-steps > .size-steps > button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+}
+.page.settings-page:not(#_) .size-steps > button[aria-pressed=true] {
+  color: #1c1e2b;
+  background: #a9cff9;
+}
+.page.settings-page:not(#_) .size-example {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  padding: 12px;
+  margin: 4px 0 14px;
+  background: #272a3b;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .size-example-button {
+  border-radius: 0;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  border: 0;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .settings-language-button {
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .effect-presets {
+  gap: 8px;
+}
+.page.settings-page:not(#_) .effect-presets > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 58px;
+  padding: 6px 4px;
+  color: #bcc2da;
+}
+.page.settings-page:not(#_) .effect-presets > button b {
+  font-size: 15px;
+}
+.page.settings-page:not(#_) .effect-presets > button small {
+  font-size: 12px;
+  color: inherit;
+}
+.page.settings-page:not(#_) .effect-presets > button[aria-pressed=true] {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.settings-page:not(#_) {
+  /* ---- Rows that open something ---- */
+}
+.page.settings-page:not(#_) .desk-row {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 62px;
+  padding: 9px 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.page.settings-page:not(#_) .desk-row:hover {
+  background: #4b5070;
+}
+.page.settings-page:not(#_) .desk-row > .set-text {
+  flex: 1;
+  font-weight: 400;
+}
+.page.settings-page:not(#_) .desk-row b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.page.settings-page:not(#_) .desk-row small {
+  font-size: 13px;
+}
+.page.settings-page:not(#_) .desk-row > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: #bcc2da;
+}
+.page.settings-page:not(#_) .desk-tile {
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.page.settings-page:not(#_) .desk-tile > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.page.settings-page:not(#_) .desk-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #1c1e2b;
+  background: #a9cff9;
+}
+.page.settings-page:not(#_) .desk-tile.purple {
+  background: #cfbff7;
+}
+.page.settings-page:not(#_) .desk-tile.red {
+  background: #f9b0b8;
+}
+.page.settings-page:not(#_) .desk-fold {
+  padding: 0;
+  color: #f6f4fb;
+}
+.page.settings-page:not(#_) .desk-fold > summary {
+  list-style: none;
+}
+.page.settings-page:not(#_) .desk-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.page.settings-page:not(#_) .desk-fold[open] > summary > svg {
+  rotate: 90deg;
+}
+.page.settings-page:not(#_) .desk-fold-body {
+  display: grid;
+  gap: 10px;
+  padding: 4px 14px 14px;
+}
+.page.settings-page:not(#_) .desk-fold-body > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.page.settings-page:not(#_) .settings-actions > button,
+.page.settings-page:not(#_) .desk-fold-body > button,
+.page.settings-page:not(#_) .cloud-status > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 4px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  background: #4b5070;
+}
+.page.settings-page:not(#_) .cloud-status > button {
+  color: #33201c;
+  background: #ffbf9f;
+  width: auto;
+}
+.page.settings-page:not(#_) .desk-fold-body > button.danger {
+  color: #1c1e2b;
+  background: #f9b0b8;
+}
+.page.settings-page:not(#_) .set-group .settings-actions {
+  margin: 0 0 12px;
+}
+.page.settings-page:not(#_) .set-group:not(.desk-fold) > details {
+  padding: 0 0 12px;
+}
+.page.settings-page:not(#_) .set-group:not(.desk-fold) > details > summary {
+  min-height: 0;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #a9cff9;
+  cursor: pointer;
+}
+.page.settings-page:not(#_) .cloud-status {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  background: #272a3b;
+  border: 0;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .settings-code > input {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  background: #272a3b;
+  border: 0;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .settings-code > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  padding: 4px 16px;
+  font-weight: 700;
+  background: #4b5070;
+}
+.page.settings-page:not(#_) .settings-about {
+  padding: 0;
+  text-align: start;
+  background: none;
+  border: 0;
+}
+.page.settings-page:not(#_) {
+  /* ---- Replays ---- */
+}
+.page.settings-page:not(#_) .replay-box {
+  display: grid;
+  gap: 12px;
+}
+.page.settings-page:not(#_) .replay-count {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px;
+  padding: 13px 14px 15px;
+  font-size: 15px;
+  background: #353950;
+}
+.page.settings-page:not(#_) .replay-count > :is(b, strong) {
+  font-size: 15px;
+  font-weight: 600;
+}
+.page.settings-page:not(#_) .replay-count > progress {
+  appearance: none;
+  height: 8px;
+  overflow: hidden;
+  background: #4b5070;
+  border: 0;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .replay-count > progress::-webkit-progress-bar {
+  background: #4b5070;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .replay-count > progress::-webkit-progress-value {
+  background: #f7dfa0;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .replay-count > progress::-moz-progress-bar {
+  background: #f7dfa0;
+}
+.page.settings-page:not(#_) .replay-count > progress {
+  grid-column: 1/-1;
+  width: 100%;
+}
+.page.settings-page:not(#_) .replay-count > progress::-webkit-progress-value {
+  background: #a9cff9;
+}
+.page.settings-page:not(#_) .replay-count > progress::-moz-progress-bar {
+  background: #a9cff9;
+}
+.page.settings-page:not(#_) {
+  /* ---- Hotkeys ---- */
+}
+.page.settings-page:not(#_) .jump-bar {
+  --jump-bar-background: #272a3b;
+  top: -14px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 14px 0 10px;
+  margin: -14px 0 -6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.page.settings-page:not(#_) .jump-bar > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1 0 auto;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #bcc2da;
+}
+.page.settings-page:not(#_) .jump-bar > button.active {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.settings-page:not(#_) .hotkey-group > h3 {
+  padding: 13px 0 3px;
+  margin: 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #a9cff9;
+}
+.page.settings-page:not(#_) .hotkey-row + .hotkey-row {
+  border-top: 1px solid #4b5070;
+}
+.page.settings-page:not(#_) .hotkey-keys {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+.page.settings-page:not(#_) .hotkey-keys > .hotkey-key {
+  min-width: 56px;
+  font-family: inherit;
+  border: 0;
+  border-radius: 0;
+}
+.page.settings-page:not(#_) .hotkey-keys > .hotkey-key:is(.empty, :disabled) {
+  color: #bcc2da;
+}
+.page.settings-page:not(#_) .hotkey-keys > .hotkey-key.listening {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.settings-page:not(#_) .hotkey-keys > .hotkey-reset {
+  order: -1;
+  width: 34px;
+  min-width: 0;
+  padding: 0;
+  color: #bcc2da;
+  background: none;
+}
+.page.settings-page:not(#_) .hotkey-keys > .hotkey-reset:disabled {
+  visibility: hidden;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .page.settings-page:not(#_) .hotkey-row {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .page.settings-page:not(#_) .hotkey-row > .set-text {
+    flex: 1 0 100%;
+  }
+  .page.settings-page:not(#_) .hotkey-row > .hotkey-keys > .hotkey-key {
+    min-width: 84px;
+  }
+}
+.page.settings-page:not(#_) {
+  /* ---- Wide screens: the sections at the left, the settings in a column in the middle ---- */
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .page.settings-page:not(#_) > header {
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 32px 16px;
+  }
+  .page.settings-page:not(#_) > header h2 {
+    font-size: 26px;
+  }
+  .page.settings-page:not(#_) > .settings-v2 {
+    flex-direction: row;
+  }
+  .page.settings-page:not(#_) .settings-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 332px;
+    padding: 8px 32px 24px;
+    overflow: hidden auto;
+  }
+  .page.settings-page:not(#_) .settings-tabs > button {
+    flex: none;
+    flex-direction: row;
+    gap: 14px;
+    justify-content: flex-start;
+    min-height: 50px;
+    padding: 0 18px;
+    font-size: 16px;
+    text-align: start;
+    background: #272a3b;
+  }
+  .page.settings-page:not(#_) .settings-tabs > button > .tab-full {
+    display: block;
+  }
+  .page.settings-page:not(#_) .settings-tabs > button > .tab-short {
+    display: none;
+  }
+  .page.settings-page:not(#_) .settings-pane {
+    gap: 14px;
+    padding: 26px max(32px, (100% - 332px - 820px) / 2) 40px;
+  }
+  .page.settings-page:not(#_) .settings-pane-head {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .page.settings-page:not(#_) .settings-pane-head > h2 {
+    position: static;
+    flex: 1;
+    width: auto;
+    height: auto;
+    margin: 0;
+    font: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    color: #f6f4fb;
+    clip-path: none;
+  }
+  .page.settings-page:not(#_) .settings-reset-icon {
+    position: static;
+  }
+  .page.settings-page:not(#_) :is(.set-box, .set-group:not(.desk-fold)) {
+    padding: 0 18px;
+  }
+  .page.settings-page:not(#_) .jump-bar {
+    top: -26px;
+    padding-top: 26px;
+    margin-top: -26px;
+  }
+}
+.page.settings-page:not(#_) {
+  /* ---- A phone held sideways ---- */
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .page.settings-page:not(#_) > header {
+    padding-block: 6px;
+  }
+  .page.settings-page:not(#_) .settings-tabs {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    padding-bottom: 8px;
+  }
+  .page.settings-page:not(#_) .settings-tabs > button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .page.settings-page:not(#_) .settings-reset-icon {
+    top: 6px;
+  }
 }

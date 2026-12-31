@@ -1,0 +1,73 @@
+/// Parts shared by the screens drawn after the mockups of 2026-12-31 (Collection, Settings): sizes, screen shapes and the
+/// flat button with cut corners.
+@use "cut";
+@use "palette";
+
+$touch: 44px;
+$phone: "(max-width: 650px) and (orientation: portrait)";
+$wide: "(min-width: 900px) and (min-height: 501px)";
+$low: "(orientation: landscape) and (max-height: 500px)";
+
+@mixin control($cut: 9px) {
+  @include cut.corners($cut);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: $touch;
+  padding: 0;
+  margin: 0;
+  color: palette.$text;
+  background: palette.$raised;
+  border: 0;
+  box-shadow: none;
+}
+@mixin glyph($size) {
+  > svg {
+    flex: none;
+    width: $size;
+    height: $size;
+  }
+}
+@mixin centred {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+@mixin chosen {
+  color: palette.$action-text;
+  background: palette.$action;
+}
+@mixin bar($height: 8px) {
+  appearance: none;
+  height: $height;
+  overflow: hidden;
+  background: palette.$line;
+  border: 0;
+  border-radius: 0;
+
+  &::-webkit-progress-bar {
+    background: palette.$line;
+    border-radius: 0;
+  }
+  &::-webkit-progress-value {
+    background: palette.$gold;
+    border-radius: 0;
+  }
+  &::-moz-progress-bar {
+    background: palette.$gold;
+  }
+}
+/* Read by screen readers only. */
+@mixin unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

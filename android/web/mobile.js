@@ -283,11 +283,14 @@ import {
   markChangedSettings,
   resetSettingRow,
 } from "./src/ui/setting-defaults.js";
+import { replayBox, settingsPaneHead } from "./src/ui/settings-panes.js";
 import {
-  helpTile,
-  replayBox,
-  settingsPaneHead,
-} from "./src/ui/settings-panes.js";
+  deskFold,
+  deskRow,
+  groupRows,
+  paintSliders,
+  settingsNav,
+} from "./src/ui/settings-desk.js";
 import {
   drawTextSize,
   sizeExampleMarkup,
@@ -9492,10 +9495,10 @@ const SETTINGS_TABS = [
   ["gameplay", "Gameplay"],
   ["display", "Display"],
   ["effects", "Effects"],
-  ["hotkeys", "Hotkeys"],
-  ["devices", "Devices & App"],
-  ["replays", "Replays & Stats"],
-  ["about", "About and Tutorial"],
+  ["hotkeys", "Hotkeys", "Keys"],
+  ["devices", "Devices &amp; App", "Devices"],
+  ["replays", "Replays &amp; Stats", "Replays"],
+  ["about", "About and Tutorial", "Guide"],
 ];
 let settingsTab = "sound";
 
@@ -9666,26 +9669,39 @@ async function fillReplayBox() {
     document.documentElement.lang || undefined,
     { day: "numeric", month: "short", year: "numeric" },
   );
-  box.outerHTML = replayBox(kept, KEPT_DUELS, esc(date), btn);
+  box.outerHTML = replayBox(kept, KEPT_DUELS, esc(date));
 }
-// The two ways to learn the game, as picture tiles in About and Tutorial.
-const HELP_ART = {
-  lesson: 46986414, // Dark Magician
-  topics: 83764718, // Monster Reborn
-};
-const helpTiles = () =>
-  helpTile({
+// The rows of About and Tutorial.
+const helpRows = () =>
+  deskRow({
+    icon: "lesson",
     title: "Tutorial Duel",
     text: "A guided duel, about ten steps",
-    picture: image(HELP_ART.lesson),
     action: "lesson-start",
   }) +
-  helpTile({
+  deskRow({
+    icon: "topics",
     title: "How to Play",
     text: `${content.tutorial.length} short topics to read`,
-    picture: image(HELP_ART.topics),
     action: "tutorial",
-  });
+  }) +
+  deskRow({
+    icon: "notes",
+    title: "Patch notes",
+    text: `<span data-no-i18n>v${esc(replayVersion)}</span>`,
+    action: "patch-notes",
+  }) +
+  deskRow({ icon: "credits", title: "Credits", action: "credits" }) +
+  deskFold(
+    {
+      icon: "advanced",
+      tone: "purple",
+      cls: "settings-advanced",
+      title: "Advanced",
+      text: "Testing Code",
+    },
+    `<label for="cheat-code">Testing Code</label><div class="settings-code"><input id="cheat-code" placeholder="Enter code">${btn("Apply", "cheat")}</div>`,
+  );
 // Draws the Settings screen with its panes (sound, effects, gameplay, display, devices and saves, replays, about; hotkeys on keyboard devices).
 function renderSettings() {
   const panes = {
@@ -9695,33 +9711,30 @@ function renderSettings() {
     // Language: the title screen's flag button and picker (user, 2026-11-08).
     display: `${settingsPaneHead("Display", "display")}<div class="size-settings">${sizeSettings()}${sizeExample()}</div><div class="set-row settings-language"><span class="set-text"><b>Language</b></span><button class="settings-language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}<span>${esc(LANGUAGES.find(([code]) => code === currentLanguage())?.[1] || "English")}</span></button></div>${dualScreenSetting()}${displaySettings()}${duelBackgroundSetting()}${window.ShadowNative ? "" : settingToggle("Preload Game Assets", "Loads music and artwork at startup.", "data-preload-visuals", preloadVisualPreference() === "all")}`,
     // Saved Data lives in the Devices & App tab (2026-11-06).
-    saves: `<h3 class="saved-data-head">Saved Data</h3><p class="muted">Your progress is always saved on this device, and updating the app keeps it.</p><div class="set-group">${cloudSettingsMarkup({ enabled: deviceBackup.isEnabled(), ...deviceBackup.status() }, btn, esc)}</div><details class="set-group"><summary>Other recovery options</summary><label class="set-file">Import a save file <input id="device-recovery-file" type="file" accept=".json,application/json"></label><p class="muted">A save backup exported from the browser version, or a recovery file from the admin.</p>${damagedCopyKept() ? `<p class="muted">A damaged save is kept on this device.</p><div class="settings-actions"><button type="button" data-damaged-save>${window.ShadowNative ? "Copy the damaged save" : "Download the damaged save"}</button></div>` : ""}</details><details class="set-group settings-danger"><summary>Reset Progress</summary><p>Remove all saved progress on this device.</p>${btn("Delete All Progress", "reset-progress", "", "danger")}${deviceBackup.status().code ? `<p>Remove your cloud save from the server. Progress on this device stays.</p>${btn("Delete My Cloud Save", "cloud-delete", "", "danger")}` : ""}</details>`,
-    devices: `${settingsPaneHead("Devices &amp; App", "devices")}<p class="muted">Link Devices shares unlocks, achievements, card sleeves and challenge levels between your devices.</p><div class="settings-actions">${window.ShadowNative?.openUpdate ? btn("Check for Updates", "android-update") : window.ShadowDesktop?.checkForUpdates ? btn("Check for Updates", "desktop-update") : ""}${btn("Link Devices", "device-sync-open")}</div>${autoUpdateSetting(settingToggle)}${dataFolderSection()}`,
-    replays: `${settingsPaneHead("Replays &amp; Stats", "replays")}${replayBox(null, KEPT_DUELS, "", btn)}<div class="set-row"><span class="set-text"><b>Duel Replays</b><small>Your last 100 duels. Uploading them helps improve the CPU; no account details are sent.</small></span>${btn("Upload Replays", "upload-replays")}</div><p id="replay-status" role="status" aria-live="polite"></p>${settingToggle("Save Replays on This Device", "Keeps your last 100 duels for Run History and uploading. Off, new duels are not saved; the ones already saved stay.", "data-local-replays", localReplaysOn())}<details class="set-group"><summary>Where are my replays kept?</summary><p class="muted">${esc("Replays are kept in the game's own storage on this device. The Windows, Linux and Android apps also save each duel as a file in their Replays folder. Clearing the game's data deletes the replays kept in the game. They are only uploaded when you press Upload Replays or send a flag.")}</p></details>${settingToggle("Share Global Statistics", "Anonymous totals only.", "data-usage-stats", statsEnabled())}`,
-    about: `${settingsPaneHead("About and Tutorial", "about")}<div class="help-tiles">${helpTiles()}</div><div class="settings-actions">${btn("Credits", "credits")}</div><p class="notice settings-about">Yu-Gi-Oh: Rogue Duelist · A private fan experiment.<br>Card and character artwork © Konami. Duel rules: Project Ignis / ocgcore-wasm.</p><details class="set-group settings-advanced"><summary>Advanced</summary><label for="cheat-code">Testing Code</label><div class="settings-code"><input id="cheat-code" placeholder="Enter code">${btn("Apply", "cheat")}</div></details>`,
+    saves: `<h3 class="saved-data-head">Saved Data</h3><p class="muted">Your progress is always saved on this device, and updating the app keeps it.</p><div class="set-group">${cloudSettingsMarkup({ enabled: deviceBackup.isEnabled(), ...deviceBackup.status() }, btn, esc)}</div>${deskRow({ icon: "key", title: "Restore from code", text: "Brings your cloud save to this device.", action: "cloud-restore-open" })}${deskFold({ icon: "file", title: "Other recovery options" }, `<label class="set-file">Import a save file <input id="device-recovery-file" type="file" accept=".json,application/json"></label><p class="muted">A save backup exported from the browser version, or a recovery file from the admin.</p>${damagedCopyKept() ? `<p class="muted">A damaged save is kept on this device.</p><div class="settings-actions"><button type="button" data-damaged-save>${window.ShadowNative ? "Copy the damaged save" : "Download the damaged save"}</button></div>` : ""}`)}<h3 class="saved-data-head">Danger zone</h3>${deskFold({ icon: "remove", tone: "red", cls: "settings-danger", title: "Reset Progress", text: "Remove all saved progress on this device." }, `${btn("Delete All Progress", "reset-progress", "", "danger")}${deviceBackup.status().code ? `<p>Remove your cloud save from the server. Progress on this device stays.</p>${btn("Delete My Cloud Save", "cloud-delete", "", "danger")}` : ""}`)}`,
+    devices: `${settingsPaneHead("Devices &amp; App", "devices")}${window.ShadowNative?.openUpdate || window.ShadowDesktop?.checkForUpdates ? deskRow({ icon: "update", title: "Check for Updates", action: window.ShadowNative?.openUpdate ? "android-update" : "desktop-update" }) : ""}${deskRow({ icon: "link", title: "Link Devices", text: "Shares unlocks, achievements, card sleeves and challenge levels.", action: "device-sync-open" })}${autoUpdateSetting(settingToggle)}${dataFolderSection()}`,
+    replays: `${settingsPaneHead("Replays &amp; Stats", "replays")}${replayBox(null, KEPT_DUELS, "")}${deskRow({ icon: "cloud", title: "Upload Replays", text: "Your last 100 duels. Uploading them helps improve the CPU; no account details are sent.", action: "upload-replays" })}<p id="replay-status" role="status" aria-live="polite"></p><div class="set-box">${settingToggle("Save Replays on This Device", "Keeps your last 100 duels for Run History and uploading. Off, new duels are not saved; the ones already saved stay.", "data-local-replays", localReplaysOn())}${settingToggle("Share Global Statistics", "Anonymous totals only.", "data-usage-stats", statsEnabled())}</div>${deskFold({ icon: "help", title: "Where are my replays kept?" }, `<p class="muted">${esc("Replays are kept in the game's own storage on this device. The Windows, Linux and Android apps also save each duel as a file in their Replays folder. Clearing the game's data deletes the replays kept in the game. They are only uploaded when you press Upload Replays or send a flag.")}</p>`)}`,
+    about: `${settingsPaneHead("About and Tutorial", "about")}${helpRows()}<p class="notice settings-about">Yu-Gi-Oh: Rogue Duelist · A private fan experiment.<br>Card and character artwork © Konami. Duel rules: Project Ignis / ocgcore-wasm.</p>`,
   };
   panes.devices += panes.saves;
-  const keyboard = matchMedia("(any-pointer:fine)").matches;
-  if (keyboard) panes.hotkeys = hotkeysPane();
+  // On show on phones too (user, 2026-12-31: always eight sections); a keyboard can be connected to them.
+  panes.hotkeys = hotkeysPane();
   hotkeys.stopCapture();
   if (!panes[settingsTab] || settingsTab === "saves") settingsTab = "sound";
   const tabs = app.querySelector(".settings-tabs"),
     tabScroll = [tabs?.scrollLeft || 0, tabs?.scrollTop || 0];
   shell(
     "Settings",
-    `<div class="settings-v2"><nav class="settings-tabs" role="tablist" aria-label="Settings sections">${SETTINGS_TABS.filter(
-      ([tabKey]) => panes[tabKey],
-    )
-      .map(
-        ([tabKey, label]) =>
-          `<button role="tab" data-do="settings-tab" data-tab="${tabKey}" aria-selected="${tabKey === settingsTab}" class="${tabKey === settingsTab ? "active" : ""}">${esc(label)}</button>`,
-      )
-      .join(
-        "",
-      )}</nav><div class="scroll settings settings-pane" role="tabpanel">${panes[settingsTab]}</div></div><footer class="settings-footer">${btn("Back", "settings-back")}</footer>`,
+    `<div class="settings-v2">${settingsNav(
+      SETTINGS_TABS.filter(([tabKey]) => panes[tabKey]),
+      settingsTab,
+    )}<div class="scroll settings settings-pane" role="tabpanel">${panes[settingsTab]}</div></div><footer class="settings-footer">${btn("Back", "settings-back")}</footer>`,
     "",
     "settings-page",
   );
+  const pane = app.querySelector(".settings-pane");
+  groupRows(pane, settingsTab);
+  paintSliders(pane);
   const rail = app.querySelector(".settings-tabs");
   if (rail) [rail.scrollLeft, rail.scrollTop] = tabScroll;
   markSettings();

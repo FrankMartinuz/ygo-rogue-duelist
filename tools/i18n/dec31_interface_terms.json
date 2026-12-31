@@ -85,7 +85,14 @@
   "All achievements": "الكل",
   "Runs won by duelist": "الجولات المكسوبة لكل مبارز",
   "Mine": "إحصاءاتي",
-  "Global": "عالمية"
+  "Global": "عالمية",
+  "Keys": "المفاتيح",
+  "Devices": "الأجهزة",
+  "Guide": "الدليل",
+  "Saved replays": "الإعادات المحفوظة",
+  "Danger zone": "منطقة الخطر",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "يشارك العناصر المفتوحة والإنجازات وأغلفة البطاقات ومستويات التحدي.",
+  "Brings your cloud save to this device.": "ينقل حفظك السحابي إلى هذا الجهاز."
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -173,7 +180,14 @@
   "All achievements": "Alle",
   "Runs won by duelist": "Gewonnene Runs je Duellant",
   "Mine": "Meine",
-  "Global": "Global"
+  "Global": "Global",
+  "Keys": "Tasten",
+  "Devices": "Geräte",
+  "Guide": "Hilfe",
+  "Saved replays": "Gespeicherte Replays",
+  "Danger zone": "Gefahrenbereich",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "Teilt Freischaltungen, Erfolge, Kartenhüllen und Herausforderungsstufen.",
+  "Brings your cloud save to this device.": "Holt deinen Cloud-Spielstand auf dieses Gerät."
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -261,7 +275,14 @@
   "All achievements": "Todos",
   "Runs won by duelist": "Partidas ganadas por duelista",
   "Mine": "Míos",
-  "Global": "Globales"
+  "Global": "Globales",
+  "Keys": "Teclas",
+  "Devices": "Dispositivos",
+  "Guide": "Guía",
+  "Saved replays": "Repeticiones guardadas",
+  "Danger zone": "Zona de peligro",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "Comparte desbloqueos, logros, fundas y niveles de desafío.",
+  "Brings your cloud save to this device.": "Trae tu guardado en la nube a este dispositivo."
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -349,7 +370,14 @@
   "All achievements": "Tous",
   "Runs won by duelist": "Parties gagnées par duelliste",
   "Mine": "Moi",
-  "Global": "Mondiales"
+  "Global": "Mondiales",
+  "Keys": "Touches",
+  "Devices": "Appareils",
+  "Guide": "Guide",
+  "Saved replays": "Replays enregistrés",
+  "Danger zone": "Zone à risque",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "Partage les déblocages, succès, protège-cartes et niveaux de défi.",
+  "Brings your cloud save to this device.": "Récupère votre sauvegarde cloud sur cet appareil."
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -437,7 +465,14 @@
   "All achievements": "Semua",
   "Runs won by duelist": "Run dimenangkan per duelist",
   "Mine": "Milikku",
-  "Global": "Global"
+  "Global": "Global",
+  "Keys": "Tombol",
+  "Devices": "Perangkat",
+  "Guide": "Panduan",
+  "Saved replays": "Replay tersimpan",
+  "Danger zone": "Zona berbahaya",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "Berbagi item terbuka, pencapaian, sarung kartu, dan level tantangan.",
+  "Brings your cloud save to this device.": "Membawa simpanan cloud ke perangkat ini."
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -525,7 +560,14 @@
   "All achievements": "Tutti",
   "Runs won by duelist": "Partite vinte per duellante",
   "Mine": "Mie",
-  "Global": "Globali"
+  "Global": "Globali",
+  "Keys": "Tasti",
+  "Devices": "Dispositivi",
+  "Guide": "Guida",
+  "Saved replays": "Replay salvati",
+  "Danger zone": "Zona rischiosa",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "Condivide sblocchi, obiettivi, bustine protettive e Livelli di sfida.",
+  "Brings your cloud save to this device.": "Porta il tuo salvataggio cloud su questo dispositivo."
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -613,7 +655,14 @@
   "All achievements": "すべて",
   "Runs won by duelist": "決闘者別クリア回数",
   "Mine": "自分",
-  "Global": "全体"
+  "Global": "全体",
+  "Keys": "キー",
+  "Devices": "端末",
+  "Guide": "ガイド",
+  "Saved replays": "保存したリプレイ",
+  "Danger zone": "注意が必要な操作",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "解放要素、実績、スリーブ、チャレンジレベルを共有します。",
+  "Brings your cloud save to this device.": "クラウドセーブをこの端末に読み込みます。"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -701,7 +750,14 @@
   "All achievements": "전체",
   "Runs won by duelist": "듀얼리스트별 승리한 런",
   "Mine": "내 기록",
-  "Global": "전체"
+  "Global": "전체",
+  "Keys": "키",
+  "Devices": "기기",
+  "Guide": "가이드",
+  "Saved replays": "저장된 리플레이",
+  "Danger zone": "위험 구역",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "잠금 해제, 업적, 카드 슬리브, 챌린지 레벨을 공유합니다.",
+  "Brings your cloud save to this device.": "클라우드 저장을 이 기기로 가져옵니다."
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -789,7 +845,14 @@
   "All achievements": "Todas",
   "Runs won by duelist": "Partidas vencidas por duelista",
   "Mine": "Minhas",
-  "Global": "Globais"
+  "Global": "Globais",
+  "Keys": "Teclas",
+  "Devices": "Dispositivos",
+  "Guide": "Guia",
+  "Saved replays": "Replays salvos",
+  "Danger zone": "Zona de risco",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "Compartilha desbloqueios, conquistas, protetores de cartas e níveis de desafio.",
+  "Brings your cloud save to this device.": "Traz seu salvamento na nuvem para este dispositivo."
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -877,7 +940,14 @@
   "All achievements": "Tümü",
   "Runs won by duelist": "Düellocuya göre kazanılan oyunlar",
   "Mine": "Benim",
-  "Global": "Genel"
+  "Global": "Genel",
+  "Keys": "Tuşlar",
+  "Devices": "Cihazlar",
+  "Guide": "Rehber",
+  "Saved replays": "Kayıtlı tekrarlar",
+  "Danger zone": "Tehlikeli bölge",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "Açılan içerikleri, başarımları, kart kılıflarını ve zorluk seviyelerini paylaşır.",
+  "Brings your cloud save to this device.": "Bulut kaydını bu cihaza getirir."
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -965,7 +1035,14 @@
   "All achievements": "全部",
   "Runs won by duelist": "各决斗者通关次数",
   "Mine": "我的",
-  "Global": "全球"
+  "Global": "全球",
+  "Keys": "按键",
+  "Devices": "设备",
+  "Guide": "指南",
+  "Saved replays": "已保存的回放",
+  "Danger zone": "危险区域",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "共享解锁内容、成就、卡套和挑战等级。",
+  "Brings your cloud save to this device.": "将你的云存档载入此设备。"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1053,6 +1130,13 @@
   "All achievements": "全部",
   "Runs won by duelist": "各決鬥者通關次數",
   "Mine": "我的",
-  "Global": "全球"
+  "Global": "全球",
+  "Keys": "按鍵",
+  "Devices": "裝置",
+  "Guide": "指南",
+  "Saved replays": "已儲存的重播",
+  "Danger zone": "危險區域",
+  "Shares unlocks, achievements, card sleeves and challenge levels.": "共享解鎖內容、成就、卡套和挑戰等級。",
+  "Brings your cloud save to this device.": "將你的雲端存檔載入此裝置。"
  }
 }
