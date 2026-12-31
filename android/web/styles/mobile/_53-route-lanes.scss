@@ -124,7 +124,9 @@
       flex: none;
       gap: 0 12px;
       align-items: center;
-      width: auto !important;
+      align-self: stretch;
+      width: 100% !important;
+      max-width: none !important;
       height: auto !important;
       min-height: 0 !important;
       max-height: none !important;
@@ -174,6 +176,10 @@
     > .opponent:not(.picked-lane) .reveal-cost {
       display: none;
     }
+    /* The boost's icon and name say enough on a closed lane. */
+    > .opponent:not(.picked-lane) .boost-caption {
+      display: none;
+    }
     > .picked-lane {
       padding-bottom: 12px !important;
       background: #222b38f7;
@@ -203,7 +209,13 @@
       border: 0;
       border-radius: 12px;
     }
-    > .picked-lane > button[data-do="peek-deck"] {
+    > .opponent.can-peek.picked-lane > button[data-do="peek-deck"] {
+      left: auto !important;
+      width: auto !important;
+      height: auto !important;
+      min-height: var(--look-touch) !important;
+      margin: 10px 0 0 12px !important;
+      font-size: 14px;
       background: #ffffff12;
       border: 0;
       border-radius: 12px;
