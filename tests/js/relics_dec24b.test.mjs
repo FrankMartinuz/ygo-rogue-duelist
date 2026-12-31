@@ -190,7 +190,7 @@ describe("Second set of Dec 24 relics in the core", () => {
   it("Blissfully Unaware: no battle damage from battles with weak monsters", () => {
     const lp = (key) => {
       play(key, {
-        deck: fill(KURIBOH),
+        deck: fill(MOKEY), // no Kuriboh in hand to stop the damage
         setup: [onField(MOKEY), onField(BEWD, 1)].join(" "),
         turns: 2,
       });
