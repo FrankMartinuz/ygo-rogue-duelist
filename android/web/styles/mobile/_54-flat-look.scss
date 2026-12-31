@@ -255,23 +255,16 @@ img:is([src*="/icons/pixel/"], [src*="/icons/yugipedia/"]) {
     max-width: none;
   }
 }
-/* The road and its rider show under the lanes on phones; on wider screens the lanes fill the page. */
+/* The road and its rider are off until their new drawing is approved. */
 .route-page > .road {
-  inset: auto 0 0;
-  height: 150px;
-
-  &::before,
-  > .road-glow {
-    display: none;
-  }
-  > .road-plane {
-    inset: 0 -60%;
+  display: none;
+}
+@media #{$phone} {
+  .route-page > .routes.route-lanes.route-lanes.route-lanes {
+    padding-bottom: calc(14px + var(--safe-bottom));
   }
 }
 @media not all and #{$phone} {
-  .route-page > .road {
-    display: none;
-  }
   .route-page .routes.route-lanes.route-lanes > .opponent {
     background: palette.$surface;
     border: 0;
@@ -510,18 +503,6 @@ dialog:has(.reward-tally)::backdrop,
       * {
         font-size: 11px !important;
       }
-    }
-  }
-}
-
-/* Five lanes fill an upright phone, so the road and its rider leave rather than hide behind the last one. */
-@media #{$phone} {
-  .route-page:has(.route-lanes > .opponent:nth-child(5)) {
-    > .road {
-      display: none;
-    }
-    > .routes.route-lanes.route-lanes.route-lanes {
-      padding-bottom: calc(14px + var(--safe-bottom));
     }
   }
 }
