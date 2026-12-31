@@ -1410,7 +1410,8 @@ Example: `examples/rules-sample`.
 - **duels**: the "choose your next opponent" screen of a duel (1-9, `boss` for every boss duel, `all` for every duel;
   a duel's own entry goes over `boss`, which goes over `all`):
   - `opponents` (only these), `add`, `remove`. Only opponents with a deck for that duel's tier stay.
-  - `count`: how many opponents the screen offers (1-8; the game offers 5). A boss duel keeps its one boss.
+  - `count`: how many opponents the screen offers (1-8). Left out, the game draws 2 to 5, most often 3, or offers 5 when a
+    mod names, adds or removes opponents for that duel. A boss duel keeps its one boss.
   - `reveal`: true shows every opponent without paying to reveal them.
   - `fill`: false offers only the opponents you name; left out, random ones fill the screen up to `count`.
   - `rewards`: `{"<opponent>": {"category": "Dragon", "pack": "EN-LOB", "relic": "chalice"}}` fixes what an

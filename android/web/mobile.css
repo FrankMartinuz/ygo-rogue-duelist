@@ -15506,7 +15506,7 @@ button.encounter-reveal:disabled {
   .page:not(.boss) .routes:not(.tag-routes) {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--route-rows, 5), minmax(0, 1fr));
     gap: 5px;
     overflow: hidden;
     padding: 5px 8px;
@@ -20901,7 +20901,7 @@ button.navigation-icon-button > .navigation-icon {
 
 @media (orientation: portrait) and (max-height: 740px) {
   .page:not(.boss) .routes:not(.tag-routes) {
-    grid-template-rows: repeat(5, minmax(114px, 1fr));
+    grid-template-rows: repeat(var(--route-rows, 5), minmax(114px, 1fr));
     overflow-y: auto;
   }
   .page:not(.boss) .routes:not(.tag-routes) .opponent {
@@ -25820,7 +25820,7 @@ textarea,
 :where(.wide-rows) .page:not(.boss) .routes:not(.tag-routes) {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
-  grid-template-rows: repeat(5, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(var(--route-rows, 5), minmax(0, 1fr)) !important;
   flex: 1;
   min-height: 0;
   height: auto !important;
@@ -25993,7 +25993,7 @@ textarea,
    words. The list scrolls when five rows do not fit. */
 @media (orientation: landscape) {
   :where(.very-short-screen) .page:not(.boss) .routes:not(.tag-routes) {
-    grid-template-rows: repeat(5, minmax(49px, 1fr)) !important;
+    grid-template-rows: repeat(var(--route-rows, 5), minmax(49px, 1fr)) !important;
     overflow-y: auto !important;
   }
   :where(.very-short-screen) .page:not(.boss) .routes:not(.tag-routes) .opponent {

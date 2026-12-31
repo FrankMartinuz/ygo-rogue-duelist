@@ -620,7 +620,9 @@ class TagCampaign:
                 break
 
             with self.scope(seat):
-                game.routes(run, self.rng, avoid_curses=avoid_curses[seat])
+                game.routes(
+                    run, self.rng, avoid_curses=avoid_curses[seat], offered=count
+                )
 
             run["routes"] = [i for i in run["routes"] if i not in excluded]
 
