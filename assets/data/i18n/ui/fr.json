@@ -8231,5 +8231,12 @@
  "Saved replays": "Replays enregistrés",
  "Danger zone": "Zone à risque",
  "Shares unlocks, achievements, card sleeves and challenge levels.": "Partage les déblocages, succès, protège-cartes et niveaux de défi.",
- "Brings your cloud save to this device.": "Récupère votre sauvegarde cloud sur cet appareil."
+ "Brings your cloud save to this device.": "Récupère votre sauvegarde cloud sur cet appareil.",
+ "Latest update": "Dernière mise à jour",
+ "Choose a .zip file": "Choisir un fichier .zip",
+ "or click to choose it": "ou cliquez pour le choisir",
+ "Installed": "Installés",
+ "Topics": "Sujets",
+ "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Collez le lien GitHub d'un mod : son dépôt (le .zip de sa dernière version) ou un .zip sur GitHub.",
+ "Watch the Yu-Gi-Oh! beginner video": "Voir la vidéo Yu-Gi-Oh! pour débutants"
 }

@@ -8289,5 +8289,12 @@
  "Saved replays": "保存したリプレイ",
  "Danger zone": "注意が必要な操作",
  "Shares unlocks, achievements, card sleeves and challenge levels.": "解放要素、実績、スリーブ、チャレンジレベルを共有します。",
- "Brings your cloud save to this device.": "クラウドセーブをこの端末に読み込みます。"
+ "Brings your cloud save to this device.": "クラウドセーブをこの端末に読み込みます。",
+ "Latest update": "最新アップデート",
+ "Choose a .zip file": ".zipファイルを選ぶ",
+ "or click to choose it": "またはクリックして選択",
+ "Installed": "インストール済み",
+ "Topics": "項目",
+ "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "MODのGitHubリンクを貼り付けてください(リポジトリの最新リリースの.zip、またはGitHub上の.zip)。",
+ "Watch the Yu-Gi-Oh! beginner video": "遊戯王の初心者向け動画を見る"
 }

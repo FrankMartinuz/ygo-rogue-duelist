@@ -79,18 +79,7 @@ export async function downloadFromLink(address, task = null) {
 
 // The link row under the Mods window's buttons (esc and button are the Mod Manager's).
 export function linkRowMarkup(button) {
-  styles();
-  return `<p class="muted">Or paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.</p>
-  <div class="mod-link-row"><input id="mod-link" type="url" inputmode="url" placeholder="https://github.com/owner/my-mod" aria-label="Mod's GitHub link" autocomplete="off" spellcheck="false">
-   ${button("Install from link", "link-go", "", "primary")}</div>`;
-}
-function styles() {
-  if (!globalThis.document || document.querySelector("style[data-mod-link]"))
-    return;
-  const s = document.createElement("style");
-  s.dataset.modLink = "";
-  s.textContent =
-    ".mod-link-row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center;margin:.3em 0 .6em}" +
-    ".mod-link-row input{flex:1 1 14em;min-width:0;padding:.5em .6em;border-radius:6px;border:1px solid #bcdff655;background:#0b1520;color:inherit;font:inherit}";
-  document.head.append(s);
+  return `<div class="mod-link-row"><input id="mod-link" type="url" inputmode="url" placeholder="https://github.com/owner/my-mod" aria-label="Mod's GitHub link" autocomplete="off" spellcheck="false">
+   ${button("Install", "link-go", "", "primary")}</div>
+  <p class="muted">Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.</p>`;
 }

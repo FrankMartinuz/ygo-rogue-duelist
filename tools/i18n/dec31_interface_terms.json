@@ -92,7 +92,15 @@
   "Saved replays": "الإعادات المحفوظة",
   "Danger zone": "منطقة الخطر",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "يشارك العناصر المفتوحة والإنجازات وأغلفة البطاقات ومستويات التحدي.",
-  "Brings your cloud save to this device.": "ينقل حفظك السحابي إلى هذا الجهاز."
+  "Brings your cloud save to this device.": "ينقل حفظك السحابي إلى هذا الجهاز.",
+  "Got it": "فهمت",
+  "Latest update": "آخر تحديث",
+  "Choose a .zip file": "اختر ملف ‎.zip",
+  "or click to choose it": "أو انقر لاختياره",
+  "Installed": "المثبتة",
+  "Topics": "المواضيع",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "الصق رابط GitHub للمود: مستودعه (ملف ‎.zip لأحدث إصدار) أو ملف ‎.zip على GitHub.",
+  "Watch the Yu-Gi-Oh! beginner video": "شاهد فيديو Yu-Gi-Oh! للمبتدئين"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -187,7 +195,15 @@
   "Saved replays": "Gespeicherte Replays",
   "Danger zone": "Gefahrenbereich",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "Teilt Freischaltungen, Erfolge, Kartenhüllen und Herausforderungsstufen.",
-  "Brings your cloud save to this device.": "Holt deinen Cloud-Spielstand auf dieses Gerät."
+  "Brings your cloud save to this device.": "Holt deinen Cloud-Spielstand auf dieses Gerät.",
+  "Got it": "Verstanden",
+  "Latest update": "Neuestes Update",
+  "Choose a .zip file": ".zip-Datei auswählen",
+  "or click to choose it": "oder klicken, um sie auszuwählen",
+  "Installed": "Installiert",
+  "Topics": "Themen",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Füge den GitHub-Link einer Mod ein: ihr Repository (die .zip der neuesten Version) oder eine .zip auf GitHub.",
+  "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh!-Video für Anfänger ansehen"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -282,7 +298,15 @@
   "Saved replays": "Repeticiones guardadas",
   "Danger zone": "Zona de peligro",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "Comparte desbloqueos, logros, fundas y niveles de desafío.",
-  "Brings your cloud save to this device.": "Trae tu guardado en la nube a este dispositivo."
+  "Brings your cloud save to this device.": "Trae tu guardado en la nube a este dispositivo.",
+  "Got it": "Entendido",
+  "Latest update": "Última actualización",
+  "Choose a .zip file": "Elige un archivo .zip",
+  "or click to choose it": "o haz clic para elegirlo",
+  "Installed": "Instalados",
+  "Topics": "Temas",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Pega el enlace de GitHub de un mod: su repositorio (el .zip de su última versión) o un .zip en GitHub.",
+  "Watch the Yu-Gi-Oh! beginner video": "Ver el video de Yu-Gi-Oh! para principiantes"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -377,7 +401,15 @@
   "Saved replays": "Replays enregistrés",
   "Danger zone": "Zone à risque",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "Partage les déblocages, succès, protège-cartes et niveaux de défi.",
-  "Brings your cloud save to this device.": "Récupère votre sauvegarde cloud sur cet appareil."
+  "Brings your cloud save to this device.": "Récupère votre sauvegarde cloud sur cet appareil.",
+  "Got it": "Compris",
+  "Latest update": "Dernière mise à jour",
+  "Choose a .zip file": "Choisir un fichier .zip",
+  "or click to choose it": "ou cliquez pour le choisir",
+  "Installed": "Installés",
+  "Topics": "Sujets",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Collez le lien GitHub d'un mod : son dépôt (le .zip de sa dernière version) ou un .zip sur GitHub.",
+  "Watch the Yu-Gi-Oh! beginner video": "Voir la vidéo Yu-Gi-Oh! pour débutants"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -472,7 +504,15 @@
   "Saved replays": "Replay tersimpan",
   "Danger zone": "Zona berbahaya",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "Berbagi item terbuka, pencapaian, sarung kartu, dan level tantangan.",
-  "Brings your cloud save to this device.": "Membawa simpanan cloud ke perangkat ini."
+  "Brings your cloud save to this device.": "Membawa simpanan cloud ke perangkat ini.",
+  "Got it": "Mengerti",
+  "Latest update": "Pembaruan terbaru",
+  "Choose a .zip file": "Pilih file .zip",
+  "or click to choose it": "atau klik untuk memilihnya",
+  "Installed": "Terpasang",
+  "Topics": "Topik",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Tempel tautan GitHub mod: repositorinya (.zip rilis terbarunya) atau sebuah .zip di GitHub.",
+  "Watch the Yu-Gi-Oh! beginner video": "Tonton video pemula Yu-Gi-Oh!"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -567,7 +607,15 @@
   "Saved replays": "Replay salvati",
   "Danger zone": "Zona rischiosa",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "Condivide sblocchi, obiettivi, bustine protettive e Livelli di sfida.",
-  "Brings your cloud save to this device.": "Porta il tuo salvataggio cloud su questo dispositivo."
+  "Brings your cloud save to this device.": "Porta il tuo salvataggio cloud su questo dispositivo.",
+  "Got it": "Ho capito",
+  "Latest update": "Ultimo aggiornamento",
+  "Choose a .zip file": "Scegli un file .zip",
+  "or click to choose it": "oppure fai clic per sceglierlo",
+  "Installed": "Installate",
+  "Topics": "Argomenti",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Incolla il link GitHub di una mod: il suo repository (lo .zip della sua ultima release) o uno .zip su GitHub.",
+  "Watch the Yu-Gi-Oh! beginner video": "Guarda il video per principianti di Yu-Gi-Oh!"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -662,7 +710,15 @@
   "Saved replays": "保存したリプレイ",
   "Danger zone": "注意が必要な操作",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "解放要素、実績、スリーブ、チャレンジレベルを共有します。",
-  "Brings your cloud save to this device.": "クラウドセーブをこの端末に読み込みます。"
+  "Brings your cloud save to this device.": "クラウドセーブをこの端末に読み込みます。",
+  "Got it": "了解",
+  "Latest update": "最新アップデート",
+  "Choose a .zip file": ".zipファイルを選ぶ",
+  "or click to choose it": "またはクリックして選択",
+  "Installed": "インストール済み",
+  "Topics": "項目",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "MODのGitHubリンクを貼り付けてください(リポジトリの最新リリースの.zip、またはGitHub上の.zip)。",
+  "Watch the Yu-Gi-Oh! beginner video": "遊戯王の初心者向け動画を見る"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -757,7 +813,15 @@
   "Saved replays": "저장된 리플레이",
   "Danger zone": "위험 구역",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "잠금 해제, 업적, 카드 슬리브, 챌린지 레벨을 공유합니다.",
-  "Brings your cloud save to this device.": "클라우드 저장을 이 기기로 가져옵니다."
+  "Brings your cloud save to this device.": "클라우드 저장을 이 기기로 가져옵니다.",
+  "Got it": "확인",
+  "Latest update": "최신 업데이트",
+  "Choose a .zip file": ".zip 파일 선택",
+  "or click to choose it": "또는 클릭하여 선택",
+  "Installed": "설치됨",
+  "Topics": "주제",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "모드의 GitHub 링크를 붙여 넣으세요. 저장소(최신 릴리스의 .zip) 또는 GitHub의 .zip입니다.",
+  "Watch the Yu-Gi-Oh! beginner video": "유희왕 초보자 영상 보기"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -852,7 +916,15 @@
   "Saved replays": "Replays salvos",
   "Danger zone": "Zona de risco",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "Compartilha desbloqueios, conquistas, protetores de cartas e níveis de desafio.",
-  "Brings your cloud save to this device.": "Traz seu salvamento na nuvem para este dispositivo."
+  "Brings your cloud save to this device.": "Traz seu salvamento na nuvem para este dispositivo.",
+  "Got it": "Entendi",
+  "Latest update": "Última atualização",
+  "Choose a .zip file": "Escolha um arquivo .zip",
+  "or click to choose it": "ou clique para escolher",
+  "Installed": "Instalados",
+  "Topics": "Tópicos",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Cole o link do GitHub de um mod: o repositório (o .zip da versão mais recente) ou um .zip no GitHub.",
+  "Watch the Yu-Gi-Oh! beginner video": "Assistir ao vídeo de Yu-Gi-Oh! para iniciantes"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -947,7 +1019,15 @@
   "Saved replays": "Kayıtlı tekrarlar",
   "Danger zone": "Tehlikeli bölge",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "Açılan içerikleri, başarımları, kart kılıflarını ve zorluk seviyelerini paylaşır.",
-  "Brings your cloud save to this device.": "Bulut kaydını bu cihaza getirir."
+  "Brings your cloud save to this device.": "Bulut kaydını bu cihaza getirir.",
+  "Got it": "Anladım",
+  "Latest update": "Son güncelleme",
+  "Choose a .zip file": "Bir .zip dosyası seç",
+  "or click to choose it": "veya seçmek için tıkla",
+  "Installed": "Yüklü",
+  "Topics": "Konular",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Bir modun GitHub bağlantısını yapıştır: deposu (son sürümünün .zip'i) veya GitHub'daki bir .zip.",
+  "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh! başlangıç videosunu izle"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1042,7 +1122,15 @@
   "Saved replays": "已保存的回放",
   "Danger zone": "危险区域",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "共享解锁内容、成就、卡套和挑战等级。",
-  "Brings your cloud save to this device.": "将你的云存档载入此设备。"
+  "Brings your cloud save to this device.": "将你的云存档载入此设备。",
+  "Got it": "知道了",
+  "Latest update": "最新更新",
+  "Choose a .zip file": "选择 .zip 文件",
+  "or click to choose it": "或点击选择",
+  "Installed": "已安装",
+  "Topics": "主题",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "粘贴模组的 GitHub 链接:其仓库(最新发布的 .zip)或 GitHub 上的 .zip。",
+  "Watch the Yu-Gi-Oh! beginner video": "观看游戏王新手视频"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1137,6 +1225,14 @@
   "Saved replays": "已儲存的重播",
   "Danger zone": "危險區域",
   "Shares unlocks, achievements, card sleeves and challenge levels.": "共享解鎖內容、成就、卡套和挑戰等級。",
-  "Brings your cloud save to this device.": "將你的雲端存檔載入此裝置。"
+  "Brings your cloud save to this device.": "將你的雲端存檔載入此裝置。",
+  "Got it": "知道了",
+  "Latest update": "最新更新",
+  "Choose a .zip file": "選擇 .zip 檔案",
+  "or click to choose it": "或點擊選擇",
+  "Installed": "已安裝",
+  "Topics": "主題",
+  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "貼上模組的 GitHub 連結:其儲存庫(最新發行的 .zip)或 GitHub 上的 .zip。",
+  "Watch the Yu-Gi-Oh! beginner video": "觀看遊戲王新手影片"
  }
 }

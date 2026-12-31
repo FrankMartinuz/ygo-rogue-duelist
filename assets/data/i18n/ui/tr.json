@@ -8204,5 +8204,12 @@
  "Saved replays": "Kayıtlı tekrarlar",
  "Danger zone": "Tehlikeli bölge",
  "Shares unlocks, achievements, card sleeves and challenge levels.": "Açılan içerikleri, başarımları, kart kılıflarını ve zorluk seviyelerini paylaşır.",
- "Brings your cloud save to this device.": "Bulut kaydını bu cihaza getirir."
+ "Brings your cloud save to this device.": "Bulut kaydını bu cihaza getirir.",
+ "Latest update": "Son güncelleme",
+ "Choose a .zip file": "Bir .zip dosyası seç",
+ "or click to choose it": "veya seçmek için tıkla",
+ "Installed": "Yüklü",
+ "Topics": "Konular",
+ "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Bir modun GitHub bağlantısını yapıştır: deposu (son sürümünün .zip'i) veya GitHub'daki bir .zip.",
+ "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh! başlangıç videosunu izle"
 }

@@ -8285,5 +8285,12 @@
  "Saved replays": "已保存的回放",
  "Danger zone": "危险区域",
  "Shares unlocks, achievements, card sleeves and challenge levels.": "共享解锁内容、成就、卡套和挑战等级。",
- "Brings your cloud save to this device.": "将你的云存档载入此设备。"
+ "Brings your cloud save to this device.": "将你的云存档载入此设备。",
+ "Latest update": "最新更新",
+ "Choose a .zip file": "选择 .zip 文件",
+ "or click to choose it": "或点击选择",
+ "Installed": "已安装",
+ "Topics": "主题",
+ "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "粘贴模组的 GitHub 链接:其仓库(最新发布的 .zip)或 GitHub 上的 .zip。",
+ "Watch the Yu-Gi-Oh! beginner video": "观看游戏王新手视频"
 }

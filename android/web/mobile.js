@@ -1141,7 +1141,7 @@ import {
   freeTagTeams,
   freeTagActive,
 } from "./src/modes/free-tag-duel.js";
-import { howToPlayMarkup, showCurrentTopic } from "./src/modes/how-to-play.js";
+import { howToPlayMarkup } from "./src/modes/how-to-play.js";
 import { hotseatEngine } from "./src/modes/hotseat-duel.js";
 import { setTestDuelStarter } from "./src/mods/mod-test.js";
 import { SpectateUI } from "./src/multiplayer/spectate-ui.js";
@@ -8154,6 +8154,8 @@ document.addEventListener("keydown", (e) => {
 });
 
 let tutorialPage = 0,
+  // A topic is on show in place of the list (phones).
+  tutorialOpen = false,
   tutorialReturn = "title";
 
 // Draws the How to Play page from content.tutorial, topic tutorialPage (modes/how-to-play.js).
@@ -8161,11 +8163,15 @@ function renderTutorial() {
   const unlocked = new Set(sandboxUnlocked() ? ["sandbox"] : []);
   shell(
     "How to play",
-    howToPlayMarkup(content.tutorial, tutorialPage, { btn, esc, unlocked }),
+    howToPlayMarkup(content.tutorial, tutorialPage, {
+      btn,
+      esc,
+      unlocked,
+      open: tutorialOpen,
+    }),
     "",
     "tutorial-page",
   );
-  showCurrentTopic(app);
 }
 
 // Original Japanese Names (user, 2026-11-23): display only, through i18n.js; cards keep their names.
@@ -17304,6 +17310,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
   // The header X on Settings is its Back button (user, 2026-11-24): opened from a run (or a Tag room) it returns there
   // instead of leaving to the main menu; opened from the main menu, Back goes to the main menu anyway.
   if (a === "title" && screen === "settings") a = "settings-back";
+  if (a === "title" && screen === "tutorial") a = "tutorial-back";
   // Star on a pack: toggles it as a favourite of the current duelist.
   if (a === "pack-favourite") {
     void togglePackFavourite(
@@ -18393,6 +18400,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
   // Opens the How to Play pages.
   if (a === "tutorial") {
     tutorialReturn = screen;
+    tutorialOpen = false;
     go("tutorial");
     return;
   }
@@ -18403,11 +18411,20 @@ async function action(a, el = { dataset: {} }, silent = false) {
   // Goes to a tutorial page.
   if (a === "tutorial-page") {
     tutorialPage = +el.dataset.index;
+    tutorialOpen = true;
     renderTutorial();
     return;
   }
-  // Leaves the tutorial pages.
+  // Leaves the tutorial pages; from a topic on a phone, back to the list of topics.
   if (a === "tutorial-back") {
+    if (
+      tutorialOpen &&
+      !app.querySelector(".tutorial-page nav")?.offsetParent
+    ) {
+      tutorialOpen = false;
+      renderTutorial();
+      return;
+    }
     go(tutorialReturn);
     if (screen === "duel") scheduleAI();
     return;

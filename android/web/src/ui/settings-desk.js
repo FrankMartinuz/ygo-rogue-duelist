@@ -51,6 +51,30 @@ export const SETTINGS_ICONS = {
     "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M9 9a3 3 0 0 1 6 1c0 2-3 3-3 3M12 17h.010",
   ),
   next: line("M9 6l6 6-6 6"),
+  back: line("M15 6l-6 6 6 6"),
+  copy: line("M9 9h12v12H9zM5 15H3V3h12v2"),
+  shared: line(
+    "M3 12a9 9 0 0 1 15-6.700L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.700L3 16M3 21v-5h5",
+  ),
+  zip: line("M14 2H5v20h14V7zM14 2v5h5M10 6h2M10 10h2M10 14h2v4h-2z"),
+  duel: line(
+    "M14.500 17.500L3 6V3h3l11.500 11.500M13 19l6-6M16 16l4 4M14.500 6.500L18 3h3v3l-3.500 3.500M5 14l4 4M7 17l-3 3",
+  ),
+  win: line(
+    "M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v1a4 4 0 0 0 4 4M17 6h4v1a4 4 0 0 1-4 4M12 15v4M8 21h8",
+  ),
+  read: line(
+    "M2 12c2.500-4.700 5.800-7 10-7s7.500 2.300 10 7c-2.500 4.700-5.800 7-10 7s-7.500-2.300-10-7M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6",
+  ),
+  cards: line("M8 7l9-2 3 14-9 2zM8 7L4 9l3.500 9 3-1"),
+  people: line(
+    "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.500a4 4 0 0 1 0 7M19 15.500a4 4 0 0 1 3 3.500v2",
+  ),
+  shop: line("M4 8h16l-1.500 13h-13zM8 8a4 4 0 0 1 8 0"),
+  relic: line("M6 3h12l4 6-10 13L2 9zM2 9h20"),
+  chain: line(
+    "M10 13a5 5 0 0 0 7.500.500l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.500-.500l-3 3a5 5 0 0 0 7 7L12 19",
+  ),
 };
 
 /** The sections. tabs: [key, full name, short name for the phone's tiles]. */
@@ -65,6 +89,10 @@ export const settingsNav = (tabs, active) =>
 // What every row with a tile starts with. tone: a colour of the palette (blue, purple, red).
 const rowHead = (icon, title, text, tone) =>
   `<span class="desk-tile ${tone}">${SETTINGS_ICONS[icon]}</span><span class="set-text"><b>${title}</b>${text ? `<small>${text}</small>` : ""}</span>`;
+
+/** A coloured square with an icon. */
+export const deskTile = (icon, tone = "blue") =>
+  `<span class="desk-tile ${tone}">${SETTINGS_ICONS[icon]}</span>`;
 
 /** A row that opens something. action: the data-do it runs. */
 export const deskRow = ({ icon, title, text = "", action, tone = "blue" }) =>

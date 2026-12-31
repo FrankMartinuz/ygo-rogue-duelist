@@ -8285,5 +8285,12 @@
  "Saved replays": "저장된 리플레이",
  "Danger zone": "위험 구역",
  "Shares unlocks, achievements, card sleeves and challenge levels.": "잠금 해제, 업적, 카드 슬리브, 챌린지 레벨을 공유합니다.",
- "Brings your cloud save to this device.": "클라우드 저장을 이 기기로 가져옵니다."
+ "Brings your cloud save to this device.": "클라우드 저장을 이 기기로 가져옵니다.",
+ "Latest update": "최신 업데이트",
+ "Choose a .zip file": ".zip 파일 선택",
+ "or click to choose it": "또는 클릭하여 선택",
+ "Installed": "설치됨",
+ "Topics": "주제",
+ "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "모드의 GitHub 링크를 붙여 넣으세요. 저장소(최신 릴리스의 .zip) 또는 GitHub의 .zip입니다.",
+ "Watch the Yu-Gi-Oh! beginner video": "유희왕 초보자 영상 보기"
 }
