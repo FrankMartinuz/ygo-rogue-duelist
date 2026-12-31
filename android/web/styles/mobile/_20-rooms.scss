@@ -573,7 +573,6 @@ button.navigation-icon-button > .navigation-icon {
 
 /* Mouse-only classes are driven by pointerType, never sticky CSS :hover on touch. */
 .draft-scroll .cardbtn,
-.cde-card > button[data-id],
 .cardbtn[data-collector="toggle"],
 .shop-product .product-art {
   transition: scale 160ms ease-out;
@@ -624,7 +623,6 @@ button.navigation-icon-button > .navigation-icon {
 }
 @media (prefers-reduced-motion: reduce) {
   .draft-scroll .cardbtn,
-  .cde-card > button[data-id],
   .cardbtn[data-collector="toggle"],
   .shop-product .product-art {
     transition: none;

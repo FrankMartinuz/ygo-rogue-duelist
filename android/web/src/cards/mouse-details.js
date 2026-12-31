@@ -13,7 +13,7 @@ export function installMouseDetails(root, describe, showTip = () => true) {
     document.documentElement.classList.add("linux-app");
   // growSelector: cards that also grow on hover (.mouse-card-hover); selector adds packs, curses and relics that only get a tooltip.
   const growSelector =
-    '.draft-scroll .cardbtn,.cde-card>button[data-id],.cardbtn[data-collector="toggle"],.shop-product .product-art';
+    '.draft-scroll .cardbtn,.cardbtn[data-collector="toggle"],.shop-product .product-art';
   const selector =
     growSelector +
     ",[data-pack],[data-pack-art],[data-curse],.duel [data-relic],.duel [data-enemy-relic]";

@@ -1,0 +1,419 @@
+/* ==== The other deck editors and shops on the solo layouts ====
+   Tag, Draft, Collector (src/deck/shared-desk.js) and the CPU deck editor (cpu-deck-editor.js) stand on the desk of
+   _58-deck-desk.scss, the Tag shop and the relics-only shop on the tabs of _55-shop-tabs.scss. Here is only what they
+   have of their own. */
+@use "cut";
+@use "palette";
+
+$touch: 44px;
+$phone: "(max-width: 650px) and (orientation: portrait)";
+$wide: "(min-width: 700px) and (orientation: landscape)";
+
+.page.deck-desk:not(#_#_) {
+  background: palette.$ink;
+
+  > header {
+    background: palette.$ink;
+  }
+  .desk-tabs button[hidden] {
+    display: none;
+  }
+  .deck-notes:empty,
+  .deck-zones,
+  .tag-back-shop,
+  .collector-deck-footer > span {
+    display: none;
+  }
+  .deck-notes {
+    display: grid;
+    gap: 8px;
+    max-height: 84px;
+    padding: 0;
+    overflow: hidden auto;
+    line-height: 1.35;
+    text-align: left;
+    background: none;
+    border: 0;
+
+    :is(p, footer, small) {
+      display: block;
+      width: auto;
+      height: auto;
+      padding: 0;
+      margin: 0;
+      font-size: 13px;
+      color: palette.$muted;
+      text-align: left;
+      background: none;
+      border: 0;
+    }
+  }
+  .draft-editor-relics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .cde-checks-ok summary {
+    color: palette.$green;
+  }
+  .cde-checks-bad summary {
+    color: palette.$gold;
+  }
+  .desk-more > .deck-deselect {
+    order: 1;
+  }
+  .desk-go > :is(.tag-trade-vote, .cde-test, [data-collector]) {
+    flex: 1 1 auto;
+  }
+  .desk-go > .collector-unready {
+    color: palette.$ink;
+    background: palette.$blue;
+  }
+
+  /* ---- The CPU deck editor: the deck on the desk, in the header, opens the list of decks ---- */
+  .cde-selected-deck {
+    @include cut.corners(9px);
+    display: flex;
+    flex: 0 1 340px;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+    height: $touch;
+    min-height: 0;
+    padding: 0 14px 0 6px;
+    margin: 0;
+    text-align: left;
+    background: palette.$raised;
+    border: 0;
+
+    img {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      object-position: top;
+    }
+    span {
+      display: grid;
+      min-width: 0;
+    }
+    :is(strong, small) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    strong {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    small {
+      font-size: 12px;
+      color: palette.$muted;
+    }
+  }
+  .tools > button:disabled {
+    color: palette.$edge;
+    opacity: 1;
+  }
+  .cde-copies {
+    position: absolute;
+    inset: auto 0 0 auto;
+    min-width: 24px;
+    padding: 2px 4px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$ink;
+    text-align: center;
+    background: palette.$blue;
+  }
+  .cde-deck-head {
+    margin: 16px 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+
+    span {
+      font-weight: 400;
+      color: palette.$muted;
+    }
+  }
+}
+@media #{$phone} {
+  .page.deck-desk:not(#_#_) > header {
+    .tools > span:not(.online-chat-slot) {
+      display: none;
+    }
+    .cde-selected-deck {
+      flex: 1;
+    }
+    gap: 8px;
+
+    h2 {
+      font-size: 18px;
+    }
+    .tools {
+      gap: 6px;
+    }
+    &:has(.cde-selected-deck) h2,
+    &.menu-open .cde-selected-deck {
+      display: none;
+    }
+    &.menu-open .tools {
+      flex: 1;
+      flex-wrap: nowrap;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    /* Undo and the way out are always at hand. */
+    .tools > :is(.cde-undo, .cde-back) {
+      display: flex;
+    }
+  }
+}
+@media #{$phone} {
+  .page.deck-desk:not(#_#_) {
+    .desk-tabs:has([data-section]) button {
+      flex: 1 1 auto;
+      padding: 0 8px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .desk-go > .tag-trade-vote {
+      flex: 0 1 auto;
+    }
+    .desk-go > .tag-trade-vote + .deck-count-arrow strong {
+      display: none;
+    }
+  }
+}
+@media #{$wide} {
+  .page.deck-desk:not(#_#_) {
+    > header {
+      .tools {
+        flex: none;
+        margin-left: auto;
+      }
+      &:has(.desk-tabs, .cde-selected-deck) h2 {
+        flex: none;
+      }
+    }
+    &.desk-split > header .desk-tabs {
+      display: flex;
+      flex: 1;
+      max-width: 340px;
+
+      [data-pane] {
+        display: none;
+      }
+    }
+    .desk-go > button {
+      flex: 0 0 auto;
+      padding: 0 18px;
+    }
+    &.desk-split .deck-notes:not(:empty) {
+      display: grid;
+    }
+    /* Their columns share the width as they please: no older width of the two panes counts here. */
+    &.desk-split .deck-split {
+      margin: 0;
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .page.deck-desk:not(#_#_) .tools > span:not(.online-chat-slot) {
+    display: none;
+  }
+}
+
+/* ---- The CPU deck editor's windows: the list of decks, the name of a deck and the export ---- */
+dialog:is(.cde-picker, .cde-name, .cde-export):not(#_) {
+  @include cut.corners(16px);
+  background: palette.$surface;
+  border: 0;
+
+  header {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6px 10px;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: left;
+  }
+  button {
+    @include cut.corners(9px);
+    min-height: $touch;
+    font-weight: 600;
+    background: palette.$raised;
+    border: 0;
+  }
+  header > button {
+    flex: none;
+    width: auto;
+    padding: 0 16px;
+  }
+  :is(button.primary, [aria-pressed="true"]) {
+    color: palette.$action-text;
+    background: palette.$action;
+
+    * {
+      color: inherit;
+    }
+  }
+  /* Whole portraits with their names: the list scrolls, its rows do not shrink. */
+  .cde-portrait-grid {
+    grid-auto-rows: max-content;
+    align-content: start;
+  }
+  .cde-tier-picker {
+    background: none;
+    border-color: palette.$line;
+  }
+}
+
+/* ---- The Tag shop: who the shop waits for, and the teammate's picks ---- */
+.page.shop.has-shop-tabs:not(#_) {
+  > header > .tag-shop-turn {
+    @include cut.corners(9px);
+    display: flex;
+    order: 4;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    height: 34px;
+    padding: 0 12px 0 4px;
+    margin: 0;
+    font-size: 14px;
+    color: palette.$muted;
+    background: palette.$surface;
+    border: 0;
+
+    img {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      object-position: top;
+      border: 0;
+      border-radius: 0;
+    }
+    .tag-turn-long {
+      display: block;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tag-turn-short {
+      display: none;
+    }
+    &.your-turn {
+      background: palette.$green;
+
+      &,
+      b {
+        color: palette.$ink;
+      }
+    }
+  }
+  .shop-product.teammate-pick > .product-art > img {
+    outline: 3px solid palette.$green;
+  }
+  .relics .shop-product.teammate-pick {
+    outline: 3px solid palette.$green;
+
+    > .product-art > img {
+      outline: 0;
+    }
+  }
+  .shop-product.teammate-pick .price-badge {
+    color: palette.$ink;
+    background: palette.$green;
+  }
+  .tag-cart-badge {
+    inset: 4px 4px auto auto;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    background: palette.$ink;
+    border: 0;
+    border-radius: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 0;
+    }
+  }
+  .shop-cart li > span:first-child {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    img {
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+  .shop-counter > .tag-lock {
+    .tag-lock-note {
+      position: static;
+      padding: 0;
+      font-size: 12px;
+      color: inherit;
+      background: none;
+      transform: none;
+    }
+    &.tag-locked {
+      color: palette.$muted;
+      background: palette.$line;
+      filter: none;
+      opacity: 1;
+    }
+    &.tag-partner-locked:not(.tag-locked) {
+      outline: 3px solid palette.$green;
+      outline-offset: -3px;
+      box-shadow: none;
+    }
+  }
+
+  /* ---- A shop that sells only relics ---- */
+  &.relic-only-shop .shop-layout > aside > .relics {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+}
+@media #{$wide} {
+  .page.shop.has-shop-tabs:not(#_) > header > .tag-shop-turn {
+    order: 0;
+    width: auto;
+    max-width: 330px;
+    height: $touch;
+    margin-left: auto;
+  }
+  .page.shop.has-shop-tabs:not(#_) > header:has(> .tag-shop-turn) > .tools {
+    order: 5;
+    margin-left: 0;
+  }
+}

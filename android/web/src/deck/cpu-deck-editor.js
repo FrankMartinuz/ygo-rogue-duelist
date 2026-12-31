@@ -24,13 +24,33 @@ import {
   matchesSearch,
   searches,
   clearSearch,
+  splitStyle,
 } from "../cards/card-search.js";
 import {
-  deckBarBoxes,
-  deckBarClear,
-  deckBarSearch,
+  deckBarRow,
+  deckBarFiltered,
+  deckQuickTypes,
   deckBarHost,
 } from "./deck-bar.js";
+import { deckKindsMarkup } from "./deck-counts.js";
+import { mountDeckDesk, showDeskCard } from "./deck-desk.js";
+import { deskCards } from "./shared-desk.js";
+import { mountHeaderMenu } from "../ui/header-menu.js";
+const line = (path) =>
+  `<svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
+// Glyphs from Lucide (ISC, assets/CREDITS.md).
+const ICONS = {
+  new: line("M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6"),
+  rename: line("M17 3l4 4L8 20l-5 1 1-5zM14 6l4 4"),
+  delete: line("M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"),
+  undo: line("M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"),
+  reset: line("M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"),
+  export: line("M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"),
+  back: line("M6 6l12 12M18 6L6 18"),
+};
+// Deck and all cards stand side by side from here on; below, they are two tabs.
+const wide = () =>
+  matchMedia("(min-width: 900px) and (orientation: landscape)");
 // Escapes text for the HTML strings below.
 const esc = (text) =>
   String(text ?? "").replace(
@@ -344,6 +364,11 @@ export class CPUDeckEditor {
       for (const x of v.random?.cards || [])
         if (!this.by.has(x.card.id)) this.by.set(x.card.id, x.card);
     this.deckCards = [...this.by.values()];
+    // The desk's pool: every card under its own id.
+    this.idPool = Object.fromEntries([...this.by.keys()].map((id) => [id, id]));
+    this.resized = () => this.render();
+    this.wide = wide();
+    this.wide.addEventListener("change", this.resized);
     for (const [key, draft] of Object.entries(this.saved))
       if (key.startsWith("custom:") && savedDeckVisible(draft))
         this.rows.push({
@@ -371,12 +396,13 @@ export class CPUDeckEditor {
       clearTimeout(this.hold?.timer);
       this.hold = null;
     };
-    // Press and hold (HOLD_MS) on a deck card, or right-click, opens its details instead of removing it; moving more than
+    // Press and hold (HOLD_MS) on a card, or right-click, opens its details instead of moving it; moving more than
     // HOLD_MOVE_PX cancels the hold. suppressDeckClick swallows the click that follows.
     this.deckDown = (e) => {
       this.cancelHold();
+      this.touch = e.pointerType === "touch";
       this.suppressDeckClick = null;
-      const button = e.target.closest(".cde-deck-copy button");
+      const button = e.target.closest(".cde .cardbtn");
       if (!button || e.button !== 0 || this.busy) return;
       const hold = (this.hold = {
         button,
@@ -406,7 +432,7 @@ export class CPUDeckEditor {
       if (this.hold?.pointer === e.pointerId) this.cancelHold();
     };
     this.deckContext = (e) => {
-      const button = e.target.closest(".cde-deck-copy button");
+      const button = e.target.closest(".cde .cardbtn");
       if (!button) return;
       e.preventDefault();
       e.stopPropagation();
@@ -516,17 +542,12 @@ export class CPUDeckEditor {
     this.justSaved = false;
     this.render();
   }
-  // One card tile: a deck copy (tap removes it, ×copies badge) or, in the All cards pool, a tile with − / + buttons.
+  // One card tile: a stack of the deck's copies, or a card of the pool with the copies of its name in the deck.
   tile(id, pool = false, copies = 1) {
     const card = this.by.get(id);
     if (!card) return "";
-    const nameCount = this.count(id),
-      printCount = [...this.deck.main, ...this.deck.extra].filter(
-        (cardId) => cardId === id,
-      ).length;
-    if (!pool)
-      return `<article class="cde-card cde-deck-copy"><button data-edit="minus" data-id="${id}" title="Tap to remove; hold for details: ${esc(card.name)}" aria-label="Remove ${esc(card.name)}"><img draggable="false" loading="lazy" src="${esc(cardPicture(card))}" alt="${esc(card.name)}"></button>${copies > 1 ? `<b class="cde-copies">×${copies}</b>` : ""}</article>`;
-    return `<article class="cde-card"><button data-edit="inspect" data-id="${id}" title="Inspect ${esc(card.name)}"><img draggable="false" loading="lazy" src="${esc(cardPicture(card))}" alt="${esc(card.name)}"></button><div><button data-edit="minus" data-id="${id}" aria-label="Remove ${esc(card.name)}" ${!printCount ? "disabled" : ""}>−</button><b>${nameCount}/3</b><button data-edit="plus" data-id="${id}" aria-label="Add ${esc(card.name)}" ${nameCount >= MAX_COPIES ? "disabled" : ""}>+</button></div></article>`;
+    const shown = pool ? this.count(id) : copies;
+    return `<button class="cardbtn cde-card${pool ? "" : " cde-deck-copy selected"}" data-edit="card" data-index="${id}" data-id="${id}" data-pool="${pool ? 1 : ""}" aria-label="${pool ? "Add" : "Remove"} ${esc(card.name)}"><img draggable="false" loading="lazy" src="${esc(cardPicture(card))}" alt="">${shown > (pool ? 0 : 1) ? `<b class="cde-copies" data-no-i18n>×${shown}</b>` : ""}</button>`;
   }
   // The zone's card ids in frame order, unknown cards last.
   sortedDeck(zone) {
@@ -551,22 +572,6 @@ export class CPUDeckEditor {
       .map(([id, count]) => this.tile(id, false, count))
       .join("");
   }
-  // The Main Deck's monster / spell / trap counts (EDOPro type bits 1, 2, 4).
-  breakdown() {
-    const countOfType = (bit) =>
-      this.deck.main.filter((id) => (this.by.get(id)?.data?.type ?? 0) & bit)
-        .length;
-    return `<span class="cde-breakdown">${[
-      ["m", 1, "Monsters"],
-      ["s", 2, "Spells"],
-      ["t", 4, "Traps"],
-    ]
-      .map(
-        ([letter, bit, label]) =>
-          `<span class="cde-type cde-${letter}"><span>${label}</span><b>${countOfType(bit)}</b></span>`,
-      )
-      .join("")}</span>`;
-  }
   // "+ New Deck" from the My decks tab: name it first; Cancel goes back to where it was opened.
   newDeck(onCancel) {
     this.action("new").then(() => {
@@ -582,30 +587,60 @@ export class CPUDeckEditor {
       });
     });
   }
-  // Redraws the whole editor, keeping the scroll position of its two scrolling panes.
+  // Redraws the whole editor on the shared desk (deck-desk.js), keeping the scroll position of its cards.
   render() {
     if (this.dead) return;
     this.cancelHold();
-    const scrollState = {};
-    for (const selector of [".cde-deck"]) {
-      const el = this.root.querySelector(selector);
-      if (el) scrollState[selector] = [el.scrollTop, el.scrollLeft];
-    }
-    const issues = deckIssues(
+    const deckTop = this.root.querySelector(".cde-deck")?.scrollTop || 0,
+      custom = this.row.key.startsWith("custom:"),
+      issues = deckIssues(
         this.deck,
         this.deckCards,
-        this.row.key.startsWith("custom:")
+        custom
           ? MAIN_DECK_SIZE
           : Math.min(MAIN_DECK_SIZE, this.row.original.main.length),
       ),
       filtered = this.cards
         .filter((card) => matchesSearch(card, "cpu-editor"))
         .sort((a, b) => compareCards(a, b, this.sort, this.direction)),
-      // A new search or sort order starts the list of all cards at its top; other redraws keep its place.
-      place = this.poolFromTop ? null : this.poolList?.place();
+      split = wide().matches,
+      size = this.deck.main.length + this.deck.extra.length;
+    // A new search or sort order starts the list of all cards at its top; other redraws keep its place.
+    const place = this.poolFromTop
+      ? null
+      : (this.poolList?.place() ?? this.poolPlace);
+    this.poolPlace = place;
     this.poolFromTop = false;
     this.poolList?.stop();
-    this.root.innerHTML = `<section class="cde"><header><strong>Deck editor</strong><div class="cde-header-actions"><button data-edit="new">New blank deck</button><button class="navigation-icon-button cde-exit" data-edit="back" aria-label="Back" title="Back"><svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header><div class="cde-select"><button class="cde-selected-deck" data-edit="choose" aria-label="Choose character and deck tier">${this.row.portrait ? `<img src="assets/${esc(this.row.portrait)}" alt="">` : ""}<span><strong>${esc(this.row.title)}</strong><small>${esc(this.row.label)} · Change deck</small></span></button>${this.row.key.startsWith("custom:") ? '<button data-edit="rename">Rename</button><button class="cde-delete" data-edit="delete">Delete</button>' : ""}<button class="primary cde-save" data-edit="save" ${this.busy ? "disabled" : ""}>${this.justSaved ? "Saved ✓" : "Save deck"}</button><button data-edit="undo" ${!this.undo.length ? "disabled" : ""}>Undo</button><button data-edit="reset">Reset</button></div><small>Local suggestions only · ${this.storageFailed ? "Not saved" : "Drafts saved automatically"}</small>${this.notice ? `<p role="status">${esc(this.notice)}</p>` : ""}${this.saved[this.row.key]?.source && this.saved[this.row.key].source !== fingerprint(this.row.original) ? "<small>The original deck changed since this draft was created. Reset to load the current deck.</small>" : ""}<nav><button data-edit="deck">My deck (${this.deck.main.length} + ${this.deck.extra.length})</button><button data-edit="pool">All cards</button></nav><div class="cde-panes" data-pane="${this.pane}"><section class="cde-deck"><h3 class="cde-deck-head">Main deck · ${this.deck.main.length} cards${this.deck.main.length ? this.breakdown() : ""}</h3><div class="cde-grid cde-deck-grid">${this.deckTiles("main") || '<p class="cde-empty">Add cards from All cards.</p>'}</div>${this.deck.extra.length ? `<h3 class="cde-deck-head">Extra deck · ${this.deck.extra.length} cards</h3><div class="cde-grid cde-deck-grid">${this.deckTiles("extra")}</div>` : ""}</section><section class="cde-pool"><div class="cde-search deck-bar-row">${deckBarBoxes("cpu-editor")}${deckBarClear("cpu-editor")}${deckBarSearch("cpu-editor")}</div><div class="cde-sort"><label>Sort <select aria-label="Sort cards">${[
+    this.poolList = null;
+    const tool = (action, label, icon, off = false) =>
+        `<button class="navigation-icon-button cde-${action}" data-edit="${action}" aria-label="${label}" title="${label}" ${off ? "disabled" : ""}>${icon}</button>`,
+      checks = [...issues.errors, ...issues.warnings],
+      changed =
+        this.saved[this.row.key]?.source &&
+        this.saved[this.row.key].source !== fingerprint(this.row.original),
+      notes = [
+        this.notice && `<p role="status">${esc(this.notice)}</p>`,
+        this.storageFailed && "<p>Not saved</p>",
+        changed &&
+          "<p>The original deck changed since this draft was created. Reset to load the current deck.</p>",
+        checks.length &&
+          `<details class="${issues.errors.length ? "cde-checks-bad" : "cde-checks-ok"}"><summary>${issues.errors.length ? issues.errors.length + " deck checks" : "Deck size and copies OK"} · ${issues.warnings.length} UC restrictions</summary>${checks.map((message) => `<p>${esc(message)}</p>`).join("")}</details>`,
+      ].filter(Boolean);
+    const extra = this.deck.extra.length
+        ? `<h3 class="cde-deck-head">Extra Deck <span>${this.deck.extra.length}</span></h3><div class="cardgrid">${this.deckTiles("extra")}</div>`
+        : "",
+      deckCards = `<div class="cardgrid">${this.deckTiles("main") || '<p class="muted">Add cards from All cards.</p>'}</div>${extra}`,
+      poolCards =
+        '<i data-list-end="start"></i><div class="cardgrid cde-library"></div><i data-list-end="end"></i>';
+    const area = split
+      ? `<div class="draft-card-scroll deck-split" ${splitStyle(innerWidth >= 1700 ? 14 : 10)}><section class="deck-split-pane deck-pane"><h3>Deck <span>${size}</span></h3><div class="deck-split-scroll cde-deck">${deckCards}</div></section><section class="deck-split-pane collection-pane"><h3>All cards <span>${filtered.length}</span></h3><div class="deck-split-scroll cde-pool">${poolCards}</div></section></div>`
+      : `<div class="draft-card-scroll ${this.pane === "deck" ? "cde-deck" : "cde-pool"}">${this.pane === "deck" ? deckCards : poolCards}</div>`;
+    const main = this.deck.main
+      .map((id) => this.by.get(id))
+      .filter(Boolean)
+      .map((card) => Number(card.data.type));
+    this.root.innerHTML = `<div class="page cde"><header><h2>Edit deck</h2><button class="cde-selected-deck" data-edit="choose" aria-label="Choose character and deck tier">${this.row.portrait ? `<img src="assets/${esc(this.row.portrait)}" alt="">` : ""}<span><strong>${esc(this.row.title)}</strong><small>${esc(this.row.label)} · Change deck</small></span></button><div class="tools">${tool("new", "New blank deck", ICONS.new)}${custom ? tool("rename", "Rename", ICONS.rename) + tool("delete", "Delete", ICONS.delete) : ""}${tool("undo", "Undo", ICONS.undo, !this.undo.length)}${tool("reset", "Reset", ICONS.reset)}${tool("export", "Export", ICONS.export, this.busy)}${tool("back", "Back", ICONS.back)}</div></header><div class="scroll draft-scroll">${deckBarRow("cpu-editor", deckBarFiltered("cpu-editor"), true)}<div class="draft-tabs deck-filter-row"><select data-cde-sort data-draft-sort aria-label="Sort cards">${[
       ["frame", "Frame / type / level / name"],
       ["name", "Alphabetical"],
       ["type", "Card type"],
@@ -619,41 +654,72 @@ export class CPUDeckEditor {
       )
       .join(
         "",
-      )}</select></label><button data-edit="direction" aria-label="Reverse sort order">${this.direction === 1 ? "Ascending ↑" : "Descending ↓"}</button><small>${filtered.length} cards</small></div><i data-list-end="start"></i><div class="cde-library cde-grid"></div><i data-list-end="end"></i></section></div><footer><details class="${issues.errors.length ? "cde-checks-bad" : "cde-checks-ok"}"><summary>${issues.errors.length ? issues.errors.length + " deck checks" : "Deck size and copies OK"} · ${issues.warnings.length} UC restrictions</summary>${[...issues.errors, ...issues.warnings].map((message) => `<p>${esc(message)}</p>`).join("")}</details><button data-edit="export" ${this.busy ? "disabled" : ""}>Export</button></footer></section>`;
-    this.poolList = startCardList(this.root.querySelector(".cde-pool"), {
-      count: filtered.length,
-      tile: (index) => this.tile(filtered[index].id, true),
-      grid: ".cde-library",
-      place,
-    });
-    for (const [selector, [top, left]] of Object.entries(scrollState)) {
-      const el = this.root.querySelector(selector);
-      if (el) {
-        el.scrollTop = top;
-        el.scrollLeft = left;
-      }
-    }
-    if (this.testLabel !== false)
-      this.root
-        .querySelector(".cde-header-actions")
-        ?.insertAdjacentHTML(
-          "afterbegin",
-          this.testLabel
-            ? `<button class="primary cde-test" data-edit="test" title="${esc(this.testLabel)}">${esc(this.testLabel)}</button>`
-            : '<button class="primary cde-test" data-edit="test" title="Use this deck against the other selected CPU deck">Test duel</button>',
-        );
-    this.root.querySelector(".cde-sort select").onchange = (e) => {
+      )}</select><button data-edit="direction" aria-label="Reverse sort order">${this.direction === 1 ? "Ascending ↑" : "Descending ↓"}</button></div>${deckQuickTypes("cpu-editor")}<p class="draft-count">${deckKindsMarkup(main)}</p>${notes.length ? `<div class="deck-notes">${notes.join("")}</div>` : ""}${area}</div>${this.testLabel === false ? "" : `<button class="cde-test" data-edit="test" title="${esc(this.testLabel || "Use this deck against the other selected CPU deck")}">${esc(this.testLabel || "Test duel")}</button>`}<button class="deck-count-arrow cde-save" data-edit="save" ${this.busy ? "disabled" : ""}><span><span class="tag-next-label"><strong data-no-i18n>${this.deck.main.length}</strong></span></span></button></div>`;
+    const page = this.root.querySelector(".cde");
+    this.desk = this.deskHost(size, filtered.length);
+    mountDeckDesk(page, this.desk);
+    mountHeaderMenu(page);
+    const pool = page.querySelector(".cde-pool");
+    if (pool)
+      this.poolList = startCardList(pool, {
+        count: filtered.length,
+        tile: (index) => this.tile(filtered[index].id, true),
+        grid: ".cde-library",
+        place,
+      });
+    const deck = page.querySelector(".cde-deck");
+    if (deck) deck.scrollTop = deckTop;
+    page.querySelector("[data-cde-sort]").onchange = (e) => {
+      e.stopPropagation();
       this.sort = e.target.value;
       this.poolFromTop = true;
       this.render();
     }; // Deck builder rework (Dec 15): the shared filter bar (deck-bar.js). Its effect box and clear-all button act here.
     // Typing redraws the editor, so the new search box gets the focus and caret back.
-    this.root.querySelector("[data-effect-search]").onclick = () =>
+    page.querySelector("[data-effect-search]").onclick = () =>
       this.action("filters");
-    this.root.querySelector("[data-effect-search-clear]").onclick = () => {
+    page.querySelector("[data-effect-search-clear]").onclick = () => {
       clearSearch("cpu-editor");
       this.poolFromTop = true;
       this.render();
+    };
+  }
+  // What the desk's tabs and card panel read and do. Cards go by their id: every card is at hand, up to MAX_COPIES.
+  deskHost(size, listed) {
+    const run = {
+      pool: this.idPool,
+      selected: [...this.deck.main, ...this.deck.extra],
+      artifacts: [],
+      curses: [],
+      challenge_level: 0,
+    };
+    return {
+      key: "cpu",
+      ...deskCards({
+        run: () => run,
+        lookup: (id) => this.by.get(id),
+        image: (id) => cardPicture(this.by.get(id)),
+        info: this.content.artifactInfo,
+      }),
+      run: () => run,
+      pane: this.pane === "deck" ? "In" : "Out",
+      setPane: (pane) => {
+        this.pane = pane === "In" ? "deck" : "pool";
+        this.render();
+      },
+      showsStats: false,
+      labels: {
+        out: "All cards",
+        next: this.justSaved ? "Saved ✓" : "Save deck",
+        icon: "done",
+      },
+      copies: (id) => {
+        const { prints, named } = this.deckStep(id);
+        return { inDeck: prints, outside: MAX_COPIES - named };
+      },
+      outside: () => listed,
+      move: (id, op) => this.change(id, op === "add" ? 1 : -1),
+      inspect: (id) => this.inspect(id),
     };
   }
   // The "Choose a character" window: tabs for regular, Ultimate Collector and custom decks.
@@ -865,6 +931,17 @@ export class CPUDeckEditor {
     if (action === "exit") return this.exitToMenu();
     if (action === "plus" || action === "minus")
       return this.change(+button.dataset.id, action === "plus" ? 1 : -1);
+    // As in the run's editor: a finger first shows a card in the panel and its second tap moves it; a click moves it.
+    if (action === "card") {
+      const fresh = showDeskCard(
+        this.root.querySelector(".cde"),
+        this.desk,
+        button,
+      );
+      if (fresh && this.touch && !this.wide.matches)
+        return playUISound("deck-select");
+      return this.change(+button.dataset.id, button.dataset.pool ? 1 : -1);
+    }
     if (action === "inspect") return this.inspect(+button.dataset.id);
     if (action === "deck" || action === "pool") {
       this.pane = action;
@@ -1030,6 +1107,7 @@ export class CPUDeckEditor {
     window.removeEventListener("blur", this.cancelHold);
     this.root.removeEventListener("click", this.click, true);
     window.removeEventListener("beforeunload", this.unload);
+    this.wide.removeEventListener("change", this.resized);
     this.picker?.remove();
     this.exportDialog?.remove();
     if (this.exportURL) URL.revokeObjectURL(this.exportURL);

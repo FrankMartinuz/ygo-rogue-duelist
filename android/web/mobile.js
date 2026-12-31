@@ -808,6 +808,7 @@ import {
   refreshDeckDesk,
   showDeskCard,
 } from "./src/deck/deck-desk.js";
+import { deskCards } from "./src/deck/shared-desk.js";
 import { packPicture, setPackSources } from "./src/packs/pack-wrapper.js";
 import { pagedGrid, redrawKeepingImages } from "./src/deck/deck-paging.js";
 import { autoMore } from "./src/ui/auto-more.js";
@@ -6263,46 +6264,30 @@ function renderDraft() {
   drawModDeckSections(app);
 }
 // What the editor's tabs and card panel (deck-desk.js) read and do.
-const deckDesk = () => {
-  const at = (index) =>
-    modifiedCard(card(state.run.pool[index]), state.run, index);
-  return {
+const deckDesk = () => ({
+  run: () => state.run,
+  locked: !!fixedDeck(state.run, character()),
+  pane: draftDeck,
+  showsStats: draftSort === "ATK" || draftSort === "DEF",
+  fresh:
+    (state.run.new_cards_from ?? state.run.pool.length) < state.run.pool.length,
+  setPane: (status) => {
+    draftDeck = status;
+    rememberDeckSort({ status });
+    renderDraft();
+  },
+  ...deskCards({
     run: () => state.run,
-    locked: !!fixedDeck(state.run, character()),
-    pane: draftDeck,
-    showsStats: draftSort === "ATK" || draftSort === "DEF",
-    fresh:
-      (state.run.new_cards_from ?? state.run.pool.length) <
-      state.run.pool.length,
-    setPane: (status) => {
-      draftDeck = status;
-      rememberDeckSort({ status });
-      renderDraft();
-    },
-    picture: (index) => image(state.run.pool[index]),
-    title: (index) => at(index).name,
-    brief: (index) => {
-      const info = at(index);
-      if (!(info.data.type & TYPE_MONSTER)) return cardTypeLabel(info);
-      const [atk, def] = deckStats(
-        info,
-        state.run,
-        index,
-        content.artifactInfo,
-      );
-      return `ATK ${info.atk < 0 ? "?" : atk} / DEF ${info.defense < 0 ? "?" : def}`;
-    },
-    facts: (index) => {
-      const info = at(index);
-      return `${cardFacts(info)}<p class="mouse-details-effect">${esc(displayCardText(info.desc))}</p>${addedArchetypeLines(info)}`;
-    },
-    move: (index, op) => {
-      deckTaps.push({ op, index });
-      startDeckTaps();
-    },
-    inspect: (index) => inspect(state.run.pool[index], index),
-  };
-};
+    lookup: card,
+    image,
+    info: content.artifactInfo,
+  }),
+  move: (index, op) => {
+    deckTaps.push({ op, index });
+    startDeckTaps();
+  },
+  inspect: (index) => inspect(state.run.pool[index], index),
+});
 // Big collections draw in pages (deck-paging.js); the page count holds while the order does.
 const draftPage = (run) => ({
   id: "solo-deck",
@@ -7384,13 +7369,11 @@ function renderShop() {
       (run.challenge_level === -1 ? " relicless-shop" : ""),
   );
   mountRunStrip();
-  if (!fixed) {
-    mountShopTabs(
-      app.querySelector(".page"),
-      JSON.stringify([run.started_at, run.loop, run.round]),
-    );
-    mountHeaderMenu(app.querySelector(".page"));
-  }
+  mountShopTabs(
+    app.querySelector(".page"),
+    JSON.stringify([run.started_at, run.loop, run.round]),
+  );
+  mountHeaderMenu(app.querySelector(".page"));
   requestAnimationFrame(positionShopkeeper);
   polishShop(app, JSON.stringify([run.started_at, run.character]), run.gold);
   const visit = JSON.stringify([run.started_at, run.loop, run.round]);
@@ -25213,10 +25196,10 @@ installMouseDetails(
   },
   () =>
     !(
-      screen === "draft" &&
-      (app.querySelector(".deck-desk") ||
-        (padDetailsHidden &&
-          document.documentElement.classList.contains("pad-active")))
+      app.querySelector(".deck-desk") ||
+      (screen === "draft" &&
+        padDetailsHidden &&
+        document.documentElement.classList.contains("pad-active"))
     ),
 );
 

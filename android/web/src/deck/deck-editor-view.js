@@ -211,7 +211,7 @@ export function deckOrder(
 // Deck status, Sort and Deselect. The type tabs became the frame box. `action(label, name, attrs)` makes a button for
 // the host UI. The second row's opening tag stays as it was: the Collector's editor adds its sections after it.
 export function deckToolbar(ed, { searchKey, sorts, action, idPrefix }) {
-  return `${deckBarRow(searchKey, deckBarFiltered(searchKey) || deckFiltered(ed))}<div class="draft-tabs deck-filter-row"><select id="${idPrefix}-deck-status" data-draft-deck aria-label="Deck status">${DECK_STATUS_OPTIONS.filter(
+  return `${deckBarRow(searchKey, deckBarFiltered(searchKey) || deckFiltered(ed), true)}<div class="draft-tabs deck-filter-row"><select id="${idPrefix}-deck-status" data-draft-deck aria-label="Deck status">${DECK_STATUS_OPTIONS.filter(
     ([value]) => value !== "Marked" || !ed.isDraft,
   )
     .map(

@@ -395,41 +395,6 @@
   > .bg-stage::after {
   display: none;
 }
-
-/* My decks editor: blackboard page, paper deck button, white chalk for the small print. */
-:root[data-duel-theme="paper"] .cde {
-  background: var(--board);
-}
-:root[data-duel-theme="paper"] .cde > header {
-  background: transparent;
-}
-:root[data-duel-theme="paper"] .cde .cde-selected-deck {
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  border-radius: 0;
-  color: #111;
-}
-:root[data-duel-theme="paper"] .cde .cde-selected-deck small {
-  color: #333;
-}
-:root[data-duel-theme="paper"] .cde small,
-:root[data-duel-theme="paper"] .cde footer summary,
-:root[data-duel-theme="paper"] .cde-search + * label,
-:root[data-duel-theme="paper"] .cde-deck > h3,
-:root[data-duel-theme="paper"] .cde-deck h3 {
-  color: #f2f2f2;
-}
-:root[data-duel-theme="paper"] .cde select,
-:root[data-duel-theme="paper"] .cde input {
-  background: var(--paper);
-  color: #111;
-  border: 2px solid var(--ink);
-  border-radius: 0;
-  font-weight: 800;
-}
-:root[data-duel-theme="paper"] .cde footer {
-  border-color: #f2f2f2;
-}
 /* Draft Duels and Ultimate Collector editors: chalk-white count text on the blackboard. */
 :root[data-duel-theme="paper"]
   .draft-deck-page

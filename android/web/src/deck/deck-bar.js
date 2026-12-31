@@ -220,8 +220,12 @@ export const deckBarClearAll = (
   labelled = false,
 ) =>
   `<button type="button" class="deck-bar-mini deck-bar-clear-all${labelled ? " labelled" : ""}${filtered ? " on" : ""}" data-effect-search-clear="${esc(key)}" title="Clear all filters" aria-label="Clear all filters">${labelled ? `${RESET_ICON}<span>Reset filters</span>` : "<b data-no-i18n>CA</b>"}</button>`;
-export function deckBarClear(key, filtered = deckBarFiltered(key)) {
-  return `<div class="deck-bar-clear">${deckBarClearSearch(key)}${deckBarClearAll(key, filtered)}</div>`;
+export function deckBarClear(
+  key,
+  filtered = deckBarFiltered(key),
+  labelled = false,
+) {
+  return `<div class="deck-bar-clear">${deckBarClearSearch(key)}${deckBarClearAll(key, filtered, labelled)}</div>`;
 }
 // Solo deck editor on desktop (Discord UI notes, Dec 20): the seven boxes and Clear all sit in the Collection's own row
 // beside All/Monster/Spell/Trap, where a new player already looks for filters; the top bar keeps the search box.
@@ -230,8 +234,8 @@ export const deckBarInRow = (key, filtered) =>
 export const deckBarSearch = (key) =>
   `<input type="search" class="deck-bar-search" data-deck-bar-search="${esc(key)}" placeholder="Search names / effect text" aria-label="Search names and effect text" value="${esc(stateOf(key).q)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">`;
 // Boxes, clear buttons and search box in one row, for editors that keep their own header (Tag, Draft Duels, Collector).
-export const deckBarRow = (key, filtered) =>
-  `<div class="deck-bar-row">${deckBarBoxes(key)}${deckBarClear(key, filtered)}${deckBarSearch(key)}</div>`;
+export const deckBarRow = (key, filtered, labelled) =>
+  `<div class="deck-bar-row">${deckBarBoxes(key)}${deckBarClear(key, filtered, labelled)}${deckBarSearch(key)}</div>`;
 // The Clear deck button in the Deck pane's heading (card-search.js splitDeckMarkup page.deckTools). It presses the
 // editor's own Deselect all button, so each editor keeps its own confirm and rules.
 export const deckPaneClear =
@@ -480,7 +484,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
     const kind = b.dataset.deckBar,
       key = b.dataset.deckBarKey;
     if (kind === "clear-deck") {
-      b.closest(".page,.cde,#app")
+      b.closest(".page,#app")
         ?.querySelector(".deck-deselect:not(:disabled)")
         ?.click();
       return;

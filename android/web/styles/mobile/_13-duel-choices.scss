@@ -96,31 +96,6 @@
   font-size: 0.8em;
 }
 
-/* Fixed-deck characters buy relics; stock is omitted from the markup as well. */
-.shop-compact.relic-only-shop .shop-layout > .shop-stock {
-  display: none;
-}
-@media (orientation: portrait) {
-  .shop-compact.relic-only-shop .shop-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-  }
-  .shop-compact.relic-only-shop .shop-layout > aside {
-    min-height: 0;
-    grid-template-rows: 22px minmax(0, 1fr) 32px;
-  }
-  .shop-compact.relic-only-shop .shop-layout > aside > .relics {
-    min-height: 0;
-    align-items: center;
-  }
-  .shop-compact.relic-only-shop .relics .shop-product {
-    height: auto;
-    max-height: 100%;
-    aspect-ratio: 0.8;
-  }
-}
-
 #chain-toggle {
   visibility: hidden;
 }
@@ -289,10 +264,6 @@
   }
   .shop-compact.relicless-shop .shop-layout > aside > .shop-reference-buttons {
     grid-row: 1;
-  }
-  .shop-compact.relicless-shop.relic-only-shop .shop-layout {
-    grid-template-rows: 28px;
-    align-content: end;
   }
 }
 
