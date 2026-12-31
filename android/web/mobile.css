@@ -47495,7 +47495,9 @@ button.main-action {
     flex: none;
     gap: 0 12px;
     align-items: center;
-    width: auto !important;
+    align-self: stretch;
+    width: 100% !important;
+    max-width: none !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
@@ -47545,6 +47547,12 @@ button.main-action {
   .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent:not(.picked-lane) .reveal-cost {
     display: none;
   }
+  .route-page .routes.route-lanes.route-lanes.route-lanes {
+    /* The boost's icon and name say enough on a closed lane. */
+  }
+  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent:not(.picked-lane) .boost-caption {
+    display: none;
+  }
   .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane {
     padding-bottom: 12px !important;
     background: rgba(34, 43, 56, 0.968627451);
@@ -47574,7 +47582,13 @@ button.main-action {
     border: 0;
     border-radius: 12px;
   }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane > button[data-do=peek-deck] {
+  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent.can-peek.picked-lane > button[data-do=peek-deck] {
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: var(--look-touch) !important;
+    margin: 10px 0 0 12px !important;
+    font-size: 14px;
     background: rgba(255, 255, 255, 0.0705882353);
     border: 0;
     border-radius: 12px;
