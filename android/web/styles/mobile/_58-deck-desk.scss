@@ -1,0 +1,1014 @@
+/* ==== The solo deck editor as a desk (src/deck/deck-desk.js) ====
+   Phones: Deck and Collection as two tabs, then search and filters, the cards, the card in hand and the way out. Wide
+   screens: Deck, Collection and the card in hand side by side. Older layouts of the editor carry an id and !important,
+   so these rules weigh two ids (:not(#_#_)). */
+@use "cut";
+@use "palette";
+
+$touch: 44px;
+$phone: "(max-width: 650px) and (orientation: portrait)";
+$wide: "(min-width: 700px) and (orientation: landscape)";
+$low: "(orientation: landscape) and (max-height: 500px)";
+
+@mixin control {
+  @include cut.corners(9px);
+  height: $touch;
+  min-height: 0;
+  margin: 0;
+  color: palette.$text;
+  background: palette.$raised;
+  border: 0;
+  box-shadow: none;
+}
+@mixin glyph($size) {
+  > svg {
+    flex: none;
+    width: $size;
+    height: $size;
+  }
+}
+
+.page.deck-desk:not(#_#_) {
+  --deck-row: 44px;
+  user-select: none;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+  gap: 0;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+
+  /* ---- Header ---- */
+  > header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    grid-area: 1 / 1 / 2 / 3;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+    margin: 0;
+    border: 0;
+
+    > :is(.deck-bar, .deck-bar-clear, .deck-bar-find, .deck-tab-steps) {
+      display: none;
+    }
+    h2 {
+      position: static;
+      display: block;
+      flex: 1;
+      width: auto;
+      min-width: 0;
+      height: auto;
+      margin: 0;
+      clip-path: none;
+      overflow: hidden;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tools {
+      position: static;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      width: auto;
+      margin: 0;
+      transform: none;
+    }
+    .tools > button {
+      @include control;
+      min-width: $touch;
+    }
+    .deck-lp {
+      position: static;
+      margin: 0 4px 0 0;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+  }
+
+  /* ---- The editor in one column ---- */
+  > .draft-scroll {
+    display: flex;
+    flex-direction: column;
+    grid-area: 2 / 1 / 3 / 3;
+    gap: 11px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 12px 16px 0;
+    margin: 0;
+    overflow: hidden;
+    background: palette.$surface;
+
+    > * {
+      flex: none;
+      margin: 0;
+    }
+    > .draft-card-scroll:not(.deck-split) {
+      flex: 1 1 0;
+      height: auto;
+      min-height: 0;
+      padding: 3px 0;
+      overflow: hidden auto;
+    }
+  }
+  &.desk-split .desk-tabs {
+    display: none;
+  }
+  .desk-tabs {
+    display: flex;
+    gap: 8px;
+
+    button {
+      @include control;
+      position: relative;
+      display: flex;
+      flex: 1;
+      gap: 5px;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$muted;
+    }
+    button[aria-pressed="true"] {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+    /* New cards wait in the Collection. */
+    i {
+      width: 8px;
+      height: 8px;
+      margin-left: 2px;
+      background: palette.$green;
+      transform: rotate(45deg);
+    }
+    [aria-pressed="true"] i {
+      background: palette.$action-text;
+    }
+  }
+
+  /* ---- Search, filters, sort ---- */
+  .desk-find {
+    display: flex;
+    gap: 8px;
+  }
+  .desk-search {
+    @include control;
+    @include glyph(18px);
+    display: flex;
+    flex: 1;
+    gap: 9px;
+    align-items: center;
+    min-width: 0;
+    padding: 0 4px 0 12px;
+    color: palette.$muted;
+
+    .deck-bar-search {
+      flex: 1;
+      width: 0;
+      min-width: 0;
+      height: 100%;
+      min-height: 0;
+      padding: 0;
+      margin: 0;
+      font-size: 16px;
+      font-weight: 400;
+      color: palette.$text;
+      background: none;
+      border: 0;
+      outline: 0;
+      box-shadow: none;
+
+      &::placeholder {
+        color: palette.$muted;
+        opacity: 1;
+      }
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+    }
+    &:focus-within {
+      background: palette.$line;
+    }
+    .deck-bar-mini {
+      display: none;
+      flex: none;
+      width: 36px;
+      height: 36px;
+      padding: 10px;
+      color: palette.$text;
+      background: none;
+      border: 0;
+    }
+    .deck-bar-mini.on {
+      display: block;
+    }
+  }
+  :is(.desk-filters, .desk-sort) {
+    @include control;
+    @include glyph(21px);
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: $touch;
+    padding: 0;
+    cursor: pointer;
+  }
+  .desk-filters[aria-expanded="true"] {
+    color: palette.$ink;
+    background: palette.$blue;
+  }
+  .desk-filters b {
+    position: absolute;
+    inset: 4px 4px auto auto;
+    min-width: 16px;
+    font-size: 11px;
+    line-height: 16px;
+    color: palette.$action-text;
+    text-align: center;
+    background: palette.$action;
+  }
+  .desk-sort select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .desk-sort:focus-within {
+    outline: 2px solid palette.$blue;
+    outline-offset: -2px;
+  }
+
+  /* ---- The filters, folded until asked for ---- */
+  :is(.desk-more, .deck-quick-types) {
+    display: none;
+  }
+  &.filters-open .desk-more {
+    position: static;
+    z-index: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+
+    > * {
+      margin: 0;
+    }
+    .deck-bar-group {
+      display: contents;
+    }
+    .deck-bar {
+      display: flex;
+      flex: 1 1 100%;
+      gap: 6px;
+      margin: 0;
+    }
+    .deck-bar-box {
+      @include control;
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      padding: 0;
+    }
+    .deck-bar-effects {
+      color: palette.$text;
+      background: palette.$raised;
+    }
+    .deck-bar-box.on {
+      background: palette.$blue-deep;
+    }
+    .deck-bar-text {
+      font-size: 13px;
+    }
+    .deck-bar-effects .deck-bar-icon {
+      width: 26px;
+      height: 26px;
+    }
+    select,
+    .mark-all > summary,
+    .deck-deselect,
+    .deck-bar-clear-all,
+    > button {
+      @include control;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-width: $touch;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    select {
+      flex: 1 1 130px;
+      padding-right: 28px;
+    }
+    .mark-all {
+      order: 1;
+    }
+    .deck-bar-clear-all svg {
+      width: 18px;
+      height: 18px;
+    }
+    .deck-bar-clear-all:not(.on) {
+      color: palette.$edge;
+    }
+  }
+  &.filters-open .deck-quick-types {
+    display: flex;
+  }
+  .deck-quick-types {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 0;
+
+    > button {
+      @include control;
+      flex: 1;
+      min-width: 0;
+      padding: 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: palette.$muted;
+    }
+    > .active {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+  }
+  &.desk-split .desk-more [data-draft-deck] {
+    display: none;
+  }
+
+  /* ---- Counts: "22 Monsters  8 Spells  4 Traps" ---- */
+  .draft-count {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: center;
+    width: auto;
+    padding: 0;
+    font-size: 0;
+    line-height: 1.2;
+    text-align: left;
+    background: none;
+    border: 0;
+
+    .deck-kinds {
+      display: contents;
+    }
+    .deck-kind {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: palette.$purple;
+
+      b {
+        font-size: inherit;
+        color: inherit;
+      }
+      &::after {
+        content: attr(title);
+      }
+      &:has(.monster) {
+        color: palette.$action;
+      }
+      &:has(.spell) {
+        color: palette.$green;
+      }
+      &:has(.trap) {
+        color: palette.$red;
+      }
+    }
+    .deck-frame-icon {
+      display: none;
+    }
+    .deck-size {
+      display: none;
+      padding: 5px 9px;
+      font-size: 14px;
+      font-weight: 700;
+      background: palette.$green-deep;
+    }
+    .deck-copy-limit {
+      font-size: 13px;
+      color: palette.$muted;
+    }
+    .deck-copy-limit.usual {
+      display: none;
+    }
+  }
+  .deck-notes {
+    font-size: 13px;
+    color: palette.$muted;
+  }
+
+  /* ---- The cards ---- */
+  .cardgrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    padding: 0;
+  }
+  .cardbtn {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+    transform: none;
+    scale: 1;
+
+    > img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 610 / 889;
+      margin: 0;
+    }
+    > span:not(.deck-card-stats, .stack-pips, .stack-minus, .misprint) {
+      display: none;
+    }
+    .stack-minus {
+      display: none;
+    }
+    .new-card-marker {
+      position: absolute;
+      inset: 5px 5px auto auto;
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      overflow: hidden;
+      font-size: 0;
+      background: palette.$green;
+      border: 2px solid palette.$ink;
+      transform: rotate(45deg);
+    }
+    .deck-card-stats {
+      display: none;
+    }
+    .card-mark:not(.yes, .no) {
+      display: none;
+    }
+  }
+  .cardbtn::before {
+    display: none;
+  }
+  &.shows-stats .deck-card-stats {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    padding: 3px 0;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: none;
+    background: palette.$ink;
+  }
+  &.filters-open .card-mark {
+    display: grid;
+  }
+  /* On a tab, a card just moved to the other side stays in its place, dimmed, until the tab is opened again. */
+  &:not(.desk-split)[data-pane="In"] .cardbtn:not(.selected) > img,
+  &:not(.desk-split)[data-pane="Out"] .cardbtn.selected > img {
+    opacity: 0.35;
+  }
+  &:not(.desk-split, [data-pane="In"], [data-pane="Out"])
+    .cardbtn.selected
+    > img {
+    outline: 2px solid palette.$blue;
+  }
+  &:is(.desk-split, [data-pane="In"], [data-pane="Out"]) .cardbtn > img {
+    outline: 0;
+  }
+  .cardbtn.desk-shown > img {
+    outline: 3px solid palette.$action !important;
+  }
+  .cardbtn:focus-visible > img {
+    outline: 3px solid palette.$text;
+  }
+
+  /* ---- The card in hand ---- */
+  .desk-card {
+    @include cut.corners(11px);
+    display: grid;
+    grid-template: auto / 44px minmax(0, 1fr) auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    margin: 0 0 4px;
+    background: palette.$raised;
+
+    &[hidden] {
+      display: none;
+    }
+    > img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+  }
+  .desk-brief {
+    b,
+    small {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    b {
+      display: -webkit-box;
+      font-size: 15px;
+      line-height: 1.15;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    small {
+      margin-top: 3px;
+      font-size: 13px;
+      white-space: normal;
+      color: palette.$muted;
+    }
+  }
+  :is(.desk-facts, .desk-copies) {
+    display: none;
+  }
+  .desk-read {
+    @include glyph(22px);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: $touch;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .desk-move {
+    @include control;
+    @include glyph(20px);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+
+    &[hidden] {
+      display: none;
+    }
+    &[data-op="add"] {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+    &[data-op="remove"] {
+      background: palette.$red-deep;
+    }
+  }
+  .desk-long {
+    display: none;
+  }
+
+  /* ---- Shop and next duel ---- */
+  .desk-go {
+    display: flex;
+    grid-area: 3 / 1 / 4 / 3;
+    gap: 9px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+
+    > button {
+      @include control;
+      position: static;
+      display: flex;
+      flex: 1 1 0;
+      gap: 9px;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-width: 0;
+      height: 50px;
+      padding: 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      transform: none;
+
+      > svg {
+        flex: none;
+        width: 21px;
+        height: 21px;
+      }
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+    .deck-shop-button span {
+      display: inline;
+    }
+    .deck-count-arrow {
+      color: palette.$ink;
+      background: palette.$blue;
+
+      strong {
+        font-size: 13px;
+        font-weight: 700;
+        color: inherit;
+      }
+      > span:last-child,
+      .tag-next-label {
+        display: contents;
+      }
+      > :is(.desk-next, .desk-fill) {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 0;
+        clip-path: none;
+        font-size: inherit;
+        color: inherit;
+        background: none;
+      }
+    }
+    .deck-count-arrow:disabled {
+      color: palette.$edge;
+      background: palette.$surface;
+      opacity: 1;
+    }
+    .needs-fill {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+    .deck-count-arrow:not(.needs-fill) .desk-fill,
+    .needs-fill .desk-next {
+      display: none;
+    }
+  }
+
+  /* ---- Deck and Collection side by side ---- */
+  .deck-split {
+    display: grid;
+    flex: 1 1 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 16px;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  .deck-split-side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+  .deck-split-side > .deck-pane {
+    flex: 1 1 0;
+  }
+  .deck-split-side > .deck-extra-pane {
+    flex: none;
+    max-height: 38%;
+
+    .deck-split-scroll {
+      flex: 0 1 auto;
+    }
+  }
+  /* The Extra Deck has a heading of its own there. */
+  &.desk-split .draft-count .deck-extra-count {
+    display: none;
+  }
+  .deck-split-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    background: none;
+    border: 0;
+
+    > h3 {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      height: 40px;
+      padding: 0;
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: palette.$text;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: 0;
+      background: none;
+      border: 0;
+
+      > span {
+        font-weight: 400;
+        color: palette.$muted;
+      }
+    }
+    .deck-split-scroll {
+      flex: 1 1 0;
+      min-height: 0;
+      padding: 3px 3px 16px;
+      margin: 0 -3px;
+      overflow: hidden auto;
+    }
+    .cardgrid {
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
+    }
+  }
+  .deck-pane-clear {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    color: palette.$muted;
+  }
+}
+
+/* The editor splits by the columns that fit across it (deckSplitColumns measures a .cardgrid), so the grid keeps one rule
+   whether it is split or not. */
+@media (min-width: 651px) {
+  .page.deck-desk:not(#_#_) .cardgrid {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 10px;
+  }
+}
+
+/* The buttons of the header fold on phones, all but the saved decks; LP is on every other screen. */
+@media #{$phone} {
+  .page.deck-desk:not(#_#_) > header {
+    .tools > [data-do="deck-slots"] {
+      display: flex;
+    }
+    .deck-lp {
+      display: none;
+    }
+    &.menu-open :is(h2, .tools > [data-do="deck-slots"]) {
+      display: none;
+    }
+  }
+}
+
+/* Wide screens: three columns, and the way out goes up to the header. */
+@media #{$wide} {
+  .page.deck-desk:not(#_#_) {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+
+    > header {
+      grid-area: 1 / 1;
+      min-height: 76px;
+      padding: 14px 12px 14px 32px;
+
+      h2 {
+        font-size: 26px;
+      }
+    }
+    .desk-go {
+      grid-area: 1 / 2;
+      align-items: center;
+      padding: 14px 32px 14px 0;
+
+      > button {
+        height: $touch;
+      }
+    }
+    .main-menu-button .navigation-icon {
+      display: block;
+    }
+    .main-menu-label {
+      display: none;
+    }
+    > .draft-scroll {
+      position: relative;
+      padding: 20px 324px 0 32px;
+    }
+    .deck-quick-types {
+      display: flex;
+    }
+    .draft-count .deck-size {
+      display: block;
+    }
+
+    /* The Deck takes the first column whole; the Collection's tools stand over its cards. */
+    &.desk-split > .draft-scroll {
+      display: grid;
+      grid-template:
+        repeat(5, auto) minmax(0, 1fr) / minmax(0, 1.35fr)
+        minmax(0, 1fr);
+      gap: 0 24px;
+
+      > :not(.desk-card, .deck-split) {
+        z-index: 1;
+        grid-column: 2;
+        margin-bottom: 12px;
+      }
+    }
+    &.desk-split .deck-split {
+      grid-area: 1 / 1 / -1 / 3;
+      grid-template: subgrid / subgrid !important;
+    }
+    &.desk-split .deck-split > :first-child {
+      grid-area: 1 / 1 / -1 / 2;
+    }
+    &.desk-split .deck-split > .collection-pane {
+      grid-area: 6 / 2 / -1 / 3;
+      margin: 0;
+    }
+    &.desk-split .desk-find {
+      grid-row: 1;
+    }
+    &.desk-split .deck-quick-types {
+      grid-row: 2;
+    }
+    &.desk-split .desk-more {
+      grid-row: 3;
+    }
+    &.desk-split .deck-notes {
+      grid-row: 4;
+    }
+    &.desk-split .bounty-banner {
+      grid-row: 5;
+    }
+    &.desk-split .draft-count {
+      grid-area: 1 / 1 !important;
+      gap: 4px 12px;
+      place-self: start end;
+      height: 40px;
+      pointer-events: none;
+    }
+    .desk-card {
+      position: absolute;
+      inset: 0 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      width: 300px;
+      gap: 12px;
+      align-items: stretch;
+      min-height: 0;
+      padding: 20px 24px 24px;
+      margin: 0;
+      clip-path: none;
+      background: palette.$ink;
+
+      > img {
+        width: auto;
+        height: auto;
+        max-height: 44%;
+        aspect-ratio: 610 / 889;
+        object-fit: contain;
+      }
+    }
+    :is(.desk-brief, .desk-short) {
+      display: none;
+    }
+    .desk-long {
+      display: inline;
+    }
+    .desk-facts {
+      display: block;
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden auto;
+      font-size: 14px;
+      line-height: 1.4;
+      text-align: left;
+
+      h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        text-align: left;
+      }
+      .inspect-facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 10px;
+        margin: 0 0 10px;
+
+        > div {
+          display: flex;
+          gap: 8px;
+          align-items: center;
+          min-width: 0;
+        }
+        small {
+          display: block;
+          font-size: 12px;
+          color: palette.$muted;
+        }
+      }
+      :is(.pixel-badge, .genre-icon) {
+        flex: none;
+        width: 24px;
+        height: 24px;
+      }
+      .effect-icons {
+        display: none;
+      }
+    }
+    .desk-copies {
+      display: block;
+      margin: 0;
+      font-size: 13px;
+      color: palette.$muted;
+    }
+    .desk-read {
+      display: none;
+    }
+    .desk-move {
+      height: 52px;
+      font-size: 16px;
+    }
+  }
+}
+
+/* A phone on its side: the same places, tighter. */
+@media #{$low} {
+  .page.deck-desk:not(#_#_) {
+    > header {
+      min-height: 0;
+      padding: 8px 10px 8px 16px;
+
+      h2 {
+        font-size: 17px;
+      }
+    }
+    .deck-lp {
+      display: none;
+    }
+    .desk-go {
+      padding: 8px 16px 8px 0;
+    }
+    > .draft-scroll {
+      gap: 8px;
+      padding: 8px 236px 0 16px;
+    }
+    &:not(.filters-open) .deck-quick-types {
+      display: none;
+    }
+    .cardgrid {
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 7px;
+    }
+    .desk-card {
+      gap: 8px;
+      width: 220px;
+      padding: 10px 14px 14px;
+
+      > img {
+        display: none;
+      }
+    }
+    .desk-facts {
+      font-size: 13px;
+    }
+    .desk-move {
+      flex: none;
+      height: $touch;
+      font-size: 15px;
+    }
+  }
+}
+
+/* The Deck's heading has room for the count of cards only on wide windows; the next duel button says it too. */
+@media #{$wide} and (max-width: 1300px) {
+  .page.deck-desk.desk-split:not(#_#_) .draft-count {
+    flex-wrap: nowrap;
+
+    .deck-size {
+      display: none;
+    }
+  }
+}

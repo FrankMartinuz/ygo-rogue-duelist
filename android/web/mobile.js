@@ -81,7 +81,7 @@ import {
 import {
   deckBarHost,
   deckBarBoxes,
-  deckBarClear,
+  deckBarClearAll,
   deckBarClearSearch,
   deckBarInRow,
   deckBarSearch,
@@ -758,6 +758,11 @@ import {
 } from "./src/campaign/crossroads-event.js";
 import { mountShopTabs, refreshShopTabs } from "./src/shop/shop-tabs.js";
 import { mountHeaderMenu } from "./src/ui/header-menu.js";
+import {
+  mountDeckDesk,
+  refreshDeckDesk,
+  showDeskCard,
+} from "./src/deck/deck-desk.js";
 import { packPicture, setPackSources } from "./src/packs/pack-wrapper.js";
 import { pagedGrid, redrawKeepingImages } from "./src/deck/deck-paging.js";
 import { autoMore } from "./src/ui/auto-more.js";
@@ -5890,10 +5895,14 @@ const DRAFT_SORTS = [
 // Sort and Deck status stay as the player left them, across duels and runs (deck-sort-preference.js).
 let draftTab = "All",
   draftSort = savedDeckSort(DRAFT_SORTS),
-  draftDeck = savedDeckStatus();
+  draftDeck = savedDeckStatus(),
+  // True once the player asked for "Deck first" itself; until then a one-grid editor opens on its Deck tab.
+  draftStatusPicked = false;
 // True when any deck-editor filter differs from its default (shows the reset button).
 const draftFiltered = () =>
-  draftTab !== "All" || draftSort !== "Newest" || draftDeck !== "First";
+  draftTab !== "All" ||
+  draftSort !== "Newest" ||
+  !["First", "In", "Out"].includes(draftDeck);
 // After a duel only the type tab and the search reset; the reset button (all) also restores the default Sort and Deck status.
 function resetDraftFilters(all = true) {
   draftTab = "All";
@@ -5901,6 +5910,7 @@ function resetDraftFilters(all = true) {
   if (all) {
     draftSort = DEFAULT_DECK_SORT;
     draftDeck = DEFAULT_DECK_STATUS;
+    draftStatusPicked = false;
     rememberDeckSort({ sort: draftSort, status: draftDeck });
   }
 }
@@ -6090,13 +6100,14 @@ let deckFillPicks = null;
 // row under it has ★ All, Deck status, Sort and the Attribute/Type counts. The type tabs became the frame box; they stay
 // in the page, unseen, for the controller's shoulder buttons (stepTab) and for a mod's own tabs.
 const draftCountMarkup = (r, main) => {
-  const limit = copyLimitText(r);
-  return `${main} / ${deckMinimum(r, character())}+ minimum main ${deckKindsMarkup(
+  const limit = copyLimitText(r),
+    extra = r.selected.filter((i) => isExtraDeckCard(card(r.pool[i]))).length;
+  return `<span class="deck-size">${main} / ${deckMinimum(r, character())}+ minimum main</span> ${deckKindsMarkup(
     r.selected
       .map((i) => card(r.pool[i]))
       .filter((c) => c && !isExtraDeckCard(c))
       .map((c) => Number(c.data.type)),
-  )} · ${extraDeckMarkup(r.selected.filter((i) => isExtraDeckCard(card(r.pool[i]))).length)} <span class="deck-copy-limit${limit === "Maximum three copies." ? " usual" : ""}">${limit}</span>`;
+  )} ${extra ? extraDeckMarkup(extra) : ""} <span class="deck-copy-limit${limit === "Maximum three copies." ? " usual" : ""}">${limit}</span>`;
 };
 const draftTraitsMarkup = (r) =>
   state.settings.deckTraitCounts
@@ -6132,6 +6143,8 @@ desktopDeckToolbar.addEventListener("change", () => {
 // Draws the deck editor screen (card grid, deck counts, filters, slots, split view).
 function renderDraft() {
   guessDraftSplit();
+  if (!draftSplit && draftDeck === DEFAULT_DECK_STATUS && !draftStatusPicked)
+    draftDeck = "In";
   const run = state.run,
     copy = fixedDeck(run, character()),
     main = mainDeckCount(run, card),
@@ -6162,17 +6175,60 @@ function renderDraft() {
     .querySelector("h2")
     .insertAdjacentHTML(
       "afterend",
-      `${inlineQuickTypes ? `<div class="deck-bar-clear">${deckBarClearSearch("draft")}</div>` : deckBarBoxes("draft") + deckBarClear("draft", deckBarFiltered("draft") || draftFiltered())}<div class="deck-bar-find">${deckBarSearch("draft")}<p class="draft-count">${draftCountMarkup(run, main)}</p></div><div class="draft-tabs deck-tab-steps" aria-hidden="true">${["All", "Monster", "Spell", "Trap", "Extra"].map((t) => `<button tabindex="-1" data-draft-tab="${t}" class="${draftTab === t ? "active" : ""}">${t === "Extra" ? "Extra Deck" : t}</button>`).join("")}${modDeckTabs(draftTab, esc).replaceAll("<button ", '<button tabindex="-1" ')}</div>`,
+      `${inlineQuickTypes ? `<div class="deck-bar-clear">${deckBarClearSearch("draft")}</div>` : `${deckBarBoxes("draft")}<div class="deck-bar-clear">${deckBarClearSearch("draft")}${deckBarClearAll("draft", deckBarFiltered("draft") || draftFiltered(), true)}</div>`}<div class="deck-bar-find">${deckBarSearch("draft")}<p class="draft-count">${draftCountMarkup(run, main)}</p></div><div class="draft-tabs deck-tab-steps" aria-hidden="true">${["All", "Monster", "Spell", "Trap", "Extra"].map((t) => `<button tabindex="-1" data-draft-tab="${t}" class="${draftTab === t ? "active" : ""}">${t === "Extra" ? "Extra Deck" : t}</button>`).join("")}${modDeckTabs(draftTab, esc).replaceAll("<button ", '<button tabindex="-1" ')}</div>`,
     );
   head.insertAdjacentHTML(
     "beforeend",
     `<button class="tag-choose-opponent draft-next deck-count-arrow${short ? " needs-fill" : ""}" data-do="${short ? "deck-fill" : "routes"}" ${!copy && main > deckMaximum(run, character()) ? "disabled" : ""} aria-label="${main}/${minimum}+ main deck cards — Next duel"><span><span class="tag-next-label"><strong>${main}/${minimum}+</strong></span></span></button>`,
   );
   markGoldenCards(app, run);
+  mountDeckDesk(app.querySelector(".page"), deckDesk());
+  mountHeaderMenu(app.querySelector(".page"));
   deckReadyFeedback(app, main, minimum);
   checkDraftSplit();
   drawModDeckSections(app);
 }
+// What the editor's tabs and card panel (deck-desk.js) read and do.
+const deckDesk = () => {
+  const at = (index) =>
+    modifiedCard(card(state.run.pool[index]), state.run, index);
+  return {
+    run: () => state.run,
+    locked: !!fixedDeck(state.run, character()),
+    pane: draftDeck,
+    showsStats: draftSort === "ATK" || draftSort === "DEF",
+    fresh:
+      (state.run.new_cards_from ?? state.run.pool.length) <
+      state.run.pool.length,
+    setPane: (status) => {
+      draftDeck = status;
+      rememberDeckSort({ status });
+      renderDraft();
+    },
+    picture: (index) => image(state.run.pool[index]),
+    title: (index) => at(index).name,
+    brief: (index) => {
+      const info = at(index);
+      if (!(info.data.type & TYPE_MONSTER)) return cardTypeLabel(info);
+      const [atk, def] = deckStats(
+        info,
+        state.run,
+        index,
+        content.artifactInfo,
+      );
+      return `ATK ${info.atk < 0 ? "?" : atk} / DEF ${info.defense < 0 ? "?" : def}`;
+    },
+    facts: (index) => {
+      const info = at(index);
+      return `${cardFacts(info)}<p class="mouse-details-effect">${esc(displayCardText(info.desc))}</p>${addedArchetypeLines(info)}`;
+    },
+    move: (index, op) => {
+      deckTaps.push({ op, index });
+      startDeckTaps();
+    },
+    inspect: (index) => inspect(state.run.pool[index], index),
+  };
+};
 // Big collections draw in pages (deck-paging.js); the page count holds while the order does.
 const draftPage = (run) => ({
   id: "solo-deck",
@@ -6513,13 +6569,15 @@ function updateDraft() {
   }
   paintDraftCounts(run, main);
   drawModDeckSections(app);
-  if (draftSplit) return updateSplitPanes(run, scrolls);
-  if (stacksOn()) return updateStackedGrid(run);
-  document.querySelectorAll("[data-pick]").forEach((el) => {
-    const active = run.selected.includes(+el.dataset.pick);
-    el.classList.toggle("selected", active);
-    el.setAttribute("aria-pressed", String(active));
-  });
+  if (draftSplit) updateSplitPanes(run, scrolls);
+  else if (stacksOn()) updateStackedGrid(run);
+  else
+    document.querySelectorAll("[data-pick]").forEach((el) => {
+      const active = run.selected.includes(+el.dataset.pick);
+      el.classList.toggle("selected", active);
+      el.setAttribute("aria-pressed", String(active));
+    });
+  refreshDeckDesk(app.querySelector(".deck-desk"), deckDesk());
 }
 
 let draftTap = null,
@@ -6668,6 +6726,9 @@ function queueDeckTap(el) {
   deckTaps.push(steadyTap(state.run, tapIntent(el)));
   const tapped = tappedCard(el, state.run?.pool[+el.dataset.pick]);
   if (tapped) deckTapCards.push(tapped);
+  return startDeckTaps();
+}
+function startDeckTaps() {
   return (deckTapsRun ??= runDeckTaps().finally(() => {
     deckTapsRun = null;
     deckTapCards = [];
@@ -6720,8 +6781,18 @@ async function runDeckTaps() {
   deckTaps.length = 0;
 }
 // Entry point of a tap on a deck-editor card (ignored while a window is open).
-function tapDraft(el) {
+// A finger on the one-grid editor first shows a card in the panel; a second tap on it, the panel's button or the stack's
+// − moves it. A mouse shows cards as it passes over them, so its click moves them at once.
+function tapDraft(el, touch = false) {
   if (modalBlocking() || screen !== "draft") return;
+  const page = app.querySelector(".deck-desk");
+  if (page && el.matches(".cardbtn")) {
+    const fresh = showDeskCard(page, deckDesk(), el);
+    if (!draftSplit) {
+      if (fresh && touch) return playUISound("deck-select");
+      return page.querySelector(".desk-move:not([hidden])")?.click();
+    }
+  }
   void queueDeckTap(el);
 }
 
@@ -6799,7 +6870,7 @@ document.addEventListener("pointerup", (e) => {
     !pointer.held &&
     pointer.el === e.target.closest("[data-pick]")
   )
-    tapDraft(pointer.el);
+    tapDraft(pointer.el, e.pointerType !== "mouse");
 });
 
 // Discord Dec 19 #6 (Chinopa, phone: holding cards stopped opening them): as in the shop (shop-gestures.js, flag Dec 10),
@@ -18325,7 +18396,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
       try {
         await command("toggle", picks);
       } finally {
-        updateDraft();
+        renderDraft();
       }
     }
     return;
@@ -19613,6 +19684,7 @@ document.addEventListener("change", (e) => {
   }
   if (e.target?.dataset?.draftDeck !== undefined) {
     draftDeck = e.target.value;
+    draftStatusPicked = true;
     rememberDeckSort({ status: draftDeck });
     renderDraft();
   }
@@ -24644,9 +24716,10 @@ installMouseDetails(
   },
   () =>
     !(
-      padDetailsHidden &&
       screen === "draft" &&
-      document.documentElement.classList.contains("pad-active")
+      (app.querySelector(".deck-desk") ||
+        (padDetailsHidden &&
+          document.documentElement.classList.contains("pad-active")))
     ),
 );
 
