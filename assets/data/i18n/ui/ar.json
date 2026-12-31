@@ -8260,5 +8260,13 @@
  "{0} owned · {1} in the Side Deck": "تملك {0} · {1} في المجموعة الجانبية",
  "{0} deck checks · {1} UC restrictions": "{0} من تنبيهات المجموعة · {1} من قيود UC",
  "Deck size and copies OK · {0} UC restrictions": "حجم المجموعة والنسخ صحيحان · {0} من قيود UC",
- "Saved draft": "مسودة محفوظة"
+ "Saved draft": "مسودة محفوظة",
+ "{0} is locked in on a hidden opponent · pick another": "أكّد {0} خصمًا مخفيًا · اختر خصمًا آخر",
+ "Waiting for teammate…": "في انتظار زميلك…",
+ "Your teammate is choosing a response.": "زميلك يختار ردًا.",
+ "Your opponent is choosing a response.": "خصمك يختار ردًا.",
+ "{0} ms · direct": "{0} مللي ثانية · مباشر",
+ "Room code {0}": "رمز الغرفة {0}",
+ "Teammate lost connection. Waiting for them to return": "انقطع اتصال زميلك. في انتظار عودته",
+ "Opponent lost connection. Waiting for them to return": "انقطع اتصال خصمك. في انتظار عودته"
 }

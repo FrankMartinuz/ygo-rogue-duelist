@@ -1,0 +1,147 @@
+/* ==== The next opponent in a Tag run (src/multiplayer/tag-ui.js) ====
+   The road of the solo run (_53-route-lanes.scss); two bosses take the boss screen's panel (_59-boss-scene.scss). Added
+   here: who is locked in on whom, and the bar that says what is left to do. */
+@use "cut";
+@use "palette";
+
+$touch: 44px;
+
+.route-page.tag-page:not(#_) {
+  > header .tools > * {
+    flex: none;
+  }
+  &.boss-page > header h2 {
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  /* ---- Who picked an opponent, on the sign ---- */
+  .road-sign.road-sign {
+    position: relative;
+  }
+  .road-sign > .sign-lock {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    color: palette.$ink;
+    background: palette.$green;
+
+    > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+
+  .routes.route-lanes > .opponent > .tag-swords.locked:not(#_) {
+    color: palette.$ink;
+    background: palette.$green !important;
+  }
+  .routes.route-lanes > .opponent > .tag-swords:disabled:not(#_) {
+    color: palette.$muted;
+    background: palette.$raised !important;
+    opacity: 1;
+  }
+
+  .tag-swords .start-swords {
+    display: block;
+  }
+
+  /* ---- The bar below ---- */
+  > .tag-lock-in {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 16px calc(12px + var(--safe-bottom));
+    background: palette.$ink;
+    border: 0;
+
+    > p {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.3;
+      color: palette.$muted;
+      text-align: center;
+    }
+    > b {
+      flex: none;
+      font-size: 16px;
+    }
+    > .tag-edit-deck {
+      @include cut.corners(10px);
+      flex: none;
+      min-width: 0;
+      min-height: $touch;
+      padding: 0 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$text;
+      background: palette.$line;
+      border: 0;
+    }
+  }
+  @media (max-width: 650px) and (orientation: portrait) {
+    > .tag-lock-in {
+      flex-wrap: wrap;
+
+      > p {
+        flex: 1 0 100%;
+        order: -1;
+      }
+      > .tag-edit-deck {
+        flex: 1;
+      }
+    }
+  }
+  .routes.route-lanes:not(#_) {
+    padding-bottom: 16px !important;
+  }
+
+  /* Two bosses: their portraits stand on the road, so the panel starts with the name. */
+  &.boss-page .road-signs {
+    width: min(100% - 28px, 560px);
+  }
+
+  @media (min-width: 1200px) and (min-height: 501px) {
+    > .tag-lock-in {
+      gap: 20px;
+      padding: 12px 32px;
+
+      > p {
+        font-size: 16px;
+      }
+    }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    &.boss-page .routes.route-lanes:not(#_) {
+      padding-bottom: 0 !important;
+    }
+    > .tag-lock-in {
+      padding: 4px 16px;
+    }
+  }
+  @media (orientation: landscape) {
+    > .tag-lock-in {
+      grid-column: 1 / -1;
+    }
+  }
+}
+@media (max-width: 380px) {
+  .route-page.tag-page:not(#_) .route-lp {
+    display: none;
+  }
+}

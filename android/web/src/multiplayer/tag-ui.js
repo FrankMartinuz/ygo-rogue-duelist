@@ -111,11 +111,13 @@ import {
   shopCategoryAttrs,
   shopCategoryHint,
   hasSpyglass,
-  bossRerollPrice,
   playEncounterReveal,
   playPortraitReveal,
   swordsIcon,
+  bossControls,
 } from "../campaign/encounter-reveal.js";
+import { mountRouteLanes } from "../campaign/route-lanes.js";
+import { nameCurses } from "../campaign/boss-scene.js";
 import {
   acceptReveal,
   askReveal,
@@ -305,6 +307,11 @@ const FINALE_ROLL_MS = 1700;
 const CART_DELAY_MS = 250;
 // How long the room list request may take.
 const ROOM_LIST_TIMEOUT_MS = 10000;
+// Whether both players see who this opponent is: bosses always, the others once revealed.
+const knownOpponent = (run, id) =>
+  (run.round + 1) % 3 === 0 ||
+  hasSpyglass(run) ||
+  (run.revealed_opponents || []).includes(id);
 const button = (text, action, extra = "") =>
   `<button data-tag="${action}" ${extra}>${text}</button>`;
 const exitIcon =
@@ -547,7 +554,10 @@ export class TagUI {
   }
   // The page frame (title with room code, tools, exit button) around `body`.
   header(body, tools = "", classes = "") {
-    return `<div class="page tag-page ${classes}"><header><h2>Tag duels${this.session?.code && this.started() ? " · " + this.session.code : ""}</h2><div class="tools">${chatSlot(classes.includes("tag-offline-draft") && this.tab === "deck" ? "any" : "landscape")}${tools} ${button(exitIcon, "exit", 'class="navigation-icon-button" aria-label="Exit" title="Exit"')}</div></header>${this.status && !this.correctingCode() ? `<div class="tag-status" role="status">${esc(this.status)}</div>` : ""}${body}${this.session && (this.session.seat ?? this.session.peer.seat) === 0 && (!this.view || this.view.phase === "lobby") && !classes.includes("online-page") ? `<footer class="settings-footer">${button("Back", "back")}</footer>` : ""}</div>`;
+    const roomy =
+      classes.includes("route-page") ||
+      (classes.includes("tag-offline-draft") && this.tab === "deck");
+    return `<div class="page tag-page ${classes}"><header><h2>Tag duels${this.session?.code && this.started() ? " · " + this.session.code : ""}</h2><div class="tools">${chatSlot(roomy ? "any" : "landscape")}${tools} ${button(exitIcon, "exit", 'class="navigation-icon-button" aria-label="Exit" title="Exit"')}</div></header>${this.status && !this.correctingCode() ? `<div class="tag-status" role="status">${esc(this.status)}</div>` : ""}${body}${this.session && (this.session.seat ?? this.session.peer.seat) === 0 && (!this.view || this.view.phase === "lobby") && !classes.includes("online-page") ? `<footer class="settings-footer">${button("Back", "back")}</footer>` : ""}</div>`;
   }
 
   // Wide screens: the deck tab splits into Deck and Collection panes, like solo (mobile.js checkDraftSplit).
@@ -712,7 +722,7 @@ export class TagUI {
       document.body.classList.add("room-code-shown");
     }
 
-    this.roomBadge.textContent = "ROOM " + code;
+    this.roomBadge.textContent = "Room " + code;
     this.roomBadge.setAttribute("aria-label", "Room code " + code);
   }
 
@@ -922,12 +932,32 @@ export class TagUI {
       boss = (run.round + 1) % 3 === 0,
       minimum = deckMinimum(run, this.content.characters[run.character]);
 
+    // Only one sentence: what keeps this player from locking in, or who is locked in and what is left to do.
+    const pickLine = waiting
+      ? "Waiting for connection to your teammate."
+      : !validSize && mine === null
+        ? `${mainCount} main cards; you need ${minimum}–60. Edit your deck first.`
+        : mine !== null && theirs !== null
+          ? "Both players are locked in"
+          : mine !== null
+            ? `Locked in · waiting for ${partnerName}. Editing your deck unlocks your pick.`
+            : theirs !== null
+              ? knownOpponent(run, theirs)
+                ? `${partnerName} is locked in on ${esc(this.content.characters[theirs]?.name || "")} · pick another`
+                : `${partnerName} is locked in on a hidden opponent · pick another`
+              : boss
+                ? "Both bosses are on both screens · each player locks in one"
+                : "Choose your next opponent";
+
     const ready =
       this.tab === "deck"
         ? `<button class="tag-choose-opponent deck-count-arrow" data-tag="opponents" ${!validSize && !inShop && !inFinale ? "disabled" : ""} aria-label="${mainCount}/${minimum}+ main deck cards — ${inShop ? "Back to shop" : inFinale ? "Back" : "Next duel"}"><span><span class="tag-next-label"><strong>${mainCount}/${minimum}+</strong></span></span></button>`
-        : `<footer class="tag-lock-in">${chatSlot("portrait")}${characterInfo.copycat ? "" : button(fixed ? "View deck" : "Edit deck", "deck", 'class="tag-edit-deck"')}<span role="status" aria-live="polite">${lockedCount}/2 players locked in</span>${mine !== null ? button("Unlock", "unready", `class="primary" ${waiting || this.working ? "disabled" : ""}`) : ""}<small>${waiting ? "Waiting for connection to your teammate." : !validSize && mine === null ? `${mainCount} main cards; you need ${minimum}–60. Edit your deck first.` : mine !== null ? (theirs !== null ? "Both players are locked in." : `Locked in · waiting for ${partnerName}. Editing your deck unlocks your pick.`) : `Press ${swordsIcon("inline-swords")} on ${boss ? "a boss" : "an opponent"} to lock in your deck and pick.`}</small></footer>`;
+        : `<footer class="tag-lock-in">${characterInfo.copycat ? "" : button(fixed ? "View deck" : "Edit deck", "deck", 'class="tag-edit-deck"')}<p role="status" aria-live="polite">${pickLine}</p><b class="tag-locked-count" data-no-i18n>${lockedCount}/2</b></footer>`;
 
-    const tools = `<span>${esc(characterInfo.name)} · ${run.lp.toLocaleString()} LP</span>`;
+    const picking = this.tab !== "deck",
+      tools = picking
+        ? `<span class="route-stats"><span class="route-lp"><b>${run.lp.toLocaleString()}</b> LP</span><span class="route-coins" aria-label="${coinLabel(run.gold)} coins"><img src="assets/ui/coins.png" alt=""><b>${coinLabel(run.gold)}</b></span></span>`
+        : `<span>${esc(characterInfo.name)} · ${run.lp.toLocaleString()} LP</span>`;
 
     const lookup = (id) => this.cardById(id),
       main = mainCount;
@@ -972,43 +1002,29 @@ export class TagUI {
             : 3,
       });
 
-    const bossCost = bossRerollPrice(run),
-      known = (i) =>
-        boss || hasSpyglass(run) || (run.revealed_opponents || []).includes(i);
+    const known = (i) => knownOpponent(run, i);
     const opponents = (inFinale ? [] : run.routes)
       .map((i) => {
-        const opponent = this.content.characters[i],
-          reward = run.route_rewards[i],
+        const reward = run.route_rewards[i],
           pack = this.content.packs.find(
             (candidate) => candidate.id === reward?.pack,
           ),
           taken = theirs === i,
           picked = mine === i,
-          name = known(i) ? esc(opponent?.name || "opponent") : "this opponent";
-        const badges =
-          picked || taken
-            ? `<div class="tag-pick-badges">${picked ? '<span class="tag-pick you">You · locked in</span>' : ""}${taken ? `<span class="tag-pick partner"><img src="assets/${esc(partner?.sprite || "")}" alt="">${partnerName} · locked in</span>` : ""}</div>`
-            : "";
+          held = waiting || this.working;
         // Either player rerolls either boss, one at a time, while nobody is locked in on it.
         const reroll = boss
-          ? `<button class="tag-boss-reroll" data-tag="boss-reroll" data-id="${i}" ${waiting || this.working || picked || taken || run.gold < bossCost ? "disabled" : ""} aria-label="Reroll ${name} for ${bossCost} coins"><span class="boss-reroll-label"><span aria-hidden="true">↻</span> REROLL</span><span class="boss-reroll-price"><img src="assets/ui/coins.png" alt="Coins"><strong>${bossCost}</strong></span></button>`
+          ? bossControls(run, {
+              tag: true,
+              id: i,
+              name: esc(this.content.characters[i]?.name || "boss"),
+              disabled: held || picked || taken,
+            })
           : "";
-        const swords = `<button class="primary tag-swords ${picked ? "locked" : ""}" data-tag="lock-opponent" data-id="${i}" aria-pressed="${picked}" aria-label="${picked ? "Unlock " + name : taken ? partnerName + " is locked in on " + name : "Lock in " + name}" ${waiting || this.working || taken ? "disabled" : ""}>${swordsIcon("start-swords")}<span class="start-label">${picked ? "Locked in ✓" : taken ? "Teammate’s pick" : "Lock in"}</span></button>`;
-        return `<section data-encounter="${i}" class="opponent tag-opponent ${picked ? "selected" : ""} ${taken ? "teammate-pick" : ""}">${this.opponentPortrait(i)}${badges}<small>${run.challenge_level >= 1 ? "Challenge LVL " + run.challenge_level + " · 8,000 LP" : run.round === 0 ? "Practice duel · 3,000 LP" : "Duel " + (run.round + 1)}</small><div class="reward shop-category${reward?.relic ? " has-relic-chip" : ""}"${shopCategoryAttrs(reward)}><img class="boost-icon" src="${rewardIcon(reward?.key)}" alt=""><span>SHOP BOOST<br><b>${esc(reward?.label || "")}</b>${shopCategoryHint(reward)}</span>${routeRelicChip(this.content, reward)}</div>${pack ? `<div class="reward"><img data-tag="pack" data-pack="${pack.id}" src="${packPicture(pack.id)}" alt="${esc(pack.name)}"><span>GUARANTEED PACK<br>${esc(pack.name)}${isFavouritePack(pack.id) ? ' <span class="pack-fav-mark" title="Favourite pack" aria-label="Favourite pack">★</span>' : ""}${packStarMark(this.content.packs, run, pack.id)}</span></div>` : ""}${curseIcons(this.content, run.route_curses?.[i] || [], true)}${known(i) ? button("View deck", "peek-deck", `data-id="${i}"`) : ""}${reroll}${swords}</section>`;
+        const swords = `<button class="primary tag-swords ${picked ? "locked" : ""}" data-tag="lock-opponent" data-id="${i}" aria-pressed="${picked}" ${held || taken ? "disabled" : ""}><span class="start-label">${picked ? "Unlock" : taken ? "Teammate’s pick" : "Lock in"}</span>${picked || taken ? "" : swordsIcon("start-swords")}</button>`;
+        return `<section data-encounter="${i}" class="opponent tag-opponent ${known(i) ? "can-peek" : ""} ${picked ? "selected" : ""} ${taken ? "teammate-pick" : ""}">${this.opponentPortrait(i)}${reward ? `<div class="reward shop-category${reward.relic ? " has-relic-chip" : ""}"${shopCategoryAttrs(reward)}><img class="boost-icon" src="${rewardIcon(reward.key)}" alt=""><span><span class="boost-caption">SHOP BOOST<br></span><b>${esc(reward.label)}</b>${shopCategoryHint(reward)}</span>${routeRelicChip(this.content, reward)}</div>` : ""}${pack ? `<button type="button" class="reward encounter-pack" data-tag="pack" data-pack="${esc(pack.id)}" aria-label="Inspect ${esc(pack.name)} pack contents"><img src="${packPicture(pack.id)}" alt=""><span><span class="boost-caption">GUARANTEED PACK<br></span>${esc(pack.name)}${isFavouritePack(pack.id) ? ' <span class="pack-fav-mark" title="Favourite pack" aria-label="Favourite pack">★</span>' : ""}${packStarMark(this.content.packs, run, pack.id)}</span></button>` : ""}${run.route_curses?.[i]?.length ? curseIcons(this.content, run.route_curses[i], true) : ""}${known(i) ? button("View deck", "peek-deck", `data-id="${i}" data-peek`) : ""}${reroll}${swords}</section>`;
       })
       .join("");
-    // Every opponent pick shows the team's coins, not only the boss pick: Reveal costs coins (Discord 2026-11-29, Nori).
-    const coins = `<span class="tag-coins" aria-label="${coinLabel(run.gold)} coins"><img src="assets/ui/coins.png" alt=""><b>${coinLabel(run.gold)}</b></span>`;
-    const pickLine =
-      mine !== null && theirs !== null
-        ? "Both players are locked in"
-        : mine !== null
-          ? `Locked in · waiting for ${partnerName}`
-          : theirs !== null
-            ? `${partnerName} is locked in on ${known(theirs) ? esc(this.content.characters[theirs]?.name || "an opponent") : "an opponent"} · pick another`
-            : boss
-              ? "Both bosses are on both screens · each player locks in one"
-              : "Choose your next opponent";
 
     const body =
       this.tab === "deck" && characterInfo.copycat
@@ -1020,7 +1036,7 @@ export class TagUI {
                 .filter((c) => c && !isExtraDeckCard(c))
                 .map((c) => Number(c.data.type)),
             )} · ${extraDeckMarkup(run.selected.filter((i) => isExtraDeckCard(lookup(run.pool[i]))).length)}${/* The default copy limit is not stated (user, Dec 15) */ run.artifacts.includes("broken_limiter") ? ' <span class="deck-copy-limit">No copy limit (Broken Limiter).</span>' : ""}${/* 50K survey, Dec 10: Attribute/Type counts as in solo */ deckTraitsLine(run.selected.map((i) => lookup(run.pool[i])).filter((card) => card && !isExtraDeckCard(card)))}</p><p class="draft-inspect-help">${fixed ? "Fixed deck is read-only." : !locked ? "" : inFinale ? "You are ready · tapping a card cancels it" : "Locked in · tapping a card unlocks your pick"}${inFinale ? ` ${clockMarkup(this.finaleClock.left)}` : ""}</p></div>${ready}</div>${bountyBanner(run)}${deckToolbar(this, { searchKey: "tag-deck", sorts: TAG_DECK_SORTS, idPrefix: "tag", action: (label, name, attrs) => button(label, name, attrs) })}${cards}</div>`
-          : `<div class="tag-pick-bar">${boss ? "<h2>Boss Duel</h2>" : ""}${coins}<div class="tag-draft-controls" role="status" aria-live="polite">${pickLine}</div></div><div class="routes tag-routes">${opponents}</div>`;
+          : `<div class="routes tag-routes">${opponents}</div>`;
 
     // The shop's deck editor trades too (user, 2026-11-23; AngelSad on Discord looked for it there on 2026-11-22).
     const tradeVote =
@@ -1060,18 +1076,25 @@ export class TagUI {
               'class="navigation-icon-button" aria-label="Relics" title="Relics"',
             )
           : ""),
-      "tag-offline-draft" + (boss && this.tab !== "deck" ? " boss" : ""),
+      "tag-offline-draft" +
+        (picking ? ` route-page${boss ? " boss boss-page" : ""}` : ""),
     );
-    if (this.tab !== "deck") {
+    if (picking) {
       const page = this.root.querySelector(".tag-page");
+      page.querySelector("header h2").textContent = boss
+        ? "Boss Duel"
+        : `Duel ${run.round + 1}`;
       mountRunProgress(page, run, {
         content: this.content,
         dialog: (title, html) => this.dialog(title, html),
       });
-      // The victories strip shares its row with the coins where the screen is wide enough (_29-languages.scss).
-      page
-        .querySelector(".tag-pick-bar")
-        ?.prepend(page.querySelector(".run-strip"));
+      page.querySelectorAll(".opponent").forEach(nameCurses);
+      const badges = {};
+      if (mine !== null) badges[mine] = '<i class="sign-lock own">✓</i>';
+      if (theirs !== null)
+        badges[theirs] =
+          `<i class="sign-lock"><img src="assets/${esc(partner?.sprite || "")}" alt="${partnerName}"></i>`;
+      mountRouteLanes(page, { start: mine, badges });
     }
 
     // Both bosses spin together; after a reroll only the new boss spins.

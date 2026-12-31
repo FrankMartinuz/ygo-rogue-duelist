@@ -20,6 +20,8 @@ $ratio: 1.447;
   --relics: 0px;
   --side: 0px; /* room of the column on the right */
   --row-gap: 6px;
+  /* Room above the lower bar for the order of the turns in a Tag duel (_75-tag-duel.scss). */
+  --order: 0px;
   --mat-width: calc(7 * var(--card-w) + 6 * var(--col-gap));
   --card-w: calc(var(--card-h) / #{$ratio});
 
@@ -577,7 +579,7 @@ $ratio: 1.447;
       (var(--bar-w) - 6 * var(--col-gap)) / 7 * #{$ratio},
       (
           100cqh - var(--below) - 2 * var(--bar) - var(--middle) - 4 *
-            var(--row-gap) - 2 * var(--gap)
+            var(--row-gap) - 2 * var(--gap) - var(--order)
         ) /
         4
     );
@@ -589,8 +591,11 @@ $ratio: 1.447;
       position: absolute;
       inset: 0;
     }
+    .field-wrap {
+      padding-bottom: var(--order);
+    }
     .turn {
-      top: calc(50% - 0.5em);
+      top: calc(50% - 0.5em - var(--order) / 2);
       left: calc((100% - var(--mat-width)) / 2);
       font-size: 13px;
     }
@@ -628,6 +633,10 @@ $ratio: 1.447;
       flex-direction: row;
       justify-content: flex-start;
       gap: 6px;
+    }
+    /* The bar has no room for it; the code stands on every other screen of the room. */
+    .duel-room-code {
+      display: none;
     }
     #chain-toggle {
       flex: none;
@@ -827,6 +836,27 @@ $ratio: 1.447;
       left: calc(100% + var(--pad));
       line-height: var(--square);
       font-size: clamp(14px, 2.4cqh, 22px);
+    }
+    /* Three buttons beside it in an online room: the number goes under the word. */
+    &:has(.online-chat-duel) .turn {
+      display: grid;
+      grid-template-columns: auto auto;
+      align-content: center;
+      height: var(--square);
+      justify-items: start;
+      font-size: clamp(10px, 1.4cqh, 13px);
+      line-height: 1.1;
+      text-transform: uppercase;
+
+      > b {
+        grid-row: 2;
+        margin: 0;
+        font-size: 1.7em;
+      }
+      > small {
+        grid-row: 2;
+        align-self: end;
+      }
     }
     .phases {
       position: absolute;

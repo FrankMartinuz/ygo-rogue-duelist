@@ -723,13 +723,6 @@ button.gallery-backdrop:focus-visible {
   flex: none;
 }
 /* Tag route status line (the pick, team coins), then the stock, pack and relic grids. */
-.tag-draft-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px;
-  flex: none;
-}
 .tag-stock-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1219,68 +1212,3 @@ button.gallery-backdrop:focus-visible {
 }
 
 /* Tag route screen: opponent cards. */
-.tag-page .tag-routes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: 10px;
-  align-content: start;
-  align-items: start;
-  flex: 1;
-  min-height: 0;
-}
-.tag-routes .tag-opponent {
-  min-height: 0;
-  height: auto;
-  max-width: 420px;
-  width: 100%;
-  box-sizing: border-box;
-  justify-self: center;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.tag-routes .tag-opponent.selected {
-  border-color: var(--ui-accent);
-  box-shadow: 0 0 0 2px var(--ui-accent);
-}
-.tag-opponent .encounter-hero {
-  height: auto;
-  aspect-ratio: 4/3;
-  min-height: 0;
-  width: 100%;
-}
-.tag-opponent-info small {
-  color: #ffffff;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-.tag-opponent-info p {
-  margin: 3px 0;
-}
-.tag-opponent > button:not(.encounter-reveal) {
-  width: 100%;
-  min-height: 44px;
-  margin: 0;
-}
-@media (max-height: 500px) {
-  .tag-page .tag-routes {
-    gap: 8px;
-    padding: 6px;
-  }
-  .tag-routes .tag-opponent {
-    padding: 7px;
-    gap: 5px;
-  }
-  .tag-opponent .encounter-hero {
-    aspect-ratio: 2/1;
-  }
-  .tag-opponent .encounter-hero h2 {
-    font-size: 20px;
-  }
-  .tag-draft-controls {
-    font-size: 12px;
-    padding: 4px;
-  }
-}

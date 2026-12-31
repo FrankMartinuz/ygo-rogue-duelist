@@ -894,8 +894,7 @@ dialog:has(.inspect) .inspect {
 }
 /* Portrait opponent choices: three compact rows instead of tall posters. */
 @media (orientation: portrait) {
-  .routes,
-  .tag-page .tag-routes {
+  .routes {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 7px;
@@ -905,8 +904,7 @@ dialog:has(.inspect) .inspect {
     overflow: auto;
   }
   .routes .opponent,
-  .boss .opponent,
-  .tag-routes .tag-opponent {
+  .boss .opponent {
     display: grid;
     grid-template-columns: 90px minmax(0, 1fr);
     grid-template-rows: auto auto auto auto auto;
@@ -986,7 +984,6 @@ dialog:has(.inspect) .inspect {
     padding: 5px;
     gap: 5px;
   }
-  .tag-lock-in > .tag-edit-deck,
   .tag-lock-in > button {
     min-height: 36px;
     min-width: 0;

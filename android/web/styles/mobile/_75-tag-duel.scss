@@ -112,6 +112,11 @@
 }
 
 @media (orientation: portrait) {
+  @container duel-screen (min-height: 780.02px) {
+    .duel.tag-table:not(.cpu-watch, #_) {
+      --order: 40px;
+    }
+  }
   .duel.tag-table:not(.cpu-watch, #_) .tag-order {
     right: calc((100% - var(--bar-w)) / 2);
     bottom: calc(var(--bar) + 8px);
