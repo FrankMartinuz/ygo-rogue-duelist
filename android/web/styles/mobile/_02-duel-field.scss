@@ -1,19 +1,19 @@
 /* Classic EDOPro/Tag Force geometry. Monster rows meet at the phase strip. */
+@use "palette";
+
 .duel {
   width: 100vw;
   height: 100dvh;
   display: grid;
   grid-template-columns: 22% 78%;
-  background:
-    linear-gradient(#04171988, #031017aa),
-    url("textures/bg.png") center/cover;
+  background: url("textures/bg.png") center/cover;
   overflow: hidden;
 }
 /* Card inspection panel: the left column of the duel screen with the picked card's art, stats and text. */
 .inspection {
   padding: 8px;
-  background: #061218d9;
-  border-right: 2px solid #46626c;
+  background: palette.$ink;
+  border-right: 2px solid palette.$line;
   overflow: auto;
   display: flex;
   flex-direction: column;
@@ -35,7 +35,7 @@
   letter-spacing: 1px;
 }
 .inspection .summoned-stats {
-  color: #8fe3ff;
+  color: palette.$blue;
   font-size: 0.9em;
   letter-spacing: 0;
 }
@@ -48,7 +48,7 @@
 }
 .badges {
   font-size: 11px;
-  color: #95e4c8;
+  color: palette.$green;
 }
 .duel-main {
   position: relative;
@@ -68,25 +68,25 @@
   align-items: center;
   gap: 8px;
   padding: 4px 10px;
-  background: linear-gradient(#568ee5, #1b3d7c);
-  border-bottom: 4px solid #80b2e4;
+  background: palette.$blue-deep;
+  border-bottom: 4px solid palette.$blue;
 }
 .life.enemy {
   justify-content: flex-end;
-  background: linear-gradient(#bc4f65, #60112d);
-  border-color: #c96777;
+  background: palette.$red-deep;
+  border-color: palette.$red;
 }
 .life strong {
   font-size: clamp(19px, 2.8vw, 34px);
   color: #ffffff;
-  text-shadow: 2px 2px #263516;
+  text-shadow: none;
 }
 .life span {
   font-size: clamp(11px, 1.5vw, 19px);
 }
 .turn {
-  background: #16375c;
-  border: 2px ridge #aed1e0;
+  background: palette.$blue-deep;
+  border: 2px ridge palette.$muted;
   text-align: center;
   padding: 3px;
   font-weight: bold;
@@ -122,21 +122,21 @@
   min-width: 0;
   min-height: 0;
   padding: 0;
-  border: 1px solid #a3afaa;
+  border: 1px solid palette.$muted;
   border-radius: 3px;
-  background: #062b36b3;
+  background: palette.$raised;
   overflow: visible;
-  box-shadow: inset 0 0 8px #6db2b325;
+  box-shadow: none;
 }
 .zone.empty {
-  color: #a9c4c777;
+  color: palette.$muted;
   font-size: 10px;
 }
 .zone.pile {
   border-color: transparent;
 }
 .zone.enemy {
-  border-color: #9ac2b4;
+  border-color: palette.$muted;
 }
 .zone img {
   position: absolute;
@@ -145,7 +145,7 @@
   inset: 0;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 1px 2px #000);
+  filter: none;
 }
 /* The turned card is wider than its zone: the next zone's frame was drawn over its right end (DigitalSoul, Dec 27). */
 .zone.defense {
@@ -157,7 +157,7 @@
 /* Dec 23b: a face-up negated card (mobile.js zone(), is_disabled) is greyed out. Compatibility mode drops filters,
    so it dims there instead (_21-compatibility-mode.scss). */
 .zone.negated img {
-  filter: drop-shadow(0 1px 2px #000) grayscale(1) brightness(0.72);
+  filter: grayscale(1) brightness(0.72);
 }
 .zone .power {
   position: absolute;
@@ -167,7 +167,7 @@
   right: 0;
   text-align: center;
   color: white;
-  background: #071011d9;
+  background: palette.$ink;
   font-size: clamp(10px, 1.2vw, 15px);
   line-height: 1.1;
   text-shadow: 1px 1px black;
@@ -188,7 +188,7 @@
   left: 0;
   right: 0;
   font-size: 9px;
-  background: #03151bdf;
+  background: palette.$ink;
   padding: 1px;
   pointer-events: none;
 }
@@ -196,9 +196,7 @@
    its old rim animation was always switched off there and is gone (smoke test 2026-12-25, item 10). */
 .zone.selectable {
   border: 3px solid var(--ui-accent);
-  box-shadow:
-    0 0 14px var(--ui-accent),
-    inset 0 0 12px rgba(var(--ui-accent-rgb), 0.4);
+  box-shadow: 0 0 14px var(--ui-accent);
 }
 .zone .sword {
   position: absolute;
@@ -225,8 +223,8 @@
   flex: 1;
   font-weight: bold;
   font-size: 12px;
-  background: linear-gradient(#a7b5be, #456474);
-  color: #163344;
+  background: palette.$muted;
+  color: palette.$raised;
 }
 .phases .phase-confirm {
   border-color: transparent;
@@ -240,7 +238,7 @@
 }
 .phases button.active {
   background: var(--ui-accent);
-  color: #0e3f5c;
+  color: palette.$line;
   box-shadow: 0 0 9px var(--ui-accent);
 }
 .phases button:disabled {
@@ -254,7 +252,7 @@
   gap: 5px;
   min-height: 0;
   padding: 6px 18px 0;
-  background: linear-gradient(transparent, #06121ed9);
+  background: palette.$ink;
 }
 .hand button {
   height: 100%;
@@ -321,7 +319,7 @@
 .duel-tools button {
   font-size: 11px;
   padding: 5px;
-  background: #142936dd;
+  background: palette.$raised;
 }
 /* Pop-up action menu on a tapped card (Summon, Set, Activate...). z-index 30 keeps it above .prompt (20). */
 .action-pop {
@@ -330,10 +328,10 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  background: #132f3af5;
+  background: rgba(palette.$raised, 0.96);
   border: 2px solid transparent;
   padding: 5px;
-  box-shadow: 0 5px 18px #000c;
+  box-shadow: none;
   border-radius: 5px;
   max-height: 75dvh;
   overflow: auto;
@@ -353,9 +351,9 @@
   top: 28%;
   max-height: 60%;
   overflow: auto;
-  box-shadow: 0 4px 30px #000c;
-  background: #132d39f5;
-  border: 2px solid #b2c6bb;
+  box-shadow: none;
+  background: palette.$raised;
+  border: 2px solid palette.$muted;
   padding: 12px;
   border-radius: 6px;
 }
@@ -379,7 +377,7 @@
   bottom: 0;
   left: 15%;
   right: 8%;
-  background: #153b3be6;
+  background: palette.$raised;
   color: #ffffff;
   padding: 7px;
   text-align: center;
@@ -394,10 +392,8 @@
   left: 47%;
   font-size: clamp(35px, 6vw, 70px);
   font-weight: bold;
-  color: #ff5a5a;
-  text-shadow:
-    3px 3px #000,
-    0 0 20px #ff3434;
+  color: palette.$red;
+  text-shadow: 3px 3px #000;
   z-index: 24;
   pointer-events: none;
   animation: lp 1.6s ease-out forwards;
@@ -406,17 +402,15 @@
   top: 16%;
 }
 .float-lp.heal {
-  color: #75ff8c;
-  text-shadow:
-    3px 3px #000,
-    0 0 20px #37f483;
+  color: palette.$green;
+  text-shadow: 3px 3px #000;
 }
 .phase-banner {
   position: absolute;
   left: 6%;
   right: 3%;
   top: 46%;
-  background: linear-gradient(90deg, transparent, #245370e8, transparent);
+  background: none;
   text-align: center;
   padding: 15px;
   font-size: 26px;
@@ -601,8 +595,8 @@
   z-index: 25;
   text-align: center;
   pointer-events: none;
-  background: #071923e8;
-  border: 1px solid #a4e7e2;
+  background: palette.$surface;
+  border: 1px solid palette.$text;
   border-radius: 9px;
   padding: 6px;
   font-size: 13px;
@@ -632,10 +626,10 @@
   top: 40%;
   z-index: 30;
   text-align: center;
-  background: linear-gradient(90deg, transparent, #06141df2, transparent);
-  border-block: 2px solid #d4d984;
+  background: palette.$ink;
+  border-block: 2px solid palette.$gold;
   padding: 16px;
-  color: #fff7b4;
+  color: palette.$gold;
   font-size: clamp(19px, 3vw, 40px);
   font-weight: 900;
   text-shadow: 0 2px 5px #000;
@@ -646,8 +640,8 @@
   position: fixed;
   height: 6px;
   transform-origin: left center;
-  background: linear-gradient(90deg, #fff6a1, #ff622c);
-  box-shadow: 0 0 14px #ff9638;
+  background: palette.$action;
+  box-shadow: 0 0 0 2px palette.$action;
   z-index: 200;
   pointer-events: none;
   animation: attack-streak 0.75s ease both;
@@ -657,7 +651,7 @@
   height: 5px;
   transform-origin: left center;
   border-radius: 3px;
-  background: linear-gradient(90deg, #ffd06b40, #ff622ca6);
+  background: none;
   z-index: 150;
   pointer-events: none;
 }
@@ -666,7 +660,7 @@
   position: absolute;
   right: -12px;
   top: -6.5px;
-  border-left: 14px solid #ff622ca6;
+  border-left: 14px solid palette.$action;
   border-block: 9px solid transparent;
 }
 .attack-beam:after {
@@ -674,7 +668,7 @@
   position: absolute;
   right: -9px;
   top: -7px;
-  border-left: 18px solid #ff622c;
+  border-left: 18px solid palette.$action;
   border-block: 10px solid transparent;
 }
 @keyframes cue-in {
@@ -870,7 +864,7 @@
   width: 44px;
   height: 64px;
   pointer-events: none;
-  filter: drop-shadow(0 0 8px #fff1ae);
+  filter: none;
 }
 .achievement-art {
   width: 50px;
@@ -899,10 +893,10 @@
 }
 
 .stat-up {
-  color: #ffdf45;
+  color: palette.$gold;
 }
 .stat-down {
-  color: #ff5b64;
+  color: palette.$red;
 }
 .prompt-card {
   height: 120px;
@@ -916,7 +910,7 @@
 }
 #chain-hold:active {
   background: var(--ui-accent);
-  color: #14252c;
+  color: palette.$surface;
 }
 
 /* Shop product tiles: art, price badges, purchase check marks. */
@@ -942,8 +936,8 @@
   position: absolute;
   left: 3px;
   top: 3px;
-  background: #071822dd;
-  color: #ffdc75;
+  background: palette.$ink;
+  color: palette.$gold;
   border-radius: 4px;
   padding: 3px 5px;
   font-weight: bold;
@@ -958,14 +952,14 @@
   height: 30px;
   min-height: 30px;
   font-size: 22px;
-  background: #122b3be8;
+  background: palette.$raised;
   padding: 0;
   border: 1px solid var(--ui-accent);
   line-height: 28px;
 }
 .purchase-check[aria-checked="true"] {
-  background: #599ac9;
-  color: #091a23;
+  background: palette.$blue;
+  color: palette.$surface;
 }
 .shop .packs .product-art {
   grid-row: auto;
@@ -981,8 +975,8 @@
   height: clamp(var(--chain-min), 6vw, 76px);
   border-radius: 50%;
   border: 2px solid transparent;
-  background: #102c42dd;
-  box-shadow: 0 0 12px #0b101b;
+  background: palette.$raised;
+  box-shadow: none;
   touch-action: none;
   z-index: 14;
   padding: 5px;
@@ -1001,7 +995,7 @@
   box-shadow: 0 0 20px var(--ui-accent);
 }
 .achievement.complete {
-  background: #193e32e8;
+  background: palette.$green-deep;
 }
 .field-character {
   width: 10%;
@@ -1009,15 +1003,15 @@
   top: 1%;
   right: 0.4%;
   object-fit: contain;
-  background: linear-gradient(#153849cc, #071825cc);
-  border: 2px solid #b48776;
+  background: palette.$ink;
+  border: 2px solid palette.$action;
   border-radius: 8px;
-  filter: drop-shadow(0 3px 5px #0008);
+  filter: none;
 }
 .field-character.own {
   bottom: 2%;
   left: 0.4%;
-  border-color: #77b9d6;
+  border-color: palette.$blue;
 }
 .shop-layout > aside {
   grid-template-rows: 0px minmax(60px, 1.6fr) 20px minmax(100px, 1fr) 28px 28px;
@@ -1031,7 +1025,7 @@
   align-self: end;
   height: 100%;
   width: 100%;
-  filter: drop-shadow(0 3px 8px #0007);
+  filter: none;
 }
 .duel-loot {
   display: flex;

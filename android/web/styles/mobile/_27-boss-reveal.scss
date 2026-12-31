@@ -1,4 +1,6 @@
 /* Duel 9's boss reveal: a silhouette, then the light comes up. */
+@use "palette";
+
 .final-title {
   position: absolute;
   top: 7%;
@@ -12,7 +14,7 @@
     "Arial Black",
     sans-serif;
   letter-spacing: 0.04em;
-  color: #ffe066;
+  color: palette.$gold;
   text-shadow: 0 3px 10px #000;
 }
 .final-figure {
@@ -30,7 +32,7 @@
   right: 0;
   bottom: 0;
   height: 36%;
-  background: linear-gradient(transparent, #05080de0 70%);
+  background: palette.$ink;
 }
 .final-figure img {
   display: block;
@@ -61,7 +63,7 @@
     Impact,
     "Arial Black",
     sans-serif;
-  color: #ffe066;
+  color: palette.$gold;
   text-shadow: 0 2px 8px #000;
   opacity: 0;
   transition: opacity 0.26s;
@@ -152,7 +154,7 @@
 /* Device Stats: Fallen Ultimate Collectors and Opponents tabs (2026-11-03). */
 .device-records {
   margin-top: 24px;
-  border-top: 1px solid #6b3c49;
+  border-top: 1px solid palette.$red-deep;
   padding-top: 12px;
 }
 .device-records #defeated-collectors {
@@ -182,7 +184,7 @@
   padding: 8px 6px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(160deg, #271722, #0b202a);
+  background: palette.$surface;
   text-align: center;
   min-width: 0;
 }
@@ -248,7 +250,7 @@
 }
 .relic-stats-name:hover,
 .relic-stats-name:focus-visible {
-  background: #173a4699;
+  background: palette.$raised;
   color: var(--ui-accent);
 }
 /* Fused relic pieces, once discovered (2026-11-05). */
@@ -257,7 +259,7 @@
   padding: 10px 12px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #0b1d26;
+  background: palette.$surface;
   text-align: left;
 }
 .fusion-material > b {
@@ -270,13 +272,13 @@
 .fusion-material > small {
   display: block;
   margin-top: 4px;
-  color: #b9d2da;
+  color: palette.$muted;
 }
 .fusion-material > p {
   margin: 4px 0 0;
   font-size: 18px;
   letter-spacing: 0.2em;
-  color: #8fd8d2;
+  color: palette.$muted;
 }
 .fusion-material ul {
   list-style: none;
@@ -287,7 +289,7 @@
 }
 .fusion-material li {
   font-size: 14px;
-  color: #eef3f0;
+  color: palette.$text;
 }
 /* A piece opens to its effect (fusionMaterialMarkup, user 2026-12-28). */
 .fusion-material summary {
@@ -303,7 +305,7 @@
 .fusion-material summary::after {
   content: "\25be";
   margin-inline-start: auto;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .fusion-material [open] > summary::after {
   content: "\25b4";
@@ -327,7 +329,7 @@
 .fusion-material li i {
   font-style: normal;
   font-size: 12px;
-  color: #bfe6c8;
+  color: palette.$green;
   white-space: nowrap;
 }
 .fusion-material li i::before {
@@ -340,8 +342,8 @@
   z-index: 1200;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle, #2a1d0cf4, #080510fb 70%);
-  color: #f8f0dc;
+  background: palette.$ink;
+  color: palette.$text;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -357,14 +359,14 @@
   height: min(22vmin, 130px);
   object-fit: contain;
   opacity: 0;
-  filter: drop-shadow(0 0 10px #efca79aa);
+  filter: none;
 }
 .relic-fusion-flash {
   grid-area: 1/1;
   width: min(60vmin, 340px);
   height: min(60vmin, 340px);
   border-radius: 50%;
-  background: radial-gradient(circle, #fff 0, #ffe7a8 35%, #efca7900 70%);
+  background: none;
   opacity: 0;
   pointer-events: none;
 }
@@ -387,7 +389,7 @@
 }
 .relic-fusion-result small {
   letter-spacing: 0.2em;
-  color: #efca79;
+  color: palette.$gold;
   font-weight: 700;
 }
 .relic-fusion-result img {
@@ -395,12 +397,12 @@
   height: min(40vmin, 220px);
   object-fit: contain;
   margin: 10px auto;
-  filter: drop-shadow(0 0 18px #efca79);
+  filter: none;
 }
 .relic-fusion-result h2 {
   margin: 4px 0 8px;
   font-size: 1.5rem;
-  color: #fff3cf;
+  color: palette.$gold;
 }
 .relic-fusion-result p {
   margin: 0 0 14px;
@@ -413,10 +415,10 @@
 }
 /* Run progress between duels (run-progress.js): the run card's VICTORIES row, on a track filled up to the next duel. */
 .run-strip {
-  --won: #85ceaa;
-  --lost: #ff838a;
+  --won: #{palette.$green};
+  --lost: #{palette.$red};
   --next: var(--ui-accent);
-  --ahead: #628994;
+  --ahead: #{palette.$edge};
   --pip: 14px;
   --dot: 10px;
   display: flex;
@@ -426,18 +428,18 @@
   flex: none;
   min-width: 0;
   padding: 6px 16px;
-  background: #061018d9;
-  border-bottom: 1px solid #668290;
+  background: palette.$ink;
+  border-bottom: 1px solid palette.$edge;
 }
 .run-strip-label {
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
-  color: #a9c1c8;
+  color: palette.$muted;
 }
 .run-strip-count {
   font-size: 17px;
-  color: #f4f8f8;
+  color: palette.$text;
   white-space: nowrap;
 }
 .run-strip-track {
@@ -459,7 +461,7 @@
 }
 .run-strip-track::before {
   right: calc(50% / var(--n));
-  background: #62899477;
+  background: palette.$line;
 }
 .run-strip-track::after {
   width: calc(100% / var(--n) * var(--done));
@@ -473,7 +475,7 @@
   height: var(--dot);
   border-radius: 50%;
   border: 2px solid var(--ahead);
-  background: #0a1b25;
+  background: palette.$surface;
 }
 .run-strip i.boss {
   width: var(--pip);
@@ -484,16 +486,16 @@
 .run-strip i.won {
   background: var(--won);
   border-color: var(--won);
-  box-shadow: 0 0 6px #85ceaa88;
+  box-shadow: 0 0 0 2px palette.$green;
 }
 .run-strip i.lost {
   background: var(--lost);
   border-color: var(--lost);
-  box-shadow: 0 0 6px #ff838a88;
+  box-shadow: 0 0 0 2px palette.$red;
 }
 .run-strip i.next {
   border-color: var(--next);
-  background: #4a3c14;
+  background: palette.$gold-deep;
   box-shadow: none;
 }
 @media (orientation: landscape) and (max-height: 500px) {
@@ -587,7 +589,7 @@ h3.with-run-strip {
     padding: 4px 10px;
     border: 1px solid transparent;
     border-radius: 12px;
-    background: #061018c4;
+    background: palette.$ink;
   }
   .shop-compact > header > .run-strip .run-strip-label {
     display: none;
@@ -718,10 +720,7 @@ h3.with-run-strip {
   height: 21px;
   transform: rotate(-35deg);
   transform-origin: 50% 0;
-  filter: drop-shadow(1px 0 0 #06121a) drop-shadow(-1px 0 0 #06121a)
-    drop-shadow(0 1px 0 #06121a) drop-shadow(0 -1px 0 #06121a)
-    drop-shadow(0 0 3px #ffd400) drop-shadow(0 0 8px #ffd400)
-    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+  filter: none;
 }
 /* The small triangle of before Dec 10 (user, Dec 14: "reduce the size ... back to as it was ... just keep the glow and color"):
    a very pastel bright yellow fill, a dark outline and a yellow glow (user, Dec 14: "yellow glow and bright yellow color inside
@@ -731,7 +730,7 @@ h3.with-run-strip {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(#fffbd6, #fff3a0 55%, #ffec80);
+  background: palette.$gold;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 .pad-active,

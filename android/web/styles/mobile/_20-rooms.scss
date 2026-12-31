@@ -1,4 +1,6 @@
 /* Shared room code and icon-only copy control, kept together in every lobby. */
+@use "palette";
+
 .tag-room-heading {
   gap: 8px;
   flex-wrap: wrap;
@@ -34,7 +36,7 @@
 }
 .room-copy-button.copied .room-copied-icon {
   display: block;
-  color: #a5edc2;
+  color: palette.$green;
 }
 .room-copy-feedback {
   position: absolute;
@@ -81,10 +83,10 @@
   font-size: clamp(10px, 1.6vmin, 14px);
   line-height: 16px;
   padding: 1px 2px;
-  border: 1px solid #688e9c;
+  border: 1px solid palette.$edge;
   border-radius: 4px;
-  background: #071b27ed;
-  color: #e5edf0;
+  background: rgba(palette.$surface, 0.93);
+  color: palette.$text;
   font-variant-numeric: tabular-nums;
 }
 .duel-portrait-timer.active {
@@ -98,11 +100,11 @@
 
 /* Lifetime collection progress: static frame, no animation or extra layout. */
 .cardbtn.card-registered {
-  border-color: #69cbb1;
-  box-shadow: inset 0 0 0 2px #69cbb188;
+  border-color: palette.$blue;
+  box-shadow: inset 0 0 0 2px palette.$blue;
 }
 .registration-progress {
-  color: #9ddfcf;
+  color: palette.$muted;
 }
 
 .collector-delete-corner {
@@ -155,8 +157,8 @@
   z-index: 600;
   display: grid;
   place-items: center;
-  background: #31080de8;
-  color: #ffd5ce;
+  background: rgba(palette.$surface, 0.91);
+  color: palette.$red;
   font-size: clamp(42px, 9vw, 110px);
   font-weight: bold;
   text-shadow: 0 3px 14px #000;
@@ -167,18 +169,14 @@
 .duel-defeat-transition {
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 48%, #591522d9, #090e18ed 78%);
-  color: #ffe3da;
+  background: palette.$red-deep;
+  color: palette.$text;
 }
 .defeat-rays {
   position: absolute;
   inset: -60%;
   z-index: -1;
-  background: repeating-conic-gradient(
-    from 8deg,
-    #b9475515 0deg 10deg,
-    transparent 10deg 36deg
-  );
+  background: none;
   animation: defeat-rays 14s linear infinite;
   pointer-events: none;
 }
@@ -190,14 +188,14 @@
   width: min(82%, 720px);
   padding: clamp(20px, 5vh, 46px) 0;
   text-align: center;
-  background: linear-gradient(90deg, transparent, #200b1488, transparent);
+  background: none;
   animation: defeat-title-arrive 0.5s ease-out both;
 }
 .defeat-title > span {
   font-size: clamp(12px, 2vw, 20px);
   font-weight: 600;
   letter-spacing: 0.3em;
-  color: #dba0a4;
+  color: palette.$red;
   text-shadow: 0 2px 6px #000;
 }
 .defeat-title > strong {
@@ -205,17 +203,15 @@
   line-height: 1.1;
   font-weight: 900;
   letter-spacing: 0.08em;
-  color: #ffd9d1;
-  text-shadow:
-    0 3px 6px #000,
-    0 0 28px #a52d48;
+  color: palette.$red;
+  text-shadow: 0 3px 6px #000;
   max-width: 100%;
 }
 .defeat-rule {
   position: relative;
   width: 82%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #c6787a, transparent);
+  background: none;
 }
 .defeat-rule:after {
   content: "";
@@ -224,9 +220,9 @@
   top: -3px;
   width: 7px;
   height: 7px;
-  background: #dfa292;
+  background: palette.$red;
   transform: translateX(-50%) rotate(45deg);
-  box-shadow: 0 0 10px #c65265;
+  box-shadow: 0 0 0 2px palette.$red;
 }
 @keyframes defeat-title-arrive {
   from {
@@ -437,7 +433,7 @@ button.navigation-icon-button > .navigation-icon {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(var(--ui-accent-rgb), 0.16);
+  background: palette.$raised;
   font-size: 13px;
   font-weight: 700;
   line-height: 26px;
@@ -445,14 +441,14 @@ button.navigation-icon-button > .navigation-icon {
 }
 .tutorial-page nav button.primary .tutorial-number {
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
 }
 .tutorial-page article {
   min-width: 0;
   min-height: 0;
   padding: 20px 24px;
   overflow: auto;
-  background: rgba(7, 22, 30, 0.9);
+  background: palette.$ink;
 }
 .tutorial-page article > h2 {
   margin-bottom: 14px;
@@ -470,9 +466,9 @@ button.navigation-icon-button > .navigation-icon {
   display: inline-flex;
   align-items: center;
   padding: 9px 14px;
-  border: 1px solid #537e8b;
+  border: 1px solid palette.$edge;
   border-radius: 5px;
-  background: #183f50;
+  background: palette.$line;
   color: #ffffff;
   text-decoration: none;
 }
@@ -507,8 +503,8 @@ button.navigation-icon-button > .navigation-icon {
   width: 100%;
   padding: 0;
   overflow: hidden;
-  background: #081923;
-  border: 1px solid #557380;
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
   border-radius: 8px;
 }
 .tutorial-shot img {
@@ -603,9 +599,9 @@ button.navigation-icon-button > .navigation-icon {
   padding: 14px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #10202bf5;
-  color: #edf1f5;
-  box-shadow: 0 6px 20px #0008;
+  background: rgba(palette.$surface, 0.96);
+  color: palette.$text;
+  box-shadow: none;
   font-size: 13px;
   line-height: 1.4;
 }
@@ -732,7 +728,7 @@ button.navigation-icon-button > .navigation-icon {
 }
 
 .reward-tally .deck-minimum-increase {
-  color: #ff6b6b;
+  color: palette.$red;
   font-weight: 700;
   font-size: 18px;
   text-align: center;
@@ -741,7 +737,7 @@ button.navigation-icon-button > .navigation-icon {
 
 /* Disposable Cards: the cards the Duel took from the card pool (src/rewards/disposed-cards.js). */
 .reward-tally .disposed-cards {
-  color: #ff9b9b;
+  color: palette.$red;
   font-size: 14px;
   text-align: center;
   margin: 0 0 12px;
@@ -755,9 +751,9 @@ button.navigation-icon-button > .navigation-icon {
 [data-pack-sort] {
   max-width: 100%;
   padding: 5px 8px;
-  background: #173744;
-  color: #e8f2f3;
-  border: 1px solid #577a86;
+  background: palette.$raised;
+  color: palette.$text;
+  border: 1px solid palette.$edge;
   border-radius: 4px;
 }
 

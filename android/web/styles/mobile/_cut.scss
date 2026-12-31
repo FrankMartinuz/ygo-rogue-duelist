@@ -1,0 +1,12 @@
+/* The shape of buttons, signs and panels: the top left and bottom right corners are cut (mockup of 2026-12-31). */
+@mixin corners($size) {
+  border-radius: 0;
+  clip-path: polygon(
+    $size 0,
+    100% 0,
+    100% calc(100% - #{$size}),
+    calc(100% - #{$size}) 100%,
+    0 100%,
+    0 $size
+  );
+}

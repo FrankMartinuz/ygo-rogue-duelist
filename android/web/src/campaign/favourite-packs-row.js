@@ -1,6 +1,7 @@
 // Character settings' favourite packs as pictures (user, 2026-12-25, UI ideas 12.3): a tap on a picture removes the pack,
 // + opens every pack below it to add or remove some on the spot. Imported by character-settings.js and mobile.js, which
 // saves what changed (setPackFavourite). The star on shop offers and in Collection is pack-favourites.js.
+import { packPicture } from "../packs/pack-wrapper.js";
 import { watchPackSearch } from "../packs/pack-inspection.js";
 
 // HTML escaping for the markup built below.
@@ -12,14 +13,14 @@ const esc = (text) =>
         char
       ],
   );
-const packPicture = (id) =>
-  `<img loading="lazy" src="assets/packs/${esc(id)}.jpg" alt="">`;
+const packImage = (id) =>
+  `<img loading="lazy" src="${packPicture(id)}" alt="">`;
 
 // The favourites, the + (Done while the packs are open) and Clear.
 function stripMarkup(index, packs, packName, open) {
   const pictures = packs.map(
     (id) =>
-      `<button type="button" class="char-fav-pack" data-do="char-pack-toggle" data-pack="${esc(id)}" aria-label="Remove from favourites: ${esc(packName(id))}" title="${esc(packName(id))}">${packPicture(id)}<i aria-hidden="true">✕</i></button>`,
+      `<button type="button" class="char-fav-pack" data-do="char-pack-toggle" data-pack="${esc(id)}" aria-label="Remove from favourites: ${esc(packName(id))}" title="${esc(packName(id))}">${packImage(id)}<i aria-hidden="true">✕</i></button>`,
   );
   const clear = packs.length
     ? `<button type="button" class="char-packs-clear" data-do="char-packs-clear" data-char-index="${index}">Clear</button>`
@@ -59,7 +60,7 @@ function packTiles(packs, favourites) {
     packs
       .map(
         ({ id, name }) =>
-          `<button type="button" class="char-pack-tile" data-do="char-pack-toggle" data-pack="${esc(id)}" aria-pressed="${favourites.includes(id)}">${packPicture(id)}<i aria-hidden="true">★</i><span>${esc(name)}</span></button>`,
+          `<button type="button" class="char-pack-tile" data-do="char-pack-toggle" data-pack="${esc(id)}" aria-pressed="${favourites.includes(id)}">${packImage(id)}<i aria-hidden="true">★</i><span>${esc(name)}</span></button>`,
       )
       .join("") || '<p class="muted">No packs match.</p>'
   );

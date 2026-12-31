@@ -15,6 +15,7 @@
 // the room's chat (never a 2v2 team line) and takes its lines, which players see as [Spectator] #n (online-chat.js). Between duels a small screen says what the players
 // are doing. Cheap by design: one hub socket (its pings are answered without waking the room), a room refresh only when
 // the phase or the game changes, and the hub caps each room at WATCH_MAX spectators.
+import { packPicture } from "../packs/pack-wrapper.js";
 import { HubSocket } from "./hub-socket.js";
 import { TagDuel } from "../engine/tag-duel.js";
 import { decode, TAG_PROTOCOL, tagContentHash } from "./tag-session.js";
@@ -581,7 +582,7 @@ export class SpectateUI {
         return tile(
           "pack",
           i,
-          `<img src="assets/packs/${esc(id)}.jpg${id === "DRAFT-DARTZ" ? "?v=dartz-cover-20261020" : ""}" alt="" loading="lazy">`,
+          `<img src="${packPicture(id)}" alt="" loading="lazy">`,
           p?.name || id,
           p?.name || id,
         );

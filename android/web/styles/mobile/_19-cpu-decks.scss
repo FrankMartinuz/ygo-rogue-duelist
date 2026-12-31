@@ -1,5 +1,7 @@
 /* CPU deck editor (cpu-deck-editor.js, the "Deck editor" of Watch CPU duel and Free Duels): one card tile per ID,
    bounded independent panes. A full-height page padded clear of the notch and gesture bar. */
+@use "palette";
+
 .cde {
   height: 100dvh;
   box-sizing: border-box;
@@ -8,7 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: #081b24;
+  background: palette.$surface;
   overflow: hidden;
   font-size: 14px;
 }
@@ -30,7 +32,7 @@
   flex-shrink: 0;
 }
 .cde-exit {
-  color: #f4f7f8;
+  color: palette.$text;
 }
 .cde header strong {
   flex: 1;
@@ -45,9 +47,9 @@
   min-width: 0;
   font-size: 14px;
   padding: 7px;
-  background: #173c49;
+  background: palette.$raised;
   color: white;
-  border: 1px solid #77929b;
+  border: 1px solid palette.$edge;
   border-radius: 6px;
 }
 .cde-select select {
@@ -56,7 +58,7 @@
 }
 .cde small {
   font-size: 11px;
-  color: #afc8d1;
+  color: palette.$muted;
 }
 .cde p {
   margin: 0;
@@ -106,7 +108,7 @@
 }
 .cde-card {
   min-width: 0;
-  background: #102c38;
+  background: palette.$raised;
   border-radius: 7px;
   overflow: hidden;
 }
@@ -149,7 +151,7 @@
   opacity: 0.35;
 }
 .cde footer {
-  border-top: 1px solid #405c66;
+  border-top: 1px solid palette.$line;
   padding-top: 5px;
 }
 /* Narrow phones: the My deck / All cards tabs fill the width. Short landscape screens: text and gaps shrink. */
@@ -255,7 +257,7 @@
   flex: 1;
   box-sizing: border-box;
   resize: vertical;
-  background: #102b37;
+  background: palette.$raised;
   color: white;
   font-size: 13px;
 }
@@ -283,12 +285,12 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(#568ee5, #1b3d7c);
+  background: palette.$blue-deep;
   transform-origin: left;
   will-change: transform;
 }
 .life.enemy > .life-meter {
-  background: linear-gradient(#bc4f65, #60112d);
+  background: palette.$red-deep;
   transform-origin: right;
 }
 .life strong {
@@ -300,14 +302,14 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(#ffe08a, #b8862a);
+  background: palette.$gold;
   opacity: 0.85;
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform;
 }
 .life.enemy > .life-meter-over {
-  background: linear-gradient(#ffd27a, #a8641c);
+  background: palette.$action-deep;
   transform-origin: right;
 }
 
@@ -365,7 +367,7 @@
   position: relative;
   z-index: 1;
   flex: none;
-  background: #102c38;
+  background: palette.$raised;
 }
 .cde-card > div button {
   height: 36px;
@@ -503,11 +505,11 @@
 }
 .cde-picker button[aria-pressed="true"] {
   border-color: var(--ui-accent);
-  background: #645226;
+  background: palette.$gold-deep;
 }
 .cde-tier-picker {
   flex: none;
-  border-top: 1px solid #65808b;
+  border-top: 1px solid palette.$edge;
   padding-top: 7px;
   max-height: 35%;
   overflow: auto;
@@ -609,10 +611,8 @@
   padding-right: 0;
   min-height: 0;
   align-items: center;
-  background: #102732;
-  box-shadow:
-    0 -15px #102732,
-    0 4px 8px #0005;
+  background: palette.$raised;
+  box-shadow: 0 -15px palette.$raised;
   border-radius: 0 0 6px 6px;
 }
 .draft-summary > .draft-next.deck-count-arrow {
@@ -637,10 +637,10 @@
 }
 /* Golden cards, stat feedback, reward reel arrows and export actions. */
 .cardbtn.golden-card {
-  border-color: #ffe183;
+  border-color: palette.$gold;
   box-shadow:
-    inset 0 0 0 2px #bd8429,
-    0 0 10px #f9ca6677;
+    inset 0 0 0 2px palette.$gold,
+    0 0 0 2px palette.$gold;
 }
 /* The gold border identifies the sleeve; keep its accessible name clear of the stack controls. */
 .cardbtn .golden-sleeve-mark {
@@ -678,8 +678,8 @@
   height: 0;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
-  border-top: 13px solid #ff3449;
-  filter: drop-shadow(0 1px 2px #000);
+  border-top: 13px solid palette.$red;
+  filter: none;
   pointer-events: none;
 }
 .reward-reel-strip.settled {
@@ -689,7 +689,7 @@
   filter: grayscale(0.8) brightness(0.5);
 }
 .reward-card .reward-reel-strip.settled .reel-winner {
-  filter: drop-shadow(0 0 5px #ffdc7b);
+  filter: none;
 }
 .ultra-reward .reward-card .reward-reel-strip.settled .reel-winner {
   filter: drop-shadow(0 0 7px #7affe2) drop-shadow(0 0 3px #77caff)

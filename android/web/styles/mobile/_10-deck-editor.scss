@@ -1,4 +1,6 @@
 /* Compact icon-only category search and card information. */
+@use "palette";
+
 .genre-icon {
   width: 24px;
   height: 24px;
@@ -26,9 +28,9 @@
   max-height: 90dvh;
   padding: 12px;
   box-sizing: border-box;
-  background: #122b35;
-  color: #e5f0f4;
-  border: 1px solid #8dc4cf;
+  background: palette.$raised;
+  color: palette.$text;
+  border: 1px solid palette.$muted;
   border-radius: 14px;
 }
 .effect-search form {
@@ -67,9 +69,9 @@
 }
 .effect-icon-grid button {
   padding: 7px;
-  border: 1px solid #456371;
+  border: 1px solid palette.$line;
   border-radius: 7px;
-  background: #183642;
+  background: palette.$raised;
   min-height: 42px;
 }
 .effect-icon-grid img {
@@ -82,7 +84,7 @@
   background: var(--ui-active);
   border: 2px solid var(--ui-accent);
   padding: 6px;
-  box-shadow: 0 0 5px rgba(var(--ui-accent-rgb), 0.4);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .effect-search footer output {
   flex: 1;
@@ -123,8 +125,8 @@
   width: 44px;
   height: 44px;
   padding: 6px;
-  background: #49192bd9;
-  border: 1px solid #dc879a;
+  background: palette.$red-deep;
+  border: 1px solid palette.$red;
   border-radius: 8px;
   flex: none;
 }
@@ -140,11 +142,11 @@
   border-style: dashed;
 }
 .curse-drain {
-  border-color: #af8fff;
+  border-color: palette.$purple;
 }
 .selection-actions {
-  background: #102c36f5;
-  border: 1px solid #8eaeb5;
+  background: palette.$raised;
+  border: 1px solid palette.$muted;
   border-radius: 8px;
   padding: 6px;
 }
@@ -196,9 +198,9 @@
   align-self: stretch;
   margin-top: 3px;
   padding: 1px 2px;
-  border: 1px solid #80b2e4;
+  border: 1px solid palette.$blue;
   border-radius: 3px;
-  background: #1b3d7c;
+  background: palette.$blue-deep;
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -207,8 +209,8 @@
   pointer-events: none;
 }
 .card-place.enemy {
-  border-color: #c96777;
-  background: #60112d;
+  border-color: palette.$red;
+  background: palette.$red-deep;
 }
 /* Victory receipt window: summary, loot and next-duel button. */
 dialog:has(.victory-receipt) {
@@ -232,7 +234,7 @@ dialog:has(.victory-receipt)[open] {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #f4ce70;
+  color: palette.$gold;
   font-size: 30px;
 }
 .victory-summary h1 img {
@@ -297,7 +299,7 @@ dialog:has(.victory-receipt)[open] {
   }
   .duel > .inspection {
     border-right: 0;
-    border-bottom: 2px solid #46626c;
+    border-bottom: 2px solid palette.$line;
     display: grid;
     grid-template-columns: minmax(70px, 26%) minmax(0, 1fr);
     grid-template-rows: repeat(4, min-content) minmax(0, 1fr);
@@ -529,8 +531,8 @@ dialog:has(.victory-receipt)[open] {
     min-height: 0;
     height: 145px;
     padding: 8px;
-    background: #102c36f5;
-    border-top: 1px solid #9cb6bd;
+    background: rgba(palette.$raised, 0.96);
+    border-top: 1px solid palette.$muted;
   }
   .shop-compact .shop-counter .keeper {
     display: none;
@@ -853,7 +855,7 @@ dialog:has(.inspect) .inspect {
   }
 }
 .reward-line + .reward-line {
-  border-top: 1px solid #ffffff1f;
+  border-top: 1px solid palette.$line;
 }
 .reward-line > b,
 .battle-bonuses summary > b {
@@ -861,14 +863,14 @@ dialog:has(.inspect) .inspect {
   font-variant-numeric: tabular-nums;
 }
 .battle-bonuses {
-  border-top: 1px solid #688993;
+  border-top: 1px solid palette.$edge;
   padding-top: 5px;
 }
 .battle-bonuses summary {
   cursor: pointer;
   padding-block: 8px;
   min-height: 40px;
-  color: #ffe1a2;
+  color: palette.$gold;
 }
 .battle-bonuses summary > b {
   float: right;
@@ -877,7 +879,7 @@ dialog:has(.inspect) .inspect {
   margin-right: 8px;
 }
 .battle-bonus-list {
-  background: #071b2499;
+  background: palette.$surface;
   border-radius: 6px;
 }
 .battle-bonus-list .reward-line {
@@ -1029,9 +1031,9 @@ dialog:has(.inspect) .inspect {
   .portrait-relics {
     display: block;
     min-width: 0;
-    background: #0b202bd9;
+    background: palette.$surface;
     padding: 4px 7px;
-    border-bottom: 1px solid #557781;
+    border-bottom: 1px solid palette.$edge;
   }
   .portrait-relics:has(.active-relic-strip:empty):not(:has(.tag-duel-banner)) {
     display: none;

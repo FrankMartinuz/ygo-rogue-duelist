@@ -1,5 +1,7 @@
 /* Relic Picker, Card Picker and Name Changer prompts (choice-relics-ui.js), and the View deck / View collection buttons
    at the top right of these windows (choice-peek.js). */
+@use "palette";
+
 #modal:is(.relic-choice-modal, :has(.type-choice-relic)) {
   max-height: calc(var(--modal-viewport-height, 100vh) - 24px);
 }
@@ -50,7 +52,7 @@
   margin: 0 0 12px;
   padding: 6px 12px;
   border-radius: 10px;
-  background: #ffffff0d;
+  background: palette.$raised;
 }
 .owned-relics > small {
   opacity: 0.85;
@@ -75,11 +77,11 @@
   background: none;
 }
 .owned-relic-icons button:is(:hover, :focus-visible) {
-  background: #ffffff1f;
+  background: palette.$raised;
 }
 .owned-relic-icons button[aria-pressed="true"] {
   border-color: var(--ui-accent);
-  background: #1b3b48;
+  background: palette.$raised;
 }
 .owned-relic-icons .relic-artwork {
   width: 100%;
@@ -112,7 +114,7 @@
   margin: 0 0 12px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: #ffffff0d;
+  background: palette.$raised;
   line-height: 1.4;
 }
 .type-choice-relic .relic-artwork {
@@ -128,7 +130,7 @@
 .name-pick > p,
 .weight-pick > p {
   margin: 0 0 10px;
-  color: #b9cdd6;
+  color: palette.$muted;
 }
 /* Shadow relic choice after a boss (mobile.js renderCursedRelics, tag-ui.js cursed). The three offers with their buttons
    fit a 1280×720 window without scrolling (user, 2026-12-25): the title and, at its right, the run's small timeline and
@@ -139,10 +141,8 @@
   height: 100dvh;
   padding: 14px 20px;
   overflow: hidden;
-  background:
-    linear-gradient(#130a1d88, #130a1dbb),
-    url("assets/cursed-relic-background.png") center/cover;
-  color: #f6edf8;
+  background: url("assets/cursed-relic-background.png") center/cover;
+  color: palette.$text;
 }
 .cursed-reward > header {
   display: block;
@@ -153,7 +153,7 @@
   text-align: center;
 }
 .cursed-reward > header small {
-  color: #dfb0eb;
+  color: palette.$purple;
   letter-spacing: 0.2em;
 }
 .cursed-reward h1 {
@@ -191,8 +191,8 @@
   min-width: 0;
   padding: 14px 16px;
   border-radius: 18px;
-  background: rgba(80, 0, 0, 0.5);
-  box-shadow: 0 8px 30px #0008;
+  background: palette.$red-deep;
+  box-shadow: none;
 }
 .cursed-options h2 {
   margin: 0;
@@ -216,7 +216,7 @@
   margin: 0 auto;
 }
 .cursed-options .fusion-hint small {
-  color: #c9b3bd;
+  color: palette.$muted;
 }
 /* Stays in sight while a long offer scrolls. */
 .cursed-options article > button:not(.fusion-hint) {
@@ -228,11 +228,9 @@
   margin-top: auto;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(#ffffff, var(--ui-accent) 70%);
-  box-shadow:
-    0 0 0 3px #00000059,
-    0 4px 12px #0008;
-  color: #240b2e;
+  background: #fff;
+  box-shadow: none;
+  color: palette.$surface;
   font-size: 16px;
   font-weight: 700;
 }
@@ -246,7 +244,7 @@
   grid-area: 3 / 1 / auto / -1;
   padding: 6px;
   border-radius: 12px;
-  background: #170c21dd;
+  background: palette.$ink;
   text-align: center;
 }
 .cursed-reward > footer button {
@@ -438,7 +436,7 @@
   padding: 10px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #0b1f29e6;
+  background: palette.$surface;
   text-align: center;
 }
 .relic-offer-options h3 {
@@ -453,7 +451,7 @@
   line-height: 1.35;
 }
 .relic-offer-options small {
-  color: #8fb0bb;
+  color: palette.$muted;
 }
 .relic-offer-options .relic-artwork,
 .relic-offer-options img {
@@ -476,10 +474,10 @@
   flex: 1 1 220px;
   min-height: 38px;
   padding: 6px 10px;
-  border: 1px solid #3f6571;
+  border: 1px solid palette.$edge;
   border-radius: 8px;
-  background: #0a1a22;
-  color: #e8f3f1;
+  background: palette.$surface;
+  color: palette.$text;
   font-size: 15px;
 }
 .pick-chips {
@@ -490,15 +488,15 @@
 .pick-chips button {
   min-height: 34px;
   padding: 5px 12px;
-  border: 1px solid #2e4f5b;
+  border: 1px solid palette.$line;
   border-radius: 999px;
-  background: #10262f;
-  color: #cfe2e7;
+  background: palette.$surface;
+  color: palette.$text;
 }
 .pick-chips button.active {
   border-color: var(--ui-accent);
   background: var(--ui-accent);
-  color: #1b1407;
+  color: palette.$ink;
   font-weight: bold;
 }
 /* The Card Picker: the chosen card stands large beside the list, with its confirm button right below. */
@@ -530,7 +528,7 @@
   height: var(--pick-height);
   padding: 12px;
   border-radius: 12px;
-  background: #ffffff0d;
+  background: palette.$raised;
 }
 .card-pick-side > .card-pick-text {
   flex: 1;
@@ -611,7 +609,7 @@ span.card-pick-art {
     z-index: 3;
     height: auto;
     padding: 8px;
-    background: #1b323d;
+    background: palette.$raised;
   }
   .card-pick-side > .card-pick-text {
     flex: none;
@@ -655,10 +653,10 @@ span.card-pick-art {
   overflow-y: auto;
   margin-top: 8px;
   padding: 8px 10px;
-  border: 1px solid #2e4f5b;
+  border: 1px solid palette.$line;
   border-radius: 8px;
-  background: #0a1a22;
-  color: #e8f3f1;
+  background: palette.$surface;
+  color: palette.$text;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -679,10 +677,10 @@ span.card-pick-art {
   min-height: 34px;
   min-width: 38px;
   padding: 4px 8px;
-  border: 1px solid #2e4f5b;
+  border: 1px solid palette.$line;
   border-radius: 999px;
-  background: #10262f;
-  color: #cfe2e7;
+  background: palette.$surface;
+  color: palette.$text;
   position: relative;
 }
 .pick-filter .genre-icon {
@@ -692,7 +690,7 @@ span.card-pick-art {
 .pick-empty {
   margin: 8px 0 0;
   font-size: 12px;
-  color: #9fbac3;
+  color: palette.$muted;
   text-align: center;
 }
 .name-pick-list {
@@ -708,14 +706,14 @@ span.card-pick-art {
   align-items: flex-start;
   gap: 2px;
   padding: 8px 10px;
-  border: 1px solid #2e4f5b;
+  border: 1px solid palette.$line;
   border-radius: 8px;
-  background: #10262f;
-  color: #e8f3f1;
+  background: palette.$surface;
+  color: palette.$text;
   text-align: left;
 }
 .name-pick-list small {
-  color: #8fb0bb;
+  color: palette.$muted;
 }
 .pick-confirm {
   display: flex;
@@ -766,24 +764,12 @@ span.card-pick-art {
 .fx-danger.own {
   bottom: 0;
   transform-origin: bottom;
-  background: linear-gradient(
-    to top,
-    rgba(225, 10, 32, 0.9),
-    rgba(190, 0, 28, 0.42) 30%,
-    rgba(150, 0, 22, 0.14) 58%,
-    rgba(120, 0, 20, 0)
-  );
+  background: none;
 }
 .fx-danger.enemy {
   top: 0;
   transform-origin: top;
-  background: linear-gradient(
-    to bottom,
-    rgba(225, 10, 32, 0.9),
-    rgba(190, 0, 28, 0.42) 30%,
-    rgba(150, 0, 22, 0.14) 58%,
-    rgba(120, 0, 20, 0)
-  );
+  background: none;
 }
 .fx-danger::after {
   content: "";
@@ -801,14 +787,14 @@ span.card-pick-art {
   opacity: 0.1;
 }
 .life.fx-critical strong {
-  color: #ff6b6b;
+  color: palette.$red;
 }
 .fx-ghost {
   position: absolute;
   inset: 0;
   z-index: -1;
   transform-origin: left;
-  background: #ffe1b0;
+  background: palette.$gold;
   opacity: 0.85;
   pointer-events: none;
 }
@@ -835,24 +821,19 @@ span.card-pick-art {
    a separate class from selectable), a picked activation and a picked target. */
 .zone[data-fx-power].selectable {
   border-color: var(--ui-accent);
-  box-shadow:
-    0 0 14px var(--ui-accent),
-    inset 0 0 12px rgba(var(--ui-accent-rgb), 0.4);
+  box-shadow: 0 0 14px var(--ui-accent);
   z-index: 2;
 }
 .zone[data-fx-power].reaction-available {
-  border-color: #e8fbff;
-  box-shadow:
-    0 0 14px 2px var(--ui-accent),
-    inset 0 0 12px rgba(var(--ui-accent-rgb), 0.67);
+  border-color: palette.$text;
+  box-shadow: 0 0 14px 2px var(--ui-accent);
   z-index: 2;
 }
 .zone[data-fx-power].reaction-picked {
   border-color: var(--ui-accent);
   box-shadow:
     0 0 0 2px var(--ui-accent),
-    0 0 20px var(--ui-accent),
-    inset 0 0 14px rgba(var(--ui-accent-rgb), 0.6);
+    0 0 20px var(--ui-accent);
   z-index: 2;
 }
 .zone[data-fx-power].target-picked {
@@ -871,8 +852,8 @@ body.settings-dialog-open .floating-chain-control {
 }
 .no-fx-flames
   .zone[data-fx-power]:not(.selectable, .reaction-available, .reaction-picked) {
-  background: #062b36b3;
-  border-color: #a3afaa;
+  background: palette.$raised;
+  border-color: palette.$muted;
 }
 .fx-blaze {
   position: absolute;
@@ -883,20 +864,10 @@ body.settings-dialog-open .floating-chain-control {
   position: absolute;
   inset: 38% -4% -4%;
   border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 140, 40, 0.7),
-    rgba(255, 60, 0, 0.25) 60%,
-    transparent
-  );
+  background: none;
 }
 .fx-blaze.blue .fx-glow {
-  background: radial-gradient(
-    closest-side,
-    rgba(130, 210, 255, 0.75),
-    rgba(70, 90, 255, 0.28) 60%,
-    transparent
-  );
+  background: none;
 }
 .fx-flame {
   position: absolute;
@@ -912,22 +883,22 @@ body.settings-dialog-open .floating-chain-control {
   transition: scale 0.3s var(--fx-pop);
 }
 .zone[data-fx-power="1"] [data-stat="attack"] {
-  color: #ffd27a;
+  color: palette.$gold;
 }
 .zone[data-fx-power="2"] [data-stat="attack"] {
-  color: #ffab3d;
+  color: palette.$gold;
   scale: 1.08;
 }
 .zone[data-fx-power="3"] [data-stat="attack"] {
-  color: #ff7a2a;
+  color: palette.$action;
   scale: 1.16;
 }
 .zone[data-fx-power="4"] [data-stat="attack"] {
-  color: #9fdcff;
+  color: palette.$blue;
   scale: 1.24;
 }
 .zone[data-fx-power="5"] [data-stat="attack"] {
-  color: #e6f7ff;
+  color: palette.$text;
   scale: 1.32;
 }
 /* Hand over the limit: one stepped shake for the whole row in three strengths (1, 2, 3+ over). Literal
@@ -1001,7 +972,7 @@ body.settings-dialog-open .floating-chain-control {
   }
 }
 .hand.fx-overflow > button.fx-excess > img {
-  outline: 2px solid #ff4a4a;
+  outline: 2px solid palette.$red;
   outline-offset: -2px;
 }
 /* The ambient motes run on the main thread; half as many halve their cost. */
@@ -1021,16 +992,12 @@ body.settings-dialog-open .floating-chain-control {
   letter-spacing: 0.02em;
 }
 .float-lp.fx-dmg.t4 {
-  color: #ff3434;
-  text-shadow:
-    3px 3px #000,
-    0 0 10px #ff1a1a;
+  color: palette.$red;
+  text-shadow: 3px 3px #000;
 }
 .float-lp.fx-dmg.t5 {
   color: #fff;
-  text-shadow:
-    3px 3px #000,
-    0 0 10px #ff1a1a;
+  text-shadow: 3px 3px #000;
 }
 .float-lp.fx-dmg.t4::before,
 .float-lp.fx-dmg.t5::before,
@@ -1040,41 +1007,21 @@ body.settings-dialog-open .floating-chain-control {
   inset: -35% -18%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 60, 20, 0.55),
-    rgba(255, 40, 0, 0.18) 60%,
-    transparent
-  );
+  background: none;
 }
 .float-lp.fx-dmg.t5::before {
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 170, 60, 0.7),
-    rgba(255, 30, 0, 0.3) 55%,
-    transparent
-  );
+  background: none;
 }
 .fx-hit-flash {
   position: fixed;
   inset: 0;
   z-index: 2100;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at 50% var(--y, 70%),
-    rgba(255, 230, 220, 0.9),
-    rgba(255, 40, 40, 0.55) 40%,
-    rgba(120, 0, 0, 0) 75%
-  );
+  background: none;
   opacity: 0;
 }
 .fx-hit-flash.fx-white {
-  background: radial-gradient(
-    ellipse at 50% 55%,
-    rgba(255, 255, 255, 0.9),
-    rgba(170, 230, 255, 0.35) 45%,
-    transparent 75%
-  );
+  background: none;
 }
 .fx-shockwave {
   position: fixed;
@@ -1084,7 +1031,7 @@ body.settings-dialog-open .floating-chain-control {
   margin: -400px 0 0 -400px;
   border-radius: 50%;
   pointer-events: none;
-  border: 8px solid rgba(255, 200, 170, 0.9);
+  border: 8px solid palette.$action;
   opacity: 0;
 }
 /* Finishers: PERFECT for exact lethal, then a new word for every 1000 overkill, each fancier. */
@@ -1098,10 +1045,8 @@ body.settings-dialog-open .floating-chain-control {
     900 calc(clamp(30px, 6vw, 64px) * (1 + var(--lv, 0) * 0.09))/1 Georgia,
     serif;
   letter-spacing: 0.06em;
-  color: #fff2c4;
-  text-shadow:
-    0 0 8px #ff3b1a,
-    3px 3px #000;
+  color: palette.$gold;
+  text-shadow: 3px 3px #000;
   white-space: nowrap;
   translate: -50% -50%;
 }
@@ -1112,7 +1057,7 @@ body.settings-dialog-open .floating-chain-control {
     800 0.38em/1 Arial,
     sans-serif;
   letter-spacing: 0.12em;
-  color: #ffd2a8;
+  color: palette.$action;
   text-align: center;
 }
 .fx-banner .word {
@@ -1124,58 +1069,36 @@ body.settings-dialog-open .floating-chain-control {
   font-weight: inherit;
 }
 .fx-banner.lv1 {
-  color: #ffd27a;
+  color: palette.$gold;
 }
 .fx-banner.lv2 {
-  color: #ff9a3d;
+  color: palette.$action;
 }
 .fx-banner.lv2 .word {
-  border-block: 3px double #ffb070;
+  border-block: 3px double palette.$action;
   padding: 0 0.2em;
 }
 .fx-banner:is(.lv3, .lv4, .lv5, .lv6, .lv7) .word b {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1px #1a0400;
+  -webkit-text-stroke: 1px palette.$ink;
   text-shadow: none;
 }
 .fx-banner.lv3 .word b {
-  background-image: linear-gradient(180deg, #fff3c0 15%, #ff7a2a 60%, #c81e00);
+  background-image: linear-gradient(palette.$red-deep, palette.$red-deep);
 }
 .fx-banner.lv4 .word b {
-  background-image: linear-gradient(
-    180deg,
-    #fff 10%,
-    #ffd34d 40%,
-    #e8141e 75%,
-    #5a0010
-  );
+  background-image: linear-gradient(palette.$red-deep, palette.$red-deep);
 }
 .fx-banner.lv5 .word b {
-  background-image: linear-gradient(
-    180deg,
-    #ffe9ff 10%,
-    #d26bff 45%,
-    #6a1bd8 85%
-  );
+  background-image: linear-gradient(palette.$purple-deep, palette.$purple-deep);
 }
 .fx-banner.lv6 .word b {
-  background-image: linear-gradient(
-    180deg,
-    #ffd9b0 5%,
-    #ff3d00 45%,
-    #2a0000 92%
-  );
+  background-image: linear-gradient(palette.$red, palette.$red);
 }
 .fx-banner.lv7 .word b {
-  background-image: linear-gradient(
-    180deg,
-    #fff 0%,
-    #fff2a8 25%,
-    #7ce8ff 55%,
-    #c58bff 82%
-  );
+  background-image: linear-gradient(palette.$purple, palette.$purple);
 }
 .fx-banner:is(.lv4, .lv5, .lv6, .lv7) small {
   letter-spacing: 0.24em;
@@ -1189,48 +1112,36 @@ body.settings-dialog-open .floating-chain-control {
   letter-spacing: inherit;
 }
 .fx-banner:is(.lv6, .lv7) .word::before {
-  color: rgba(60, 220, 255, 0.5);
+  color: palette.$blue;
   translate: 4px -2px;
 }
 .fx-banner:is(.lv6, .lv7) .word::after {
-  color: rgba(255, 40, 90, 0.5);
+  color: palette.$red;
   translate: -4px 2px;
 }
 .fx-banner.lv5::before,
 .fx-banner.lv7::before {
-  background: radial-gradient(
-    closest-side,
-    rgba(200, 120, 255, 0.5),
-    rgba(120, 40, 255, 0.18) 60%,
-    transparent
-  );
+  background: none;
 }
 .fx-finish-ring {
   border-width: 6px;
 }
 .fx-finish-ring.lv5 {
-  border-color: rgba(210, 140, 255, 0.85);
+  border-color: palette.$purple;
 }
 .fx-finish-ring.lv6 {
-  border-color: rgba(255, 90, 40, 0.85);
+  border-color: palette.$red;
 }
 .fx-finish-ring.lv7 {
-  border-color: rgba(160, 235, 255, 0.9);
+  border-color: palette.$blue;
 }
 .fx-perfect {
-  color: #f4fbff;
+  color: palette.$text;
   letter-spacing: 0.16em;
-  text-shadow:
-    0 0 8px #7fd8ff,
-    3px 3px #000;
+  text-shadow: 3px 3px #000;
 }
 .fx-perfect::before {
-  background: radial-gradient(
-    closest-side,
-    rgba(120, 210, 255, 0.45),
-    rgba(60, 140, 255, 0.12) 60%,
-    transparent
-  );
+  background: none;
 }
 .fx-perfect .word {
   visibility: hidden;
@@ -1250,7 +1161,7 @@ body.settings-dialog-open .floating-chain-control {
   clip-path: inset(49% 0 0 0);
 }
 .fx-perfect small {
-  color: #bfefff;
+  color: palette.$text;
 }
 .fx-cut {
   position: fixed;
@@ -1260,15 +1171,8 @@ body.settings-dialog-open .floating-chain-control {
   height: 3px;
   pointer-events: none;
   transform-origin: left;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #fff 12%,
-    #c8f1ff 50%,
-    #fff 88%,
-    transparent
-  );
-  box-shadow: 0 0 10px #9fe6ff;
+  background: none;
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 /* Reprint Order (relics_dec27, 2026-12-27): the card choice is laid out like the Card Picker, with Reprint and Skip side by
    side; the result shows the old effect struck through above the new one (approved mockup). */
@@ -1309,21 +1213,21 @@ body.settings-dialog-open .floating-chain-control {
   line-height: 1.4;
 }
 .reprint-old {
-  background: #ffffff0d;
+  background: palette.$raised;
   opacity: 0.6;
 }
 .reprint-old p {
   text-decoration: line-through;
 }
 .reprint-new {
-  border: 1px solid #bcdff6;
-  background: #bcdff622;
+  border: 1px solid palette.$blue;
+  background: palette.$blue-deep;
 }
 .reprint-old small,
 .reprint-new small {
   display: block;
   margin-bottom: 3px;
-  color: #bcdff6;
+  color: palette.$blue;
   font-weight: bold;
   letter-spacing: 0.05em;
   text-transform: uppercase;

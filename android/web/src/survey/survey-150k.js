@@ -12,6 +12,7 @@
 // waits (its lists would hold the mods' cards and relics).
 // Low-end phones: one grid in the DOM at a time, lazy images, a tap only touches two tiles, and the card picker adds
 // CARD_RESULTS cards at a time.
+import { packPicture } from "../packs/pack-wrapper.js";
 import { currentLanguage, t as translate, foldSearch } from "../core/i18n.js";
 import { servers } from "../core/servers.js";
 import { assetURL } from "../core/startup-assets.js";
@@ -272,7 +273,7 @@ function questions() {
     packList.map((pack) => ({
       key: pack.id,
       name: packName(pack, packCount),
-      src: `assets/packs/${pack.id}.jpg`,
+      src: packPicture(pack.id),
       tall: true,
     })),
   );

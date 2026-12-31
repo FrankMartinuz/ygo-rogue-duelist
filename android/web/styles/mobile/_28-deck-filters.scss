@@ -1,4 +1,6 @@
 /* Deck editor filter row: thinner controls; in portrait Deselect all ends the first row. */
+@use "palette";
+
 .deck-filter-row > button,
 .deck-filter-row > select,
 .deck-filter-row > [data-effect-search],
@@ -89,7 +91,7 @@
   font-size: clamp(26px, 3.4vw, 46px);
   line-height: 1.05;
   color: #fff;
-  -webkit-text-stroke: 1px #071015;
+  -webkit-text-stroke: 1px palette.$ink;
   paint-order: stroke fill;
   text-shadow: 2px 3px 0 #000;
   letter-spacing: 0.5px;
@@ -106,8 +108,8 @@
   max-width: calc(100vw - 20px);
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(4, 10, 16, 0.78);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  background: rgba(palette.$ink, 0.78);
+  box-shadow: none;
   color: #ffffff;
   font:
     600 12px/1 system-ui,
@@ -155,11 +157,11 @@
   padding: 14px;
   max-width: min(92vw, 720px);
   max-height: 86vh;
-  border: 1px solid #628994;
+  border: 1px solid palette.$edge;
   border-radius: 12px;
-  background: #0b1e27f5;
+  background: palette.$surface;
   color: #ffffff;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: none;
   overflow: hidden;
   flex-direction: column;
 }
@@ -167,7 +169,7 @@
   display: flex;
 }
 .pad-picker::backdrop {
-  background: rgba(2, 8, 12, 0.6);
+  background: rgba(palette.$ink, 0.6);
 }
 .pad-picker h2 {
   margin: 0 0 10px;
@@ -191,9 +193,9 @@
   margin: 0;
   padding: 6px 10px;
   text-align: start;
-  border: 1px solid #3d6170;
+  border: 1px solid palette.$line;
   border-radius: 8px;
-  background: #12303c;
+  background: palette.$raised;
   color: #ffffff;
   font: inherit;
   font-size: 14px;
@@ -202,13 +204,13 @@
   transform: none;
 }
 .pad-picker-list button[data-pad-focus] {
-  background: #21495a;
-  border-color: #bcdff6;
+  background: palette.$line;
+  border-color: palette.$blue;
 }
 .pad-picker-list button[aria-pressed="true"] {
-  background: #bcdff6;
-  border-color: #bcdff6;
-  color: #142735;
+  background: palette.$blue;
+  border-color: palette.$blue;
+  color: palette.$raised;
   font-weight: 700;
 }
 /* Keep the coin balance clear of the Settings and close buttons above it (2026-11-05). */
@@ -221,7 +223,7 @@
   gap: 8px;
   flex: none;
   cursor: pointer;
-  color: #cfe0e6;
+  color: palette.$text;
   font-size: 0.9em;
 }
 .set-control input[type="range"]:disabled {
@@ -232,7 +234,7 @@
 .settings-pane h3.saved-data-head {
   margin: 28px 0 4px;
   padding-top: 18px;
-  border-top: 1px solid #53798455;
+  border-top: 1px solid palette.$line;
 }
 /* Deck split view (two panes: main and extra deck). */
 .draft-card-scroll.deck-split {
@@ -246,7 +248,7 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: #0b1d26b3;
+  background: palette.$surface;
   border: 1px solid transparent;
   border-radius: 9px;
 }
@@ -257,10 +259,10 @@
   letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--ui-accent);
-  border-bottom: 1px solid #53798455;
+  border-bottom: 1px solid palette.$line;
 }
 .deck-split-pane > h3 span {
-  color: #cfe0e6;
+  color: palette.$text;
   font-weight: 400;
   margin-left: 6px;
 }
@@ -553,7 +555,7 @@ select {
   height: 48%;
   translate: 0 -50%;
   stroke-width: 2.2;
-  filter: drop-shadow(0 1px 2px #000);
+  filter: none;
   pointer-events: none;
 }
 
@@ -636,7 +638,7 @@ select {
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9fc3cf;
+  color: palette.$muted;
 }
 /* New records of a won run (run-end.js): one line with their number until it is opened. */
 .run-end-records {
@@ -662,7 +664,7 @@ select {
     justify-content: space-between;
     gap: 12px;
     padding: 8px 0;
-    border-top: 1px solid #ffffff1f;
+    border-top: 1px solid palette.$line;
     font-size: 14px;
   }
   small {
@@ -703,7 +705,7 @@ select {
 .run-end-gallery {
   margin: 0;
   text-align: center;
-  color: #ffe9a8;
+  color: palette.$gold;
   font-weight: 700;
 }
 .run-end .run-end-next button {
@@ -738,10 +740,8 @@ select {
   padding: 10px 10px 11px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(#1d4352, #0f2a35);
-  box-shadow:
-    0 0 0 1px #0008,
-    0 6px 18px #0007;
+  background: palette.$raised;
+  box-shadow: none;
   color: #ffffff;
 }
 .next-level-name {
@@ -756,21 +756,14 @@ select {
   padding: 10px 8px;
   border: 1px solid transparent;
   border-radius: 7px;
-  background: linear-gradient(
-    135deg,
-    #1f567d,
-    #bddef6 22%,
-    #f0f7fd 42%,
-    #c8e4f7 58%,
-    #23618d
-  );
-  color: #2a1700;
+  background: palette.$blue-deep;
+  color: palette.$surface;
   font-size: 18px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-shadow: 0 1px 0 var(--ui-accent);
-  box-shadow: inset 0 -2px 0 #6b440b;
+  box-shadow: inset 0 -2px 0 palette.$gold-deep;
 }
 .next-level-shine::after {
   content: "";
@@ -779,7 +772,7 @@ select {
   bottom: -30%;
   left: -45%;
   width: 35%;
-  background: linear-gradient(100deg, transparent, #fffdf2d9 50%, transparent);
+  background: none;
   transform: skewX(-20deg);
   animation: next-level-sheen 2.4s ease-in-out 0.9s 3 both;
   pointer-events: none;
@@ -804,7 +797,7 @@ select {
   margin: 0 0 6px;
   font-size: 12px;
   line-height: 1.35;
-  color: #9fb8bf;
+  color: palette.$muted;
 }
 .run-end .run-end-loop .run-end-loop-button {
   display: inline-block;
@@ -813,8 +806,8 @@ select {
   padding: 5px 14px;
   font-size: 12px;
   background: transparent;
-  border: 1px solid #537e8b;
-  color: #b9d3d9;
+  border: 1px solid palette.$edge;
+  color: palette.$muted;
 }
 /* Second variant unlocked: the variant's art behind its name, its signature cards fanned out and its starting relic. */
 .variant-unlock {
@@ -824,8 +817,8 @@ select {
   padding: 14px 14px 12px;
   border: 2px solid transparent;
   border-radius: 12px;
-  background: #140f2a;
-  box-shadow: 0 0 24px #8f7bff66;
+  background: palette.$ink;
+  box-shadow: 0 0 0 2px palette.$purple;
   text-align: center;
   animation: variant-unlock-in 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
@@ -834,9 +827,7 @@ select {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(#120c26b3, #120c26f2 75%),
-    var(--variant-art) center/cover;
+  background: var(--variant-art) center/cover;
 }
 .variant-unlock-eyebrow {
   margin: 0;
@@ -844,7 +835,7 @@ select {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #d9cfff;
+  color: palette.$purple;
 }
 .variant-unlock h2 {
   margin: 2px 0 8px;
@@ -855,9 +846,7 @@ select {
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #fff;
-  text-shadow:
-    0 0 14px #a894ff,
-    0 2px 3px #000;
+  text-shadow: 0 2px 3px #000;
 }
 .variant-unlock-cards {
   display: flex;
@@ -869,7 +858,7 @@ select {
   aspect-ratio: 0.685;
   margin: 0 -8px;
   border-radius: 3px;
-  box-shadow: 0 4px 10px #000a;
+  box-shadow: none;
 }
 .variant-unlock-cards img:first-child:not(:last-child) {
   rotate: -9deg;
@@ -889,7 +878,7 @@ select {
   gap: 8px;
   margin: 0 0 6px;
   font-size: 12px;
-  color: #efeaff;
+  color: palette.$text;
 }
 .variant-unlock-relic .relic-artwork {
   width: 30px;

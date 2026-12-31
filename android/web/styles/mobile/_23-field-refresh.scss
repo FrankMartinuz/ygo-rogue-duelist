@@ -1,36 +1,24 @@
 /* Field refresh (2026-10-26). Appearance only: no size, spacing, font size or position changes, so the board
    resizes exactly as before. <html class="classic-field"> shows the previous look; deleting this block removes it.
    :where() keeps these at base specificity, so selection, target and attack states still win. */
+@use "palette";
+
 :where(html:not(.classic-field)) .zone {
-  border-color: #9ec9cc4d;
+  border-color: palette.$line;
   border-radius: 6px;
-  background:
-    radial-gradient(120% 85% at 50% 0%, #b9a8ff33, transparent 60%),
-    linear-gradient(180deg, #373f778c, #1f2552a6);
-  box-shadow:
-    inset 0 0 0 1px #0006,
-    inset 0 0 12px #a99bff2e,
-    0 2px 5px #0007;
+  background: palette.$blue-deep;
+  box-shadow: inset 0 0 0 1px palette.$ink;
 }
 :where(html:not(.classic-field)) .zone:where([data-zone*=",4,"]) {
-  background:
-    radial-gradient(120% 85% at 50% 0%, #b9a8ff33, transparent 60%),
-    linear-gradient(180deg, #373f778c, #1f2552a6);
+  background: palette.$blue-deep;
 }
 :where(html:not(.classic-field)) .zone:where([data-zone*=",8,"]) {
-  background:
-    radial-gradient(120% 85% at 50% 0%, #8fb4ff33, transparent 60%),
-    linear-gradient(180deg, #1a46668c, #0d2c47a6);
+  background: palette.$raised;
 }
 :where(html:not(.classic-field)) .zone.pile {
   border-color: transparent;
-  background:
-    radial-gradient(120% 85% at 50% 0%, #b9a8ff33, transparent 60%),
-    linear-gradient(180deg, #373f778c, #1f2552a6);
-  box-shadow:
-    inset 0 0 0 1px #0006,
-    inset 0 0 12px #a99bff2e,
-    0 2px 5px #0007;
+  background: palette.$blue-deep;
+  box-shadow: inset 0 0 0 1px palette.$ink;
 }
 /* Zone labels stay hidden from view; screen readers still read them. */
 :where(html:not(.classic-field)) .zone .zone-name {
@@ -47,40 +35,29 @@
   .zone.pile.stacked
   > img {
   transform: translate(-1px, -2px) scale(0.95);
-  filter: drop-shadow(1px 1px 0 #e9dcbf) drop-shadow(1px 1px 0 #3b2414)
-    drop-shadow(1px 1px 0 #e9dcbf) drop-shadow(1px 1px 0 #3b2414)
-    drop-shadow(1px 1px 0 #e9dcbf) drop-shadow(0 2px 3px #000c);
+  filter: none;
 }
 /* The phase timeline: dark segments on a gold track; the current phase lights up. */
 :where(html:not(.classic-field)) .phases {
-  background: linear-gradient(
-      90deg,
-      transparent,
-      #d9bd6666 10%,
-      #d9bd6666 90%,
-      transparent
-    )
-    center/100% 1px no-repeat;
+  background: none;
 }
 :where(html:not(.classic-field)) .phases button {
-  border-color: #4f7f8c;
+  border-color: palette.$edge;
   border-radius: 9px;
-  background: linear-gradient(#173a48, #0a1d26);
-  color: #a9cfd6;
+  background: palette.$surface;
+  color: palette.$muted;
   text-shadow: 0 1px 1px #000a;
-  box-shadow:
-    inset 0 1px 0 #ffffff14,
-    0 1px 3px #0009;
+  box-shadow: inset 0 1px 0 palette.$line;
   letter-spacing: 0.04em;
 }
 :where(html:not(.classic-field)) .phases button.active {
   border-color: var(--ui-accent);
-  background: linear-gradient(#edf6fd, #bfdff6);
-  color: #203a2a;
+  background: palette.$text;
+  color: palette.$green-deep;
   text-shadow: none;
   box-shadow:
-    0 0 10px rgba(var(--ui-accent-rgb), 0.6),
-    inset 0 1px 0 #fffc;
+    0 0 0 2px var(--ui-accent),
+    inset 0 1px 0 #fff;
 }
 /* Hover and active feedback for run cards and buttons; keyboard focus ring. */
 @media (hover: hover) {
@@ -102,8 +79,8 @@
   height: auto;
   aspect-ratio: 1080/1350;
   border-radius: 10px;
-  background: #06121a;
-  box-shadow: 0 10px 28px #0009;
+  background: palette.$ink;
+  box-shadow: none;
 }
 .run-card-share {
   display: flex;
@@ -137,7 +114,7 @@
   min-height: 18px;
   margin: 0;
   text-align: center;
-  color: #b9d7c4;
+  color: palette.$green;
 }
 /* Discord Dec 11 (Iceberg): a lost run's Decklist button (run-card.js) gets a row of its own under Copy and Download. */
 .run-card-share .run-card-deck[hidden] {
@@ -154,7 +131,7 @@
   margin: 0;
   max-width: 340px;
   font-size: 14px;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 
 /* Menu feel: shared press, hover and focus states, then dialog, overlay and toast transitions.
@@ -302,7 +279,7 @@
   width: min(880px, 100%);
   margin: 0 auto;
   padding: 2px 2px 6px;
-  color: #e8f3f1;
+  color: palette.$text;
 }
 .scorecard > *,
 .sc-groups > *,
@@ -323,8 +300,8 @@
   padding: 12px 8px 10px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(#183c4a, #0c222d);
-  box-shadow: inset 0 1px 0 #ffffff14;
+  background: palette.$surface;
+  box-shadow: inset 0 1px 0 palette.$line;
 }
 .sc-stat b {
   display: flex;
@@ -332,7 +309,7 @@
   gap: 6px;
   font-size: 28px;
   line-height: 1;
-  color: #ffdc75;
+  color: palette.$gold;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 2px 0 #0009;
 }
@@ -345,17 +322,17 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a9c6cf;
+  color: palette.$muted;
   text-align: center;
 }
 .sc-stat.last {
   border-color: transparent;
-  background: linear-gradient(#3b3317, #1b190d);
+  background: palette.$gold-deep;
 }
 .sc-legend {
   margin: -4px 0 0;
   font-size: 12px;
-  color: #9fbac3;
+  color: palette.$muted;
   text-align: center;
 }
 .sc-earned {
@@ -386,7 +363,7 @@
   font-weight: normal;
   letter-spacing: 0.02em;
   text-transform: none;
-  color: #8fb0bb;
+  color: palette.$muted;
 }
 .scorecard h3 .sc-col {
   margin-left: auto;
@@ -397,7 +374,7 @@
   padding: 12px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #0a1d27d9;
+  background: palette.$surface;
 }
 .sc-track {
   display: grid;
@@ -415,34 +392,34 @@
   padding: 8px 4px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #12303c;
+  background: palette.$raised;
 }
 .sc-track li b {
   font-size: 18px;
-  color: #ffdc75;
+  color: palette.$gold;
   font-variant-numeric: tabular-nums;
 }
 .sc-track li span {
   font-size: 11px;
-  color: #a9c6cf;
+  color: palette.$muted;
   text-align: center;
 }
 .sc-track li.got {
   border-color: var(--ui-accent);
-  background: #2e2812;
+  background: palette.$gold-deep;
 }
 .sc-track li.slow {
-  border-color: #6d2a39;
-  background: #2a1018;
+  border-color: palette.$red-deep;
+  background: palette.$surface;
 }
 .sc-track li.slow b {
-  color: #ff8a92;
+  color: palette.$red;
 }
 .sc-note {
   margin: 8px 0 0;
   font-size: 12px;
   line-height: 1.4;
-  color: #9fbac3;
+  color: palette.$muted;
 }
 /* Tabs with no script: hidden radio inputs before .sc-tabs; the checked one highlights its label and hides the
    groups of the other tabs. */
@@ -461,16 +438,16 @@
 }
 .sc-tabs label {
   padding: 6px 13px;
-  border: 1px solid #2e4f5b;
+  border: 1px solid palette.$line;
   border-radius: 999px;
-  background: #10262f;
-  color: #cfe2e7;
+  background: palette.$surface;
+  color: palette.$text;
   font-size: 13px;
   cursor: pointer;
   user-select: none;
 }
 .sc-tabs label:hover {
-  border-color: #628994;
+  border-color: palette.$edge;
 }
 #sc-tab-all:checked ~ .sc-tabs [for="sc-tab-all"],
 #sc-tab-summon:checked ~ .sc-tabs [for="sc-tab-summon"],
@@ -479,7 +456,7 @@
 #sc-tab-feats:checked ~ .sc-tabs [for="sc-tab-feats"] {
   border-color: var(--ui-accent);
   background: var(--ui-accent);
-  color: #1b1407;
+  color: palette.$ink;
   font-weight: bold;
 }
 #sc-tab-all:focus-visible ~ .sc-tabs [for="sc-tab-all"],
@@ -509,7 +486,7 @@
   padding: 6px 0;
 }
 .sc-row + .sc-row {
-  border-top: 1px solid #ffffff12;
+  border-top: 1px solid palette.$line;
 }
 .sc-name {
   font-size: 14px;
@@ -532,18 +509,18 @@
   padding: 3px 4px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: #12303c;
+  background: palette.$raised;
   line-height: 1.15;
 }
 .sc-tiers i {
   font-size: 10px;
   font-style: normal;
-  color: #9fbac3;
+  color: palette.$muted;
   font-variant-numeric: tabular-nums;
 }
 .sc-tiers b {
   font-size: 13px;
-  color: #ffdc75;
+  color: palette.$gold;
   font-variant-numeric: tabular-nums;
 }
 .sc-tiers li.got {
@@ -552,11 +529,11 @@
 }
 .sc-tiers li.got i,
 .sc-tiers li.got b {
-  color: #1b1407;
+  color: palette.$ink;
 }
 .sc-total {
   font-size: 12px;
-  color: #8fb0bb;
+  color: palette.$muted;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -575,12 +552,12 @@
   padding: 8px 10px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #12303c;
+  background: palette.$raised;
 }
 .sc-feat b {
   min-width: 42px;
   font-size: 18px;
-  color: #ffdc75;
+  color: palette.$gold;
   font-variant-numeric: tabular-nums;
 }
 .sc-feat span {
@@ -592,12 +569,12 @@
   font-style: normal;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8fb0bb;
+  color: palette.$muted;
   white-space: nowrap;
 }
 .sc-feat.got {
   border-color: var(--ui-accent);
-  background: #2e2812;
+  background: palette.$gold-deep;
 }
 /* Narrow screens: the scorecard stacks. */
 @media (max-width: 640px) {

@@ -1,4 +1,6 @@
 /* Blood Toll prices: LP in blood red where the coin icon would be. */
+@use "palette";
+
 img.price-lp {
   width: 1.15em;
   height: 1.15em;
@@ -26,7 +28,7 @@ img.price-lp {
 .shop-header-lp {
   font-size: 12px;
   white-space: nowrap;
-  color: #e6f1ef;
+  color: palette.$text;
   text-shadow: 0 2px 3px #000;
   margin-right: 4px;
 }
@@ -79,7 +81,7 @@ img.price-lp {
   font-weight: 900;
   letter-spacing: -0.3px;
   color: white;
-  -webkit-text-stroke: 0.65px #061014;
+  -webkit-text-stroke: 0.65px palette.$ink;
   paint-order: stroke fill;
   text-shadow:
     1px 2px 0 #000,
@@ -109,9 +111,9 @@ img.price-lp {
   top: 5px;
 }
 .level-badge {
-  background: #a82445;
+  background: palette.$red-deep;
   border: 2px solid transparent;
-  box-shadow: 0 2px 8px #000a;
+  box-shadow: none;
   padding: 3px 7px;
   line-height: 1;
   font-weight: 900;
@@ -135,9 +137,9 @@ img.price-lp {
   margin-top: 4px;
 }
 .character-select-page .portrait.golden-complete {
-  background: linear-gradient(135deg, #fff0a0, #bc791c, #ffe38b);
-  border-color: #ffe182;
-  box-shadow: 0 0 10px #ffd15d88;
+  background: palette.$gold;
+  border-color: palette.$gold;
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 
 /* Native pixel icons from the supplied atlas. */
@@ -205,16 +207,16 @@ img.price-lp {
   padding: 0 22px;
   border-radius: 8px;
   border: 1px solid transparent;
-  background: #0c222bcc;
-  color: #cfe0e6;
+  background: palette.$surface;
+  color: palette.$text;
   font-size: 15px;
 }
 .gallery-tabs button:hover {
-  background: #173a46;
+  background: palette.$raised;
 }
 .gallery-tabs button.active {
-  background: linear-gradient(#2b4b57, #173a46);
-  border-color: rgba(var(--ui-accent-rgb), 0.6);
+  background: palette.$raised;
+  border-color: var(--ui-accent);
   color: var(--ui-accent);
   box-shadow: inset 0 -3px 0 var(--ui-accent);
 }
@@ -232,7 +234,7 @@ img.price-lp {
 }
 .gallery-section h4 {
   margin: 16px 0 8px;
-  color: #cfe0e6;
+  color: palette.$text;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -242,7 +244,7 @@ img.price-lp {
   margin: 0 0 10px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: #3a2a10cc;
+  background: palette.$gold-deep;
   border: 1px solid transparent;
   color: #ffffff;
   font-size: 14px;
@@ -266,9 +268,9 @@ img.price-lp {
   min-height: 52px;
   padding: 6px 12px;
   border-radius: 8px;
-  border: 1px solid #2b4b57;
-  background: #0c222bdd;
-  color: #e6f1f4;
+  border: 1px solid palette.$line;
+  background: palette.$surface;
+  color: palette.$text;
   text-align: left;
   justify-content: flex-start;
 }
@@ -278,12 +280,12 @@ img.price-lp {
 }
 .gallery-track:hover,
 .gallery-voice:hover {
-  background: #173a46;
+  background: palette.$raised;
 }
 .gallery-track[aria-current="true"],
 .gallery-voice[aria-pressed="true"] {
   border-color: var(--ui-accent);
-  background: linear-gradient(90deg, #2b4b57, #173a46);
+  background: palette.$raised;
   color: var(--ui-accent);
 }
 .gallery-track-text {
@@ -298,7 +300,7 @@ img.price-lp {
   white-space: nowrap;
 }
 .gallery-track-text small {
-  color: #9fb6bd;
+  color: palette.$muted;
   font-size: 12px;
 }
 .gallery-voice > span:last-child {
@@ -315,7 +317,7 @@ img.price-lp {
   margin: 8px 0;
   padding: 8px 16px;
   border-radius: 14px;
-  background: #0f2a36;
+  background: palette.$raised;
 }
 .gallery-player[hidden] {
   display: none;
@@ -337,7 +339,7 @@ img.price-lp {
   width: 46px;
   height: 46px;
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
 }
 .gallery-player svg {
   width: 22px;
@@ -413,8 +415,8 @@ img.price-lp {
   aspect-ratio: 214/307;
   overflow: hidden;
   border-radius: 6px;
-  background: #04101899;
-  box-shadow: 0 3px 10px #0008;
+  background: palette.$ink;
+  box-shadow: none;
 }
 .gallery-sleeve-art img {
   display: block;
@@ -425,7 +427,7 @@ img.price-lp {
 }
 .gallery-sleeve figcaption {
   font-size: 12px;
-  color: #cfe0e6;
+  color: palette.$text;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -461,8 +463,8 @@ img.price-lp {
 .gallery-backdrop-art {
   overflow: hidden;
   border-radius: 8px;
-  border: 1px solid #2b4b57;
-  background: radial-gradient(circle at 50% 35%, #1d3c52, #07161d);
+  border: 1px solid palette.$line;
+  background: palette.$ink;
 }
 .gallery-portrait-art {
   aspect-ratio: 1;
@@ -483,7 +485,7 @@ img.price-lp {
 .gallery-portrait figcaption,
 .gallery-backdrop figcaption {
   font-size: 12px;
-  color: #cfe0e6;
+  color: palette.$text;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -511,17 +513,17 @@ button.gallery-portrait:hover .gallery-portrait-art,
 button.gallery-backdrop:hover .gallery-backdrop-art,
 button.gallery-portrait:focus-visible .gallery-portrait-art,
 button.gallery-backdrop:focus-visible .gallery-backdrop-art {
-  border-color: #bcdff6;
+  border-color: palette.$blue;
 }
 button.gallery-portrait:focus-visible,
 button.gallery-backdrop:focus-visible {
-  outline: 2px solid #bcdff6;
+  outline: 2px solid palette.$blue;
   outline-offset: 2px;
 }
 .gallery-caption {
   display: block;
   font-size: 12px;
-  color: #cfe0e6;
+  color: palette.$text;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -553,8 +555,8 @@ button.gallery-backdrop:focus-visible {
   aspect-ratio: 16/9;
   overflow: hidden;
   border-radius: 8px;
-  border: 1px solid #2b4b57;
-  background: #04101a;
+  border: 1px solid palette.$line;
+  background: palette.$ink;
 }
 .gallery-viewer-backdrop .gallery-viewer-art img,
 .gallery-viewer-video {
@@ -568,9 +570,9 @@ button.gallery-backdrop:focus-visible {
   box-sizing: border-box;
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid #2b4b57;
-  background: #0c222bdd;
-  color: #e6f1f4;
+  border: 1px solid palette.$line;
+  background: palette.$surface;
+  color: palette.$text;
   font-size: 14px;
   line-height: 1.45;
   text-align: left;
@@ -580,7 +582,7 @@ button.gallery-backdrop:focus-visible {
 }
 .gallery-info h3 {
   margin: 12px 0 4px;
-  color: #bcdff6;
+  color: palette.$blue;
   font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -595,11 +597,11 @@ button.gallery-backdrop:focus-visible {
 .gallery-info-source {
   display: block;
   margin-top: 12px;
-  color: #9fb6bd;
+  color: palette.$muted;
   font-size: 12px;
 }
 .gallery-info-source a {
-  color: #bcdff6;
+  color: palette.$blue;
 }
 @media (orientation: landscape) {
   .gallery-viewer-portrait.has-info {
@@ -623,7 +625,7 @@ button.gallery-backdrop:focus-visible {
   cursor: pointer;
 }
 .reward.shop-category:focus-visible {
-  outline: 2px solid #bcdff6;
+  outline: 2px solid palette.$blue;
   outline-offset: 2px;
 }
 .reward-view-cards {
@@ -698,7 +700,7 @@ button.gallery-backdrop:focus-visible {
   right: 0;
   font-size: 10px;
   text-shadow: 0 2px 2px #000;
-  background: #0008;
+  background: palette.$ink;
 }
 /* Tag connect screen: labels and inputs, and the status line. */
 .tag-connect {
@@ -717,7 +719,7 @@ button.gallery-backdrop:focus-visible {
 }
 .tag-status {
   padding: 6px 14px;
-  background: #77374b;
+  background: palette.$red-deep;
   flex: none;
 }
 /* Tag route status line (the pick, team coins), then the stock, pack and relic grids. */
@@ -736,8 +738,8 @@ button.gallery-backdrop:focus-visible {
 .tag-stock {
   position: relative;
   min-width: 0;
-  background: #0a1928bb;
-  border: 1px solid #94b4bf;
+  background: palette.$surface;
+  border: 1px solid palette.$muted;
   border-radius: 6px;
   text-align: center;
 }
@@ -758,8 +760,8 @@ button.gallery-backdrop:focus-visible {
   top: 3px;
   left: 3px;
   pointer-events: none;
-  background: #00191cdd;
-  color: #fff0ac;
+  background: palette.$ink;
+  color: palette.$gold;
   padding: 3px;
   border-radius: 4px;
   display: flex;
@@ -814,7 +816,7 @@ button.gallery-backdrop:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #08242aca;
+  background: palette.$surface;
   padding: 3px 8px;
   font-size: 12px;
 }
@@ -825,7 +827,7 @@ button.gallery-backdrop:focus-visible {
   position: absolute;
   inset: 55px 0 0 22%;
   z-index: 300;
-  background: #071720bb;
+  background: palette.$ink;
   display: grid;
   place-content: center;
   text-align: center;
@@ -899,7 +901,7 @@ button.gallery-backdrop:focus-visible {
   position: relative;
   min-height: 0;
   overflow: hidden;
-  border: 2px solid #91b6ba;
+  border: 2px solid palette.$muted;
   border-radius: 12px;
   background-size: cover;
   background-position: center;
@@ -927,13 +929,13 @@ button.gallery-backdrop:focus-visible {
   text-transform: uppercase;
   color: white;
   text-shadow: 2px 2px 3px black;
-  background: #071c2477;
+  background: palette.$surface;
 }
 .tag-player-portrait small {
   position: absolute;
   top: 6px;
   left: 8px;
-  background: #102a34dd;
+  background: palette.$raised;
   padding: 4px 8px;
   border-radius: 8px;
 }
@@ -989,7 +991,7 @@ button.gallery-backdrop:focus-visible {
   flex: none;
 }
 .tag-empty {
-  background: #102832bb;
+  background: palette.$raised;
   border-style: dashed;
 }
 .tag-room > p {
@@ -1045,8 +1047,8 @@ button.gallery-backdrop:focus-visible {
   display: grid;
   place-items: center;
   height: 56px;
-  background: #0b1b24;
-  border: 1px solid #537e8b;
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
   border-radius: 9px;
   color: #ffffff;
   font-size: 26px;
@@ -1241,7 +1243,7 @@ button.gallery-backdrop:focus-visible {
 }
 .tag-routes .tag-opponent.selected {
   border-color: var(--ui-accent);
-  box-shadow: 0 0 10px rgba(var(--ui-accent-rgb), 0.31);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .tag-opponent .encounter-hero {
   height: auto;

@@ -1,4 +1,6 @@
 /* Opponent panels end after their action, rather than stretching to the page. */
+@use "palette";
+
 .routes {
   align-items: start;
 }
@@ -158,16 +160,16 @@
 }
 /* Effect meaning is carried by tinted panels instead of repeated headings. */
 .relic-benefit {
-  background: rgba(24, 94, 57, 0.7);
-  border-left-color: #9ce1b0;
+  background: palette.$green-deep;
+  border-left-color: palette.$green;
   border-radius: 4px;
-  color: #f0fff4;
+  color: palette.$text;
 }
 .relic-drawback {
-  background: rgba(118, 26, 44, 0.7);
-  border-left-color: #ffa1ad;
+  background: palette.$red-deep;
+  border-left-color: palette.$red;
   border-radius: 4px;
-  color: #fff1f3;
+  color: palette.$text;
 }
 
 /* Leave a relic-bar-sized cushion for portrait phone navigation controls. */
@@ -195,8 +197,8 @@
     right: 0;
     bottom: 0;
     padding: 8px 12px calc(24px + var(--safe-bottom));
-    background: #102c36fa;
-    border-top: 1px solid #628994;
+    background: rgba(palette.$raised, 0.98);
+    border-top: 1px solid palette.$edge;
     z-index: 8;
     height: calc(72px + var(--safe-bottom));
   }
@@ -337,7 +339,7 @@
   z-index: 4;
   border: 1px solid transparent;
   border-radius: 5px;
-  background: #172330eb;
+  background: palette.$surface;
   color: #ffffff;
   padding: 2px 4px;
   font-size: clamp(10px, 1.5vw, 17px);
@@ -542,7 +544,7 @@
   max-width: 100%;
   margin: 12px 0;
   border: 1px solid transparent;
-  background: #0c222d66;
+  background: palette.$surface;
   border-radius: 10px;
 }
 .character-stats-table {
@@ -556,7 +558,7 @@
 .character-stats-table th,
 .character-stats-table td {
   padding: 7px 10px;
-  border-bottom: 1px solid #26495566;
+  border-bottom: 1px solid palette.$line;
   text-align: center;
   white-space: nowrap;
 }
@@ -564,7 +566,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #173a46;
+  background: palette.$raised;
   color: #ffffff;
   font-weight: 600;
 }
@@ -572,7 +574,7 @@
   position: sticky;
   left: 0;
   z-index: 1;
-  background: linear-gradient(90deg, #163a46 85%, #163a4600);
+  background: palette.$ink;
   text-align: left;
   font-weight: 600;
 }
@@ -582,33 +584,33 @@
   text-align: left;
 }
 .character-stats-table tbody tr:nth-child(even) td {
-  background: #ffffff08;
+  background: palette.$raised;
 }
 .character-stats-table .cs-rate {
   font-weight: 700;
   color: #ffffff;
-  border-left: 1px solid #53798466;
+  border-left: 1px solid palette.$edge;
 }
 .cs-rate small {
   display: block;
   font-size: 11px;
   font-weight: 400;
-  color: #9fb8c1;
+  color: palette.$muted;
 }
 .cs-w {
-  color: #8fe39b;
+  color: palette.$green;
   font-weight: 700;
 }
 .cs-l {
-  color: #ff9a8f;
+  color: palette.$red;
   font-weight: 700;
 }
 .cs-sep {
-  color: #7f9aa4;
+  color: palette.$edge;
   margin: 0 3px;
 }
 .cs-none {
-  color: #5f7a84;
+  color: palette.$edge;
 }
 
 /* Floating coins, dice toss and the die roll animation. */
@@ -618,7 +620,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #ffe28b;
+  color: palette.$gold;
   font: bold clamp(16px, 3vw, 25px) Arial;
   text-shadow: 0 2px 3px #000;
   pointer-events: none;
@@ -628,7 +630,7 @@
   width: 1em;
   height: 1em;
   object-fit: contain;
-  filter: drop-shadow(0 0 4px #ffc857);
+  filter: none;
 }
 @keyframes coin-rise {
   0% {
@@ -687,7 +689,7 @@
   justify-content: center;
   gap: 12px;
   padding: 15px;
-  background: #102732f5;
+  background: palette.$raised;
   border: 2px solid transparent;
   border-radius: 12px;
   min-width: 160px;
@@ -699,7 +701,7 @@
   align-items: center;
   font-size: 54px;
   line-height: 1;
-  color: #fff5cd;
+  color: palette.$gold;
 }
 .die b {
   font-size: 18px;
@@ -769,7 +771,7 @@ img.relic-artwork {
   z-index: 245;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 28%, #ffd25c35, transparent 70%);
+  background: none;
   animation: victory-arrive 0.5s ease-out both;
 }
 .victory-title {
@@ -778,10 +780,8 @@ img.relic-artwork {
   left: 5%;
   right: 5%;
   text-align: center;
-  color: #fff0b0;
-  text-shadow:
-    0 3px 6px #000,
-    0 0 24px #d99321;
+  color: palette.$gold;
+  text-shadow: 0 3px 6px #000;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -801,11 +801,7 @@ img.relic-artwork {
 .victory-rays {
   position: absolute;
   inset: -70%;
-  background: repeating-conic-gradient(
-    from 0deg at 50% 50%,
-    #ffe39612 0deg 12deg,
-    transparent 12deg 36deg
-  );
+  background: none;
   animation: victory-rays 24s linear infinite;
 }
 @keyframes victory-arrive {
@@ -841,14 +837,14 @@ dialog:has(.coin-bonuses) {
   overflow: hidden;
 }
 dialog:has(.coin-bonuses) {
-  background: #10232c;
+  background: palette.$surface;
   border: 1px solid transparent;
-  color: #e8f3f1;
-  box-shadow: 0 18px 60px #000b;
+  color: palette.$text;
+  box-shadow: none;
 }
 dialog:has(.coin-bonuses)::backdrop {
-  background: #020910d9;
-  backdrop-filter: blur(3px);
+  background: rgba(palette.$ink, 0.85);
+  backdrop-filter: none;
 }
 .coin-bonuses {
   display: flex;
@@ -860,10 +856,10 @@ dialog:has(.coin-bonuses)::backdrop {
   flex: none;
   font-size: 13px;
   padding: 3px 0 10px;
-  color: #f3d57d;
+  color: palette.$gold;
 }
 .coin-bonus-summary p {
-  color: #c9d7dc;
+  color: palette.$text;
   margin: 5px 0 0;
   font-size: 12px;
 }
@@ -880,7 +876,7 @@ dialog:has(.coin-bonuses)::backdrop {
   justify-content: space-between;
   gap: 10px;
   padding: 8px;
-  border-bottom: 1px solid #46626c;
+  border-bottom: 1px solid palette.$line;
   font-size: 13px;
 }
 .coin-bonus-row > span {
@@ -888,7 +884,7 @@ dialog:has(.coin-bonuses)::backdrop {
 }
 .coin-bonus-row small {
   display: block;
-  color: #a8bbc5;
+  color: palette.$muted;
   font-size: 11px;
   margin-top: 3px;
 }
@@ -897,7 +893,7 @@ dialog:has(.coin-bonuses)::backdrop {
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  color: #f4d775;
+  color: palette.$gold;
 }
 .coin-bonus-row img {
   width: 17px;
@@ -905,10 +901,10 @@ dialog:has(.coin-bonuses)::backdrop {
   object-fit: contain;
 }
 .coin-bonus-row.earned {
-  background: #254e3c99;
+  background: palette.$green-deep;
 }
 .coin-bonus-row.earned small {
-  color: #a9ebbd;
+  color: palette.$green;
 }
 @media (orientation: portrait) {
   .duel .duel-tools-left > .duel-reference-pair {
@@ -961,8 +957,8 @@ dialog:has(.coin-bonuses)::backdrop {
   height: 38px;
   display: grid;
   place-items: center;
-  color: #c7cbff;
-  background: #111b2ecc;
+  color: palette.$blue;
+  background: palette.$surface;
   border-radius: 10px;
   padding: 8px;
 }
@@ -971,27 +967,27 @@ dialog:has(.coin-bonuses)::backdrop {
   height: 100%;
 }
 .run-history-row.run-won {
-  background: #153e37e8;
-  border-color: #75bd8d;
+  background: palette.$raised;
+  border-color: palette.$green;
 }
 .run-history-row.run-lost {
-  background: #432535e8;
-  border-color: #cb8194;
+  background: palette.$red-deep;
+  border-color: palette.$red;
 }
 .portrait[data-unlocked-level="1"] {
-  background-color: #284b43;
+  background-color: palette.$line;
 }
 .portrait[data-unlocked-level="2"] {
-  background-color: #28486c;
+  background-color: palette.$line;
 }
 .portrait[data-unlocked-level="3"] {
-  background-color: #523e74;
+  background-color: palette.$purple-deep;
 }
 .portrait[data-unlocked-level="4"] {
-  background-color: #713d4e;
+  background-color: palette.$red-deep;
 }
 .portrait[data-unlocked-level="5"] {
-  background-color: #75602b;
+  background-color: palette.$gold-deep;
 }
 /* Relic-only shop, enemy hand buttons, view-field button, return prompt, sort-cards and personal stats. */
 .relic-only-shop .shop-stock {

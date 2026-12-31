@@ -1,5 +1,7 @@
 /* Compatibility mode: drop the compositor layer hints and filter effects that make some
    GPU/browser stacks (notably Firefox on Windows) flicker or blank the duel board. */
+@use "palette";
+
 .compatibility-mode .duel.game-vector-host > .duel-main {
   transform: none;
 }
@@ -61,7 +63,7 @@
   transform: translateX(-50%);
   padding: 2px 4px;
   border-radius: 3px;
-  background: #841e36ed;
+  background: palette.$red-deep;
   color: #fff;
   font-size: clamp(8px, 1.1vw, 12px);
   line-height: 1.2;
@@ -153,8 +155,8 @@
 .opponent .encounter-pack {
   width: 100%;
   padding: 4px;
-  background: #102a344d;
-  border: 1px solid #628994;
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
   border-radius: 5px;
   color: inherit;
   text-align: left;

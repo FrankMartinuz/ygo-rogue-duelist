@@ -1,5 +1,7 @@
 /* Team chat in 2v2 Draft rooms and spectator chat (user, 2026-12-08): a Team/All switch before the text box (pastel
    blue while Team is on), a bracketed [Team] / [Spectator] tag before the name, a blue edge on team lines. */
+@use "palette";
+
 .online-chat-form .online-chat-channel {
   min-width: 58px;
   padding: 0 10px;
@@ -8,12 +10,12 @@
   display: none;
 }
 .online-chat-form .online-chat-channel[aria-pressed="true"] {
-  background: #bcdff6;
-  color: #10283a;
-  border-color: #bcdff6;
+  background: palette.$blue;
+  color: palette.$raised;
+  border-color: palette.$blue;
 }
 .online-chat-tag {
-  color: #bcdff6;
+  color: palette.$blue;
   font-weight: 700;
 }
 .online-chat-tag::before {
@@ -23,10 +25,10 @@
   content: "]";
 }
 .online-chat-messages li.team {
-  box-shadow: inset 3px 0 0 #bcdff6;
+  box-shadow: inset 3px 0 0 palette.$blue;
 }
 .online-chat-messages li.spectator {
-  background: #26313b;
+  background: palette.$raised;
 }
 .online-chat-messages li.pending {
   opacity: 0.6;
@@ -147,9 +149,9 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #0b1a22ee;
+  background: palette.$surface;
   color: #ffffff;
-  border: 1px solid rgba(var(--ui-accent-rgb), 0.53);
+  border: 1px solid var(--ui-accent);
   font:
     700 16px/1 Arial,
     sans-serif;
@@ -157,8 +159,8 @@
 }
 .character-select-page .portrait.cpu-own-deck > .cpu-own-delete:hover,
 .character-select-page .portrait.cpu-own-deck > .cpu-own-delete:focus-visible {
-  background: #8a2338;
-  border-color: #ff9aa8;
+  background: palette.$red-deep;
+  border-color: palette.$red;
 }
 .cpu-own-deck.cpu-own-unplayable {
   opacity: 0.55;
@@ -391,8 +393,8 @@
   display: grid;
   place-items: center;
   padding: 8px;
-  color: #c7cbff;
-  background: #111b2ecc;
+  color: palette.$blue;
+  background: palette.$surface;
   border: 0;
   border-radius: 10px;
 }
@@ -401,7 +403,7 @@
   height: 100%;
 }
 .title .mods-button:hover {
-  background: #1d3b47;
+  background: palette.$raised;
 }
 .mods-count {
   position: absolute;
@@ -411,8 +413,8 @@
   height: 17px;
   padding: 0 4px;
   border-radius: 9px;
-  background: #bcdff6;
-  color: #0c1824;
+  background: palette.$blue;
+  color: palette.$surface;
   font: 700 11px/17px sans-serif;
   text-align: center;
 }
@@ -446,8 +448,8 @@
   align-items: flex-start;
   padding: 10px;
   border-radius: 8px;
-  background: #0c1824cc;
-  border: 1px solid #53798466;
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
 }
 .mod-row.off {
   opacity: 0.62;
@@ -474,7 +476,7 @@
   visibility: hidden;
 }
 .mod-manager .danger {
-  color: #ffb4b4;
+  color: palette.$red;
 }
 .mod-options {
   display: grid;
@@ -506,13 +508,13 @@
   height: 48px;
   border-radius: 8px;
   object-fit: cover;
-  background: #0b1820;
-  border: 1px solid #bcdff633;
+  background: palette.$ink;
+  border: 1px solid palette.$blue-deep;
 }
 .mod-icon.none {
   display: grid;
   place-items: center;
-  color: #bcdff6aa;
+  color: palette.$blue;
 }
 .mod-icon.none svg {
   width: 26px;
@@ -529,10 +531,10 @@
   margin: 0;
 }
 .mod-code {
-  color: #ffb4b4;
+  color: palette.$red;
 }
 .mod-status {
-  color: #bcdff6;
+  color: palette.$blue;
 }
 /* Restart bar: only there while a change waits for a restart (mod-restart.js). It stays in sight over a long list, at the
    window's edge (minus the window's 20px padding), so no row shows below it. */
@@ -547,14 +549,14 @@
   padding: 10px 12px 10px 16px;
   border-radius: 8px;
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
   font-weight: 700;
 }
 .mod-restart button {
   flex: none;
   min-height: 40px;
   border-color: transparent;
-  background: #0b2230;
+  background: palette.$surface;
   color: #ffffff;
 }
 /* Dragging a mod's .zip into the window (mod-drop.js). A phone has nothing to drag, so it keeps the plain line. */
@@ -563,7 +565,7 @@
   gap: 4px;
   place-content: center;
   min-height: 116px;
-  border: 2px dashed #bcdff688;
+  border: 2px dashed palette.$blue;
   border-radius: 10px;
   background: none;
 }
@@ -571,7 +573,7 @@
   font-size: 18px;
 }
 .mod-drop span {
-  color: #b4c5cd;
+  color: palette.$muted;
 }
 .mod-drop-cover {
   position: absolute;
@@ -581,7 +583,7 @@
   place-items: center;
   border: 2px dashed var(--ui-accent);
   border-radius: 10px;
-  background: #0b1f2b;
+  background: palette.$surface;
   font-size: 20px;
   opacity: 0;
   pointer-events: none;
@@ -601,16 +603,16 @@
   margin: 0;
   padding: 6px 10px;
   border-radius: 6px;
-  background: #122838;
+  background: palette.$raised;
 }
 .mod-note.warn {
-  background: #3a1f12cc;
+  background: palette.$action-deep;
 }
 .mod-warning {
   padding: 10px;
   border-radius: 8px;
-  background: #3a1f12cc;
-  border: 1px solid #ff9a9a66;
+  background: palette.$action-deep;
+  border: 1px solid palette.$red-deep;
 }
 .mod-warning p {
   margin: 6px 0 0;
@@ -641,8 +643,8 @@
 .mod-work-message {
   padding: 7px 10px;
   border-radius: 6px;
-  background: #122838f2;
-  border: 1px solid #bcdff633;
+  background: palette.$raised;
+  border: 1px solid palette.$blue-deep;
   overflow-wrap: anywhere;
 }
 .mod-work-task p {
@@ -650,12 +652,12 @@
 }
 .mod-work-task span,
 .mod-work-task small {
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .mod-work-bar {
   height: 6px;
   border-radius: 3px;
-  background: #0b1520;
+  background: palette.$ink;
   overflow: hidden;
 }
 .mod-work-bar i {
@@ -663,7 +665,7 @@
   height: 100%;
   width: 0;
   border-radius: 3px;
-  background: #bcdff6;
+  background: palette.$blue;
   transition: width 0.2s linear;
 }
 /* No count to show: a short piece slides across (transform only, cheap on low-end WebViews). */
@@ -696,11 +698,11 @@
   min-width: 0;
 }
 .mod-work-message.done {
-  border-color: #9fe0b066;
+  border-color: palette.$green-deep;
 }
 .mod-work-message.error {
-  background: #3a1f12f2;
-  border-color: #ff9a9a66;
+  background: palette.$action-deep;
+  border-color: palette.$red-deep;
 }
 .mod-work-message button {
   flex: none;
@@ -738,21 +740,21 @@
   z-index: 10000;
   display: grid;
   place-items: center;
-  background: #050b10e6;
+  background: rgba(palette.$ink, 0.9);
   padding: 16px;
   overflow: auto;
 }
 .mod-test-box {
-  background: #0f1d27;
-  border: 1px solid #bcdff655;
+  background: palette.$surface;
+  border: 1px solid palette.$blue-deep;
   border-radius: 10px;
   padding: 18px;
-  color: #e8f3f7;
+  color: palette.$text;
   max-width: min(560px, 94vw);
 }
 .mod-test-box h2 {
   margin: 0;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .mod-test-box p {
   margin: 0;
@@ -771,8 +773,8 @@
   pointer-events: none;
   padding: 2px 10px;
   border-radius: 999px;
-  background: #0f1d27cc;
-  color: #bcdff6;
+  background: rgba(palette.$surface, 0.8);
+  color: palette.$blue;
   font-size: 11px;
   white-space: nowrap;
   opacity: 0.85;

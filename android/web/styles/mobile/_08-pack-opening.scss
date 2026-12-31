@@ -6,6 +6,8 @@
    the half-tick grid (.21 s to .225 s, .43 s to .425 s). The backdrop drift never showed: the dialog hosts the video
    background, whose transparent !important background wins over it, so it is off there. The shop's ultra glow and
    sparkle behind an open pack are not seen through the blurred backdrop and pause until it closes. */
+@use "palette";
+
 .pack-theatre.opening.game-vector-host {
   animation: none;
 }
@@ -163,7 +165,7 @@
   inset: 15% 10% 35%;
   pointer-events: none;
   color: #fff;
-  filter: drop-shadow(0 0 4px #96f4ff);
+  filter: none;
   font-size: 22px;
   text-align: left;
   animation: card-twinkle 2.3s steps(2) infinite;
@@ -289,7 +291,7 @@
 }
 /* Shop coin balance and Buy button (shop counter), then the reduced-motion fallback for the ultra pull effects. */
 .shop-balance {
-  background: #10232c88;
+  background: palette.$surface;
   border-radius: 12px;
   gap: 2px;
 }
@@ -299,7 +301,7 @@
 }
 .shop-buy,
 .shop-buy:disabled {
-  background: #183f507d;
+  background: palette.$line;
   border-radius: 14px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -323,12 +325,12 @@
   min-height: 42px;
   padding: 8px 5px;
   background: var(--ui-accent);
-  color: #142735;
+  color: palette.$raised;
   border: 2px solid transparent;
   border-radius: 10px;
   font-size: clamp(13px, 1.5vw, 18px);
   font-weight: 800;
-  box-shadow: 0 3px 10px #0008;
+  box-shadow: none;
 }
 .shop-edit-deck:hover,
 .shop-edit-deck:focus-visible {
@@ -386,17 +388,17 @@
 }
 .slot-number {
   font-size: 12px;
-  color: #b9d0db;
+  color: palette.$muted;
 }
 .slot-portrait {
   display: block;
   width: clamp(64px, 15vw, 150px);
   aspect-ratio: 1;
-  border: 2px solid #86a9b6;
+  border: 2px solid palette.$muted;
   border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(145deg, #1e4452, #102631);
-  box-shadow: 0 5px 14px #0005;
+  background: palette.$surface;
+  box-shadow: none;
 }
 .slot-portrait img {
   width: 100%;
@@ -415,7 +417,7 @@
 .save-slot:focus-visible .slot-portrait,
 .save-slot:hover:not(:disabled) .slot-portrait {
   border-color: var(--ui-accent);
-  box-shadow: 0 0 14px rgba(var(--ui-accent-rgb), 0.33);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 /* The solo slots as wide rows (campaign/run-slots.js): portrait with the run's level, how far it is, what a tap does.
    !important only where the tiles above have it. */
@@ -430,9 +432,9 @@
   grid-template-columns: 96px minmax(0, 1fr) auto;
   gap: 4px 18px;
   padding: 12px 16px !important;
-  border: 1px solid #537e8b !important;
+  border: 1px solid palette.$edge !important;
   border-radius: 10px;
-  background: #183f50 !important;
+  background: palette.$line !important;
   text-align: left;
 }
 .run-slot.empty {
@@ -443,7 +445,7 @@
 }
 .run-slot.empty:disabled {
   border-color: transparent !important;
-  background: #ffffff0f !important;
+  background: palette.$raised !important;
 }
 .run-slot .slot-portrait {
   position: relative;
@@ -464,8 +466,8 @@
 }
 .easy-badge {
   border-radius: 5px;
-  background: #2a8560;
-  border-color: #72deb1;
+  background: palette.$green-deep;
+  border-color: palette.$green;
 }
 .run-slot .slot-detail {
   display: grid;
@@ -499,7 +501,7 @@
   padding: 11px 20px;
   border-radius: 6px;
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
   text-align: center;
 }
 .run-slot.empty .slot-action {
@@ -507,7 +509,7 @@
 }
 /* New Run: starting in an empty slot is the main choice, losing a saved run is not. */
 .run-slots.new-run .run-slot:not(.empty) .slot-action {
-  border: 1px solid #86a9b6;
+  border: 1px solid palette.$muted;
   background: none;
   color: #ffffff;
 }
@@ -574,7 +576,7 @@
 }
 .selection-actions button {
   min-height: 44px;
-  box-shadow: 0 3px 12px #0009;
+  box-shadow: none;
 }
 /* Collection relics: relic art, tabs, undiscovered silhouette and the detail art. */
 .collection-relic-art {
@@ -600,7 +602,7 @@
   filter: brightness(0) opacity(0.55);
 }
 .relic-undiscovered span {
-  color: #ffffffa0;
+  color: palette.$muted;
 }
 /* Deck editing sits directly above Buy in both orientations. */
 .shop-counter .shop-edit-deck {
@@ -642,8 +644,8 @@
   gap: 8px;
 }
 .field-selection-panel {
-  background: #071923e8;
-  border: 1px solid #a4e7e2;
+  background: palette.$surface;
+  border: 1px solid palette.$text;
   border-radius: 9px;
   padding: 6px;
   min-height: 0;

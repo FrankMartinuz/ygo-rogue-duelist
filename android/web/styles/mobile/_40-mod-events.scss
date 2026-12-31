@@ -1,4 +1,6 @@
 /* Mods, step 6 (mod-events.js): speech bubbles beside duel portraits, event pictures and mod menus. */
+@use "palette";
+
 .duel-emote.duel-speech {
   font:
     600 14px/1.25 system-ui,
@@ -6,9 +8,9 @@
   max-width: min(240px, 46vw);
   padding: 8px 12px;
   border-radius: 14px;
-  background: #f4fbff;
-  color: #0c1824;
-  box-shadow: 0 4px 14px #0008;
+  background: palette.$text;
+  color: palette.$surface;
+  box-shadow: none;
   white-space: normal;
   text-align: center;
 }
@@ -41,7 +43,7 @@
   max-width: min(80vw, 720px);
   max-height: 80vh;
   border-radius: 10px;
-  box-shadow: 0 8px 30px #000a;
+  box-shadow: none;
 }
 .mod-menu {
   display: grid;
@@ -66,8 +68,8 @@
   cursor: pointer;
 }
 .shop-product.mod-menu-item .price-badge {
-  border-color: #bcdff6;
-  color: #bcdff6;
+  border-color: palette.$blue;
+  color: palette.$blue;
 }
 .mod-trade {
   display: grid;
@@ -82,7 +84,7 @@
   overflow: auto;
 }
 .mod-trade .cardbtn.selected {
-  outline: 3px solid #bcdff6;
+  outline: 3px solid palette.$blue;
   outline-offset: -3px;
   filter: brightness(1.1);
 }
@@ -117,7 +119,7 @@
   max-height: 28vh;
   max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 18px #bcdff677);
+  filter: none;
 }
 .mod-boss-intro p {
   margin: 0;
@@ -159,11 +161,11 @@
 }
 .quick-match-time {
   font-variant-numeric: tabular-nums;
-  color: #bcdff6;
+  color: palette.$blue;
   min-height: 1.2em;
 }
 .quick-match-note {
-  color: #bcdff6;
+  color: palette.$blue;
   min-height: 1.2em;
 }
 .quick-match-choices {
@@ -191,7 +193,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #bcdff6;
+  background: palette.$blue;
   animation: quick-match-dot 1.2s ease-in-out infinite;
 }
 .quick-match-spinner i:nth-child(2) {
@@ -237,12 +239,12 @@
   gap: 2px;
   width: 96px;
   padding: 6px;
-  border: 2px solid #91b6ba;
+  border: 2px solid palette.$muted;
   border-radius: 10px;
-  background: #102832bb;
+  background: palette.$raised;
 }
 .quick-match-players li.quick-match-you {
-  border-color: #bcdff6;
+  border-color: palette.$blue;
 }
 .quick-match-players img {
   width: 72px;
@@ -255,7 +257,7 @@
 }
 .quick-match-players small {
   font-size: 11px;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .quick-match[data-state="found"] .quick-match-players li {
   animation: quick-match-in 0.35s ease-out both;
@@ -297,7 +299,7 @@
   max-width: calc(100vw - 12px);
   padding: 4px 6px;
   border-radius: 12px;
-  background: #0c1c2ad9;
+  background: rgba(palette.$surface, 0.85);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -318,7 +320,7 @@
   border: 0;
   border-radius: 9px;
   padding: 3px 8px;
-  background: #ffffff24;
+  background: palette.$raised;
   color: #fff;
   font: inherit;
   min-height: 22px;
@@ -356,9 +358,9 @@
   box-sizing: border-box;
 }
 #watch-bar select {
-  background: #1d3442;
+  background: palette.$raised;
 }
 #watch-bar option {
-  background: #0c1c2a;
+  background: palette.$surface;
   color: #fff;
 }

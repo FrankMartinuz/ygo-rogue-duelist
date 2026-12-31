@@ -1,0 +1,253 @@
+/* ==== Refreshed look ====
+   One calm surface colour, one warm colour for the main action, the device's own font, touch targets of 44px and
+   room for the iPhone's notch and home bar. Duel Looks keep their own accent: they set it on :root[data-duel-theme]. */
+@use "palette";
+
+:root {
+  --look-ink: #{palette.$ink};
+  --look-surface: #{palette.$surface};
+  --look-raised: #{palette.$raised};
+  --look-line: #{palette.$line};
+  --look-text: #{palette.$text};
+  --look-muted: #{palette.$muted};
+  --look-action: #{palette.$action};
+  --look-action-text: #{palette.$action-text};
+  --look-radius: 14px;
+  --look-touch: 44px;
+  --look-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--look-font);
+  color: var(--look-text);
+  background: var(--look-ink);
+}
+button,
+input,
+select,
+textarea {
+  font-family: var(--look-font);
+}
+button:focus-visible {
+  outline: 3px solid var(--look-action);
+  outline-offset: 2px;
+}
+
+/* Windows */
+#modal:not(
+  .card-inspect-modal,
+  :has(.inspect, .gallery-viewer, .reward-screen, .floating-chain-control)
+) {
+  color: var(--look-text);
+  background: var(--look-surface);
+  border: 1px solid var(--look-line);
+  border-radius: 20px;
+  box-shadow: none;
+}
+#modal:not(.card-inspect-modal) > .modal-head {
+  background: var(--look-surface);
+}
+#modal > .modal-head > button {
+  min-height: var(--look-touch);
+  background: var(--look-raised);
+  border: 0;
+  border-radius: 12px;
+}
+/* .run-slot sets its own colours with !important. */
+#modal .save-slot-grid > .save-slot {
+  background: var(--look-raised) !important;
+  border: 0 !important;
+  border-radius: var(--look-radius);
+}
+#modal .save-slot .slot-action {
+  color: var(--look-action-text);
+  background: var(--look-action);
+  border-radius: 10px;
+}
+#modal button.primary,
+button.main-action {
+  min-height: var(--look-touch);
+  color: var(--look-action-text);
+  background: var(--look-action);
+  border-color: transparent;
+  border-radius: var(--look-radius);
+}
+
+/* Main menu */
+.title .patch-notes-button,
+.title .close-game-button,
+.title .language-button,
+.title .mods-button,
+.title .discord-link {
+  background: palette.$surface;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Duelist select */
+.character-select-page {
+  background: var(--look-ink);
+}
+.character-select-page > header button {
+  min-width: var(--look-touch);
+  min-height: var(--look-touch);
+  background: var(--look-raised);
+  border: 0;
+  border-radius: 12px;
+}
+.character-select-page .portrait {
+  background: var(--look-raised);
+  border-color: transparent;
+  border-radius: var(--look-radius);
+}
+.character-select-page .portrait.selected {
+  border-color: var(--look-action);
+  outline-color: var(--look-action);
+  box-shadow: none;
+}
+.character-select-page .portrait span {
+  font-family: var(--look-font);
+  font-weight: 700;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0;
+}
+.duelist-selection .char-details {
+  background: var(--look-surface);
+  border-radius: 20px;
+}
+.variant-selector button {
+  min-height: var(--look-touch);
+  background: var(--look-raised);
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+.variant-selector button:is(.active, .selected, [aria-pressed="true"]) {
+  background: palette.$action-deep;
+  border-color: var(--look-action);
+}
+.duelist-hero {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--look-radius);
+}
+.duelist-hero h2 {
+  bottom: 0;
+  padding: 34px 14px 12px;
+  font-family: var(--look-font);
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.3px;
+  text-align: left;
+  text-transform: none;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  background: palette.$ink;
+}
+.duelist-selection > .start-run {
+  flex: none;
+  min-height: 54px;
+  font-family: var(--look-font);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--look-action-text);
+  background: var(--look-action);
+  border: 0;
+  border-radius: 16px;
+}
+.duelist-selection > .start-run:active {
+  background: palette.$action;
+}
+
+/* Starting packs stand side by side, so each name can be read. */
+.draft-pack-fan {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.draft-pack-fan > img {
+  position: static;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: 96px;
+  height: auto;
+  max-height: 100%;
+  border-radius: 6px;
+  transform: none;
+}
+
+/* Upright phones: the roster is two rows to swipe sideways, so faces are large enough to tell apart. */
+@media (max-width: 650px) and (orientation: portrait) {
+  .character-select-page:not(.draft-character-select):not(.tag-offline-select)
+    .roster {
+    flex: none;
+    height: max-content;
+    grid-template-rows: repeat(2, 76px);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84px;
+    grid-auto-rows: auto;
+    gap: 8px;
+    min-height: 0;
+    max-height: none;
+    padding: 4px 12px 10px;
+    overflow: auto hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .character-select-page .portrait {
+    height: 100%;
+    aspect-ratio: auto;
+    scroll-snap-align: start;
+  }
+  .character-select-page .duelist-selection {
+    padding-bottom: var(--safe-bottom);
+  }
+  /* The details take the height they need and the page scrolls; the Start button stays in reach. */
+  .character-select-page .duelist-selection,
+  .character-select-page .char-details {
+    flex: none;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .character-select-page .duelist-hero {
+    flex: none;
+    height: 170px;
+    min-height: 0;
+  }
+  .character-select-page .duelist-loadout {
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    height: auto;
+    max-height: none;
+  }
+  .character-select-page
+    .duelist-loadout
+    > :is(.draft-pack-fan, .signature-cards) {
+    flex: none;
+    height: auto;
+    max-height: none;
+  }
+  .character-select-page .signature-cards {
+    justify-content: center;
+  }
+  .character-select-page .signature-cards button {
+    flex: 0 1 84px;
+    height: auto;
+  }
+  .character-select-page .signature-cards img {
+    height: auto;
+  }
+  .character-select-page .starting-relic {
+    flex: none;
+    height: auto;
+  }
+  .character-select-page .duelist-selection > .start-run {
+    position: sticky;
+    bottom: max(8px, var(--safe-bottom));
+    z-index: 5;
+  }
+}

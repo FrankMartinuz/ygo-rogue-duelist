@@ -8,6 +8,7 @@
 // Cost: nothing until opened. The pack index is built once per card list (one pass over the packs; a pack holds a card
 // when it holds one with the same name, as campaign.print_identity). The list draws in pages (deck-paging.js) and the
 // order is cached until a filter, the sort or the collection changes.
+import { packPicture } from "../packs/pack-wrapper.js";
 import {
   searches,
   matchesSearch,
@@ -200,7 +201,7 @@ function row(c, counts, cards, shop) {
     thumbs = shown.slice(0, MAX_THUMBS),
     more = shown.length - thumbs.length;
   const owned = n ? `<small class="lookup-owned">${inDeck}/${n}</small>` : "";
-  const packRow = `<span class="lookup-packs">${thumbs.map((id) => `<img class="lookup-pack${shop.packs.has(id) ? " in-shop" : ""}" src="assets/packs/${esc(id)}.jpg" loading="lazy" alt="" title="${esc(deps.packName(id))}" draggable="false">`).join("")}${more > 0 ? `<small class="lookup-more">+${more}</small>` : ""}${packs.length ? "" : '<small class="lookup-none">No pack</small>'}</span>`;
+  const packRow = `<span class="lookup-packs">${thumbs.map((id) => `<img class="lookup-pack${shop.packs.has(id) ? " in-shop" : ""}" data-pack-art="${esc(id)}" src="${packPicture(id)}" loading="lazy" alt="" title="${esc(deps.packName(id))}" draggable="false">`).join("")}${more > 0 ? `<small class="lookup-more">+${more}</small>` : ""}${packs.length ? "" : '<small class="lookup-none">No pack</small>'}</span>`;
   const shopLine = inShop
     ? `<small class="lookup-shop"><b>${inShop}</b> <span>in this shop</span></small>`
     : "";

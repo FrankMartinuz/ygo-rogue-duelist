@@ -1,4 +1,6 @@
 /* Deck editor UI pass and "+ New Deck" (user, 2026-11-25). */
+@use "palette";
+
 .cde-deck-head {
   display: flex;
   align-items: center;
@@ -46,9 +48,9 @@
   gap: 5px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #102c38;
-  border: 1px solid #2f5866;
-  color: #d9e8ec;
+  background: palette.$raised;
+  border: 1px solid palette.$line;
+  color: palette.$text;
 }
 .cde-type b {
   color: #fff;
@@ -62,13 +64,13 @@
   flex: none;
 }
 .cde-m:before {
-  background: #c8873e;
+  background: palette.$action;
 }
 .cde-s:before {
-  background: #2f9e8f;
+  background: palette.$blue;
 }
 .cde-t:before {
-  background: #b3477f;
+  background: palette.$red-deep;
 }
 /* Deck tiles: copy count badge, empty state, Test button and the deck check summary (green OK, orange problems). */
 .cde-deck-grid {
@@ -82,7 +84,7 @@
   min-width: 24px;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #081b24e6;
+  background: palette.$surface;
   border: 1px solid transparent;
   color: #ffffff;
   font-size: 12px;
@@ -95,8 +97,8 @@
   grid-column: 1/-1;
   padding: 18px 8px;
   text-align: center;
-  color: #afc8d1;
-  border: 1px dashed #3f6674;
+  color: palette.$muted;
+  border: 1px dashed palette.$edge;
   border-radius: 8px;
 }
 .cde .cde-test {
@@ -107,10 +109,10 @@
   min-width: 0;
 }
 .cde-checks-ok > summary {
-  color: #9fe0b0;
+  color: palette.$green;
 }
 .cde-checks-bad > summary {
-  color: #ffb39a;
+  color: palette.$action;
 }
 /* "+ New Deck" button across the deck list (cpu-viewer.js). */
 .cpu-new-deck {
@@ -123,12 +125,12 @@
   padding: 12px 18px;
   border-radius: 10px;
   border: 2px solid var(--ui-accent);
-  background: linear-gradient(#3a2a10, #22180a);
+  background: palette.$gold-deep;
   color: #ffffff;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  box-shadow: 0 0 0 1px #00000066 inset;
+  box-shadow: 0 0 0 1px palette.$ink inset;
 }
 .cpu-new-deck b {
   font-size: 30px;
@@ -137,7 +139,7 @@
 .cpu-new-deck:hover,
 .cpu-new-deck:focus-visible {
   border-color: var(--ui-accent);
-  background: linear-gradient(#4a3614, #2a1d0b);
+  background: palette.$gold-deep;
 }
 @media (max-width: 600px) {
   .cpu-new-deck {
@@ -180,9 +182,9 @@
 .cde-custom-deck i {
   display: grid;
   place-items: center;
-  background: #102c38;
-  border: 1px dashed #3f6674;
-  color: #7fa3b0;
+  background: palette.$raised;
+  border: 1px dashed palette.$edge;
+  color: palette.$muted;
   font:
     700 30px/1 Arial,
     sans-serif;
@@ -193,7 +195,7 @@
   overflow-wrap: anywhere;
 }
 .cde-custom-deck small {
-  color: #afc8d1;
+  color: palette.$muted;
   font-size: 11px;
 }
 .cde-custom-deck[aria-pressed="true"] {
@@ -204,7 +206,7 @@
   justify-content: center;
   border: 2px dashed var(--ui-accent) !important;
   color: #ffffff;
-  background: #22180a;
+  background: palette.$surface;
   font-weight: 700;
   font-size: 16px;
 }
@@ -216,11 +218,11 @@
   grid-template-rows: auto repeat(var(--roster-rows), minmax(0, 1fr));
 }
 .cde-custom-deck .cde-custom-art {
-  background-color: #102c38;
+  background-color: palette.$raised;
   background-repeat: no-repeat;
   background-size: 131% auto;
   background-position: 50% 38.4%;
-  border: 1px solid #3f6674;
+  border: 1px solid palette.$edge;
 }
 @media (max-width: 600px) {
   .cde-select {
@@ -402,21 +404,21 @@ button.draft-slot {
   user-select: none;
 }
 .draft-slot.mine {
-  outline: 2px solid rgba(var(--ui-accent-rgb), 0.6);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 .draft-slot.picked,
 .draft-slot.drop-target {
-  outline: 2px solid #7fd4ff;
+  outline: 2px solid palette.$blue;
   outline-offset: -2px;
-  background: #7fd4ff22;
+  background: palette.$blue-deep;
 }
 .draft-slot.dragging {
   opacity: 0.4;
 }
 .draft-slot-ghost {
   cursor: grabbing;
-  box-shadow: 0 8px 24px #0009;
+  box-shadow: none;
 }
 .draft-team-hint {
   margin: 2px 0 6px;
@@ -544,7 +546,7 @@ button.draft-slot {
   display: block;
   width: 3px;
   border-radius: 1px;
-  background: #ffffff33;
+  background: palette.$raised;
 }
 .room-signal i:nth-child(1) {
   height: 5px;
@@ -556,13 +558,13 @@ button.draft-slot {
   height: 12px;
 }
 .room-signal-3 i.on {
-  background: #4cd964;
+  background: palette.$green;
 }
 .room-signal-2 i.on {
-  background: #ffcc33;
+  background: palette.$gold;
 }
 .room-signal-1 i.on {
-  background: #ff4d4d;
+  background: palette.$red;
 }
 /* Room list page buttons and the note under the list. */
 .room-pages {
@@ -593,7 +595,7 @@ button.draft-slot {
   padding: 1px 6px;
   border-radius: 8px;
   background: var(--ui-accent);
-  color: #10202c;
+  color: palette.$surface;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.4;
@@ -616,11 +618,11 @@ button.draft-slot {
   height: auto;
   margin: 0;
   padding: 2px 7px;
-  border: 1px solid rgba(188, 223, 246, 0.6);
+  border: 1px solid palette.$blue;
   border-radius: 8px;
-  background: rgba(16, 32, 44, 0.85);
+  background: palette.$surface;
   box-shadow: none;
-  color: #bcdff6;
+  color: palette.$blue;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.4;
@@ -629,8 +631,8 @@ button.draft-slot {
 }
 .room-list li .room-spectate:hover,
 .room-list li .room-spectate:focus-visible {
-  background: #bcdff6;
-  color: #10202c;
+  background: palette.$blue;
+  color: palette.$surface;
 }
 /* Spectating (spectate-ui.js, 2026-12-07): the between-duels screen and the duel's Watching tag. White and pastel blue, no box borders. */
 .spectate-screen {
@@ -646,7 +648,7 @@ button.draft-slot {
 .spectate-players .tag-player-portrait {
   border: 0;
   max-width: 170px;
-  background: #ffffff12;
+  background: palette.$raised;
 }
 .spectate-players .tag-player-portrait img {
   max-height: 100%;
@@ -698,7 +700,7 @@ button.draft-slot {
   gap: 8px;
   padding: 3px 4px 3px 10px;
   border-radius: 14px;
-  background: #0c1c2ad9;
+  background: rgba(palette.$surface, 0.85);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -713,7 +715,7 @@ button.draft-slot {
   border-radius: 10px;
   padding: 3px 10px;
   background: var(--ui-accent);
-  color: #10202c;
+  color: palette.$surface;
   font-weight: 700;
   font-size: 12px;
 }
@@ -763,9 +765,9 @@ button.draft-slot {
   align-items: center;
   gap: 3px;
   padding: 2px 7px;
-  border: 1px solid #ffffff4d;
+  border: 1px solid palette.$line;
   border-radius: 999px;
-  background: #061418cc;
+  background: palette.$ink;
   color: #ffffff;
   font-size: 13px;
   pointer-events: none;
@@ -796,13 +798,13 @@ button.draft-slot {
   gap: 8px;
   min-width: 0;
   padding: 12px;
-  border: 1px solid #2f5260;
+  border: 1px solid palette.$line;
   border-radius: 10px;
-  background: #102f3c;
+  background: palette.$raised;
 }
 .deck-slot.current {
   border-color: var(--ui-accent);
-  background: #1d3540;
+  background: palette.$raised;
 }
 /* The deck's best five cards; an empty slot keeps the same height with a dashed frame. */
 .deck-slot-cards {
@@ -822,7 +824,7 @@ button.draft-slot {
   grid-template-columns: 1fr;
   place-items: center;
   min-height: 64px;
-  border: 1px dashed #537e8b;
+  border: 1px dashed palette.$edge;
   border-radius: 6px;
 }
 
@@ -904,7 +906,7 @@ button.fusion-hint {
   color: inherit;
   background: none;
   border: 0;
-  border-top: 1px solid #ffffff2a;
+  border-top: 1px solid palette.$line;
   border-radius: 0;
   padding: 7px 0 0;
   min-height: 0;
@@ -954,7 +956,7 @@ button.fusion-hint:focus-visible b {
 @media (min-width: 760px) {
   .music-panes [aria-current="true"] {
     background: var(--ui-accent);
-    color: #0b2230;
+    color: palette.$surface;
   }
   .music-panes {
     display: grid;
@@ -1104,13 +1106,13 @@ button.fusion-hint:focus-visible b {
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
-  border: 1px solid #53798466;
+  border: 1px solid palette.$edge;
   border-radius: 10px;
-  background: #0d222b;
+  background: palette.$surface;
 }
 .music-row.chosen {
   border-color: var(--ui-accent);
-  background: #18404f;
+  background: palette.$line;
 }
 .music-row-text {
   flex: 1;
@@ -1142,7 +1144,7 @@ button.fusion-hint:focus-visible b {
 }
 .music-play.playing {
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
 }
 .music-menu-actions {
   display: flex;
@@ -1164,19 +1166,19 @@ button.fusion-hint:focus-visible b {
   place-items: center;
   border: 2px solid transparent;
   border-radius: 6px;
-  background: #3a2a08;
+  background: palette.$gold-deep;
   color: #ffffff;
   font:
     900 20px/1 system-ui,
     sans-serif;
-  box-shadow: 0 0 0 1px #0006 inset;
+  box-shadow: 0 0 0 1px palette.$ink inset;
 }
 .cheat-button b {
   font-weight: 900;
 }
 .cheat-button:hover,
 .cheat-button:focus-visible {
-  background: #5a400c;
+  background: palette.$gold-deep;
 }
 .duel-tools-right .cheat-button {
   width: 32px;
@@ -1206,7 +1208,7 @@ button.fusion-hint:focus-visible b {
 }
 .cheat-tabs button.active {
   background: var(--ui-accent);
-  color: #1b1406;
+  color: palette.$ink;
   border-color: var(--ui-accent);
 }
 .cheat-body {
@@ -1244,15 +1246,15 @@ button.fusion-hint:focus-visible b {
   min-width: 0;
   padding: 6px 8px;
   font: inherit;
-  background: #0b1a1f;
+  background: palette.$surface;
   color: inherit;
-  border: 1px solid #ffffff33;
+  border: 1px solid palette.$line;
   border-radius: 6px;
   text-align: center;
 }
 .cheat-set {
-  background: #f0c24a;
-  color: #1b1406;
+  background: palette.$gold;
+  color: palette.$ink;
 }
 /* Two columns, one per duelist, for values that exist on both sides. */
 .cheat-sides {
@@ -1261,7 +1263,7 @@ button.fusion-hint:focus-visible b {
   gap: 10px;
 }
 .cheat-side {
-  border: 1px solid #ffffff22;
+  border: 1px solid palette.$line;
   border-radius: 8px;
   padding: 8px;
   display: flex;
@@ -1292,9 +1294,9 @@ button.fusion-hint:focus-visible b {
 .cheat-search {
   flex: 1 1 180px;
   padding: 6px 8px;
-  background: #0b1a1f;
+  background: palette.$surface;
   color: inherit;
-  border: 1px solid #ffffff33;
+  border: 1px solid palette.$line;
   border-radius: 6px;
 }
 .cheat-chips {
@@ -1304,7 +1306,7 @@ button.fusion-hint:focus-visible b {
 .cheat-chips button.active,
 .cheat-copies button.active {
   background: var(--ui-accent);
-  color: #1b1406;
+  color: palette.$ink;
 }
 /* Tile grids of relics, curses and cards; the relic "owned" filter hides the tiles not owned. */
 .cheat-grid {
@@ -1319,9 +1321,9 @@ button.fusion-hint:focus-visible b {
   align-items: center;
   gap: 3px;
   padding: 4px;
-  border: 1px solid #ffffff22;
+  border: 1px solid palette.$line;
   border-radius: 8px;
-  background: #0e2026;
+  background: palette.$surface;
   color: inherit;
   min-width: 0;
 }
@@ -1335,7 +1337,7 @@ button.fusion-hint:focus-visible b {
 .cheat-curses .cheat-tile img {
   object-fit: contain;
   padding: 8px;
-  background: #ffffff0d;
+  background: palette.$raised;
 }
 .cheat-tile span {
   font-size: 11px;
@@ -1360,8 +1362,8 @@ button.fusion-hint:focus-visible b {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #f0c24a;
-  color: #1b1406;
+  background: palette.$gold;
+  color: palette.$ink;
   font-size: 12px;
 }
 .cheat-relics[data-filter="owned"] .cheat-tile:not(.owned) {
@@ -1398,9 +1400,9 @@ button.fusion-hint:focus-visible b {
   width: 100%;
   box-sizing: border-box;
   padding: 7px 9px;
-  background: #0b1a1f;
+  background: palette.$surface;
   color: inherit;
-  border: 1px solid #ffffff33;
+  border: 1px solid palette.$line;
   border-radius: 6px;
 }
 .cheat-suggest {
@@ -1508,14 +1510,14 @@ button.fusion-hint:focus-visible b {
   min-height: 96px;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #bcdff680;
-  background: #0b202bd9;
+  border: 1px solid palette.$blue;
+  background: palette.$surface;
   color: #ffffff;
   text-align: start;
 }
 .collection-deck:hover,
 .collection-deck:focus-visible {
-  border-color: #bcdff6;
+  border-color: palette.$blue;
 }
 /* The deck's four key cards (key-cards.js). */
 .collection-deck-cards {
@@ -1592,10 +1594,10 @@ button.fusion-hint:focus-visible b {
   z-index: 60;
   width: min(280px, calc(100vw - 16px));
   padding: 10px 12px 12px;
-  border: 1px solid rgba(188, 223, 246, 0.55);
+  border: 1px solid palette.$blue;
   border-radius: 10px;
-  background: rgba(10, 22, 34, 0.96);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  background: rgba(palette.$ink, 0.96);
+  box-shadow: none;
   color: #fff;
   font-size: 14px;
   line-height: 1.35;
@@ -1610,7 +1612,7 @@ button.fusion-hint:focus-visible b {
   margin: 0 0 8px;
   font-size: 16px;
   text-align: center;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .route-relic-hover .route-relic-detail .relic-artwork {
   width: 110px;
@@ -1639,14 +1641,14 @@ button.fusion-hint:focus-visible b {
   border-radius: 4px;
 }
 .route-pack-detail small {
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .route-pack-detail .pack-details {
   margin: 4px 0 0;
   font-size: 13px;
 }
 .route-pack-detail .card-link {
-  color: #bcdff6;
+  color: palette.$blue;
   text-decoration: none;
 }
 .route-pack-detail .pack-term-icon img {

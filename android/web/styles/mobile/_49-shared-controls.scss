@@ -2,10 +2,12 @@
    .main-action: the one button most players want on a screen, filled in the theme's accent with dark text.
    .hold-button: works only when held, a bar fills behind its text (src/ui/hold-button.js).
    .jump-bar: buttons that scroll a long list to its headings (src/ui/jump-bar.js). */
+@use "palette";
+
 button.main-action {
   background: var(--ui-accent);
   border-color: transparent;
-  color: #0b2230;
+  color: palette.$surface;
   font-weight: 700;
 }
 button.main-action small {
@@ -16,8 +18,8 @@ button.main-action small {
   position: relative;
   overflow: hidden;
   min-height: 44px;
-  background: #5b1f2e;
-  border-color: #c0607a;
+  background: palette.$red-deep;
+  border-color: palette.$red;
   color: #ffffff;
   user-select: none;
   touch-action: none;
@@ -28,7 +30,7 @@ button.main-action small {
 .hold-fill {
   position: absolute;
   inset: 0;
-  background: #c93c56;
+  background: palette.$red;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.2s ease-out;
@@ -67,7 +69,7 @@ button.main-action small {
 .jump-bar > button.active {
   background: var(--ui-accent);
   border-color: transparent;
-  color: #0b2230;
+  color: palette.$surface;
 }
 .jump-bar > button.active small {
   color: inherit;

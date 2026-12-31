@@ -1,6 +1,8 @@
 /* Watch CPU duel tournaments (cpu-tournament.js, user Dec 10): the setup page, a two-sided portrait bracket with lines on the
    fire background (embers, vector-backgrounds.js), the duelist picker, the VS intro, win animations and the champion
    screen. Animations move only transform and opacity. */
+@use "palette";
+
 .cpu-tournament {
   position: relative;
   display: flex;
@@ -25,11 +27,11 @@
 }
 .cpu-tournament .t-status {
   margin: 0;
-  color: #bcdff6;
+  color: palette.$blue;
   text-shadow: 0 1px 4px #000;
 }
 .cpu-tournament .t-winner-text {
-  color: #ffd35a;
+  color: palette.$gold;
   font-weight: 800;
 }
 /* Tournament buttons. */
@@ -58,7 +60,7 @@
 .t-lineup {
   padding: 16px 22px;
   border-radius: 14px;
-  background: #08121bcc;
+  background: palette.$ink;
 }
 .t-setup-rows {
   grid-area: 2 / 1;
@@ -101,7 +103,7 @@
 .t-setup-row button.active {
   background: var(--ui-accent);
   border-color: transparent;
-  color: #0b2230;
+  color: palette.$surface;
   font-weight: 700;
 }
 .t-lineup > header {
@@ -114,7 +116,7 @@
 .t-lineup > header > p {
   margin: 0;
   font-size: 13px;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .t-lineup > header > button {
   flex: none;
@@ -141,11 +143,11 @@
   gap: 5px;
   padding: 6px 4px;
   border-radius: 10px;
-  background: #ffffff0d;
+  background: palette.$raised;
 }
 .t-pair > b {
   font-size: 12px;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 @media (max-height: 500px) {
   .t-setup-rows,
@@ -239,14 +241,14 @@
 }
 .t-lines path {
   fill: none;
-  stroke: #bcdff655;
+  stroke: palette.$blue-deep;
   stroke-width: 2;
   stroke-linejoin: round;
 }
 .t-lines path.lit {
-  stroke: #bcdff6;
+  stroke: palette.$blue;
   stroke-width: 2.5;
-  filter: drop-shadow(0 0 3px #bcdff6);
+  filter: none;
 }
 .t-lines path.fresh {
   stroke-dasharray: 1;
@@ -273,7 +275,7 @@
   white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #bcdff6;
+  color: palette.$blue;
   text-shadow: 0 1px 3px #000;
 }
 .t-col .t-matches {
@@ -291,16 +293,16 @@
   gap: 4px;
   padding: 4px;
   border-radius: 10px;
-  background: #08121bb3;
-  border: 1px solid #bcdff633;
+  background: palette.$ink;
+  border: 1px solid palette.$blue-deep;
 }
 .t-match.current {
-  border-color: #bcdff6;
+  border-color: palette.$blue;
   animation: t-pulse 1.6s steps(16) infinite;
 }
 @keyframes t-pulse {
   50% {
-    box-shadow: 0 0 14px 2px #bcdff6aa;
+    box-shadow: 0 0 0 2px palette.$blue;
   }
 }
 .t-face {
@@ -310,11 +312,11 @@
   width: var(--face);
   height: var(--face);
   padding: 0;
-  border: 2px solid #bcdff655;
+  border: 2px solid palette.$blue-deep;
   border-radius: 9px;
-  background: #0c1c2a;
+  background: palette.$surface;
   overflow: hidden;
-  color: #bcdff6;
+  color: palette.$blue;
   font: inherit;
 }
 .t-face img {
@@ -335,18 +337,18 @@
   opacity: 0.5;
 }
 button.t-face:hover {
-  border-color: #bcdff6;
+  border-color: palette.$blue;
   transform: scale(1.06);
 }
 .t-face.won {
-  border-color: #bcdff6;
-  box-shadow: 0 0 8px #bcdff6aa;
+  border-color: palette.$blue;
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 .t-face.lost img {
   filter: grayscale(1) brightness(0.45);
 }
 .t-face.lost {
-  border-color: #ffffff22;
+  border-color: palette.$line;
 }
 .t-face.fresh-won {
   animation: t-winflash 0.9s ease-out both;
@@ -357,7 +359,7 @@ button.t-face:hover {
   }
   35% {
     transform: scale(1.22);
-    box-shadow: 0 0 22px 6px #bcdff6;
+    box-shadow: 0 0 0 2px palette.$blue;
   }
   100% {
     transform: scale(1);
@@ -416,7 +418,7 @@ button.t-face:hover {
   font-weight: 900;
   font-style: italic;
   color: #fff;
-  text-shadow: 0 0 8px #bcdff6;
+  text-shadow: none;
 }
 .t-crown {
   display: flex;
@@ -429,11 +431,11 @@ button.t-face:hover {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #bcdff6;
+  color: palette.$blue;
   text-shadow: 0 1px 3px #000;
 }
 .t-crown.has-champion small {
-  color: #ffd35a;
+  color: palette.$gold;
 }
 .t-crown .t-face {
   width: calc(var(--face) * 1.6);
@@ -442,7 +444,7 @@ button.t-face:hover {
 }
 .t-crown.has-champion .t-face {
   border-color: #fff;
-  box-shadow: 0 0 18px 4px #bcdff6cc;
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 /* Duelist picker for an empty slot: a dimmed full-screen layer (z-index 30, above the bracket). */
 .t-picker {
@@ -464,9 +466,9 @@ button.t-face:hover {
   max-height: calc(100dvh - 20px);
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid #2e4f5b;
+  border: 1px solid palette.$line;
   border-radius: 12px;
-  background: #0f2230;
+  background: palette.$surface;
 }
 .t-picker-box header {
   display: flex;
@@ -497,7 +499,7 @@ button.t-face:hover {
   padding: 4px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #ffffff0d;
+  background: palette.$raised;
   color: #fff;
   font: inherit;
 }
@@ -509,7 +511,7 @@ button.t-face:hover {
   border-radius: 6px;
 }
 .t-pick.selected {
-  border-color: #bcdff6;
+  border-color: palette.$blue;
 }
 .t-pick span {
   font-size: 11px;
@@ -563,9 +565,9 @@ button.t-face:hover {
   aspect-ratio: 1;
   object-fit: cover;
   object-position: top;
-  border: 3px solid #bcdff6;
+  border: 3px solid palette.$blue;
   border-radius: 16px;
-  box-shadow: 0 0 28px #bcdff688;
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 .t-intro-side strong {
   font-size: clamp(15px, 2.4vw, 24px);
@@ -599,9 +601,7 @@ button.t-face:hover {
   font-weight: 900;
   font-style: italic;
   color: #fff;
-  text-shadow:
-    0 0 18px #bcdff6,
-    0 4px 0 #000;
+  text-shadow: 0 4px 0 #000;
   animation: t-slam 0.45s 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both;
 }
 @keyframes t-slam {
@@ -624,7 +624,7 @@ button.t-face:hover {
   font-size: clamp(14px, 2vw, 20px);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #bcdff6;
+  color: palette.$blue;
   animation: t-fade 0.4s 0.8s both;
 }
 @keyframes t-fade {
@@ -667,10 +667,7 @@ button.t-face:hover {
   width: 160vmax;
   height: 160vmax;
   margin: -80vmax 0 0 -80vmax;
-  background: repeating-conic-gradient(
-    #bcdff62e 0 6deg,
-    transparent 6deg 18deg
-  );
+  background: none;
   -webkit-mask: radial-gradient(circle, #000 0, transparent 55%);
   mask: radial-gradient(circle, #000 0, transparent 55%);
   animation: t-spin 24s linear infinite;
@@ -691,8 +688,8 @@ button.t-face:hover {
   height: 8px;
   margin: -4px;
   border-radius: 50%;
-  background: #ffd35a;
-  box-shadow: 0 0 10px #ffd35a;
+  background: palette.$gold;
+  box-shadow: 0 0 0 2px palette.$gold;
   opacity: 0;
   animation: t-spark 2.4s var(--d) ease-out infinite;
   transform: rotate(var(--a));
@@ -725,7 +722,7 @@ button.t-face:hover {
   font-size: clamp(14px, 2vw, 20px);
   text-transform: uppercase;
   letter-spacing: 0.25em;
-  color: #ffd35a;
+  color: palette.$gold;
   text-shadow: 0 0 10px #000;
   animation: t-fade 0.5s 2s both;
 }
@@ -735,7 +732,7 @@ button.t-face:hover {
   border: 3px solid #fff;
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 0 40px 8px #bcdff6aa;
+  box-shadow: 0 0 0 2px palette.$blue;
   animation: t-rise 0.9s 1.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 .t-champ-portrait img {
@@ -757,7 +754,7 @@ button.t-face:hover {
 .t-champ-card h2 {
   margin: 6px 0 0;
   font-size: clamp(22px, 3.6vw, 40px);
-  color: #ffd35a;
+  color: palette.$gold;
   text-shadow:
     0 3px 0 #000,
     0 0 16px #000;
@@ -765,7 +762,7 @@ button.t-face:hover {
 }
 .t-champ-card p {
   margin: 0;
-  color: #bcdff6;
+  color: palette.$blue;
   animation: t-fade 0.5s 2.4s both;
 }
 .t-champ-buttons {
@@ -816,7 +813,7 @@ button.t-face:hover {
 .t-rules {
   margin: 0;
   font-size: 12px;
-  color: #bcdff6;
+  color: palette.$blue;
   text-shadow: 0 1px 3px #000;
 }
 .t-rules i {
@@ -826,7 +823,7 @@ button.t-face:hover {
 .t-status-score {
   margin-left: 6px;
   padding: 0 6px;
-  border: 1px solid #bcdff6;
+  border: 1px solid palette.$blue;
   border-radius: 8px;
   color: #fff;
   font-variant-numeric: tabular-nums;
@@ -834,8 +831,8 @@ button.t-face:hover {
 /* Free Duels tournaments (sandbox-setup.js, user Dec 13): the player's own face has a pastel blue ring and a small "You"
    tag; "You are out" in the status line. */
 .t-face.t-you {
-  border-color: #bcdff6;
-  box-shadow: 0 0 0 2px #bcdff655;
+  border-color: palette.$blue;
+  box-shadow: 0 0 0 2px palette.$blue-deep;
 }
 .t-you-tag {
   position: absolute;
@@ -843,8 +840,8 @@ button.t-face:hover {
   right: 0;
   bottom: 0;
   padding: 1px 0;
-  background: #08121bdd;
-  color: #bcdff6;
+  background: palette.$ink;
+  color: palette.$blue;
   font: 700 calc(var(--face) * 0.2)/1.1 inherit;
   font-style: normal;
   text-align: center;
@@ -857,7 +854,7 @@ button.t-face:hover {
   right: 2px;
   padding: 1px 3px;
   border-radius: 4px;
-  background: #352250;
+  background: palette.$purple-deep;
   color: #fff;
   font:
     700 calc(var(--face) * 0.17)/1.1 Arial,
@@ -891,7 +888,7 @@ button.t-face:hover {
   overflow: hidden;
 }
 .t-team > span + span {
-  border-left: 1px solid #bcdff655;
+  border-left: 1px solid palette.$blue-deep;
 }
 .t-team img {
   width: 100%;
@@ -927,9 +924,9 @@ button.t-face:hover {
   font-size: 13px;
 }
 .t-seat-switch button.active {
-  background: #bcdff6;
-  color: #08121b;
-  border-color: #bcdff6;
+  background: palette.$blue;
+  color: palette.$ink;
+  border-color: palette.$blue;
 }
 .t-match {
   position: relative;
@@ -940,9 +937,9 @@ button.t-face:hover {
   right: -7px;
   z-index: 2;
   padding: 0 5px;
-  border: 1px solid #bcdff6;
+  border: 1px solid palette.$blue;
   border-radius: 8px;
-  background: #0c1c2a;
+  background: palette.$surface;
   color: #fff;
   font: 700 10px/16px sans-serif;
   font-style: normal;
@@ -969,14 +966,14 @@ button.t-face:hover {
 .t-losers {
   margin: 0 auto;
   padding: 8px 10px 12px;
-  border-top: 1px solid #bcdff633;
+  border-top: 1px solid palette.$blue-deep;
 }
 .t-losers-title {
   margin: 0 0 6px;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #bcdff6;
+  color: palette.$blue;
   text-shadow: 0 1px 3px #000;
 }
 .t-lcols {
@@ -996,7 +993,7 @@ button.t-face:hover {
 .t-settings .t-settings-note {
   margin: 0 0 4px;
   font-size: 13px;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .t-settings .set-row {
   padding: 10px 0;
@@ -1026,9 +1023,9 @@ button.t-face:hover {
   min-height: 38px;
   padding: 0 8px;
   border-radius: 7px;
-  background: #0c222d;
-  color: #f2f6f3;
-  border: 1px solid #537984;
+  background: palette.$surface;
+  color: palette.$text;
+  border: 1px solid palette.$edge;
 }
 .t-settings.locked .set-row {
   cursor: default;
@@ -1037,22 +1034,22 @@ button.t-face:hover {
 /* Secret-type rarities a mod names (Secret, Ghost, Starlight, Collector's...; pack-opening.js shineOf, Dec 10): the Ultra
    look and effects with their own pink-and-cyan frame and label. Static colours only (cheap on low-end phones). */
 .pack-pull.turned.secret {
-  border-color: #ffc2f4;
+  border-color: palette.$red;
   box-shadow:
-    0 0 22px #ff8ae699,
-    0 0 6px #9afcffcc;
+    0 0 0 2px palette.$red,
+    0 0 0 2px palette.$blue;
 }
 .pack-pull.turned.secret::before {
-  border-color: #9afcff;
+  border-color: palette.$blue;
 }
 .pack-pull.secret b,
 .secret > .pack-summary-rarity {
-  background: linear-gradient(100deg, #ffd0f6, #c4f8ff 50%, #e3ccff);
+  background: #c4f8ff;
   color: #2b1236;
 }
 .pack-summary-card.secret {
-  border-color: #ffc2f4;
-  box-shadow: 0 0 10px #ff8ae677;
+  border-color: palette.$red;
+  box-shadow: 0 0 0 2px palette.$red;
 }
 /* Watch CPU duel / Free Duels: Exit is a cross at the far right of the header (user, 2026-12-11) */
 .cpu-setup > header .cpu-exit {
@@ -1071,13 +1068,13 @@ button.t-face:hover {
 .credits > details.credits-group {
   margin: 8px 0;
   padding: 10px 14px;
-  background: #0c222d99;
+  background: palette.$surface;
   border-radius: 10px;
 }
 .credits-group > summary {
   cursor: pointer;
   font-weight: 700;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .credits-group[open] > summary {
   margin-bottom: 6px;
@@ -1093,7 +1090,7 @@ button.t-face:hover {
   margin: 6px 0;
 }
 .credits-group a {
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .credits > p.muted {
   margin-top: 12px;
@@ -1112,9 +1109,9 @@ button.t-face:hover {
   margin: clamp(24px, 8vh, 90px) auto 0;
   max-width: min(520px, 86vw);
   padding: 18px 22px;
-  border: 1px solid #bcdff655;
+  border: 1px solid palette.$blue-deep;
   border-radius: 10px;
-  background: #0b1a2acc;
+  background: palette.$surface;
   color: #fff;
   text-align: center;
   font-size: clamp(14px, 1.6vw, 18px);
@@ -1122,7 +1119,7 @@ button.t-face:hover {
 }
 .closed-shop h3 {
   margin: 0 0 6px;
-  color: #bcdff6;
+  color: palette.$blue;
   font-size: 1.15em;
 }
 /* Near-square portrait screens (open foldables, Discord Dec 13: 2256x2504): the field filled the screen and the hand
@@ -1193,7 +1190,7 @@ button.t-face:hover {
   bottom: -12px;
   margin-bottom: -12px;
   padding-bottom: 12px;
-  background: #132d39;
+  background: palette.$raised;
 }
 /* The duel area measures itself (in zoomed pixels, so UI Scale counts); when it is shorter than 300px the prompt header
    is compact (the relic name without its "Relic effect" label), View field sits beside the heading, ✓ and ✕ sit

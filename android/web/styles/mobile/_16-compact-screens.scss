@@ -1,4 +1,6 @@
 /* Compact screens keep controls visible without scrolling. */
+@use "palette";
+
 @media (orientation: portrait) {
   .page.boss .routes .opponent .encounter-hero > img {
     max-height: 100%;
@@ -164,7 +166,7 @@
   inset: 0;
   z-index: 8;
   background: #fff;
-  box-shadow: 0 0 26px #e6f6ff;
+  box-shadow: 0 0 0 2px palette.$text;
   pointer-events: none;
   border-radius: inherit;
 }
@@ -195,7 +197,7 @@
   max-width: 100%;
   padding: 1px 2px;
   border-radius: 0 0 0 4px;
-  background: #102632eb;
+  background: palette.$surface;
   color: #ffffff;
   font:
     700 9px/1 Arial,
@@ -220,7 +222,7 @@
   border: 1px solid transparent;
   border-top: 2px solid transparent;
   border-radius: 12px;
-  background: linear-gradient(135deg, #173a46, #102833);
+  background: palette.$raised;
   min-width: 0;
 }
 .settings-organized h2 {
@@ -273,7 +275,7 @@
   font-weight: 600;
 }
 .settings-organized details + details {
-  border-top: 1px solid #66858d55;
+  border-top: 1px solid palette.$line;
   margin-top: 8px;
 }
 .settings-organized details p {
@@ -284,11 +286,11 @@
   font-size: 12px;
 }
 .settings-organized .settings-danger {
-  color: #ffc1ba;
+  color: palette.$red;
 }
 .settings-organized .danger {
-  border-color: #c67572;
-  background: #642d3a;
+  border-color: palette.$red;
+  background: palette.$red-deep;
 }
 .settings-organized .settings-advanced {
   grid-column: 1/-1;
@@ -313,7 +315,7 @@
   grid-column: 1/-1;
   text-align: center;
   font-size: 11px;
-  color: #92aeb9;
+  color: palette.$muted;
   margin: 0;
 }
 .settings-footer {
@@ -321,8 +323,8 @@
   padding: 10px 18px;
   display: flex;
   justify-content: center;
-  border-top: 1px solid #53798466;
-  background: #0c222d;
+  border-top: 1px solid palette.$edge;
+  background: palette.$surface;
 }
 .settings-footer button {
   min-width: 140px;
@@ -371,16 +373,16 @@
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
-  color: #cfe0e6;
+  color: palette.$text;
   font-size: 15px;
   text-align: left;
 }
 .settings-tabs button:hover {
-  background: #173a4699;
+  background: palette.$raised;
 }
 .settings-tabs button.active {
-  background: linear-gradient(90deg, #2b4b57, #173a46);
-  border-color: rgba(var(--ui-accent-rgb), 0.6);
+  background: palette.$raised;
+  border-color: var(--ui-accent);
   color: var(--ui-accent);
   box-shadow: inset 3px 0 0 var(--ui-accent);
 }
@@ -391,7 +393,7 @@
   border: 1px solid transparent;
   border-top: 2px solid transparent;
   border-radius: 12px;
-  background: linear-gradient(135deg, #173a46, #102833);
+  background: palette.$raised;
 }
 .settings-pane h2 {
   font:
@@ -412,7 +414,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 14px 0;
-  border-bottom: 1px solid #53798444;
+  border-bottom: 1px solid palette.$line;
   cursor: pointer;
 }
 .set-row:last-child {
@@ -435,13 +437,13 @@
 }
 .set-text b {
   font-size: 15px;
-  color: #f2f6f3;
+  color: palette.$text;
   font-weight: 600;
 }
 .set-text small {
   font-size: 12.5px;
   line-height: 1.4;
-  color: #9fb8c1;
+  color: palette.$muted;
 }
 .set-slider {
   flex-wrap: wrap;
@@ -474,9 +476,9 @@
   max-width: 50%;
   padding: 0 10px;
   border-radius: 7px;
-  background: #0c222d;
-  color: #f2f6f3;
-  border: 1px solid #537984;
+  background: palette.$surface;
+  color: palette.$text;
+  border: 1px solid palette.$edge;
 }
 /* A setting that is not at its default has a dot and its own reset button; the icon at the top right of the tab puts
    the whole tab back (user, 2026-12-25, UI ideas 79.3). */
@@ -555,7 +557,7 @@
   align-items: center;
   gap: 12px;
   padding-block: 4px;
-  border-bottom: 1px solid #53798444;
+  border-bottom: 1px solid palette.$line;
 }
 .sound-line:last-child {
   border-bottom: 0;
@@ -575,16 +577,16 @@
   border-color: transparent;
   border-radius: 9px;
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
 }
 .line-mute svg {
   width: 22px;
   height: 22px;
 }
 .settings-v2 .line-muted .line-mute {
-  border-color: #537984;
-  background: #0c222d;
-  color: #9fb8c1;
+  border-color: palette.$edge;
+  background: palette.$surface;
+  color: palette.$muted;
 }
 .line-muted .set-control {
   opacity: 0.45;
@@ -606,7 +608,7 @@
 .settings-v2 .effect-presets > button[aria-pressed="true"] {
   border-color: transparent;
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
   font-weight: 700;
 }
 .size-example {
@@ -617,7 +619,7 @@
   margin: 10px 0 14px;
   padding: 12px;
   border-radius: 10px;
-  background: #0c222d99;
+  background: palette.$surface;
 }
 .size-example-cards {
   display: flex;
@@ -645,14 +647,14 @@
 }
 .size-example-tag {
   font-size: 12px;
-  color: #9fb8c1;
+  color: palette.$muted;
 }
 .size-example-button {
   margin-top: 4px;
   padding: 7px 14px;
-  border: 1px solid #537e8b;
+  border: 1px solid palette.$edge;
   border-radius: 5px;
-  background: #183f50;
+  background: palette.$line;
   font-size: 14px;
   font-weight: 600;
 }
@@ -692,7 +694,7 @@
   margin: 12px 0 4px;
   padding: 14px 16px;
   border-radius: 10px;
-  background: #0a1a22;
+  background: palette.$surface;
 }
 .replay-box strong {
   font-size: 32px;
@@ -737,7 +739,7 @@
 .help-tile small {
   font-size: 14px;
   font-weight: 400;
-  color: #b9d2da;
+  color: palette.$muted;
 }
 /* Toggles as switches: the checkbox keeps its role and keyboard behaviour. */
 input.switch {
@@ -749,8 +751,8 @@ input.switch {
   height: 26px;
   margin: 0;
   border-radius: 13px;
-  background: #284450;
-  border: 1px solid #537984;
+  background: palette.$line;
+  border: 1px solid palette.$edge;
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -762,11 +764,11 @@ input.switch::after {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #cfe0e6;
+  background: palette.$text;
   transition: translate 0.15s;
 }
 input.switch:checked {
-  background: #4a8cbb;
+  background: palette.$blue;
   border-color: var(--ui-accent);
 }
 input.switch:checked::after {
@@ -782,7 +784,7 @@ input.switch:focus-visible {
   padding: 14px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #0c222d66;
+  background: palette.$surface;
 }
 .settings-pane .set-group > summary {
   cursor: pointer;
@@ -802,11 +804,11 @@ input.switch:focus-visible {
   min-height: 42px;
 }
 .settings-pane .settings-danger {
-  color: #ffc1ba;
+  color: palette.$red;
 }
 .settings-pane .danger {
-  border-color: #c67572;
-  background: #642d3a;
+  border-color: palette.$red;
+  background: palette.$red-deep;
 }
 .settings-pane .set-file {
   display: grid;
@@ -825,7 +827,7 @@ input.switch:focus-visible {
 .settings-pane .settings-about {
   text-align: left;
   font-size: 13px;
-  color: #b9d2da;
+  color: palette.$muted;
   margin: 8px 0;
 }
 .settings-v2.settings-dialog {
@@ -849,7 +851,7 @@ input.switch:focus-visible {
   inset: 0 0 0 auto;
   padding-right: max(20px, env(safe-area-inset-right));
   border-radius: 14px 0 0 14px;
-  box-shadow: 0 0 24px #000a;
+  box-shadow: none;
 }
 #modal.duel-settings-dock::backdrop {
   background: transparent;
@@ -892,7 +894,7 @@ input.switch:focus-visible {
   margin: 0 0 6px;
   padding: 4px;
   border-radius: 10px;
-  background: #0b1d26;
+  background: palette.$surface;
   border: 1px solid transparent;
   overflow-x: auto;
   scrollbar-width: none;
@@ -907,16 +909,16 @@ input.switch:focus-visible {
   border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
-  color: #cfe0e6;
+  color: palette.$text;
   font-size: 14px;
   white-space: nowrap;
 }
 .duel-set-tabs button:hover {
-  background: #173a4699;
+  background: palette.$raised;
 }
 .duel-set-tabs button.active {
-  background: linear-gradient(#2b4b57, #173a46);
-  border-color: rgba(var(--ui-accent-rgb), 0.6);
+  background: palette.$raised;
+  border-color: var(--ui-accent);
   color: var(--ui-accent);
 }
 .duel-set-pane[hidden] {
@@ -928,11 +930,11 @@ input.switch:focus-visible {
 .duel-set-pane h3 {
   margin: 14px 0 0;
   padding-top: 10px;
-  border-top: 1px solid #53798455;
+  border-top: 1px solid palette.$line;
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8fd8d2;
+  color: palette.$muted;
 }
 @media (max-width: 420px) {
   .duel-set-tabs button {
@@ -1079,19 +1081,19 @@ input.switch:focus-visible {
 .duel-log .log-event {
   padding: 6px 12px;
   margin: 0;
-  color: #a9b8c0;
+  color: palette.$muted;
 }
 .duel-log .log-help {
   font-size: 12px;
-  color: #a9b8c0;
+  color: palette.$muted;
 }
 .log-song {
   margin: 0 0 6px;
   padding: 5px 9px;
-  border: 1px solid #46626c;
+  border: 1px solid palette.$line;
   border-radius: 6px;
-  background: #0b2230;
-  color: #e8f3f1;
+  background: palette.$surface;
+  color: palette.$text;
   font-size: 13px;
   font-weight: 700;
 }
@@ -1166,13 +1168,13 @@ dialog:has(> .reward-screen) > .modal-head h2 {
 .reward-screen > header small {
   display: block;
   font-size: 12px;
-  color: #bdcdd2;
+  color: palette.$muted;
 }
 .reward-wallet {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #ffe395;
+  color: palette.$gold;
   font-size: clamp(18px, 4vw, 28px);
 }
 .reward-wallet img {
@@ -1199,7 +1201,7 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   border: 1px solid transparent;
   border-radius: 9px;
   padding: 5px;
-  background: radial-gradient(ellipse at center, #294455, #0b1728);
+  background: palette.$surface;
   overflow: hidden;
 }
 .reward-card {
@@ -1237,7 +1239,7 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   overflow: hidden;
   text-align: center;
   flex: 0 0 auto;
-  color: #ffe395;
+  color: palette.$gold;
 }
 .reward-reroll {
   display: flex;
@@ -1249,7 +1251,7 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   font-size: var(--reward-font, 12px);
   line-height: 1;
   border: 1px solid transparent;
-  background: linear-gradient(#983954, #632038);
+  background: palette.$red-deep;
   color: #ffffff;
   border-radius: 6px;
   flex: 0 0 auto;
@@ -1269,7 +1271,7 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   line-height: 1.15;
   margin: 0;
   text-align: center;
-  color: #b9cbd0;
+  color: palette.$muted;
 }
 /* Footer: Spin all (with two or more slots) and the run shortcuts (View relics, Coin breakdown, the online
    chat button). */
@@ -1301,8 +1303,8 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   padding: 6px;
   border: 1px solid transparent;
   border-radius: 7px;
-  background: linear-gradient(145deg, #214454, #102734);
-  box-shadow: inset 0 1px #ffffff22;
+  background: palette.$raised;
+  box-shadow: inset 0 1px palette.$line;
 }
 .reward-shortcut img {
   display: block;
@@ -1330,9 +1332,9 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   box-sizing: border-box;
   padding: clamp(10px, 3vw, 20px);
   overflow: auto;
-  color: #f2f6f3;
-  background: #07131bcb;
-  backdrop-filter: blur(4px);
+  color: palette.$text;
+  background: rgba(palette.$ink, 0.8);
+  backdrop-filter: none;
 }
 .reward-overlay > header {
   display: flex;
@@ -1340,7 +1342,7 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   justify-content: space-between;
   gap: 8px;
   padding: 0 0 8px;
-  border-bottom: 1px solid #54717c;
+  border-bottom: 1px solid palette.$edge;
 }
 .reward-overlay > header h2 {
   margin: 0;

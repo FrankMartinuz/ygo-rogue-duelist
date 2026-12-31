@@ -2,6 +2,7 @@
 // It extends CollectorUI (collector-ui.js), which supplies the room hub link, duels, the clock and the shared window helpers.
 // The screen is chosen by this.mode (characters, join, waiting, picking, decided, editor, result, siding, paused, reconnect, duel);
 // the room itself has room.phase (waiting, drafting, picking, decided, siding, duel, complete).
+import { packPicture } from "../packs/pack-wrapper.js";
 import { clearDuelEmotes } from "../duel/duel-emotes.js";
 import { roomCodeControl } from "../multiplayer/room-code.js";
 import {
@@ -1343,7 +1344,7 @@ export class DraftUI extends CollectorUI {
         "pack",
         i,
         id,
-        `<img src="assets/packs/${esc(id)}.jpg${id === "DRAFT-DARTZ" ? "?v=dartz-cover-20261020" : ""}" alt="">`,
+        `<img src="${packPicture(id)}" alt="">`,
         packInfo?.name || id,
         packInfo?.name || id,
       );

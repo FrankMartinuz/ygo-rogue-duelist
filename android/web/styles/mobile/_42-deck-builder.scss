@@ -4,6 +4,8 @@
    Attribute/Type counts; in the split view that row sits over the Collection and the Deck pane starts beside it.
    Colours come from each Look's own button variables. Flat fills and borders only: nothing here adds a filter or a
    shadow to the scrolling card grids. */
+@use "palette";
+
 :root {
   --deck-box: 48px;
   --deck-box-gap: clamp(6px, 1.4vw, 20px);
@@ -41,8 +43,8 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--btn-bg, #183f50);
-  border: 1px solid var(--btn-line, #537e8b);
+  background: var(--btn-bg, palette.$line);
+  border: 1px solid var(--btn-line, palette.$edge);
   color: var(--btn-text, #ffffff);
   border-radius: var(--btn-radius, 5px);
   box-shadow: var(--btn-shadow, none);
@@ -130,7 +132,7 @@ button.deck-bar-box.on {
   aspect-ratio: 59/86;
   border-radius: 3px;
   background: #d27a3a;
-  box-shadow: inset 0 0 0 1.5px #0009;
+  box-shadow: inset 0 0 0 1.5px palette.$ink;
 }
 .frame-face::after {
   content: "";
@@ -140,7 +142,7 @@ button.deck-bar-box.on {
   top: 20%;
   height: 42%;
   border-radius: 1px;
-  background: #0a1c24cc;
+  background: #0a1c24;
 }
 .frame-face.f-normal {
   background: #d9b96c;
@@ -170,10 +172,10 @@ button.deck-bar-box.on {
   background: #cc3f93;
 }
 .frame-face.f-monster {
-  background: linear-gradient(135deg, #d9b96c 50%, #d27a3a 50%);
+  background: #d27a3a;
 }
 .frame-face.f-spell-trap {
-  background: linear-gradient(135deg, #2fa86a 50%, #cc3f93 50%);
+  background: #cc3f93;
 }
 .frame-face.with-symbol::after {
   display: none;
@@ -202,8 +204,8 @@ button.deck-bar-box.on {
   padding: 0;
   display: grid;
   place-items: center;
-  background: var(--btn-bg, #183f50);
-  border: 1px solid var(--btn-line, #537e8b);
+  background: var(--btn-bg, palette.$line);
+  border: 1px solid var(--btn-line, palette.$edge);
   color: var(--btn-text, #ffffff);
   border-radius: var(--btn-radius, 5px);
   font-size: max(10px, calc(var(--deck-box) * 0.25));
@@ -232,16 +234,16 @@ button.deck-bar-box.on {
   height: 28px;
   margin: 0;
   padding: 0 8px;
-  border: 1px solid var(--btn-line, #537e8b);
+  border: 1px solid var(--btn-line, palette.$edge);
   border-radius: var(--btn-radius, 5px);
-  background: #07141bcc;
+  background: palette.$ink;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   outline-offset: 1px;
 }
 .deck-bar-search::placeholder {
-  color: #ffffffa6;
+  color: palette.$muted;
   opacity: 1;
 }
 .deck-bar-search::-webkit-search-cancel-button {
@@ -343,7 +345,7 @@ button.deck-bar-box.on {
     padding: 0 11px 0 8px;
     background: var(--ui-accent);
     border-color: transparent;
-    color: #142735;
+    color: palette.$raised;
     font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
@@ -714,8 +716,8 @@ button.deck-bar-box.on {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #bcdff6;
-  color: #0d2a38;
+  background: palette.$blue;
+  color: palette.$raised;
   font-size: 11px;
   font-weight: 900;
   line-height: 16px;
@@ -829,15 +831,15 @@ button.deck-bar-box.on {
     white-space: normal;
     line-height: 1.35;
     padding: 3px 8px;
-    border: 1px solid var(--btn-line, #537e8b);
+    border: 1px solid var(--btn-line, palette.$edge);
     border-radius: var(--btn-radius, 5px);
-    background: #07141b99;
+    background: palette.$ink;
   }
   .deck-rework .deck-sort-row > .deck-traits-line:not(:empty) {
     padding: 3px 8px;
-    border: 1px solid var(--btn-line, #537e8b);
+    border: 1px solid var(--btn-line, palette.$edge);
     border-radius: var(--btn-radius, 5px);
-    background: #07141b99;
+    background: palette.$ink;
   }
   #app .deck-rework .deck-sort-row {
     padding-right: 0;
@@ -875,9 +877,9 @@ button.deck-bar-box.on {
     display: block;
     margin: 0 0 4px;
     padding: 3px 8px;
-    border: 1px solid var(--btn-line, #537e8b);
+    border: 1px solid var(--btn-line, palette.$edge);
     border-radius: var(--btn-radius, 5px);
-    background: #07141b99;
+    background: palette.$ink;
     font-size: 12px;
   }
   .draft-scroll:has(> .draft-summary > .deck-count-arrow) > [role="status"] {
@@ -1188,7 +1190,7 @@ button.deck-bar-box.on {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  filter: drop-shadow(0 0 7px #63baffcc) drop-shadow(0 0 17px #328cff9c);
+  filter: none;
 }
 .title .menu-frame-skin::before {
   content: "";
@@ -1198,7 +1200,7 @@ button.deck-bar-box.on {
   clip-path: inset(4.4% 5.55% 3.28% 5.04% round 6px);
 }
 .title .menu-card.menu-frame:focus-visible {
-  outline: 2px solid #a7d8ff;
+  outline: 2px solid palette.$muted;
   outline-offset: 3px;
 }
 .title .menu-card.menu-frame .art {
@@ -1212,7 +1214,7 @@ button.deck-bar-box.on {
   min-height: 0;
   max-height: none;
   overflow: hidden;
-  background: #0d222e;
+  background: palette.$surface;
 }
 .title .menu-card.menu-frame h3 {
   position: absolute;
@@ -1228,7 +1230,7 @@ button.deck-bar-box.on {
   background: transparent;
   box-shadow: none;
   text-shadow: none;
-  color: #1e191a;
+  color: palette.$surface;
   text-align: center;
   line-height: 1;
   font-size: clamp(14px, 2.1vw, 38px);

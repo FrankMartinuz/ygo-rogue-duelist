@@ -1,0 +1,331 @@
+/* ==== Flat look ====
+   The same on phones and desktops: plain page colours, pastel buttons with centred labels, one set of paddings (8, 12,
+   16) and corners (8, 12, 16), touch targets of 44px. Older layouts set places and sizes with long selectors, so classes
+   are repeated here to win, and !important is kept for what they force themselves. */
+@use "palette";
+
+$touch: 44px;
+$phone: "(max-width: 650px) and (orientation: portrait)";
+
+/* A button's label and icon sit in its middle. */
+@mixin centred {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+@mixin filled($background, $label) {
+  color: $label;
+  background: $background;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Pages: one plain colour in place of pictures and moving backgrounds. Duel Looks bring their own. */
+:root:not([data-duel-theme]) {
+  .game-vector-background > .bg-stage.bg-stage[data-scene],
+  .page.shop.shop,
+  .page.settings-page.settings-page,
+  .page.route-page {
+    background: palette.$ink;
+  }
+  .game-vector-background .background-video {
+    display: none;
+  }
+}
+
+/* Header buttons */
+.page > header .tools > button,
+.page > header .navigation-icon-button.navigation-icon-button {
+  @include centred;
+  @include filled(palette.$raised, palette.$text);
+  min-width: $touch;
+  min-height: $touch;
+}
+.page > header .main-menu-button .main-menu-label {
+  padding: 0 8px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+img:is([src*="/icons/pixel/"], [src*="/icons/yugipedia/"]) {
+  image-rendering: auto;
+}
+
+/* Windows */
+#modal > .modal-head {
+  align-items: center;
+  padding: 16px;
+}
+#modal:not(.card-inspect-modal)
+  button:not(.cardbtn, [data-inspect], .icon-button) {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ---- Shop ---- */
+.shop-layout .shop-counter.shop-counter {
+  > .shop-balance,
+  > .shop-buy,
+  > .shop-reroll-counter,
+  > .shop-edit-deck,
+  > .shop-next,
+  > .shop-lookup {
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: static !important;
+    place-self: stretch;
+    width: auto !important;
+    min-width: 0;
+    height: $touch !important;
+    min-height: $touch;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    transform: none;
+    clip-path: none;
+    opacity: 1;
+    border: 0;
+    border-radius: 12px;
+  }
+  > .shop-balance {
+    grid-area: balance;
+    font-size: 18px;
+    color: palette.$gold;
+    background: palette.$raised;
+  }
+  > .shop-buy {
+    @include filled(palette.$green, palette.$ink);
+    grid-area: buy;
+  }
+  > :is(.shop-buy, .shop-next) {
+    display: flex;
+  }
+  > .shop-buy:disabled {
+    color: palette.$muted;
+    background: palette.$raised;
+  }
+  > .shop-reroll-counter {
+    @include filled(palette.$purple, palette.$ink);
+    grid-area: reroll;
+  }
+  > .shop-edit-deck {
+    @include filled(palette.$blue, palette.$ink);
+    grid-area: deck;
+  }
+  > .shop-next {
+    @include filled(palette.$action, palette.$action-text);
+    grid-area: next;
+  }
+  > .shop-lookup {
+    @include filled(palette.$raised, palette.$text);
+    grid-area: lookup;
+  }
+  > .shop-next::before,
+  > .shop-next::after {
+    display: none;
+  }
+  > .shop-next svg {
+    position: static;
+    translate: none;
+    width: 24px;
+    height: 24px;
+    transform: none;
+  }
+  > button :is(b, strong) {
+    font-size: 14px !important;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  > button > span {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  > :is(button, .shop-balance) img {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+}
+.shop-layout .shop-stock > h3,
+.shop-layout > aside > h3 {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.shop-layout :is(.shelf, .packs, .relics) {
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.shop-layout .shop-product {
+  background: palette.$surface;
+  border-color: transparent;
+  border-radius: 12px;
+}
+.shop-layout .shop-product .product-price {
+  border-radius: 8px;
+}
+.shop-reference-buttons.shop-reference-buttons > button {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  @include filled(palette.$raised, palette.$text);
+  min-width: $touch;
+  min-height: $touch;
+  padding: 0 12px;
+}
+@media #{$phone} {
+  .shop-layout .shop-counter.shop-counter {
+    display: grid;
+    grid-template:
+      "balance deck lookup" #{$touch}
+      "buy reroll next" #{$touch} / 1fr 1fr 1fr;
+    gap: 8px;
+    height: auto;
+    padding: 8px 8px max(8px, var(--safe-bottom));
+    background: palette.$surface;
+    border-top: 1px solid palette.$line;
+  }
+}
+@media not all and #{$phone} {
+  .shop-layout .shop-counter.shop-counter {
+    display: grid;
+    grid-template:
+      ". . . balance" #{$touch}
+      ". . . ." 1fr
+      "deck buy reroll next" #{$touch} / 1.2fr 1fr 1fr 0.8fr;
+    gap: 8px;
+    padding-top: 54px;
+    padding-bottom: 8px;
+  }
+  .shop-layout .shop-counter.shop-counter > :not(.keeper) {
+    z-index: 2;
+  }
+}
+
+/* ---- Duel ---- */
+.duel .phases > button {
+  position: relative;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+/* The phase row is thin; its buttons answer to touches a little above and below it. */
+.duel .phases > button::before {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+}
+body:has(#modal[open]) .floating-chain-control {
+  visibility: hidden !important;
+}
+
+/* ---- Deck editor: the way to the next duel is a button, not an arrow shape ---- */
+#app .deck-rework > header > .deck-count-arrow.deck-count-arrow {
+  width: auto;
+  height: $touch;
+  background: none;
+  clip-path: none;
+
+  > span {
+    @include centred;
+    @include filled(palette.$action, palette.$action-text);
+    width: auto;
+    height: $touch;
+    padding: 0 12px;
+    clip-path: none;
+  }
+  > span::after {
+    content: "→";
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .tag-next-label {
+    position: static;
+    width: auto;
+    padding: 0;
+    transform: none;
+  }
+  .tag-next-label strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: palette.$action-text;
+    white-space: nowrap;
+  }
+  &.needs-fill > span {
+    @include filled(palette.$raised, palette.$muted);
+  }
+  &.needs-fill .tag-next-label strong {
+    color: palette.$muted;
+  }
+}
+
+/* ---- Rewards ---- */
+dialog:has(.reward-screen)::backdrop,
+dialog:has(.reward-tally)::backdrop,
+.reward-text-layer.reward-text-layer {
+  background: palette.$ink;
+}
+.reward-screen,
+.reward-tally {
+  background: none;
+}
+.title .web-install-menu.web-install-menu {
+  @include filled(palette.$raised, palette.$gold);
+}
+
+/* Upright phones: the shadow relic offers scroll as one list, so each button stays under its own text. */
+@media (orientation: portrait) {
+  .cursed-options article > button:not(.fusion-hint) {
+    position: static;
+  }
+}
+
+/* Duelist select: packs and signature cards share the row evenly. */
+.draft-pack-fan,
+.signature-cards {
+  min-width: 0;
+}
+
+.settings-tabs.settings-tabs > button {
+  justify-content: center;
+  text-align: center;
+}
+.reward-line.secret-feat.secret-feat {
+  background: palette.$raised;
+  border-radius: 8px;
+}
+
+/* Phones on their side: the shop buttons keep to the space beside the shelves. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .shop-layout .shop-counter.shop-counter {
+    grid-template-columns: 1.3fr 1.2fr 0.8fr;
+    grid-template-areas: ". balance balance" ". . ." "deck buy next";
+
+    > button {
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      padding: 0 6px;
+      font-size: 11px;
+      line-height: 1.15;
+      white-space: normal !important;
+
+      &,
+      * {
+        font-size: 11px !important;
+      }
+    }
+  }
+}
