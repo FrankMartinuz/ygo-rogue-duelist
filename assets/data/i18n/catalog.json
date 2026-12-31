@@ -47098,5 +47098,131 @@
   "en": "{0} defeated you",
   "kind": "pattern",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Opponent’s turn",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Attacks",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "What kind of problem?",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "The replay of this Duel goes with it: moves, Decks and relics.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "A bug or a wrong move of the CPU",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Piles",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Damage to the opponent",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Damage to you",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Destroys the monster",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Your monster loses",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "No damage",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "The card is face-down",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Choose the monster to attack",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Add a link?",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Respond",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Resolve",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "1 link",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0} links",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "LP left",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Biggest hit",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Turns",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

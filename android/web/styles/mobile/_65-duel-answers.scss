@@ -1,0 +1,751 @@
+/* ==== Answers on the duel board (src/duel/panel-prompt.js, mockups 18, 19, 21 and 22) ====
+   The question stands between the two fields, what it is about in the card panel, the two answers in the place of Battle
+   and End turn on phones and under the card on PC. The cards that can be chosen are lit, the others go dark. */
+@use "cut";
+@use "palette";
+
+$duel: ".duel:not(.cpu-watch):not(#_):not(#_#_)";
+
+:root {
+  --act-rim: #{palette.$action};
+}
+
+@mixin strip {
+  position: absolute;
+  z-index: 21;
+  top: auto;
+  display: flex;
+  gap: 2px 10px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  padding: 4px 10px;
+  margin: 0;
+  line-height: 1.2;
+  color: palette.$text;
+  text-align: center;
+  pointer-events: none;
+  background: palette.$line;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  @include cut.corners(7px);
+}
+
+#{$duel} {
+  --answers-left: calc((100% - var(--bar-w)) / 2 + 3 * (var(--square) + 6px));
+  --answers-width: calc(var(--bar-w) - 3 * (var(--square) + 6px));
+  --answers-bottom: 0px;
+  --answers-height: var(--foot);
+
+  .duel-main > .field-reaction {
+    display: contents;
+  }
+  .reaction-context,
+  .duel-main > .field-selection.field-hint > .field-selection-panel {
+    @include strip;
+
+    small {
+      font-size: 12px;
+      color: palette.$text;
+    }
+    b,
+    strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: palette.$text;
+    }
+  }
+  .duel-main > .field-selection.field-hint:not(.reaction-prompt) {
+    display: contents;
+  }
+  .reaction-buttons,
+  .answer-buttons {
+    position: absolute;
+    bottom: var(--answers-bottom);
+    left: var(--answers-left);
+    z-index: 22;
+    display: flex;
+    gap: 6px;
+    width: var(--answers-width);
+    height: var(--answers-height);
+    margin: 0;
+    pointer-events: auto;
+
+    > button {
+      @include cut.corners(10px);
+      display: flex;
+      flex: 1 1 0;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      order: 1;
+      width: auto;
+      min-width: 0;
+      height: 100%;
+      min-height: 0;
+      padding: 0 8px;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: palette.$text;
+      background: palette.$line;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      opacity: 1;
+      -webkit-text-stroke: 0;
+
+      i {
+        font-size: 13px;
+        font-style: normal;
+      }
+      .duel-decision-label {
+        position: static;
+        visibility: visible;
+      }
+      .duel-decision-icon {
+        display: none;
+      }
+    }
+    > :is(.reaction-confirm, .duel-confirm) {
+      flex-grow: 1.3;
+      order: 2;
+      color: palette.$action-text;
+      background: palette.$action;
+
+      &:disabled {
+        color: palette.$muted;
+        background: palette.$raised;
+      }
+    }
+  }
+
+  /* What the question is about, over the card panel. */
+  .panel-prompt {
+    position: absolute;
+    z-index: 20;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 0;
+    background: palette.$surface;
+    border: 0;
+  }
+  .chain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden auto;
+
+    header {
+      position: static;
+      display: flex;
+      flex: none;
+      min-height: 0;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0;
+      background: none;
+      border: 0;
+
+      span {
+        padding: 2px 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: palette.$text;
+        background: palette.$line;
+      }
+    }
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    ol {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    li {
+      @include cut.corners(8px);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 5px 10px 5px 6px;
+      background: palette.$raised;
+
+      > b {
+        @include cut.corners(5px);
+        display: grid;
+        flex: none;
+        width: 28px;
+        height: 28px;
+        font-size: 15px;
+        color: palette.$ink;
+        background: palette.$red;
+        place-items: center;
+      }
+      &.own > b {
+        background: palette.$blue;
+      }
+      > button {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        overflow: hidden;
+        background: none;
+        border: 0;
+        border-radius: 0;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 28%;
+      }
+      span {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+      }
+      strong {
+        overflow: hidden;
+        font-size: 14px;
+        line-height: 1.2;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      small {
+        font-size: 12px;
+        line-height: 1.2;
+        color: palette.$muted;
+      }
+    }
+  }
+  .attack-panel {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+
+    .attack-pair {
+      display: flex;
+      flex: none;
+      gap: 12px;
+      align-items: center;
+    }
+    figure {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      width: 52px;
+      min-height: 76px;
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      color: palette.$blue;
+
+      &.enemy {
+        color: palette.$red;
+      }
+      &:empty {
+        border: 2px solid palette.$red-deep;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+    .duel-glyph {
+      width: 24px;
+      height: 24px;
+    }
+    .attack-result {
+      @include cut.corners(8px);
+      flex: 1;
+      padding: 10px;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: palette.$text;
+      text-align: center;
+      background: palette.$raised;
+
+      &.win {
+        background: palette.$green-deep;
+      }
+      &.lose {
+        background: palette.$red-deep;
+      }
+      b {
+        font-size: 18px;
+      }
+    }
+  }
+
+  /* Lit and dark cards. */
+  &:has(.field-reaction, .answer-row) .mat {
+    .zone:not(.selectable, .reaction-available, .reaction-picked, .pile, .empty)
+      > img {
+      filter: brightness(0.45);
+    }
+    .zone.selectable,
+    .zone.reaction-available:not(.reaction-orb) {
+      background: palette.$surface;
+      border: 3px solid palette.$action;
+      box-shadow: none;
+      animation: none;
+    }
+    .zone:is(.target-picked, .reaction-picked) {
+      background: palette.$action;
+      box-shadow: 0 0 0 3px palette.$action;
+    }
+  }
+  &:has(.field-reaction, .answer-row) .duel-turn-buttons {
+    visibility: hidden;
+  }
+}
+
+@media (orientation: portrait) {
+  #{$duel} {
+    .reaction-context,
+    .duel-main > .field-selection.field-hint > .field-selection-panel {
+      top: calc((100% - var(--below)) / 2);
+      right: calc((100% - var(--mat-width)) / 2);
+      left: calc((100% - var(--mat-width)) / 2);
+      min-height: var(--middle);
+      padding-block: 2px;
+      translate: 0 -50%;
+    }
+    .panel-prompt {
+      @include cut.corners(13px);
+      bottom: calc(var(--hand) + var(--foot) + 2 * var(--gap));
+      left: calc((100% - var(--bar-w)) / 2);
+      width: var(--bar-w);
+      height: var(--panel);
+    }
+    /* The strip above already says that a chain is open. */
+    .chain-list header {
+      display: none;
+    }
+    &:has(.answer-row) :is(.phases, .turn) {
+      visibility: hidden;
+    }
+  }
+}
+
+@media (orientation: landscape) {
+  #{$duel} {
+    --answers-left: calc(-1 * var(--left) + var(--pad));
+    --answers-width: calc(var(--left) - 2 * var(--pad));
+    --answers-bottom: var(--pad);
+    --answers-height: clamp(38px, 6.2vh, 56px);
+
+    .duel-main {
+      overflow: visible;
+    }
+    .reaction-context,
+    .duel-main > .field-selection.field-hint > .field-selection-panel {
+      bottom: calc(var(--pad) + var(--answers-height) + 8px);
+      left: var(--answers-left);
+      flex-direction: column;
+      width: var(--answers-width);
+      padding: 8px 10px;
+    }
+    &:has(.field-reaction, .answer-row) > .inspection {
+      margin-bottom: calc(var(--pad) + var(--answers-height) + 76px);
+      box-shadow: 0 200px 0 palette.$surface;
+    }
+    .panel-prompt {
+      top: 0;
+      bottom: calc(var(--pad) + var(--answers-height) + 76px);
+      left: calc(-1 * var(--left));
+      width: var(--left);
+      padding: var(--pad);
+    }
+    .attack-panel {
+      flex-direction: column;
+      gap: 18px;
+      justify-content: flex-start;
+
+      .attack-pair {
+        gap: 10px;
+      }
+      figure {
+        width: calc((var(--left) - 2 * var(--pad) - 60px) / 2);
+        font-size: 22px;
+      }
+      .attack-result {
+        flex: none;
+        align-self: stretch;
+      }
+    }
+    .chain-list li {
+      padding-block: 8px;
+    }
+  }
+}
+
+/* ==== Windows of a duel that cannot be answered on the board (mockup 20) ====
+   A list of cards, an effect to choose, a yes or no: the look of `_61-windows.scss`, over the duel, so the field can be
+   seen again with one tap. */
+#{$duel} .duel-main {
+  > .selection-dialog {
+    @include cut.corners(16px);
+    gap: 0;
+    max-height: none;
+    pointer-events: auto;
+    background: palette.$surface;
+
+    > .prompt {
+      flex: 1 1 auto;
+      width: auto;
+      max-width: none;
+      min-height: 0;
+      padding: 16px 16px 14px;
+      overflow: hidden auto;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    > .selection-actions {
+      display: flex;
+      flex: none;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 16px;
+      margin: 0;
+      background: palette.$ink;
+    }
+  }
+  > .prompt {
+    @include cut.corners(16px);
+    padding: 16px;
+    background: palette.$surface;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .prompt {
+    text-align: left;
+
+    h3 {
+      padding-right: 104px;
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: left;
+    }
+    p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      line-height: 1.4;
+      color: palette.$muted;
+      text-align: left;
+    }
+    > .view-field-button {
+      @include cut.corners(9px);
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 3;
+      width: auto;
+      min-height: 40px;
+      padding: 4px 12px;
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: palette.$text;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .pick-heading {
+      position: static;
+      min-height: 38px;
+      padding: 0 124px 0 0;
+      margin: 0 0 14px;
+      background: none;
+      border: 0;
+
+      h3 {
+        padding: 0;
+      }
+    }
+    .pick-count {
+      position: absolute;
+      top: 60px;
+      right: 16px;
+      display: none;
+    }
+    .window-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 14px;
+
+      > button {
+        @include cut.corners(8px);
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 42px;
+        padding: 4px 6px;
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: palette.$muted;
+        background: palette.$raised;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+
+        &[aria-selected="true"] {
+          color: palette.$action-text;
+          background: palette.$action;
+        }
+      }
+      i {
+        font-style: normal;
+      }
+    }
+    .window-tabs:has([data-pick-side="0"][aria-selected="true"])
+      ~ .cardgrid
+      > [data-side="1"],
+    .window-tabs:has([data-pick-side="1"][aria-selected="true"])
+      ~ .cardgrid
+      > [data-side="0"] {
+      display: none;
+    }
+    .cardgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+      gap: 12px 10px;
+      padding: 0;
+      margin: 0;
+
+      > .cardbtn {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+        width: auto;
+        min-width: 0;
+        max-width: 150px;
+        height: auto;
+        padding: 0;
+        margin: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+
+        > img {
+          box-sizing: border-box;
+          display: block;
+          width: 100%;
+          max-width: none;
+          height: auto;
+          max-height: none;
+          object-fit: fill;
+          border: 3px solid palette.$surface;
+        }
+        &.selected > img {
+          border-color: palette.$action;
+        }
+        > span {
+          font-size: 13px;
+          line-height: 1.2;
+          color: palette.$text;
+          text-align: center;
+        }
+      }
+      .card-place {
+        position: static;
+        width: auto;
+        padding: 0;
+        font-size: 12px;
+        line-height: 1.2;
+        color: palette.$blue;
+        background: none;
+        border: 0;
+
+        &.enemy {
+          color: palette.$red;
+        }
+      }
+    }
+    .choices button:not(.effect-choice) {
+      @include cut.corners(9px);
+      min-height: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$text;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+
+      &.duel-confirm,
+      &.selected {
+        color: palette.$action-text;
+        background: palette.$action;
+      }
+    }
+  }
+  .duel-decision-label {
+    position: static;
+    visibility: visible;
+  }
+  .duel-decision-icon {
+    display: none;
+  }
+  .selection-actions > button {
+    @include cut.corners(11px);
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    order: 1;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 50px;
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: palette.$text;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+
+    &.duel-confirm {
+      flex-grow: 1.4;
+      order: 2;
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+    &.duel-confirm:disabled {
+      color: palette.$muted;
+      background: palette.$raised;
+    }
+  }
+  .selection-actions > .selection-status {
+    flex: 1 1 100%;
+    font-size: 14px;
+    text-align: center;
+
+    &:empty {
+      display: none;
+    }
+  }
+  .selection-actions:has(> .selection-status:not(:empty)) {
+    flex-wrap: wrap;
+  }
+}
+#{$duel} .picked-card {
+  @include cut.corners(9px);
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  margin: 0 16px 14px;
+  background: palette.$raised;
+
+  > img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    object-position: 50% 28%;
+  }
+  > span {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  b {
+    font-size: 16px;
+  }
+  small {
+    font-size: 13px;
+    color: palette.$muted;
+  }
+  strong {
+    font-size: 14px;
+  }
+  .pile-read {
+    @include cut.corners(8px);
+    display: grid;
+    flex: none;
+    width: 44px;
+    min-width: 0;
+    height: 44px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    color: palette.$text;
+    background: palette.$edge;
+    border: 0;
+    place-items: center;
+  }
+}
+
+@media (orientation: portrait) {
+  #{$duel} .duel-main > .selection-dialog {
+    clip-path: none;
+    inset: 0;
+    z-index: 40;
+  }
+  #{$duel}:has(.duel-main > .selection-dialog) .duel-tools-right {
+    visibility: hidden;
+
+    #chain-toggle {
+      visibility: hidden;
+    }
+  }
+}
+
+@media (orientation: portrait) {
+  body:has(.duel-main > .selection-dialog) .floating-chain-control:not(#_) {
+    display: none !important;
+  }
+}
+
+@media (orientation: landscape) {
+  #{$duel} .duel-main {
+    > .selection-dialog,
+    > .prompt:not(.number-prompt) {
+      top: 50%;
+      right: auto;
+      bottom: auto;
+      left: calc((100% - var(--side)) / 2);
+      width: min(720px, 100% - var(--side) - 24px);
+      max-height: calc(100% - 24px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}

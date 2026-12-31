@@ -1,0 +1,795 @@
+/* ==== The windows of a duel ====
+   Options, log, report and piles (mockups 23, 24, 27 and 29 of 2026-12-31). The frame is `_61-windows.scss`. */
+@use "cut";
+@use "palette";
+
+#modal:not(#_):not(#_#_) {
+  /* Options: one row for each window it leads to, then a few switches. */
+  .duel-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .duel-options-sound,
+  .duel-options-toggles {
+    @include cut.corners(9px);
+    display: block;
+    flex: none;
+    width: auto;
+    max-width: none;
+    padding: 8px 14px;
+    margin: 0;
+    background: palette.$raised;
+    border: 0;
+  }
+  .duel-options-toggles .set-row {
+    align-items: center;
+    min-height: 48px;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    b {
+      font-size: 15px;
+      font-weight: 500;
+    }
+  }
+  .duel-options-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+
+    > button {
+      @include cut.corners(9px);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-start;
+      width: auto;
+      min-height: 60px;
+      padding: 8px 14px 8px 10px;
+      margin: 0;
+      color: palette.$text;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: 0;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    > .option-row::after {
+      width: 9px;
+      height: 9px;
+      content: "";
+      border: solid palette.$muted;
+      border-width: 2px 2px 0 0;
+      rotate: 45deg;
+    }
+    > button:disabled {
+      color: palette.$muted;
+      opacity: 1;
+    }
+    .option-icon {
+      @include cut.corners(7px);
+      display: grid;
+      flex: none;
+      width: 42px;
+      height: 42px;
+      color: palette.$ink;
+      background: palette.$blue;
+      place-items: center;
+
+      svg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+    .option-danger .option-icon {
+      background: palette.$red;
+    }
+    span {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    b {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    small {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: palette.$muted;
+    }
+  }
+
+  /* Log: the rows of a turn in one box under its heading. */
+  .duel-log {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+
+    .log-help {
+      order: 1;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.35;
+      color: palette.$muted;
+    }
+    .log-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .log-turn {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 0;
+      margin: 0 0 7px;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$text;
+      text-transform: none;
+      letter-spacing: 0;
+      background: none;
+      border: 0;
+
+      &::before {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        content: "";
+        background: palette.$red;
+        rotate: 45deg;
+      }
+      &.log-you::before {
+        background: palette.$blue;
+      }
+    }
+    .log-action,
+    .log-event {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      width: auto;
+      min-height: 48px;
+      padding: 6px 12px;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: palette.$text;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: 0;
+      background: palette.$raised;
+      border: 0;
+      border-left: 4px solid palette.$edge;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .log-you:not(.log-turn) {
+      border-left-color: palette.$blue;
+    }
+    .log-opponent {
+      border-left-color: palette.$red;
+    }
+    .log-text {
+      flex: 1;
+      text-align: left;
+    }
+    .log-thumbs {
+      display: flex;
+      flex: none;
+      gap: 4px;
+
+      img {
+        width: 26px;
+        height: auto;
+      }
+    }
+    .log-loss b {
+      font-weight: 700;
+      color: palette.$red;
+    }
+    .log-action small {
+      font-size: 18px;
+      color: palette.$muted;
+    }
+    &[data-show="attack"]
+      [data-kind]:not([data-kind="attack"], [data-also="attack"]),
+    &[data-show="effect"] [data-kind]:not([data-kind="effect"]),
+    &[data-show="lp"] [data-kind]:not([data-kind="lp"]) {
+      display: none;
+    }
+    &[data-show="attack"]
+      .log-group:not(:has([data-kind="attack"], [data-also="attack"])),
+    &[data-show="effect"] .log-group:not(:has([data-kind="effect"])),
+    &[data-show="lp"] .log-group:not(:has([data-kind="lp"])) {
+      display: none;
+    }
+  }
+  .duel-log + .log-song {
+    @include cut.corners(8px);
+    padding: 10px 12px;
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: palette.$text;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Report. */
+  .flag-window {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    h3,
+    label {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: palette.$text;
+      text-align: left;
+    }
+    label {
+      margin-top: 8px;
+    }
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: palette.$muted;
+    }
+    #behaviour-status {
+      color: palette.$text;
+    }
+    > button {
+      @include cut.corners(8px);
+      align-self: flex-start;
+      width: auto;
+      min-height: 44px;
+      padding: 6px 14px;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: palette.$text;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+  .flag-kinds {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0;
+
+    > button {
+      @include cut.corners(8px);
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 48px;
+      padding: 6px;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: palette.$muted;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    > button[aria-pressed="true"] {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+  }
+  #behaviour-description {
+    @include cut.corners(9px);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 170px;
+    padding: 14px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: palette.$text;
+    resize: none;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Piles: small cards in a grid, the chosen one with its text below. */
+  .pile-pictures {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+
+    > img,
+    > div,
+    .cardbtn {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .cardbtn {
+      box-sizing: border-box;
+      height: auto;
+      border: 3px solid palette.$surface;
+
+      &.chosen {
+        border-color: palette.$action;
+      }
+      > img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    /* The chosen card's buttons stand under its text. */
+    &:has(+ .pile-detail) [data-do="pile-action"] {
+      display: none;
+    }
+  }
+  .window-tabs i {
+    font-style: normal;
+  }
+  [data-pile-tab] b {
+    font-size: 13px;
+  }
+  .pile-detail:not([hidden]) {
+    @include cut.corners(9px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    margin-top: 14px;
+    background: palette.$raised;
+
+    header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 0;
+      background: none;
+      border: 0;
+
+      > img {
+        width: 54px;
+        height: 54px;
+        object-fit: cover;
+        object-position: 50% 28%;
+      }
+      > span {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      b {
+        font-size: 17px;
+        line-height: 1.2;
+      }
+      small {
+        font-size: 13px;
+        color: palette.$muted;
+      }
+      strong {
+        font-size: 14px;
+      }
+    }
+    p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      text-align: left;
+      white-space: pre-line;
+    }
+  }
+  .pile-read {
+    @include cut.corners(8px);
+    display: grid;
+    flex: none;
+    width: 44px;
+    min-width: 0;
+    height: 44px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    color: palette.$text;
+    background: palette.$edge;
+    border: 0;
+    place-items: center;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  .pile-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    &:empty {
+      display: none;
+    }
+    > button {
+      @include cut.corners(9px);
+      flex: 1 1 140px;
+      min-height: 48px;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$action-text;
+      background: palette.$action;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+}
+
+@media (min-width: 651px) and (min-height: 481px) {
+  #modal:not(#_):has(> .window-body > .pile-pictures) {
+    width: min(720px, 92vw);
+  }
+}
+
+/* ==== The card window (mockup 25) ====
+   mobile.js inspect(): head, tabs, one panel at a time, then Previous / Next. The picture stands over the details on
+   phones and beside them on PC. */
+#modal.card-inspect-modal[open]:not(#_):not(#_#_) {
+  --inspect-width: min(900px, var(--inspect-room-x));
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: auto;
+  max-height: var(--inspect-room-y);
+  padding: 0;
+  overflow: hidden;
+  background: palette.$surface;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  @include cut.corners(16px);
+
+  > .modal-head {
+    position: static;
+    display: flex;
+    flex: none;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 12px;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    h2 {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: left;
+    }
+    > [data-do="close"] {
+      @include cut.corners(9px);
+      display: grid;
+      flex: none;
+      width: 44px;
+      min-width: 0;
+      height: 44px;
+      min-height: 0;
+      padding: 0;
+      margin: 0;
+      font-size: 0;
+      color: palette.$text;
+      background: palette.$raised;
+      border: 0;
+      place-content: center;
+
+      &::before {
+        width: 20px;
+        height: 20px;
+        content: "";
+        background: currentcolor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+      }
+    }
+  }
+  > .inspection-tabs {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    padding: 0 20px 14px;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    > button {
+      @include cut.corners(8px);
+      display: flex;
+      flex: 1 1 0;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-width: 0;
+      height: auto;
+      min-height: 44px;
+      padding: 5px 6px;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: palette.$muted;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+
+      &[aria-selected="true"] {
+        color: palette.$action-text;
+        background: palette.$action;
+      }
+    }
+    .related-tab-count:not([hidden]) {
+      display: grid;
+      flex: none;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      font-size: 12px;
+      color: palette.$ink;
+      background: palette.$blue;
+      border-radius: 10px;
+      place-items: center;
+    }
+  }
+  > .collection-card-sources:not([hidden]) {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 20px 20px;
+    overflow: hidden auto;
+  }
+  > .inspect:not([hidden]) {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 12px 22px;
+    align-items: start;
+    height: auto;
+    min-height: 0;
+    padding: 0 20px 20px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+
+    > img {
+      display: block;
+      grid-column: 1;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      max-height: none;
+      margin: 0 auto;
+    }
+    > .inspect-step {
+      grid-column: 1;
+      max-width: 240px;
+    }
+    > div {
+      display: flex;
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      flex-direction: column;
+      gap: 14px;
+      align-self: start;
+      min-width: 0;
+      height: auto;
+      padding: 0;
+      overflow: visible;
+      contain: none;
+
+      > * {
+        margin: 0;
+      }
+    }
+  }
+  .inspect-card-name {
+    display: none;
+  }
+  .inspect-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+
+    > div {
+      @include cut.corners(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+      justify-content: center;
+      min-height: 62px;
+      padding: 8px 6px;
+      margin: 0;
+      text-align: center;
+      background: palette.$raised;
+      border: 0;
+    }
+    > div > span {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 2px;
+      align-items: center;
+    }
+    .pixel-badge,
+    .genre-icon {
+      display: none;
+    }
+    b {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+    small {
+      font-size: 12px;
+      line-height: 1.2;
+      color: palette.$muted;
+    }
+  }
+  .copy-count:not([hidden]) {
+    @include cut.corners(8px);
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    background: palette.$raised;
+  }
+  .inspect-effect {
+    order: -1;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: palette.$text;
+    text-align: left;
+    background: none;
+    border: 0;
+  }
+  .inspect-facts {
+    order: -2;
+  }
+  .inspect > div > h4 {
+    display: none;
+  }
+  .inspect-step-row button,
+  .inspect-pile-actions button {
+    @include cut.corners(8px);
+    min-height: 44px;
+    color: palette.$text;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .inspect-pile-actions {
+    order: -1;
+
+    button {
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+  }
+  > .card-nav {
+    position: static;
+    display: flex;
+    flex: none;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 20px;
+    margin: 0;
+    background: palette.$ink;
+    border: 0;
+
+    button {
+      @include cut.corners(11px);
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 50px;
+      padding: 6px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$text;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+
+      &:disabled {
+        color: palette.$edge;
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+    .card-nav-count {
+      color: palette.$muted;
+    }
+  }
+}
+
+@media (max-width: 650px) {
+  #modal.card-inspect-modal[open]:not(#_):not(#_#_) {
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: var(--modal-viewport-height, 100dvh);
+    max-height: none;
+    clip-path: none;
+
+    > .modal-head {
+      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+    }
+    > .inspection-tabs {
+      padding: 0 16px 14px;
+    }
+    > .collection-card-sources:not([hidden]) {
+      padding: 0 16px 16px;
+    }
+    > .inspect:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: stretch;
+      padding: 0 16px 16px;
+
+      > img {
+        flex: none;
+        align-self: center;
+        width: min(218px, 56vw);
+      }
+      > .inspect-step {
+        align-self: center;
+      }
+    }
+    > .card-nav {
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    }
+  }
+}
