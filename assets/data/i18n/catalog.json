@@ -46506,6 +46506,24 @@
   "ctx": "line under the switch Legacy Animations"
  },
  {
+  "group": "ui",
+  "en": "Unlock with {0} marks (you have {1})",
+  "kind": "pattern",
+  "ctx": "Duelist screen, a locked duelist's button: boss marks (one per boss beaten) unlock it; {0} and {1} = numbers"
+ },
+ {
+  "group": "ui",
+  "en": "Boss marks: {0} / {1}",
+  "kind": "pattern",
+  "ctx": "Duelist screen, a locked duelist's button: boss marks (one per boss beaten) unlock it; {0} and {1} = numbers"
+ },
+ {
+  "group": "ui",
+  "en": "Costs 2 marks, one per boss beaten",
+  "kind": "exact",
+  "ctx": "How a duelist unlocks: boss marks are earned one per boss beaten and spent on the duelist screen"
+ },
+ {
   "group": "character",
   "en": "Chaos Knight",
   "kind": "exact",

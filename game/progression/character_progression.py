@@ -6,6 +6,7 @@ unlock rules and sleeve rewards read). duel() runs after each duel. Both are cal
 
 from collections import Counter
 
+import boss_marks
 import duel_rewards
 import loadout_challenges
 from game_types import Profile, Run
@@ -27,6 +28,7 @@ def observe(profile: Profile, run: Run) -> None:
         0, purchased - run.get("credited_singles", 0)
     )
     run["credited_singles"] = purchased
+    boss_marks.credit(profile, run)
     for key in run.get("character_challenges", []):
         profile[key] = 1
     loadout_challenges.credit(profile, run)
@@ -93,6 +95,7 @@ def _conditions(run: Run, cards, result, metrics, boss):
 
 def duel(game, run: Run, result, won, boss) -> None:
     cards = [game.BY_ID[c] for c in game.deck(run) if not game.is_extra(c)]
+    boss_marks.earn(run, won, boss)
     metrics = duel_rewards.metrics(run, result.get("events", []), game.BY_ID)
     conditions = _conditions(run, cards, result, metrics, boss)
     loadout_challenges.duel(run, cards, metrics, won, boss)

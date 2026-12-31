@@ -7,6 +7,7 @@ loadouts, sleeve progress (sleeve_progress.py), the Shadow Betting unlock and mo
 
 from typing import Any
 
+import boss_marks
 import campaign as game
 import character_variants
 import storage
@@ -79,6 +80,9 @@ def entries(profile: Profile | None = None):
             if metric.startswith("won_as:")
             else p.get(metric, 0)
         )
+        # Bought with boss marks, or open since before marks existed.
+        if boss_marks.price(i):
+            value = int(i in p["unlocked"])
         if "character:" + str(i) in p.get("synced_achievements", []):
             value = max(value, target)
         rows.append(
@@ -94,6 +98,7 @@ def entries(profile: Profile | None = None):
                 cumulative=metric
                 in ("victories", "wins", "singles_bought", "dice_and_coins"),
                 testing=i in p["unlocked"] and value < target,
+                marks=boss_marks.price(i),
             )
         )
     rows += _loadout_rows(p)
