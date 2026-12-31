@@ -8152,5 +8152,8 @@
  "Pick a glowing card, or ✕ to activate this one.": "光っているカードを選択、✕でこのカードを発動。",
  "✓ to confirm, ✕ to go back.": "✓で決定、✕で戻る。",
  "Legacy Animations": "従来のアニメーション",
- "Removes the animations added in version 0.2.72.": "バージョン0.2.72で追加されたアニメーションを使いません。"
+ "Removes the animations added in version 0.2.72.": "バージョン0.2.72で追加されたアニメーションを使いません。",
+ "Unlock with {0} marks (you have {1})": "印{0}個で解放（所持：{1}）",
+ "Boss marks: {0} / {1}": "ボスの印：{0} / {1}",
+ "Costs 2 marks, one per boss beaten": "印2個が必要（ボスを1体倒すごとに1個）"
 }

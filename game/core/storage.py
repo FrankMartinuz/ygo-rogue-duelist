@@ -146,6 +146,7 @@ def profile():
     for key, default in {
         "unlocked": [0, 1],
         "won_as": [],
+        "marks_duelists": [],
         "run_history": [],
         "sleeves_earned": [],
         "shiny_cards": [],
@@ -990,6 +991,7 @@ def merge_room_profile(incoming, current=None):
     for key in (
         "unlocked",
         "won_as",
+        "marks_duelists",
         "sleeves_earned",
         "achievements",
         "loadouts_unlocked",
@@ -1072,7 +1074,7 @@ def merge_desktop_profile(raw, metrics=()):
         )
     current = profile()
     merged = json.loads(json.dumps(current))
-    for key in ("unlocked", "won_as"):
+    for key in ("unlocked", "won_as", "marks_duelists"):
         values = incoming.get(key, [])
         if not isinstance(values, list) or any(
             type(item) != int or item < 0 or item > 1000 for item in values

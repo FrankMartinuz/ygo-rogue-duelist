@@ -8092,5 +8092,8 @@
  "Pick a glowing card, or ✕ to activate this one.": "Scegli una carta luminosa, o ✕ per attivare questa.",
  "✓ to confirm, ✕ to go back.": "✓ per confermare, ✕ per tornare indietro.",
  "Legacy Animations": "Animazioni classiche",
- "Removes the animations added in version 0.2.72.": "Rimuove le animazioni aggiunte nella versione 0.2.72."
+ "Removes the animations added in version 0.2.72.": "Rimuove le animazioni aggiunte nella versione 0.2.72.",
+ "Unlock with {0} marks (you have {1})": "Sblocca con {0} marchi (ne hai {1})",
+ "Boss marks: {0} / {1}": "Marchi dei Boss: {0} / {1}",
+ "Costs 2 marks, one per boss beaten": "Costa 2 marchi, uno per ogni Boss battuto"
 }
