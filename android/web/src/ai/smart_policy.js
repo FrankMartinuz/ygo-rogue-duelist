@@ -54,6 +54,7 @@ import {
   heartHold,
   raigekiHold,
   dusterOpensAttack,
+  riskyAttacker,
 } from "./human-rules.js";
 // Shared vintage policy. Adapted decision principles from the supplied Classic2004SmartExecutor
 // and WindBot DefaultExecutor; see data/ai-source for attribution and the original source.
@@ -20213,7 +20214,8 @@ export function smartContext(e, p, L, prompt = null) {
       !live?.attack_disabled &&
       !(live?.attack_count > 0) &&
       !attackBlocked(live, p, true) &&
-      !theirBack.some((x) => !face(x))
+      // Their Set card costs little more than a small body: players attacked with it in 29% of the Duels they drew it.
+      (!theirBack.some((x) => !face(x)) || humanRule(e, p, "reaperDirect"))
     );
   }
   // Spirit Reaper with relic-boosted ATK can win a battle this turn: stay in Attack Position when it beats a visible
@@ -24975,6 +24977,19 @@ export function smartContext(e, p, L, prompt = null) {
     )
       return HARD_VETO;
     if (!trapNegated && notes.halvedAttackLoses(attacker, target))
+      return HARD_VETO;
+    if (
+      e.player === p &&
+      !trapNegated &&
+      theirBack.some((x) => !face(x)) &&
+      !((ctx?.dmg || 0) >= e.lp[1 - p]) &&
+      riskyAttacker(e, p, {
+        attack: atk(attacker),
+        others: remainingAttackers()
+          .map(atk)
+          .filter((attack) => !target || attack > power(target)),
+      })
+    )
       return HARD_VETO;
     const score = printedAttackScore(attacker, target, ctx);
     return hint === "first" && score > VETO_LINE ? score + 3000 : score;

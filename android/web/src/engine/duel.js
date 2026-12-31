@@ -32,6 +32,7 @@ import {
   probeOrderPick,
   relinquishedAttack,
   bluffSetIndex,
+  flipFirstIndex,
 } from "../ai/human-rules.js";
 import { FieldKnowledge } from "../ai/field-knowledge.js";
 import { MaskedMonsters, maskedChance } from "../duel/masked-monsters.js";
@@ -4897,6 +4898,14 @@ export class MobileDuel extends DuelEngine {
       // Royal Magical Library has 0 ATK and 2000 DEF: players Set it (last 100,000 replays).
       const librarySet = librarySetIndex(this, p, summon?.c, m.monster_sets);
       if (librarySet >= 0) return idle(I.SELECT_MONSTER_SET, librarySet);
+      const choice = {
+        chosen: summon?.c,
+        sets: m.monster_sets,
+        enemy,
+        threat,
+      };
+      const flipSet = flipFirstIndex(this, p, smart, choice);
+      if (flipSet >= 0) return idle(I.SELECT_MONSTER_SET, flipSet);
       // True when the summoned monster alone attacks for lethal this turn (no monsters or battle protection on their
       // side).
       const summonIsLethal = (x) =>
