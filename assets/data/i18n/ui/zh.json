@@ -8292,5 +8292,15 @@
  "Installed": "已安装",
  "Topics": "主题",
  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "粘贴模组的 GitHub 链接:其仓库(最新发布的 .zip)或 GitHub 上的 .zip。",
- "Watch the Yu-Gi-Oh! beginner video": "观看游戏王新手视频"
+ "Watch the Yu-Gi-Oh! beginner video": "观看游戏王新手视频",
+ "A run with a friend, against the CPU": "与好友一起对抗CPU的一局",
+ "Open packs, build a deck and challenge others": "开启卡包，构筑卡组，挑战其他玩家",
+ "Put one of your saves at stake against others": "押上你的一个存档与其他玩家对战",
+ "2 players, same team": "2名玩家，同一队伍",
+ "1v1 or 2v2": "1对1或2对2",
+ "No open rooms right now. Host one, or enter a code.": "目前没有开放的房间。请创建房间或输入代码。",
+ "You take turns in the duels and share the shop.": "你们在决斗中轮流进行回合，并共用商店。",
+ "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "快速匹配：1对1，有遗物，无初始遗物。创建房间可自选设置。",
+ "Change": "更换",
+ "Player 1": "玩家1"
 }

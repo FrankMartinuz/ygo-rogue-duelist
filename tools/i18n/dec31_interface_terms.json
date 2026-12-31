@@ -100,7 +100,18 @@
   "Installed": "المثبتة",
   "Topics": "المواضيع",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "الصق رابط GitHub للمود: مستودعه (ملف ‎.zip لأحدث إصدار) أو ملف ‎.zip على GitHub.",
-  "Watch the Yu-Gi-Oh! beginner video": "شاهد فيديو Yu-Gi-Oh! للمبتدئين"
+  "Watch the Yu-Gi-Oh! beginner video": "شاهد فيديو Yu-Gi-Oh! للمبتدئين",
+  "A run with a friend, against the CPU": "جولة مع صديق ضد الحاسوب",
+  "Open packs, build a deck and challenge others": "افتح الحزم وابنِ مجموعتك وتحدَّ الآخرين",
+  "Put one of your saves at stake against others": "راهن بأحد ملفات حفظك ضد الآخرين",
+  "2 players, same team": "لاعبان في الفريق نفسه",
+  "1v1 or 2v2": "1 ضد 1 أو 2 ضد 2",
+  "Defeat is permanent": "الهزيمة نهائية",
+  "No open rooms right now. Host one, or enter a code.": "لا توجد غرف مفتوحة الآن. استضف غرفة أو أدخل رمزًا.",
+  "You take turns in the duels and share the shop.": "تتناوبان في المبارزات وتتشاركان المتجر.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "المباراة السريعة: 1 ضد 1، مع الآثار ومن دون آثار البداية. الاستضافة تتيح لك اختيار إعدادات الغرفة.",
+  "Change": "تغيير",
+  "Player 1": "اللاعب 1"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -203,7 +214,18 @@
   "Installed": "Installiert",
   "Topics": "Themen",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Füge den GitHub-Link einer Mod ein: ihr Repository (die .zip der neuesten Version) oder eine .zip auf GitHub.",
-  "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh!-Video für Anfänger ansehen"
+  "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh!-Video für Anfänger ansehen",
+  "A run with a friend, against the CPU": "Ein Lauf mit einem Freund gegen die CPU",
+  "Open packs, build a deck and challenge others": "Öffne Packs, baue ein Deck und fordere andere heraus",
+  "Put one of your saves at stake against others": "Setze einen deiner Spielstände gegen andere aufs Spiel",
+  "2 players, same team": "2 Spieler, ein Team",
+  "1v1 or 2v2": "1 gegen 1 oder 2 gegen 2",
+  "Defeat is permanent": "Eine Niederlage ist endgültig",
+  "No open rooms right now. Host one, or enter a code.": "Gerade keine offenen Räume. Eröffne einen oder gib einen Code ein.",
+  "You take turns in the duels and share the shop.": "Ihr wechselt euch in den Duellen ab und teilt euch den Shop.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Schnelles Spiel: 1 gegen 1, mit Relikten, ohne Startrelikte. Als Gastgeber wählst du die Raumeinstellungen.",
+  "Change": "Ändern",
+  "Player 1": "Spieler 1"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -306,7 +328,18 @@
   "Installed": "Instalados",
   "Topics": "Temas",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Pega el enlace de GitHub de un mod: su repositorio (el .zip de su última versión) o un .zip en GitHub.",
-  "Watch the Yu-Gi-Oh! beginner video": "Ver el video de Yu-Gi-Oh! para principiantes"
+  "Watch the Yu-Gi-Oh! beginner video": "Ver el video de Yu-Gi-Oh! para principiantes",
+  "A run with a friend, against the CPU": "Una partida con un amigo contra la CPU",
+  "Open packs, build a deck and challenge others": "Abre sobres, crea un Deck y desafía a otros",
+  "Put one of your saves at stake against others": "Pon en juego una de tus partidas guardadas contra otros",
+  "2 players, same team": "2 jugadores, mismo equipo",
+  "1v1 or 2v2": "1 contra 1 o 2 contra 2",
+  "Defeat is permanent": "La derrota es permanente",
+  "No open rooms right now. Host one, or enter a code.": "No hay salas abiertas ahora. Crea una o introduce un código.",
+  "You take turns in the duels and share the shop.": "Os turnáis en los Duelos y compartís la tienda.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partida rápida: 1 contra 1, con reliquias y sin reliquias iniciales. Al crear una sala eliges sus ajustes.",
+  "Change": "Cambiar",
+  "Player 1": "Jugador 1"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -409,7 +442,18 @@
   "Installed": "Installés",
   "Topics": "Sujets",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Collez le lien GitHub d'un mod : son dépôt (le .zip de sa dernière version) ou un .zip sur GitHub.",
-  "Watch the Yu-Gi-Oh! beginner video": "Voir la vidéo Yu-Gi-Oh! pour débutants"
+  "Watch the Yu-Gi-Oh! beginner video": "Voir la vidéo Yu-Gi-Oh! pour débutants",
+  "A run with a friend, against the CPU": "Une partie avec un ami contre le CPU",
+  "Open packs, build a deck and challenge others": "Ouvre des boosters, construis un Deck et défie les autres",
+  "Put one of your saves at stake against others": "Mets en jeu une de tes sauvegardes contre les autres",
+  "2 players, same team": "2 joueurs, même équipe",
+  "1v1 or 2v2": "1 contre 1 ou 2 contre 2",
+  "Defeat is permanent": "La défaite est définitive",
+  "No open rooms right now. Host one, or enter a code.": "Aucune salle ouverte pour l'instant. Crées-en une ou saisis un code.",
+  "You take turns in the duels and share the shop.": "Vous jouez à tour de rôle dans les Duels et partagez la boutique.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partie rapide : 1 contre 1, avec reliques, sans reliques de départ. En hébergeant, tu choisis les réglages de la salle.",
+  "Change": "Changer",
+  "Player 1": "Joueur 1"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -512,7 +556,18 @@
   "Installed": "Terpasang",
   "Topics": "Topik",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Tempel tautan GitHub mod: repositorinya (.zip rilis terbarunya) atau sebuah .zip di GitHub.",
-  "Watch the Yu-Gi-Oh! beginner video": "Tonton video pemula Yu-Gi-Oh!"
+  "Watch the Yu-Gi-Oh! beginner video": "Tonton video pemula Yu-Gi-Oh!",
+  "A run with a friend, against the CPU": "Satu run bersama teman melawan CPU",
+  "Open packs, build a deck and challenge others": "Buka pack, susun Deck, dan tantang pemain lain",
+  "Put one of your saves at stake against others": "Pertaruhkan salah satu simpananmu melawan pemain lain",
+  "2 players, same team": "2 pemain, satu tim",
+  "1v1 or 2v2": "1 lawan 1 atau 2 lawan 2",
+  "Defeat is permanent": "Kekalahan bersifat permanen",
+  "No open rooms right now. Host one, or enter a code.": "Belum ada ruang terbuka. Buat satu atau masukkan kode.",
+  "You take turns in the duels and share the shop.": "Kalian bergantian dalam Duel dan berbagi toko.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Quick Match: 1 lawan 1, dengan relik, tanpa relik awal. Sebagai host kamu memilih pengaturan ruang.",
+  "Change": "Ganti",
+  "Player 1": "Pemain 1"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -615,7 +670,18 @@
   "Installed": "Installate",
   "Topics": "Argomenti",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Incolla il link GitHub di una mod: il suo repository (lo .zip della sua ultima release) o uno .zip su GitHub.",
-  "Watch the Yu-Gi-Oh! beginner video": "Guarda il video per principianti di Yu-Gi-Oh!"
+  "Watch the Yu-Gi-Oh! beginner video": "Guarda il video per principianti di Yu-Gi-Oh!",
+  "A run with a friend, against the CPU": "Una partita con un amico, contro la CPU",
+  "Open packs, build a deck and challenge others": "Apri buste, costruisci un Deck e sfida gli altri",
+  "Put one of your saves at stake against others": "Metti in palio un tuo salvataggio contro gli altri",
+  "2 players, same team": "2 giocatori, stessa squadra",
+  "1v1 or 2v2": "1 contro 1 o 2 contro 2",
+  "Defeat is permanent": "La sconfitta è permanente",
+  "No open rooms right now. Host one, or enter a code.": "Nessuna stanza aperta al momento. Ospitane una o inserisci un codice.",
+  "You take turns in the duels and share the shop.": "Vi alternate nei Duelli e condividete il negozio.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partita rapida: 1 contro 1, con reliquie, senza reliquie iniziali. Ospitando scegli tu le impostazioni della stanza.",
+  "Change": "Cambia",
+  "Player 1": "Giocatore 1"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -718,7 +784,18 @@
   "Installed": "インストール済み",
   "Topics": "項目",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "MODのGitHubリンクを貼り付けてください(リポジトリの最新リリースの.zip、またはGitHub上の.zip)。",
-  "Watch the Yu-Gi-Oh! beginner video": "遊戯王の初心者向け動画を見る"
+  "Watch the Yu-Gi-Oh! beginner video": "遊戯王の初心者向け動画を見る",
+  "A run with a friend, against the CPU": "フレンドと一緒にCPUに挑むラン",
+  "Open packs, build a deck and challenge others": "パックを開けてデッキを組み、他のプレイヤーに挑戦",
+  "Put one of your saves at stake against others": "自分のセーブデータを賭けて他のプレイヤーと対戦",
+  "2 players, same team": "2人、同じチーム",
+  "1v1 or 2v2": "1対1または2対2",
+  "Defeat is permanent": "敗北は取り消せません",
+  "No open rooms right now. Host one, or enter a code.": "現在公開中のルームはありません。ルームを作るか、コードを入力してください。",
+  "You take turns in the duels and share the shop.": "デュエルでは交代でターンを行い、ショップは共有です。",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "クイックマッチ：1対1、レリックあり、初期レリックなし。ホストするとルーム設定を選べます。",
+  "Change": "変更",
+  "Player 1": "プレイヤー1"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -821,7 +898,18 @@
   "Installed": "설치됨",
   "Topics": "주제",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "모드의 GitHub 링크를 붙여 넣으세요. 저장소(최신 릴리스의 .zip) 또는 GitHub의 .zip입니다.",
-  "Watch the Yu-Gi-Oh! beginner video": "유희왕 초보자 영상 보기"
+  "Watch the Yu-Gi-Oh! beginner video": "유희왕 초보자 영상 보기",
+  "A run with a friend, against the CPU": "친구와 함께 CPU에 맞서는 런",
+  "Open packs, build a deck and challenge others": "팩을 열고 덱을 만들어 다른 플레이어에게 도전",
+  "Put one of your saves at stake against others": "자신의 저장 데이터를 걸고 다른 플레이어와 대결",
+  "2 players, same team": "2명, 같은 팀",
+  "1v1 or 2v2": "1대1 또는 2대2",
+  "Defeat is permanent": "패배는 되돌릴 수 없음",
+  "No open rooms right now. Host one, or enter a code.": "지금 열린 방이 없습니다. 방을 만들거나 코드를 입력하세요.",
+  "You take turns in the duels and share the shop.": "듀얼에서 번갈아 턴을 진행하고 상점을 공유합니다.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "빠른 대전: 1대1, 유물 있음, 시작 유물 없음. 방을 만들면 설정을 고를 수 있습니다.",
+  "Change": "변경",
+  "Player 1": "플레이어 1"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -924,7 +1012,18 @@
   "Installed": "Instalados",
   "Topics": "Tópicos",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Cole o link do GitHub de um mod: o repositório (o .zip da versão mais recente) ou um .zip no GitHub.",
-  "Watch the Yu-Gi-Oh! beginner video": "Assistir ao vídeo de Yu-Gi-Oh! para iniciantes"
+  "Watch the Yu-Gi-Oh! beginner video": "Assistir ao vídeo de Yu-Gi-Oh! para iniciantes",
+  "A run with a friend, against the CPU": "Uma partida com um amigo contra a CPU",
+  "Open packs, build a deck and challenge others": "Abra pacotes, monte um Deck e desafie outros",
+  "Put one of your saves at stake against others": "Coloque um dos seus saves em jogo contra outros",
+  "2 players, same team": "2 jogadores, mesma equipe",
+  "1v1 or 2v2": "1 contra 1 ou 2 contra 2",
+  "Defeat is permanent": "A derrota é permanente",
+  "No open rooms right now. Host one, or enter a code.": "Nenhuma sala aberta agora. Crie uma ou digite um código.",
+  "You take turns in the duels and share the shop.": "Vocês se revezam nos Duelos e dividem a loja.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partida rápida: 1 contra 1, com relíquias, sem relíquias iniciais. Ao hospedar, você escolhe as configurações da sala.",
+  "Change": "Trocar",
+  "Player 1": "Jogador 1"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1027,7 +1126,18 @@
   "Installed": "Yüklü",
   "Topics": "Konular",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Bir modun GitHub bağlantısını yapıştır: deposu (son sürümünün .zip'i) veya GitHub'daki bir .zip.",
-  "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh! başlangıç videosunu izle"
+  "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh! başlangıç videosunu izle",
+  "A run with a friend, against the CPU": "Bir arkadaşınla CPU'ya karşı bir tur",
+  "Open packs, build a deck and challenge others": "Paket aç, deste kur ve başkalarına meydan oku",
+  "Put one of your saves at stake against others": "Kayıtlarından birini başkalarına karşı ortaya koy",
+  "2 players, same team": "2 oyuncu, aynı takım",
+  "1v1 or 2v2": "1'e 1 veya 2'ye 2",
+  "Defeat is permanent": "Yenilgi kalıcıdır",
+  "No open rooms right now. Host one, or enter a code.": "Şu anda açık oda yok. Bir oda kur veya kod gir.",
+  "You take turns in the duels and share the shop.": "Düellolarda sırayla oynar ve mağazayı paylaşırsınız.",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Hızlı Maç: 1'e 1, kalıntılar açık, başlangıç kalıntısı yok. Oda kurarsan ayarları sen seçersin.",
+  "Change": "Değiştir",
+  "Player 1": "Oyuncu 1"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1130,7 +1240,18 @@
   "Installed": "已安装",
   "Topics": "主题",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "粘贴模组的 GitHub 链接:其仓库(最新发布的 .zip)或 GitHub 上的 .zip。",
-  "Watch the Yu-Gi-Oh! beginner video": "观看游戏王新手视频"
+  "Watch the Yu-Gi-Oh! beginner video": "观看游戏王新手视频",
+  "A run with a friend, against the CPU": "与好友一起对抗CPU的一局",
+  "Open packs, build a deck and challenge others": "开启卡包，构筑卡组，挑战其他玩家",
+  "Put one of your saves at stake against others": "押上你的一个存档与其他玩家对战",
+  "2 players, same team": "2名玩家，同一队伍",
+  "1v1 or 2v2": "1对1或2对2",
+  "Defeat is permanent": "败北不可挽回",
+  "No open rooms right now. Host one, or enter a code.": "目前没有开放的房间。请创建房间或输入代码。",
+  "You take turns in the duels and share the shop.": "你们在决斗中轮流进行回合，并共用商店。",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "快速匹配：1对1，有遗物，无初始遗物。创建房间可自选设置。",
+  "Change": "更换",
+  "Player 1": "玩家1"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1233,6 +1354,17 @@
   "Installed": "已安裝",
   "Topics": "主題",
   "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "貼上模組的 GitHub 連結:其儲存庫(最新發行的 .zip)或 GitHub 上的 .zip。",
-  "Watch the Yu-Gi-Oh! beginner video": "觀看遊戲王新手影片"
+  "Watch the Yu-Gi-Oh! beginner video": "觀看遊戲王新手影片",
+  "A run with a friend, against the CPU": "與好友一起對抗CPU的一局",
+  "Open packs, build a deck and challenge others": "開啟卡包，構築牌組，挑戰其他玩家",
+  "Put one of your saves at stake against others": "押上你的一個存檔與其他玩家對戰",
+  "2 players, same team": "2名玩家，同一隊伍",
+  "1v1 or 2v2": "1對1或2對2",
+  "Defeat is permanent": "敗北無法挽回",
+  "No open rooms right now. Host one, or enter a code.": "目前沒有開放的房間。請建立房間或輸入代碼。",
+  "You take turns in the duels and share the shop.": "你們在決鬥中輪流進行回合，並共用商店。",
+  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "快速配對：1對1，有遺物，無初始遺物。建立房間可自選設定。",
+  "Change": "更換",
+  "Player 1": "玩家1"
  }
 }

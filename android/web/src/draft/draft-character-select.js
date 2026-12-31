@@ -3,6 +3,7 @@
 import { packPicture } from "../packs/pack-wrapper.js";
 import { alternateUnlocked } from "../campaign/difficulty-preference.js";
 import { randomCharacterButton } from "../multiplayer/random-character.js";
+import { connectButtons } from "../multiplayer/lobby-view.js";
 import { officialBuild } from "../generated/official-build.js";
 // HTML-escape text before it goes into the markup strings below.
 const STARTING_PACKS = 4; // a loadout without its own pack list opens with this many of its pack
@@ -69,7 +70,7 @@ export function draftCharacterSelect(
             `<img src="${packPicture(id)}" style="--n:${index}" alt="${esc(id === "RANDOM-PACK" ? "Random Pack" : content.packs.find((pack) => pack.id === id)?.name || id)}" data-collector="inspect-pack" data-pack="${esc(id)}" role="button" tabindex="0">`,
         )
         .join("");
-  return `<div class="page character-select-page draft-character-select"><header><div class="tools">${randomCharacterButton('data-collector="random-character"')}<button class="navigation-icon-button" data-collector="back" aria-label="Menu" title="Menu"><svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header><div class="char-layout"><div class="roster" style="--roster-rows:${Math.ceil(content.playable.length / ROSTER_COLUMNS)}">${content.playable
+  return `<div class="page character-select-page draft-character-select"><header><h2>Draft Duels</h2><div class="tools">${randomCharacterButton('data-collector="random-character"')}<button class="navigation-icon-button" data-collector="back" aria-label="Menu" title="Menu"><svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header><div class="char-layout"><div class="roster" style="--roster-rows:${Math.ceil(content.playable.length / ROSTER_COLUMNS)}">${content.playable
     .map((id) => {
       const character = content.characters[id];
       return `<button class="portrait ${id === selected ? "selected" : ""} ${draftCharacterOpen(character, alternateUnlocked(profile, id)) ? "" : "locked"} ${(profile.character_levels?.[id] ?? -1) >= GOLDEN_LEVEL ? "golden-complete" : ""}" data-collector="select-character" data-character="${id}" data-completed-level="${Math.min(6, profile.character_levels?.[id] ?? -1)}" aria-label="${esc(character.name)}${(profile.character_levels?.[id] ?? -1) >= 5 ? " — Level " + profile.character_levels[id] + " completed" : ""}"><img loading="lazy" src="assets/${esc(character.sprite)}" alt=""><span>${esc(character.name)}</span></button>`;
@@ -83,5 +84,5 @@ export function draftCharacterSelect(
     })
     .join(
       "",
-    )}</div></div><div class="draft-rules"><strong>Draft Duels · First to 3 wins</strong><p>Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.</p></div></aside><div class="draft-connect-actions">${blocked ? `<button class="start-run start-run-unlock" disabled>${esc(blocked)}</button>` : '<button class="start-run quick-match-button" data-collector="draft-quick">Quick Match</button><button class="start-run" data-collector="draft-join">Join</button><button class="start-run" data-collector="draft-host">Host</button>'}</div></div></div></div>`;
+    )}</div></div><div class="draft-rules"><strong>Draft Duels · First to 3 wins</strong><p>Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.</p></div></aside><div class="draft-connect-actions connect-buttons">${blocked ? `<button class="start-run start-run-unlock" disabled>${esc(blocked)}</button>` : connectButtons("data-collector", { quick: "draft-quick", host: "draft-host", join: "draft-join" })}</div></div></div></div>`;
 }

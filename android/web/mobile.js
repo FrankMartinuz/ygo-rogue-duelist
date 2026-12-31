@@ -907,6 +907,7 @@ import {
   stepTitleFocus,
   titleButtonsMarkup,
   titleSettingsMarkup,
+  onlinePageMarkup,
   titleStageMarkup,
 } from "./src/ui/title-menu.js";
 import { mountMenuFeel } from "./src/ui/menu-feel.js";
@@ -4815,6 +4816,10 @@ function renderTitle() {
       0,
       menu.findIndex((item) => item[4] === "characters"),
     );
+  if (menuPage === "online") {
+    app.innerHTML = `<div class="title title-online">${onlinePageMarkup(menu, { text: (label) => esc(tr(label)), characters: content.characters })}</div>`;
+    return;
+  }
   app.innerHTML = `<div class="title"><div class="title-top"><a class="discord-link" href="https://discord.gg/QD36Q3VG7F" target="_blank" rel="noopener noreferrer" aria-label="Join YGO Rogue Duelist on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a20 20 0 0 0-4.9 1.5C.6 9 .1 13.5.4 18a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4c3.8 1.8 7.9 1.8 11.6 0l.5.4-1.9.9 1.2 2a20 20 0 0 0 6-3c.4-5.2-.7-9.6-3.3-13.6ZM8.3 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>${modsReleased() ? `<button class="mods-button" data-do="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>${modsActive() ? `<b class="mods-count">${modsInfo().mods.length}</b>` : ""}</button>` : ""}<button class="patch-notes-button" data-do="patch-notes" aria-label="Patch notes" title="Patch notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}</button><button class="close-game-button" data-do="close-game" aria-label="Close the game" title="Close the game">×</button>${titleSettingsMarkup(menu)}</div>${titleStageMarkup("assets/" + titleDuelist().sprite)}<div class="title-side">${titleButtonsMarkup(menu, { text: (label) => esc(tr(label)), progress: titleProgress() })}<div class="title-meta"><small class="title-version">v${esc(replayVersion)}</small>${titleCompletion()}</div>${cloudSaveNotice()}${launcherNotice()}<small class="title-credit">Fan Experiment · EDOPro core · Progress saved on this device</small></div></div>`;
   initSurvey150k(dialog, content, { unmodded: resultsAllowed });
   void maybeShowNewPatchNotes(dialog, () => screen === "title" && !modal.open);

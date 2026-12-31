@@ -8236,5 +8236,15 @@
  "Installed": "Installate",
  "Topics": "Argomenti",
  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Incolla il link GitHub di una mod: il suo repository (lo .zip della sua ultima release) o uno .zip su GitHub.",
- "Watch the Yu-Gi-Oh! beginner video": "Guarda il video per principianti di Yu-Gi-Oh!"
+ "Watch the Yu-Gi-Oh! beginner video": "Guarda il video per principianti di Yu-Gi-Oh!",
+ "A run with a friend, against the CPU": "Una partita con un amico, contro la CPU",
+ "Open packs, build a deck and challenge others": "Apri buste, costruisci un Deck e sfida gli altri",
+ "Put one of your saves at stake against others": "Metti in palio un tuo salvataggio contro gli altri",
+ "2 players, same team": "2 giocatori, stessa squadra",
+ "1v1 or 2v2": "1 contro 1 o 2 contro 2",
+ "No open rooms right now. Host one, or enter a code.": "Nessuna stanza aperta al momento. Ospitane una o inserisci un codice.",
+ "You take turns in the duels and share the shop.": "Vi alternate nei Duelli e condividete il negozio.",
+ "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partita rapida: 1 contro 1, con reliquie, senza reliquie iniziali. Ospitando scegli tu le impostazioni della stanza.",
+ "Change": "Cambia",
+ "Player 1": "Giocatore 1"
 }

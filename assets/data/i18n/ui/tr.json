@@ -8211,5 +8211,15 @@
  "Installed": "Yüklü",
  "Topics": "Konular",
  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "Bir modun GitHub bağlantısını yapıştır: deposu (son sürümünün .zip'i) veya GitHub'daki bir .zip.",
- "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh! başlangıç videosunu izle"
+ "Watch the Yu-Gi-Oh! beginner video": "Yu-Gi-Oh! başlangıç videosunu izle",
+ "A run with a friend, against the CPU": "Bir arkadaşınla CPU'ya karşı bir tur",
+ "Open packs, build a deck and challenge others": "Paket aç, deste kur ve başkalarına meydan oku",
+ "Put one of your saves at stake against others": "Kayıtlarından birini başkalarına karşı ortaya koy",
+ "2 players, same team": "2 oyuncu, aynı takım",
+ "1v1 or 2v2": "1'e 1 veya 2'ye 2",
+ "No open rooms right now. Host one, or enter a code.": "Şu anda açık oda yok. Bir oda kur veya kod gir.",
+ "You take turns in the duels and share the shop.": "Düellolarda sırayla oynar ve mağazayı paylaşırsınız.",
+ "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Hızlı Maç: 1'e 1, kalıntılar açık, başlangıç kalıntısı yok. Oda kurarsan ayarları sen seçersin.",
+ "Change": "Değiştir",
+ "Player 1": "Oyuncu 1"
 }

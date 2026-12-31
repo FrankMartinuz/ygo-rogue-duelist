@@ -12,6 +12,7 @@
 // `watch`. They are listed after the open rooms with a Watch tag, and their button sends "watch-listed" instead of
 // "join-listed" (spectate-ui.js), so a room that fills up between refreshes is watched, never joined.
 // Imported by tag-ui.js, tag-host.js, draft-ui.js and collector-ui.js.
+import { lobbyIcon } from "./lobby-view.js";
 // localStorage 'ygo-room-listing' = {listed, name}: the host's "Show in room list" choice and room name (key must stay).
 const KEY = "ygo-room-listing",
   NAME_MAX = 24;
@@ -217,7 +218,7 @@ export class RoomBrowser {
         '<p class="room-list-note">The room list is not available right now.</p>';
     else if (!rooms.length)
       body =
-        '<p class="room-list-note">No open rooms right now. Host one, or enter a code below.</p>';
+        '<p class="room-list-note">No open rooms right now. Host one, or enter a code.</p>';
     else {
       const shown = rooms.slice(
           this.page * PAGE_SIZE,
@@ -231,13 +232,13 @@ export class RoomBrowser {
               watch = room.watch === true;
             // Spectate an open room (user, 2026-12-23: "so that you don't take up the player spot if you just want to watch"):
             // a small Spectate chip beside the room button, a sibling so tapping it never joins.
-            return `<li${watch ? ' class="room-watch"' : ""}><button ${attr}="${watch ? "watch-listed" : "join-listed"}" data-code="${esc(room.code)}">${signalBars(this.pings.get(room.code))}${watch ? '<span class="room-watch-tag">Watch</span>' : ""}${character ? `<img src="assets/${esc(character.sprite)}" alt="">` : ""}<strong>${esc(room.name)}</strong><small>${roomDetails(room, content)}</small></button>${watch ? "" : `<button class="room-spectate" ${attr}="watch-listed" data-code="${esc(room.code)}" aria-label="Spectate ${esc(room.name)}">Spectate</button>`}</li>`;
+            return `<li${watch ? ' class="room-watch"' : ""}><button ${attr}="${watch ? "watch-listed" : "join-listed"}" data-code="${esc(room.code)}">${character ? `<img src="assets/${esc(character.sprite)}" alt="">` : ""}<span class="room-text"><strong>${esc(room.name)}</strong><small>${roomDetails(room, content)}</small></span>${signalBars(this.pings.get(room.code))}<b class="${watch ? "room-watch-tag" : "room-join-tag"}">${watch ? "Watch" : "Join"}</b></button>${watch ? "" : `<button class="room-spectate" ${attr}="watch-listed" data-code="${esc(room.code)}" aria-label="Spectate ${esc(room.name)}" title="Spectate">${lobbyIcon("watch")}</button>`}</li>`;
           })
           .join("")}</ul>` +
         (pages > 1
           ? `<nav class="room-pages"><button ${attr}="room-page" data-page="${this.page - 1}" aria-label="Previous page" ${this.page ? "" : "disabled"}>‹</button><span>${this.page + 1} / ${pages}</span><button ${attr}="room-page" data-page="${this.page + 1}" aria-label="Next page" ${this.page < pages - 1 ? "" : "disabled"}>›</button></nav>`
           : "");
     }
-    return `<section class="room-list"><header><h3>Open rooms</h3><button ${attr}="room-refresh" aria-label="Refresh">Refresh</button></header>${body}</section>`;
+    return `<section class="room-list"><header><h3>Open rooms</h3><button ${attr}="room-refresh" aria-label="Refresh" title="Refresh">${lobbyIcon("refresh")}</button></header>${body}</section>`;
   }
 }

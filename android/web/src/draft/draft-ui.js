@@ -6,6 +6,11 @@ import { packPicture } from "../packs/pack-wrapper.js";
 import { clearDuelEmotes } from "../duel/duel-emotes.js";
 import { roomCodeControl } from "../multiplayer/room-code.js";
 import {
+  lobbyDuelist,
+  roomFacts,
+  roomScreen,
+} from "../multiplayer/lobby-view.js";
+import {
   draftCharacterSelect,
   draftBlocked,
   draftCharacterOpen,
@@ -372,7 +377,7 @@ export class DraftUI extends CollectorUI {
     const until = r.left?.[i];
     if (until != null)
       return `<small class="draft-away" data-away-until="${+until}">${this.awayText(until)}</small>`;
-    return `<small>${r.ready?.[i] ? "Ready" : drafting ? "Building deck" : "Not ready"}</small>`;
+    return `<small class="${r.ready?.[i] ? "seat-ready" : ""}">${r.ready?.[i] ? "Ready" : drafting ? "Building deck" : "Not ready"}</small>`;
   }
   awayText(until) {
     return `Away · ${clockText(until - (Date.now() + (this.serverOffset || 0)))}`;
@@ -478,7 +483,11 @@ export class DraftUI extends CollectorUI {
   showHostWindow() {
     const box = document.querySelector("#modal[open] .draft-host-window");
     if (box) box.outerHTML = this.hostMarkup();
-    else this.dialog("Host a room", this.hostMarkup());
+    else
+      this.dialog(
+        "Host a room",
+        `<div class="window-body host-body">${this.hostMarkup()}</div>`,
+      );
   }
   // Random Packs draw their pictures first (hat), so the pack screen's closer arrives as a promise.
   // openPacks() may return a function that closes the pack screen, or a promise of one; this keeps this.closePacks usable meanwhile.
@@ -589,6 +598,20 @@ export class DraftUI extends CollectorUI {
     const team = (label, slotIndexes) =>
       `<div class="draft-team-column"><h3>${label}</h3><div class="tag-room-players">${slotIndexes.map(card).join("")}</div></div>`;
     return `<div class="draft-team-slots">${team("Team A", [0, 1])}${team("Team B", [2, 3])}</div>${room.phase !== "waiting" ? "" : `<p class="draft-team-hint">${host ? "Drag a player to another slot to change teams." : "The host arranges the teams."}</p>`}`;
+  }
+  joinDuelist() {
+    const character = this.selectedCharacter ?? this.content.playable[0],
+      base = this.content.characters[character],
+      shown =
+        this.variantFor(character) && base.alternate
+          ? { ...base, ...base.alternate, name: base.name }
+          : base;
+    return lobbyDuelist({
+      sprite: esc(shown.sprite),
+      name: esc(shown.name),
+      note: this.variantFor(character) ? esc(base.alternate?.name) : "",
+      back: button("Change", "home"),
+    });
   }
   // Dragging a slot card: a copy follows the pointer and the slot under it lights up. Dropping on another slot moves
   // the player there; a press without movement is a tap (action 'slot'). One listener set on the root, like installHold.
@@ -1428,20 +1451,69 @@ export class DraftUI extends CollectorUI {
         size = roomSize(room);
       // A 2v2 room shows its four slots instead (teamSlots).
       const seats = this.seat === 1 ? [1, 0] : [0, 1];
+      const facts = [
+        ["Players", size === 4 ? "2v2" : "1v1"],
+        ["Wins to take the match", room.target || room.wins || 3],
+        ["Starting LP", room.lp || QUICK_SETTINGS.lp],
+        ["Relics", room.noRelics ? "No" : "Yes"],
+      ];
+      if (!room.noRelics)
+        facts.push(["Starter relics", room.starterRelics ? "Yes" : "No"]);
+      const note = (title, text) =>
+        `<p class="lobby-note"><strong>${title}</strong> · ${esc(text)}</p>`;
+      const missing = (code, text) =>
+        code === room.code
+          ? `<p class="lobby-note">${text} This room plays without them.</p>`
+          : "";
+      const advanced = this.advancedLine({ ...room, wins: 0, lp: 0 });
       this.page(
-        `<section class="tag-room collector-room${size === 4 ? " draft-team-room" : ""}"><div class="tag-room-heading"><div><small>ROOM CODE</small>${roomCodeControl(room.code, !!room.phase && room.phase !== "waiting")}</div><h2>${room.players.length} / ${size} players</h2></div>${room.loop && room.game > 0 ? this.standing() : ""}${
-          size === 4
-            ? this.teamSlots(room, drafting)
-            : `<div class="tag-room-players">${seats
-                .map((i) => {
-                  const player = room.players[i],
-                    characterInfo = player
-                      ? this.content.characters[player.character]
-                      : null;
-                  return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong>${player ? this.seatState(room, i, drafting) : "<small></small>"}${this.starterSet(room, i)}</div>`;
-                })
-                .join("")}</div>`
-        }${room.noRelics ? '<p class="draft-no-relics-note"><strong>No relics</strong> · Every duel in this room is played without relics.</p>' : ""}${room.starterRelics ? '<p class="draft-no-relics-note"><strong>Starter relics</strong> · Each player also plays their duelist’s starter relic.</p>' : this.starterMissing === room.code ? '<p class="draft-no-relics-note">Starter relics are not available yet. This room plays without them.</p>' : ""}${hasTournamentRules(room) ? `<p class="draft-no-relics-note"><strong>Tournament rules</strong> · ${esc(this.rulesLine(room))}</p>` : this.rulesMissing === room.code ? '<p class="draft-no-relics-note">Tournament rules are not available yet. This room plays without them.</p>' : ""}${hasAdvancedRules(room) ? `<p class="draft-no-relics-note"><strong>Advanced settings</strong> · ${esc(this.advancedLine(room))}</p>` : this.advancedMissing === room.code ? '<p class="draft-no-relics-note">Advanced settings are not available yet. This room plays without them.</p>' : ""}<p>${drafting ? `Open your boosters and build your deck (at least ${this.minDeck()} cards).` : size === 4 ? "All four players must be ready to open boosters." : "Both players must be ready to open boosters."}</p><div class="draft-room-actions">${drafting ? button("Open boosters", "packs", ready ? "disabled" : "") + button("Edit deck", "edit", ready ? "disabled" : "") : ""}${(ready || !drafting) && this.hasDeck() ? button("View cards", "view-deck") : ""}${button(ready ? "Ready — waiting…" : drafting ? "Ready for Duel" : "Ready", drafting ? "ready-draft" : "open-ready", ready || !this.paired() ? "disabled" : "")}${button(room.loop && room.game > 0 ? "Leave match" : this.seat === 0 ? "Cancel room" : "Leave room", "leave")}</div></section>`,
+        roomScreen({
+          cls: `collector-room${size === 4 ? " draft-team-room" : ""}`,
+          code: roomCodeControl(
+            room.code,
+            !!room.phase && room.phase !== "waiting",
+          ),
+          count: [room.players.length, size],
+          top: room.loop && room.game > 0 ? this.standing() : "",
+          players:
+            size === 4
+              ? this.teamSlots(room, drafting)
+              : `<div class="tag-room-players">${seats
+                  .map((i) => {
+                    const player = room.players[i],
+                      characterInfo = player
+                        ? this.content.characters[player.character]
+                        : null;
+                    return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong>${player ? this.seatState(room, i, drafting) : "<small></small>"}${this.starterSet(room, i)}</div>`;
+                  })
+                  .join("")}</div>`,
+          side:
+            roomFacts(facts) +
+            (room.starterRelics
+              ? ""
+              : missing(
+                  this.starterMissing,
+                  "Starter relics are not available yet.",
+                )) +
+            (hasTournamentRules(room)
+              ? note("Tournament rules", this.rulesLine(room))
+              : missing(
+                  this.rulesMissing,
+                  "Tournament rules are not available yet.",
+                )) +
+            (hasAdvancedRules(room)
+              ? advanced && note("Advanced settings", advanced)
+              : missing(
+                  this.advancedMissing,
+                  "Advanced settings are not available yet.",
+                )),
+          status: drafting
+            ? `Open your boosters and build your deck (at least ${this.minDeck()} cards).`
+            : size === 4
+              ? "All four players must be ready to open boosters."
+              : "Both players must be ready to open boosters.",
+          buttons: `${button(room.loop && room.game > 0 ? "Leave match" : this.seat === 0 ? "Cancel room" : "Leave room", "leave")}${drafting ? button("Open boosters", "packs", ready ? "disabled" : "") + button("Edit deck", "edit", ready ? "disabled" : "") : ""}${(ready || !drafting) && this.hasDeck() ? button("View cards", "view-deck") : ""}${button(ready ? "Ready — waiting…" : drafting ? "Ready for Duel" : "Ready", drafting ? "ready-draft" : "open-ready", `class="start-run" ${ready || !this.paired() ? "disabled" : ""}`)}`,
+        }),
       );
       return;
     }

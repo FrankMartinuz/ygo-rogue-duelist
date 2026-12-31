@@ -13,6 +13,11 @@ import { playUISound } from "../audio/ui-sounds.js";
 import { play3DToss } from "../duel/toss-3d.js";
 import { roomCodeControl } from "../multiplayer/room-code.js";
 import {
+  joinScreen,
+  lobbyDuelist,
+  roomScreen,
+} from "../multiplayer/lobby-view.js";
+import {
   CODE_JOIN,
   CODE_WATCH,
   codeField,
@@ -1517,31 +1522,37 @@ export class CollectorUI {
           ? ""
           : "<p>Build a legal Main Deck to unlock the other options.</p>");
     } else if (this.mode === "join") {
-      body =
-        '<section class="tag-join-screen"><h2>Join a room</h2>' +
-        (this.roomBrowser ??= new RoomBrowser()).markup(
+      body = joinScreen({
+        duelist: this.joinDuelist(),
+        code: `<label for="collector-code">Enter room code</label>${codeField({ id: "collector-code" })}`,
+        buttons:
+          button("Join", "join-room", `class="primary" ${CODE_JOIN}`) +
+          button("Spectate", "watch-room", CODE_WATCH),
+        rooms: (this.roomBrowser ??= new RoomBrowser()).markup(
           this.content,
           "data-collector",
-        ) +
-        `<label for="collector-code">Enter room code</label>${codeField({ id: "collector-code" })}<div>` +
-        button("Back", "home") +
-        button("Join", "join-room", CODE_JOIN) +
-        button("Spectate", "watch-room", CODE_WATCH) +
-        "</div></section>";
+        ),
+      });
     } else if (this.mode === "waiting") {
-      body = `<section class="tag-room collector-room"><div class="tag-room-heading"><div><small>ROOM CODE</small><div class="room-code-chat-row">${roomCodeControl(room.code, !!room.phase && room.phase !== "waiting")}${chatSlot("portrait")}</div></div><h2>${room.players.length} / 2 players</h2></div><div class="tag-room-players">${[
-        0, 1,
-      ]
-        .map((seat) => {
-          const player = room.players[seat],
-            characterInfo = player
-              ? this.content.characters[player.character]
-              : null;
-          return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong></div>`;
-        })
-        .join(
-          "",
-        )}</div><p>${room.players.length === 2 ? "Opponent joined. Preparing the duel…" : "Waiting for an opponent…"}</p>${button("Cancel room", "leave")}</section>`;
+      body = roomScreen({
+        cls: "collector-room",
+        code: `<div class="room-code-chat-row">${roomCodeControl(room.code, !!room.phase && room.phase !== "waiting")}${chatSlot("portrait")}</div>`,
+        count: [room.players.length, 2],
+        players: `<div class="tag-room-players">${[0, 1]
+          .map((seat) => {
+            const player = room.players[seat],
+              characterInfo = player
+                ? this.content.characters[player.character]
+                : null;
+            return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong></div>`;
+          })
+          .join("")}</div>`,
+        status:
+          room.players.length === 2
+            ? "Opponent joined. Preparing the duel…"
+            : "Waiting for an opponent…",
+        buttons: button("Cancel room", "leave"),
+      });
     } else if (this.mode === "history") {
       body =
         `<h2>${rankFor(duelist.wins)} · ${duelist.wins} match wins</h2>` +
@@ -1607,6 +1618,19 @@ export class CollectorUI {
       const grid = this.root.querySelector(".cardgrid");
       if (grid) grid.scrollTop = oldCards;
     }
+  }
+  // Who joins, on the Join screen; Draft Duels shows the character just picked instead.
+  joinDuelist() {
+    const duelist = this.duelist,
+      characterInfo = this.content.characters[duelist?.character];
+    return characterInfo
+      ? lobbyDuelist({
+          sprite: esc(characterInfo.sprite),
+          name: esc(duelist.name),
+          note: rankFor(duelist.wins),
+          back: button("Back", "home"),
+        })
+      : button("Back", "home");
   }
   // Victory or defeat panel
   resultMarkup(won) {

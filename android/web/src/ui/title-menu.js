@@ -55,6 +55,10 @@ const ICONS = {
     '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
   ],
   "main-menu": ["blue", '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'],
+  collector: [
+    "red",
+    '<path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.28-3.67a.5.5 0 0 1 .8.52l-2.84 10.25a1 1 0 0 1-.95.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"/><path d="M5 21h14"/>',
+  ],
   settings: [
     "muted",
     '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -109,6 +113,53 @@ export function titleButtonsMarkup(menu, { text, progress = "" }) {
     .join(
       "",
     )}<div class="title-tiles" data-left="${odd}">${tiles.map((x) => `<button class="title-tile" data-menu="${x.index}"><i class="tone-${iconOf(x.action)[0]}">${glyph(x.action)}</i><b>${x.label}</b></button>`).join("")}</div></nav>`;
+}
+
+// The Online page: what each mode is, who stands on its card, and the card's colour (approved mockup 55).
+const MODES = {
+  tag: {
+    text: "A run with a friend, against the CPU",
+    foot: "2 players, same team",
+    duelists: ["Yami Yugi", "Joey Wheeler"],
+    tone: "blue",
+  },
+  "draft-pvp": {
+    text: "Open packs, build a deck and challenge others",
+    foot: "1v1 or 2v2",
+    duelists: ["Seto Kaiba", "Mako Tsunami"],
+    tone: "gold",
+  },
+  collector: {
+    text: "Put one of your saves at stake against others",
+    foot: "Defeat is permanent",
+    duelists: ["Yami Marik"],
+    tone: "red",
+  },
+};
+const COVER = ["Yami Yugi", "Seto Kaiba"];
+
+/**
+ * The Online page. `menu` as in titleButtonsMarkup, with a row whose action is "main-menu" for the way back;
+ * `characters` gives the portraits, and a name it does not know is left out.
+ */
+export function onlinePageMarkup(menu, { text, characters }) {
+  const art = (names) =>
+    names
+      .map((name) => characters.find((one) => one.name === name && one.sprite))
+      .filter(Boolean)
+      .map((one) => `<img src="assets/${one.sprite}" alt="" draggable="false">`)
+      .join("");
+  const back = menu.findIndex((item) => item[4] === "main-menu"),
+    card = (item, index) => {
+      const mode = MODES[item[4]] || {
+        text: item[3] || "",
+        foot: "",
+        duelists: [],
+        tone: "purple",
+      };
+      return `<button class="online-mode tone-line-${mode.tone}" data-menu="${index}"><span class="online-art">${art(mode.duelists)}</span><i class="tone-${mode.tone}">${glyph(item[4])}</i><span class="online-text"><b>${text(item[0])}</b><small>${text(mode.text)}</small></span>${mode.foot ? `<em>${text(mode.foot)}</em>` : ""}<svg class="online-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
+    };
+  return `<header><h1>${text("Online")}</h1><button class="online-back" data-menu="${back}" aria-label="${text(menu[back][0])}" title="${text(menu[back][0])}">${glyph("main-menu")}<span>${text(menu[back][0])}</span></button></header><div class="online-cover" aria-hidden="true">${art(COVER)}</div><nav class="title-menu">${menu.map((item, index) => (index === back ? "" : card(item, index))).join("")}</nav>`;
 }
 
 /** Moves the keyboard focus through the menu's buttons, wrapping around (title hotkeys). */

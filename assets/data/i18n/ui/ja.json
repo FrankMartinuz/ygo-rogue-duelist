@@ -8296,5 +8296,15 @@
  "Installed": "インストール済み",
  "Topics": "項目",
  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "MODのGitHubリンクを貼り付けてください(リポジトリの最新リリースの.zip、またはGitHub上の.zip)。",
- "Watch the Yu-Gi-Oh! beginner video": "遊戯王の初心者向け動画を見る"
+ "Watch the Yu-Gi-Oh! beginner video": "遊戯王の初心者向け動画を見る",
+ "A run with a friend, against the CPU": "フレンドと一緒にCPUに挑むラン",
+ "Open packs, build a deck and challenge others": "パックを開けてデッキを組み、他のプレイヤーに挑戦",
+ "Put one of your saves at stake against others": "自分のセーブデータを賭けて他のプレイヤーと対戦",
+ "2 players, same team": "2人、同じチーム",
+ "1v1 or 2v2": "1対1または2対2",
+ "No open rooms right now. Host one, or enter a code.": "現在公開中のルームはありません。ルームを作るか、コードを入力してください。",
+ "You take turns in the duels and share the shop.": "デュエルでは交代でターンを行い、ショップは共有です。",
+ "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "クイックマッチ：1対1、レリックあり、初期レリックなし。ホストするとルーム設定を選べます。",
+ "Change": "変更",
+ "Player 1": "プレイヤー1"
 }

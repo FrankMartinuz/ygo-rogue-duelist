@@ -8292,5 +8292,15 @@
  "Installed": "설치됨",
  "Topics": "주제",
  "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.": "모드의 GitHub 링크를 붙여 넣으세요. 저장소(최신 릴리스의 .zip) 또는 GitHub의 .zip입니다.",
- "Watch the Yu-Gi-Oh! beginner video": "유희왕 초보자 영상 보기"
+ "Watch the Yu-Gi-Oh! beginner video": "유희왕 초보자 영상 보기",
+ "A run with a friend, against the CPU": "친구와 함께 CPU에 맞서는 런",
+ "Open packs, build a deck and challenge others": "팩을 열고 덱을 만들어 다른 플레이어에게 도전",
+ "Put one of your saves at stake against others": "자신의 저장 데이터를 걸고 다른 플레이어와 대결",
+ "2 players, same team": "2명, 같은 팀",
+ "1v1 or 2v2": "1대1 또는 2대2",
+ "No open rooms right now. Host one, or enter a code.": "지금 열린 방이 없습니다. 방을 만들거나 코드를 입력하세요.",
+ "You take turns in the duels and share the shop.": "듀얼에서 번갈아 턴을 진행하고 상점을 공유합니다.",
+ "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "빠른 대전: 1대1, 유물 있음, 시작 유물 없음. 방을 만들면 설정을 고를 수 있습니다.",
+ "Change": "변경",
+ "Player 1": "플레이어 1"
 }

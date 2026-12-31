@@ -25,7 +25,7 @@ describe("room list Spectate chip", () => {
       /<button data-collector="join-listed" data-code="ABCDE">/,
     );
     expect(li).toMatch(
-      /<\/button><button class="room-spectate" data-collector="watch-listed" data-code="ABCDE" aria-label="Spectate Kaiba">Spectate<\/button><\/li>/,
+      /<\/button><button class="room-spectate" data-collector="watch-listed" data-code="ABCDE" aria-label="Spectate Kaiba" title="Spectate"><svg[\s\S]*<\/svg><\/button><\/li>/,
     );
   });
   it("a full or running room keeps its single Watch button and gets no chip", () => {
@@ -59,7 +59,7 @@ describe("Join screens offer Spectate for a typed code", () => {
   });
   it("Tag Duels (tag-ui.js)", () => {
     const s = src("multiplayer/tag-ui.js");
-    expect(s).toContain('button("Spectate", "watch-room"');
+    expect(s).toMatch(/button\(\s*"Spectate",\s*"watch-room"/);
     expect(s).toMatch(
       /action === "watch-room"[\s\S]{0,400}onSpectate\(\{ kind: "tag", code, endpoint \}\)/,
     );

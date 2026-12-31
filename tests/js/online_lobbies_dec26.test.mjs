@@ -145,7 +145,7 @@ describe("Quick Match", () => {
 });
 
 describe("the Draft Duels lobby", () => {
-  it("puts Quick Match before Join and Host", () => {
+  it("puts Quick Match before Host and Join", () => {
     const content = {
       playable: [0],
       packs: [],
@@ -159,6 +159,6 @@ describe("the Draft Duels lobby", () => {
       [
         ...html.matchAll(/class="start-run[^"]*" data-collector="([^"]+)"/g),
       ].map((match) => match[1]),
-    ).toEqual(["draft-quick", "draft-join", "draft-host"]);
+    ).toEqual(["draft-quick", "draft-host", "draft-join"]);
   });
 });

@@ -1,0 +1,1410 @@
+/* ==== Online (mockups 55-59 of 2026-12-31) ====
+   The page with the three modes (src/ui/title-menu.js), the buttons that find a room, the Join screen and the room
+   before a match (src/multiplayer/lobby-view.js), and the Host window. Phones stack the parts, wide screens set them side
+   by side. The :not(#_#_) outweigh the older rules. */
+@use "cut";
+@use "palette";
+@use "parts" as *;
+
+/* ---- The head of an online page ---- */
+@mixin head {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 10px 16px;
+  margin: 0;
+  background: palette.$ink;
+  border: 0;
+
+  :is(h1, h2) {
+    flex: 1;
+    width: auto;
+    display: block;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$text;
+    text-align: left;
+    letter-spacing: 0;
+    text-shadow: none;
+    text-transform: none;
+  }
+  .tools {
+    position: static;
+    display: flex;
+    gap: 8px;
+    width: auto;
+  }
+  button {
+    @include control;
+    @include centred;
+    min-width: $touch;
+    padding: 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .navigation-icon-button {
+    width: $touch;
+    padding: 0;
+
+    > svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+}
+/* A blue, red or gold ground behind a duelist. */
+@mixin ground($tone) {
+  background: $tone;
+}
+
+/* ---- Online: the three modes ---- */
+.title.title-online:not(#_#_) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  place-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 calc(16px + var(--safe-bottom, 0px));
+  overflow: hidden auto;
+  color: palette.$text;
+  text-align: left;
+  background: palette.$surface !important;
+
+  > .game-vector-background {
+    display: none;
+  }
+  > header {
+    @include head;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .online-back svg {
+    width: 20px;
+    height: 20px;
+  }
+  .online-cover {
+    @include cut.corners(13px);
+    position: relative;
+    display: grid;
+    flex: 1 1 200px;
+    grid-template-columns: 1fr 1fr;
+    min-height: 150px;
+    max-height: 270px;
+    margin: 0 16px;
+    overflow: hidden;
+    background: palette.$red-deep;
+
+    &::before {
+      position: absolute;
+      inset: 0 45% 0 0;
+      content: "";
+      background: palette.$blue-deep;
+      clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+    }
+    > img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 12px 0 0;
+      box-sizing: border-box;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+  .title-menu {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 12px;
+    width: auto;
+    padding: 0 16px;
+    margin: 0;
+  }
+  .online-mode {
+    @include control(13px);
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 22px;
+    gap: 14px;
+    align-items: center;
+    width: 100%;
+    min-height: 92px;
+    padding: 14px;
+    text-align: left;
+    text-transform: none;
+
+    > i {
+      @include cut.corners(11px);
+      display: grid;
+      width: 56px;
+      height: 56px;
+      color: palette.$ink;
+      place-items: center;
+
+      > svg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+    b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    small {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: palette.$muted;
+    }
+    > em,
+    .online-art {
+      display: none;
+    }
+    &:hover,
+    &:focus-visible {
+      background: palette.$line;
+    }
+  }
+  .online-next {
+    width: 22px;
+    height: 22px;
+  }
+  @each $tone,
+    $colour
+      in (
+        "blue": palette.$blue,
+        "gold": palette.$gold,
+        "red": palette.$red,
+        "purple": palette.$purple
+      )
+  {
+    .tone-#{$tone} {
+      background: $colour;
+    }
+  }
+}
+@media #{$wide} {
+  .title.title-online:not(#_#_) {
+    gap: 28px;
+
+    > header {
+      padding: 18px 32px;
+
+      h1 {
+        font-size: 24px;
+      }
+      .online-back {
+        padding: 0 18px;
+      }
+    }
+    .online-cover {
+      display: none;
+    }
+    .title-menu {
+      flex-direction: row;
+      gap: 24px;
+      align-items: stretch;
+      width: 100%;
+      max-width: 1440px;
+      padding: 0 32px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    .online-mode {
+      flex: 1 1 0;
+      grid-template-rows: clamp(220px, 44vh, 420px) auto minmax(0, 1fr);
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 0 14px;
+      align-items: start;
+      padding: 0 0 22px;
+
+      > i {
+        width: 48px;
+        height: 48px;
+        margin: 22px 0 0 22px;
+      }
+      > .online-text {
+        padding: 24px 22px 0 0;
+      }
+      b {
+        margin-bottom: 8px;
+        font-size: 21px;
+      }
+      small {
+        font-size: 16px;
+      }
+      > em {
+        display: block;
+        grid-column: 1 / -1;
+        align-self: end;
+        padding: 20px 22px 0;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        color: palette.$muted;
+      }
+    }
+    .online-next {
+      display: none;
+    }
+    .online-mode > .online-art {
+      display: flex;
+      grid-column: 1 / -1;
+      justify-content: center;
+      height: 100%;
+      overflow: hidden;
+
+      > img {
+        flex: 0 1 56%;
+        width: 56%;
+        min-width: 0;
+        height: 100%;
+        padding: 14px 0 0;
+        margin: 0 -3%;
+        box-sizing: border-box;
+        object-fit: cover;
+        object-position: top;
+      }
+    }
+    .online-mode > .online-art > img:only-child {
+      flex-basis: 86%;
+      width: 86%;
+      margin: 0;
+    }
+    .tone-line-blue .online-art {
+      @include ground(palette.$blue-deep);
+    }
+    .tone-line-gold .online-art {
+      @include ground(palette.$gold-deep);
+    }
+    .tone-line-red .online-art {
+      @include ground(palette.$red-deep);
+    }
+    .tone-line-purple .online-art {
+      @include ground(palette.$purple-deep);
+    }
+  }
+}
+@media #{$low} {
+  .title.title-online:not(#_#_) .online-cover {
+    display: none;
+  }
+}
+
+/* ---- Finding a room, under the chosen duelist ---- */
+.draft-character-select:not(#_#_#_) > header {
+  position: relative;
+  inset: auto;
+  align-self: stretch;
+  justify-self: stretch;
+  width: auto;
+  padding: 10px 16px;
+  margin: 0;
+
+  > h2 {
+    display: block;
+  }
+}
+.character-select-page:not(#_#_#_) .connect-buttons {
+  position: static;
+  display: grid;
+  height: auto;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px 16px calc(16px + var(--safe-bottom, 0px));
+  margin: 0;
+  background: palette.$ink;
+  border: 0;
+
+  > .start-run {
+    @include control(11px);
+    @include centred;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 10px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: normal;
+
+    @include glyph(20px);
+    &:disabled {
+      color: palette.$muted;
+      opacity: 1;
+    }
+  }
+  > :is(.quick-match-button, .start-run-unlock) {
+    grid-column: 1 / -1;
+    min-height: 56px;
+    font-size: 18px;
+  }
+  > .quick-match-button:not(:disabled) {
+    color: palette.$action-text;
+    background: palette.$action;
+  }
+}
+.character-select-page:not(#_#_) .draft-rules {
+  flex: none;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: palette.$muted;
+  text-align: left;
+
+  strong {
+    color: palette.$text;
+  }
+  p {
+    margin: 4px 0 0;
+  }
+}
+@media (min-width: 700px) and (orientation: landscape) {
+  .draft-character-select:not(#_#_#_) > header {
+    padding: clamp(8px, 2vh, 20px) 24px 10px;
+  }
+  .character-select-page:not(#_#_#_) .connect-buttons {
+    padding: 8px 24px clamp(10px, 3vh, 26px);
+  }
+}
+
+/* ---- The page around the Join screen and the room ---- */
+.tag-page.online-page:not(#_),
+.collector-page:not(#_) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: palette.$surface !important;
+
+  > .game-vector-background {
+    display: none;
+  }
+  > header {
+    @include head;
+  }
+  > .tag-status {
+    flex: none;
+    padding: 12px 16px 0;
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+    background: none;
+  }
+}
+.collector-page:not(#_) > header > small:empty {
+  display: none;
+}
+.collector-page:not(#_) > .collector-content {
+  box-sizing: border-box;
+  padding: 16px;
+
+  &:has(> :is(.lobby-join, .lobby-room)) {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+  &:has(> :is(.lobby-join, .lobby-room)) > [role="status"] {
+    flex: none;
+    padding: 12px 16px 0;
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+  }
+}
+@media #{$wide} {
+  :is(.tag-page.online-page, .collector-page):not(#_#_) > header {
+    padding: 14px 32px;
+
+    :is(h1, h2) {
+      font-size: 22px;
+    }
+  }
+}
+
+/* ---- Join a room ---- */
+.tag-join-screen.lobby-join:not(#_#_) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  padding: 16px 16px calc(20px + var(--safe-bottom, 0px));
+  margin: 0;
+  overflow: hidden auto;
+
+  > h2 {
+    @include unseen;
+  }
+  button {
+    @include control;
+    @include centred;
+    flex: none;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+
+    &:disabled {
+      color: palette.$muted;
+      opacity: 1;
+    }
+  }
+  .lobby-duelist {
+    @include cut.corners(13px);
+    display: flex;
+    flex: none;
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    background: palette.$raised;
+
+    > img {
+      @include cut.corners(9px);
+      flex: none;
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      object-position: top;
+      background: palette.$blue-deep;
+    }
+    > span {
+      flex: 1;
+      min-width: 0;
+    }
+    b,
+    small {
+      display: block;
+    }
+    b {
+      font-size: 17px;
+    }
+    small {
+      margin-top: 2px;
+      font-size: 14px;
+      color: palette.$muted;
+    }
+    > button {
+      padding: 0 16px;
+      background: palette.$line;
+    }
+  }
+
+  /* The code */
+  .lobby-code {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 10px;
+
+    > label {
+      font-size: 16px;
+      font-weight: 700;
+      text-align: left;
+    }
+  }
+  .code-field {
+    display: flex;
+    gap: 8px;
+  }
+  .code-boxes {
+    flex: 1;
+    gap: 8px;
+    min-width: 0;
+  }
+  .code-box {
+    @include cut.corners(9px);
+    height: 58px;
+    font-size: 26px;
+    font-weight: 700;
+    background: palette.$ink;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+  }
+  .code-input:focus ~ .code-box.current,
+  .code-boxes:has(.code-input[readonly]) .code-box.current {
+    border: 3px solid palette.$action;
+    outline: 0;
+  }
+  .code-paste {
+    min-width: 76px;
+    min-height: 58px;
+    padding: 0 12px;
+    color: palette.$text;
+    background: palette.$raised;
+    border: 0;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+  .code-note {
+    font-size: 14px;
+    color: palette.$gold;
+  }
+  .lobby-code-actions {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 10px;
+
+    > button {
+      min-height: 50px;
+      font-size: 16px;
+    }
+    > .primary:not(:disabled) {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+    > .code-chosen {
+      outline: 3px solid palette.$text;
+      outline-offset: -5px;
+    }
+  }
+  .tag-code-keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tag-key-row {
+    display: flex;
+    gap: 6px;
+
+    > button {
+      flex: 1 1 0;
+      min-height: 40px;
+      font-size: 16px;
+    }
+  }
+
+  /* Open rooms */
+  .room-list {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 10px;
+
+    > header {
+      display: flex;
+      align-items: center;
+      padding: 0;
+      background: none;
+      border: 0;
+
+      > h3 {
+        flex: 1;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      > button {
+        width: $touch;
+        @include glyph(20px);
+      }
+    }
+    > ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    li {
+      @include cut.corners(13px);
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      min-width: 0;
+      background: palette.$raised;
+    }
+    li > button:first-child {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: row;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+      min-height: 78px;
+      padding: 10px 12px;
+      text-align: left;
+      clip-path: none;
+      background: none;
+
+      > img {
+        @include cut.corners(9px);
+        flex: none;
+        width: 52px;
+        height: 52px;
+        object-fit: cover;
+        object-position: top;
+        background: palette.$blue-deep;
+        border-radius: 0;
+      }
+    }
+    .room-text {
+      flex: 1;
+      min-width: 0;
+    }
+    li strong {
+      display: -webkit-box;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+    li small {
+      display: -webkit-box;
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: palette.$muted;
+      opacity: 1;
+    }
+    /* On the portrait's lower corner. */
+    .room-signal {
+      top: auto;
+      right: auto;
+      bottom: 13px;
+      left: 12px;
+      padding: 4px 5px;
+      height: 14px;
+      background: palette.$ink;
+
+      > i {
+        width: 4px;
+        background: palette.$edge;
+        border-radius: 0;
+      }
+      > i:nth-child(2) {
+        height: 9px;
+      }
+      > i:nth-child(3) {
+        height: 14px;
+      }
+    }
+    .room-signal-3 > i.on {
+      background: palette.$green;
+    }
+    .room-signal-2 > i.on {
+      background: palette.$gold;
+    }
+    .room-signal-1 > i.on {
+      background: palette.$red;
+    }
+    .room-join-tag,
+    .room-watch-tag {
+      @include cut.corners(9px);
+      position: static;
+      display: grid;
+      flex: none;
+      min-width: 74px;
+      height: $touch;
+      padding: 0 12px;
+      box-sizing: border-box;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      color: palette.$ink;
+      letter-spacing: 0;
+      text-transform: none;
+      background: palette.$blue;
+      border-radius: 0;
+      place-items: center;
+    }
+    .room-watch-tag {
+      color: palette.$text;
+      background: palette.$line;
+    }
+    .room-spectate {
+      position: static;
+      width: 48px;
+      height: auto;
+      padding: 0;
+      color: palette.$text;
+      clip-path: none;
+      background: palette.$line;
+      border: 0;
+      border-radius: 0;
+      @include glyph(20px);
+    }
+    .room-pages {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+
+      > button {
+        width: $touch;
+        font-size: 20px;
+      }
+    }
+    .room-list-note {
+      @include cut.corners(13px);
+      padding: 22px 18px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.4;
+      color: palette.$muted;
+      text-align: center;
+      background: palette.$raised;
+      opacity: 1;
+    }
+  }
+}
+@media #{$wide} {
+  .tag-join-screen.lobby-join:not(#_#_) {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / clamp(340px, 30vw, 440px) minmax(
+        0,
+        1fr
+      );
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+
+    .lobby-duelist {
+      margin: 24px 24px 0;
+    }
+    .lobby-code {
+      grid-area: 2 / 1;
+      padding: 24px;
+      overflow: hidden auto;
+    }
+    &::before {
+      z-index: -1;
+      grid-area: 1 / 1 / 3 / 2;
+      content: "";
+      background: palette.$ink;
+    }
+    .lobby-duelist {
+      grid-area: 1 / 1;
+    }
+    .room-list {
+      grid-area: 1 / 2 / 3 / 3;
+      min-height: 0;
+      padding: 24px 32px;
+      overflow: hidden auto;
+
+      > ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      }
+    }
+    .code-box {
+      background: palette.$raised;
+    }
+    .tag-key-row > button {
+      font-size: 15px;
+    }
+  }
+}
+
+/* ---- The room before a match ---- */
+.tag-room.lobby-room:not(#_#_) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+
+  .lobby-side {
+    display: contents;
+  }
+  .tag-room-heading {
+    @include cut.corners(13px);
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    margin: 0;
+    background: palette.$raised;
+
+    small {
+      margin-bottom: 2px;
+      font-size: 13px;
+      color: palette.$muted;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    > h2 {
+      flex: none;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$muted;
+    }
+  }
+  .room-code-control {
+    gap: 8px;
+  }
+  .room-lobby-code {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 4px;
+  }
+  .room-copy-button {
+    @include control;
+    display: grid;
+    width: $touch;
+    background: palette.$line;
+    place-items: center;
+  }
+  .lobby-note {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: palette.$muted;
+    text-align: left;
+
+    strong {
+      color: palette.$text;
+    }
+  }
+  .room-facts {
+    @include cut.corners(13px);
+    flex: none;
+    padding: 4px 14px;
+    margin: 0;
+    background: palette.$raised;
+
+    > div {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      border-bottom: 1px solid palette.$line;
+    }
+    > div:last-child {
+      border-bottom: 0;
+    }
+    dt {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    dd {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$gold;
+    }
+  }
+
+  /* Players */
+  .lobby-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  .tag-room-players {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    min-height: 0;
+    max-height: none;
+  }
+  .tag-player-portrait {
+    @include cut.corners(13px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    color: palette.$text;
+    text-align: left;
+    background-color: palette.$blue-deep;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+
+    > img {
+      flex: 1 1 0;
+      width: 100%;
+      min-height: 0;
+      padding: 10px 6px 0;
+      object-fit: cover;
+      object-position: top;
+    }
+    > strong {
+      position: static;
+      flex: none;
+      padding: 11px 14px 0;
+      overflow: hidden;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: left;
+      text-overflow: ellipsis;
+      text-shadow: none;
+      text-transform: none;
+      white-space: nowrap;
+      background: palette.$raised;
+    }
+    > small {
+      position: static;
+      flex: none;
+      min-height: 18px;
+      padding: 2px 14px 12px;
+      font-size: 14px;
+      line-height: 1.3;
+      color: palette.$muted;
+      background: palette.$raised;
+      border-radius: 0;
+    }
+    > .seat-ready {
+      font-weight: 700;
+      color: palette.$green;
+    }
+    &.tag-empty {
+      background: palette.$ink;
+      border: 0;
+
+      > span,
+      > strong {
+        flex: 1;
+        display: grid;
+        padding: 16px;
+        font-size: 15px;
+        font-weight: 600;
+        color: palette.$muted;
+        text-align: center;
+        white-space: normal;
+        background: none;
+        place-items: center;
+      }
+      > small {
+        display: none;
+      }
+    }
+  }
+  &.collector-room .tag-player-portrait:nth-child(2) {
+    background-color: palette.$red-deep;
+  }
+
+  /* 2v2 */
+  .draft-team-slots {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    min-height: 0;
+    margin: 0;
+  }
+  .draft-team-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: none;
+    min-height: 0;
+
+    > h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    &:first-child .tag-player-portrait:not(.tag-empty) {
+      background-color: palette.$blue-deep;
+    }
+    &:last-child .tag-player-portrait:not(.tag-empty) {
+      background-color: palette.$red-deep;
+    }
+    .tag-room-players {
+      grid-template-rows: 1fr 1fr;
+      grid-template-columns: 1fr;
+    }
+  }
+  .draft-slot.mine > strong {
+    color: palette.$action;
+  }
+  .draft-slot:is(.picked, .drop-target) {
+    box-shadow: inset 0 0 0 4px palette.$action;
+  }
+  .draft-team-hint {
+    margin: 0;
+    font-size: 14px;
+    color: palette.$muted;
+    opacity: 1;
+  }
+
+  /* The foot */
+  .lobby-foot {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 16px calc(16px + var(--safe-bottom, 0px));
+    background: palette.$ink;
+
+    > p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.35;
+      color: palette.$muted;
+      text-align: center;
+    }
+  }
+  .draft-room-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+
+    > button {
+      @include control(11px);
+      @include centred;
+      flex: 1 1 40%;
+      min-height: 50px;
+      padding: 6px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0;
+      text-transform: none;
+
+      &:disabled {
+        color: palette.$muted;
+        background: palette.$raised;
+        filter: none;
+        opacity: 1;
+      }
+    }
+    > .start-run:not(:disabled) {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+  }
+}
+@media (max-width: 899px), (max-height: 500px) {
+  .tag-room.lobby-room:not(#_#_#_) {
+    overflow: hidden auto;
+
+    > .lobby-side > * {
+      margin: 14px 16px 0;
+    }
+    > .lobby-side > .tag-room-heading {
+      order: -2;
+    }
+    > .lobby-stage {
+      flex: 1 0 clamp(210px, 32vh, 300px);
+      order: -1;
+      max-height: 340px;
+      margin: 14px 16px 0;
+    }
+    &.draft-team-room > .lobby-stage {
+      flex-basis: 420px;
+      max-height: 460px;
+    }
+    > .lobby-foot {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      margin-top: auto;
+    }
+    > .lobby-side > :last-child {
+      margin-bottom: 14px;
+    }
+  }
+}
+@media #{$wide} {
+  .tag-room.lobby-room:not(#_#_) {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) clamp(
+        320px,
+        30vw,
+        440px
+      );
+
+    .lobby-stage {
+      padding: 28px 0 28px 32px;
+    }
+    .lobby-side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 28px 32px;
+      overflow: hidden auto;
+    }
+    .tag-room-players {
+      gap: 20px;
+      max-height: 560px;
+    }
+    .tag-player-portrait > img {
+      object-fit: contain;
+      object-position: bottom;
+    }
+    .draft-team-slots {
+      gap: 24px;
+    }
+    .draft-team-column .tag-player-portrait > img {
+      object-fit: cover;
+      object-position: top;
+    }
+    .draft-team-column .tag-room-players {
+      max-height: 400px;
+      grid-template-rows: 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .lobby-foot {
+      grid-column: 1 / -1;
+      padding: 18px 32px;
+    }
+    .draft-room-actions > button {
+      flex: 0 1 280px;
+      min-height: 54px;
+    }
+  }
+}
+
+/* ---- Host a room, and the search of Quick Match ---- */
+#modal:not(#_#_) > .host-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+#modal:not(#_#_) .draft-host-window {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 4px 16px 0;
+
+  .draft-host-group {
+    @include cut.corners(13px);
+    gap: 0;
+    padding: 0 14px;
+    background: palette.$raised;
+  }
+}
+#modal:not(#_#_) .draft-host-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 34%) minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: center;
+  padding: 9px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: palette.$text;
+
+  & + .draft-host-row {
+    border-top: 1px solid palette.$line;
+  }
+  > .draft-host-choices {
+    justify-content: flex-end;
+  }
+}
+#modal:not(#_#_) .draft-host-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 400;
+
+  > button {
+    @include control(8px);
+    @include centred;
+    flex: none;
+    min-width: $touch;
+    min-height: $touch;
+    padding: 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    background: palette.$line;
+    border-radius: 0;
+  }
+  > button[aria-pressed="true"] {
+    color: palette.$ink;
+    background: palette.$blue;
+    border: 0;
+    box-shadow: none;
+  }
+  > button:disabled {
+    color: palette.$muted;
+    background: palette.$surface;
+    opacity: 1;
+  }
+  .room-listing {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    width: 100%;
+    font-size: 15px;
+
+    > .room-name-input {
+      flex: 1 1 100%;
+    }
+  }
+  .room-name-input {
+    @include cut.corners(8px);
+    min-height: $touch;
+    padding: 0 12px;
+    font-size: 16px;
+    color: palette.$text;
+    background: palette.$ink;
+    border: 0;
+    border-radius: 0;
+  }
+}
+#modal:not(#_#_) .quick-match .draft-host-choices > button {
+  background: palette.$raised;
+
+  &[aria-pressed="true"] {
+    background: palette.$blue;
+  }
+}
+#modal:not(#_#_) :is(.draft-host-note, .tag-level-note) {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: palette.$muted;
+}
+#modal:not(#_#_) .draft-host-fold {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+}
+#modal:not(#_#_) .draft-host-fold-head {
+  @include control(11px);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 52px;
+  padding: 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+
+  > small {
+    font-size: 14px;
+    color: palette.$blue;
+  }
+}
+#modal:not(#_#_) .draft-host-fold-arrow {
+  width: 9px;
+  height: 9px;
+  border: solid palette.$text;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+#modal:not(#_#_) .draft-host-fold.open .draft-host-fold-arrow {
+  transform: rotate(45deg);
+}
+#modal:not(#_#_) .tag-host-slots {
+  gap: 10px;
+}
+#modal:not(#_#_) .tag-host-slot {
+  @include control(11px);
+  display: grid;
+  gap: 3px;
+  padding: 10px 6px;
+  font-size: 14px;
+  text-align: center;
+
+  &[aria-pressed="true"] {
+    color: palette.$ink;
+    background: palette.$blue;
+  }
+}
+#modal:not(#_#_) .tag-host-slots-heading {
+  font-size: 16px;
+
+  small {
+    font-size: 14px;
+    color: palette.$muted;
+  }
+}
+/* The buttons at the foot stay in place. */
+#modal:not(#_#_) .draft-host-actions,
+#modal:not(#_#_) .tag-host-open {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  margin: auto -16px 0;
+  background: palette.$ink;
+}
+#modal:not(#_#_) .draft-host-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+
+  > button {
+    @include control(11px);
+    flex: 1 1 0;
+    min-height: 50px;
+    padding: 6px 12px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  > .primary {
+    color: palette.$action-text;
+    background: palette.$action;
+  }
+}
+#modal:not(#_#_) .tag-host-open {
+  @include cut.corners(11px);
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  min-height: 52px;
+  margin: auto 0 calc(14px + env(safe-area-inset-bottom));
+  font-size: 17px;
+  font-weight: 700;
+  color: palette.$action-text;
+  background: palette.$action;
+  border: 0;
+  border-radius: 0;
+}
+@media (max-width: 480px) {
+  #modal:not(#_#_) .draft-host-row {
+    grid-template-columns: 1fr;
+
+    > .draft-host-choices,
+    .room-listing {
+      justify-content: flex-start;
+    }
+  }
+}
