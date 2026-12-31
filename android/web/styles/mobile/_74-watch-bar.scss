@@ -19,8 +19,9 @@ body:has(> #watch-bar)
   box-sizing: border-box;
   display: grid;
   grid-template:
-    "head more" auto "buttons speed" auto "extra extra" auto / minmax(0, 1fr)
-    auto;
+    "head more more" auto
+    "buttons buttons speed" auto
+    "extra extra extra" auto / minmax(0, 1fr) auto 84px;
   gap: 8px 6px;
   align-items: center;
   width: auto;

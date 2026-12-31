@@ -66024,7 +66024,7 @@ body:has(> #watch-bar) .duel:not(#_#_) .duel-tools-right > :is(#chain-toggle, .d
   z-index: 40;
   box-sizing: border-box;
   display: grid;
-  grid-template: "head more" auto "buttons speed" auto "extra extra" auto/minmax(0, 1fr) auto;
+  grid-template: "head more more" auto "buttons buttons speed" auto "extra extra extra" auto/minmax(0, 1fr) auto 84px;
   gap: 8px 6px;
   align-items: center;
   width: auto;
