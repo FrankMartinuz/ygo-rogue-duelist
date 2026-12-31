@@ -237,6 +237,8 @@ function openArt() {
   box.tabIndex = -1;
   const big = document.createElement("img");
   big.src = img.getAttribute("src");
+  // The HD picture replaces this one too when it is ready (hd-card-art.js).
+  if (img.dataset.largeCard) big.dataset.largeCard = img.dataset.largeCard;
   big.alt = img.alt || "";
   big.draggable = false;
   big.decoding = "async";

@@ -74,6 +74,8 @@ const chosenStyle = () =>
   Object.keys(STYLES).find((style) =>
     document.documentElement.classList.contains(`${style}-cards`),
   );
+// Whether cards are shown in a style of their own (hd-card-art.js leaves those alone).
+export const styledCardsOn = () => !!chosenStyle();
 // The Card Style previews in Cosmetics (mobile.js cardStyleSetting) keep their own pictures.
 const PREVIEW_ATTRIBUTE = "data-card-style-preview";
 const PICTURE_TYPE = "image/jpeg";

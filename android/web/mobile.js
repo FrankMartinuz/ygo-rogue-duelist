@@ -159,6 +159,7 @@ import {
   cardStylePreview,
   refreshStyledCards,
   setupCardStyles,
+  styledCardsOn,
   styledImage,
   warmStyledCards,
 } from "./src/cosmetics/card-styles.js";
@@ -1078,7 +1079,22 @@ import {
 } from "./src/replays/watch-duel.js";
 import { yataSurrender } from "./src/ai/yata-lock.js";
 
-import { cardImages, preloadCards } from "./src/core/card-assets.js";
+import {
+  artCacheRules,
+  cardImages,
+  preloadCards,
+} from "./src/core/card-assets.js";
+import {
+  largePicture,
+  setupHdCardArt,
+  showHdPictures,
+} from "./src/cards/hd-card-art.js";
+import {
+  fillHdCardArtRow,
+  hdCardArtAction,
+  hdCardArtSetting,
+  setupHdCardArtWindow,
+} from "./src/cards/hd-card-art-window.js";
 import {
   setupLocalizedCards,
   resetLocalizedCards,
@@ -1373,6 +1389,19 @@ const image = (id) =>
   standardImage(id);
 setupLocalizedCards({ card });
 setupCardStyles({ card, source: cardSource, standard: standardImage });
+// HD card art (Settings > Display in the installed apps) only replaces a card's ordinary scan, never a picture of its own.
+setupHdCardArt({
+  language: currentLanguage,
+  shown: image,
+  usesScan: (id) =>
+    !replayRandom?.randomPicture(id) &&
+    !styledCardsOn() &&
+    cardSource(id) === `assets/cards/${id}.jpg` &&
+    !(artCacheRules.modsOn && artCacheRules.modPath(cardSource(id))),
+});
+// The picture tag of a card shown large.
+const largeCardImage = (id) =>
+  `<img src="${largePicture(id, image(id))}" data-large-card="${id}">`;
 // Pixel Art look (2026-11-19): face-up duel cards in hand and on the field are drawn as their art inside a frame in the
 // card's colour (mobile.css, data-frame); randomized cards add 'random' for a rainbow edge. Other looks ignore it.
 const cardFrame = (id) => {
@@ -3833,8 +3862,9 @@ function inspect(id, poolIndex = null) {
   const deckStep = inspectDeck();
   dialog(
     cardInfo.name,
-    `<div class="inspect${deckStep ? " has-deck-step" : ""}"><img src="${image(id)}">${shinyFoil(id, inspectOwner())}${deckStep ? `<span class="inspect-step inspect-deck-actions" data-inspect-deck="${id}" data-pool-index="${poolIndex ?? ""}"></span>` : ""}<div>${cardFacts(cardInfo)}<p class="copy-count"${deckStep ? " hidden" : ""}>${(inspectDeckRun()?.pool || []).filter((x) => x === Number(id)).length} owned · ${(inspectDeckRun()?.selected || []).filter((i) => inspectDeckRun().pool[i] === Number(id)).length} in deck</p>${liveCardDetails(Number(id))}${declaredCardLine()}${mod ? '<p class="badges">Faulty Printer: this copy has modified stats, Type, or Attribute.</p>' : ""}<h4>Effect / card text</h4><p class="inspect-effect" data-no-i18n>${cardTextHtml(displayCardText(cardInfo.desc), content, !!cardLinkSearchKey())}</p>${addedArchetypeLines(cardInfo)}${(screen === "draft" || tagUI?.view?.phase === "draft") && state.run?.artifacts.filter((x) => x === "golden_sleeve").length > (state.run.golden_cards || [state.run.golden_card].filter(Boolean)).length && !(state.run.golden_cards || [state.run.golden_card].filter(Boolean)).includes(Number(id)) && state.run.selected.some((i) => state.run.pool[i] === Number(id)) ? btn("Permanently designate golden card", "golden-card", `data-code="${id}"`) : ""}</div></div>`,
+    `<div class="inspect${deckStep ? " has-deck-step" : ""}">${largeCardImage(id)}${shinyFoil(id, inspectOwner())}${deckStep ? `<span class="inspect-step inspect-deck-actions" data-inspect-deck="${id}" data-pool-index="${poolIndex ?? ""}"></span>` : ""}<div>${cardFacts(cardInfo)}<p class="copy-count"${deckStep ? " hidden" : ""}>${(inspectDeckRun()?.pool || []).filter((x) => x === Number(id)).length} owned · ${(inspectDeckRun()?.selected || []).filter((i) => inspectDeckRun().pool[i] === Number(id)).length} in deck</p>${liveCardDetails(Number(id))}${declaredCardLine()}${mod ? '<p class="badges">Faulty Printer: this copy has modified stats, Type, or Attribute.</p>' : ""}<h4>Effect / card text</h4><p class="inspect-effect" data-no-i18n>${cardTextHtml(displayCardText(cardInfo.desc), content, !!cardLinkSearchKey())}</p>${addedArchetypeLines(cardInfo)}${(screen === "draft" || tagUI?.view?.phase === "draft") && state.run?.artifacts.filter((x) => x === "golden_sleeve").length > (state.run.golden_cards || [state.run.golden_card].filter(Boolean)).length && !(state.run.golden_cards || [state.run.golden_card].filter(Boolean)).includes(Number(id)) && state.run.selected.some((i) => state.run.pool[i] === Number(id)) ? btn("Permanently designate golden card", "golden-card", `data-code="${id}"`) : ""}</div></div>`,
   );
+  showHdPictures(modal);
   inspectParent = previous;
   fillInspectDeck();
   setupInspectTabs(id, !lesson);
@@ -4235,6 +4265,7 @@ function setPreview(id, element = null) {
       return;
     const markup = previewMarkup();
     if (box.innerHTML !== markup) box.innerHTML = markup;
+    showHdPictures(box);
     previewRenders.set(box, { id: preview, location, snapshot });
   }
 }
@@ -4322,7 +4353,7 @@ function previewMarkup() {
 
   if (!cardInfo)
     return "<p>Tap a card to inspect it. Tap it again or choose an action to play.</p>";
-  return `<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id, inspectOwner())}${cardFactsMarkup(cardInfo, declaredCardLine())}`;
+  return `${largeCardImage(cardInfo.id)}${shinyFoil(cardInfo.id, inspectOwner())}${cardFactsMarkup(cardInfo, declaredCardLine())}`;
 }
 // A card's name, type line, Level, ATK/DEF and text, for the preview beside the field and the revealed cards.
 // note: one more line above the text.
@@ -9406,6 +9437,7 @@ const dataFolderSize = (n) =>
   n >= 1073741824
     ? `${(n / 1073741824).toFixed(1)} GB`
     : `${Math.max(1, Math.round(n / 1048576))} MB`;
+setupHdCardArtWindow({ dialog, btn, size: dataFolderSize, toast });
 function dataFolderSection() {
   if (!dataFolderBridge()) return "";
   return `<h3 class="saved-data-head">Game data folder</h3><p class="muted">Game files, updates and browser data. Your saves stay in Documents.</p><p class="muted data-folder-path" data-data-folder-path translate="no"></p><div class="settings-actions">${btn("Move game data…", "data-folder-move")}<span data-data-folder-reset hidden>${btn("Use default folder", "data-folder-reset")}</span></div>`;
@@ -9505,7 +9537,7 @@ function renderSettings() {
     effects: `${settingsPaneHead("Effects", "effects")}<p class="muted">Turn off anything you would rather not see. Duels play out the same either way.</p>${effectSettings()}`,
     gameplay: `${settingsPaneHead("Gameplay", "gameplay")}${gameplaySettings()}`,
     // Language: the title screen's flag button and picker (user, 2026-11-08).
-    display: `${settingsPaneHead("Display", "display")}<div class="size-settings">${sizeSettings()}${sizeExample()}</div><div class="set-row settings-language"><span class="set-text"><b>Language</b></span><button class="settings-language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}<span>${esc(LANGUAGES.find(([code]) => code === currentLanguage())?.[1] || "English")}</span></button></div>${dualScreenSetting()}${displaySettings()}${duelBackgroundSetting()}${window.ShadowNative ? "" : settingToggle("Preload Game Assets", "Loads music and artwork at startup.", "data-preload-visuals", preloadVisualPreference() === "all")}`,
+    display: `${settingsPaneHead("Display", "display")}<div class="size-settings">${sizeSettings()}${sizeExample()}</div><div class="set-row settings-language"><span class="set-text"><b>Language</b></span><button class="settings-language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}<span>${esc(LANGUAGES.find(([code]) => code === currentLanguage())?.[1] || "English")}</span></button></div>${dualScreenSetting()}${displaySettings()}${hdCardArtSetting()}${duelBackgroundSetting()}${window.ShadowNative ? "" : settingToggle("Preload Game Assets", "Loads music and artwork at startup.", "data-preload-visuals", preloadVisualPreference() === "all")}`,
     // Saved Data lives in the Devices & App tab (2026-11-06).
     saves: `<h3 class="saved-data-head">Saved Data</h3><p class="muted">Your progress is always saved on this device, and updating the app keeps it.</p><div class="set-group">${cloudSettingsMarkup({ enabled: deviceBackup.isEnabled(), ...deviceBackup.status() }, btn, esc)}</div><details class="set-group"><summary>Other recovery options</summary><label class="set-file">Import a save file <input id="device-recovery-file" type="file" accept=".json,application/json"></label><p class="muted">A save backup exported from the browser version, or a recovery file from the admin.</p>${damagedCopyKept() ? `<p class="muted">A damaged save is kept on this device.</p><div class="settings-actions"><button type="button" data-damaged-save>${window.ShadowNative ? "Copy the damaged save" : "Download the damaged save"}</button></div>` : ""}</details><details class="set-group settings-danger"><summary>Reset Progress</summary><p>Remove all saved progress on this device.</p>${btn("Delete All Progress", "reset-progress", "", "danger")}${deviceBackup.status().code ? `<p>Remove your cloud save from the server. Progress on this device stays.</p>${btn("Delete My Cloud Save", "cloud-delete", "", "danger")}` : ""}</details>`,
     devices: `${settingsPaneHead("Devices &amp; App", "devices")}<p class="muted">Link Devices shares unlocks, achievements, card sleeves and challenge levels between your devices.</p><div class="settings-actions">${window.ShadowNative?.openUpdate ? btn("Check for Updates", "android-update") : window.ShadowDesktop?.checkForUpdates ? btn("Check for Updates", "desktop-update") : ""}${btn("Link Devices", "device-sync-open")}</div>${autoUpdateSetting(settingToggle)}${dataFolderSection()}`,
@@ -9539,6 +9571,7 @@ function renderSettings() {
   markSettings();
   if (settingsTab === "hotkeys")
     watchJumpBar(app.querySelector(".settings-pane .jump-bar"));
+  if (settingsTab === "display") void fillHdCardArtRow();
   if (settingsTab === "replays") void fillReplayBox();
   if (settingsTab === "devices") {
     void fillDataFolder();
@@ -12422,7 +12455,10 @@ function renderDuel() {
   decorateEffectTargets(app, board.effectTargets);
 
   const inspection = document.querySelector(".duel>.inspection");
-  if (inspection) inspection.scrollTop = inspectionScroll;
+  if (inspection) {
+    inspection.scrollTop = inspectionScroll;
+    showHdPictures(inspection);
+  }
 
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
     for (const el of document.querySelectorAll(".zone .card-counter")) {
@@ -15887,8 +15923,9 @@ function showRewardSlots() {
             cardButton,
             esc,
             sound: playUISound,
+            detailsShown: showHdPictures,
             details: (cardInfo) =>
-              `<div class="deck-inspect"><img src="${image(cardInfo.id)}"><div>${cardFacts(cardInfo)}<h4>Effect / card text</h4><p class="inspect-effect">${esc(displayCardText(cardInfo.desc))}</p>${addedArchetypeLines(cardInfo)}</div></div>`,
+              `<div class="deck-inspect">${largeCardImage(cardInfo.id)}<div>${cardFacts(cardInfo)}<h4>Effect / card text</h4><p class="inspect-effect">${esc(displayCardText(cardInfo.desc))}</p>${addedArchetypeLines(cardInfo)}</div></div>`,
           }),
       },
     );
@@ -19195,6 +19232,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
     }
     return;
   }
+  if (a?.startsWith("hd-card-art-")) return hdCardArtAction(a);
   if (a === "desktop-update") {
     const desktop = window.ShadowDesktop;
     if (!desktop?.checkForUpdates || el.disabled) return;
