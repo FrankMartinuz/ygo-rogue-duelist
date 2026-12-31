@@ -35,6 +35,23 @@ def test_a_win_opens_the_next_level_but_stays_the_winners_own_clear():
     assert challenge_levels.highest(profile, OTHER) == -1
 
 
+def test_the_run_end_announces_a_newly_opened_level():
+    profile = {"character_levels": {str(WINNER): 2}}
+    run = {"character": OTHER, "challenge_level": 3}
+    challenge_levels.award(profile, run)
+    assert run["level_unlocked"] == 4
+
+
+def test_the_run_end_does_not_announce_a_level_that_was_already_open():
+    profile = {"character_levels": {str(WINNER): 5}}
+    run = {"character": OTHER, "challenge_level": 2}
+    challenge_levels.award(profile, run)
+    assert "level_unlocked" not in run
+    # The duelist's own progress is still recorded, and the picker still moves on.
+    assert profile["character_levels"][str(OTHER)] == 2
+    assert profile["character_last_levels"][str(OTHER)] == 3
+
+
 def test_validate_accepts_shared_levels_and_refuses_closed_ones(monkeypatch):
     profile = {"character_levels": {str(WINNER): 2}}
     monkeypatch.setattr(storage, "profile", lambda: profile)

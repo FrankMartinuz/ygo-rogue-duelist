@@ -89,11 +89,15 @@ def validate(character, level: int):
 
 
 def award(profile: Profile, run: Run) -> None:
-    """After a cleared run: record its level as the duelist's best and flag what it unlocked on the run (level_unlocked, sleeve_unlocked)."""
+    """After a cleared run: record its level as the duelist's best and flag what it unlocked on the run.
+
+    level_unlocked: the level this win opened, unset when sharing had already opened it; sleeve_unlocked: the sleeve.
+    """
     level = int(run.get("challenge_level", 0))
     if level < 0:
         return
     before = highest(profile, run["character"])
+    open_before = unlocked(profile, run["character"])
     new = max(before, level)
     levels = profile.setdefault("character_levels", {})
     levels[str(run["character"])] = new
@@ -101,7 +105,8 @@ def award(profile: Profile, run: Run) -> None:
     if new >= SLEEVE_LEVEL > before:
         run["sleeve_unlocked"] = True
     if new > before and new + 1 <= top():
-        run["level_unlocked"] = new + 1
+        if new + 1 > open_before:
+            run["level_unlocked"] = new + 1
         profile.setdefault("character_last_levels", {})[str(run["character"])] = new + 1
 
 
