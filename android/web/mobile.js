@@ -8874,7 +8874,7 @@ function gameplaySettings() {
   return (
     settingToggle(
       "Autobattle",
-      "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays earn no achievements or records, and their run cannot enter Ultimate Collector.",
+      "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays set no records, and their run cannot enter Ultimate Collector.",
       "data-autobattle",
       !!state.settings.autobattle,
     ) +
@@ -10535,7 +10535,6 @@ async function finishSandbox(winner) {
 // in cheat mode). New card sleeves toast as after any command; completed achievements follow (notices). Ordinary Free
 // Duels and watched CPU duels never send it. A failure only skips the credit.
 async function creditFreeTournamentDuel(winner) {
-  if (duelAutobattled) return;
   try {
     await command("free-tournament-duel", {
       won: winner === 0,

@@ -2644,8 +2644,6 @@ def install(g) -> None:
             relic_fusions.fuse(run)
         stats = run.setdefault("stats", {})
         stats["coins_earned"] = stats.get("coins_earned", 0) + run["last_gold"]
-        if autobattle.played(result):
-            autobattle.note_coins(run, run["last_gold"])
         if boss and won:
             stats["bosses_defeated"] = stats.get("bosses_defeated", 0) + 1
         # Flawless needs a full record, so only runs counted from their first duel get this stat.

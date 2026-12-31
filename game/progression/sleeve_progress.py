@@ -7,7 +7,6 @@ count twice, then adds every sleeve whose rule is met to profile['sleeves_earned
 
 import json
 
-import autobattle
 import game_path
 from game_types import Profile, Run
 
@@ -122,7 +121,6 @@ def _runs_won_with(profile: Profile, key: str):
         and row.get("character") == character
         and row.get("result") == "complete"
         and not row.get("secret_challenge")
-        and not autobattle.played(row)
     }
 
 
@@ -242,16 +240,6 @@ def duel(
                 totals[key] = totals.get(key, 0) + 1
 
 
-def _completed(run: Run | None) -> bool:
-    """Whether this run was won in a way that counts for sleeves: not the shopkeeper's secret, nor with Autobattle's help."""
-    return (
-        bool(run)
-        and run.get("stage") == "complete"
-        and not run.get("secret_challenge")
-        and not autobattle.played(run)
-    )
-
-
 def evaluate(profile: Profile, run: Run | None = None):
     """Adds every sleeve whose rule this profile (and run) meets; returns the ids added now."""
     before = set(profile.get("sleeves_earned", []))
@@ -272,14 +260,15 @@ def evaluate(profile: Profile, run: Run | None = None):
         for row in profile.get("run_history", [])
     ):
         marks.add("solomon")
-    complete = _completed(run)
+    complete = (
+        bool(run) and run.get("stage") == "complete" and not run.get("secret_challenge")
+    )
     run_flags = {
         "no_traps": complete and not run.get("sleeve_trap_activated"),
         "no_equips": complete and not run.get("sleeve_equip_activated"),
         "tag": complete and run.get("history_mode") == "tag",
         "level_minus_one": complete and run.get("challenge_level") == -1,
         "loop3": bool(run)
-        and not autobattle.played(run)
         and int(run.get("loop", 0) or 0)
         >= 2,  # loop counts from 0: this is the third loop
         # Sacred Phoenix of Nephthys (user, 2026-12-29): owning the fused relic is enough, no win needed.
@@ -331,15 +320,20 @@ def observe(profile: Profile, run: Run) -> None:
     stats = profile.setdefault("sleeve_stats", {})
     credited = run.setdefault("sleeve_credited", {})
     totals = dict(run.get("sleeve_totals", {}))
-    totals["coins"] = int(run.get("stats", {}).get("coins_earned", 0) or 0) - int(
-        run.get("autobattle_coins", 0)
-    )
+    totals["coins"] = int(run.get("stats", {}).get("coins_earned", 0) or 0)
     totals["rerolls"] = int(run.get("sleeve_rerolls", 0) or 0)
     totals["relicFusions"] = int(run.get("sleeve_relic_fusions", 0) or 0)
     # Run-level counts that are only known at the end: a won Tag run, a won run on Challenge Level -1.
-    complete = _completed(run)
-    totals["tagWins"] = int(complete and run.get("history_mode") == "tag")
-    totals["levelMinusOneWins"] = int(complete and run.get("challenge_level") == -1)
+    totals["tagWins"] = int(
+        run.get("stage") == "complete"
+        and not run.get("secret_challenge")
+        and run.get("history_mode") == "tag"
+    )
+    totals["levelMinusOneWins"] = int(
+        run.get("stage") == "complete"
+        and not run.get("secret_challenge")
+        and run.get("challenge_level") == -1
+    )
     # Runs won with a duelist: the first time, the run history fills in the runs won before (a run already in it is
     # marked credited, so it never counts twice); then each finished run adds 1.
     for key in RUNS_WON_KEYS:
@@ -349,7 +343,11 @@ def observe(profile: Profile, run: Run) -> None:
             if str(run.get("history_id")) in ids:
                 credited[key] = 1
     key = f"runsWonWith:{run.get('character')}"
-    if key in RUNS_WON_KEYS and complete:
+    if (
+        key in RUNS_WON_KEYS
+        and run.get("stage") == "complete"
+        and not run.get("secret_challenge")
+    ):
         totals[key] = 1
     # credited is the watermark: what of each total is already in the profile, so repeat calls never double count.
     for key, value in totals.items():

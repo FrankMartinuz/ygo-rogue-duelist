@@ -1,4 +1,4 @@
-"""Autobattle (game/run/autobattle.py, user 2026-12-31): Duels the CPU played count for the run, not as feats."""
+"""Autobattle (game/run/autobattle.py, user 2026-12-31): Duels the CPU played count for everything but records and Ultimate Collector."""
 
 import random
 
@@ -58,21 +58,27 @@ def test_the_answer_marks_the_saved_duel():
     assert not autobattle.duel_marked({})
 
 
-def test_a_marked_win_pays_the_run_but_earns_no_feats():
+def test_a_marked_win_earns_achievements_but_no_personal_best():
     run = finish(marked=True)
     profile = storage.profile()
     assert run["stage"] == "complete" and run["autobattled"]
     assert run["last_gold"] > 0
     assert run["timeline"][-1]["autobattled"]
     assert profile["wins"] == 1 and profile["victories"] == 1
-    assert not run.get("character_challenges")
-    assert not run.get("sleeve_feats")
-    assert not profile.get("sleeve_stats", {}).get("coinsTossed")
+    assert "normal_win" in run["character_challenges"]
+    assert profile["sleeve_stats"]["coinsTossed"] == 3
+    assert profile["relicless_shop"] == 1 and profile["frugal_run"] == 1
     assert not profile.get("best_hit")
-    assert not profile.get("relicless_shop") and not profile.get("frugal_run")
 
 
-def test_the_player_s_own_win_still_earns_them():
+def test_its_coins_count_towards_the_coin_sleeves():
+    run = finish(marked=True, round_number=3)
+    profile = {}
+    sleeve_progress.observe(profile, run)
+    assert profile["sleeve_stats"]["coins"] == run["last_gold"] > 0
+
+
+def test_the_player_s_own_win_also_sets_a_personal_best():
     run = finish(marked=False)
     profile = storage.profile()
     assert "autobattled" not in run and "autobattled" not in run["timeline"][-1]
@@ -80,24 +86,6 @@ def test_the_player_s_own_win_still_earns_them():
     assert profile["sleeve_stats"]["coinsTossed"] == 3
     assert profile["best_hit"] == 8000
     assert profile["relicless_shop"] == 1
-
-
-def test_own_duels_of_a_marked_run_still_count():
-    run = finish(marked=False, round_number=3)
-    run["autobattled"] = True
-    assert "normal_win" in run["character_challenges"]
-    assert not sleeve_progress._completed(dict(run, stage="complete"))
-
-
-def test_its_coins_are_paid_but_count_for_no_sleeve():
-    run = finish(marked=True, round_number=3)
-    profile = {}
-    sleeve_progress.observe(profile, run)
-    assert run["gold"] >= run["last_gold"] > 0
-    assert not profile["sleeve_stats"].get("coins")
-    own = finish(marked=False, round_number=3)
-    sleeve_progress.observe(profile, own)
-    assert profile["sleeve_stats"]["coins"] == own["last_gold"]
 
 
 def test_no_records_and_nothing_to_beat():

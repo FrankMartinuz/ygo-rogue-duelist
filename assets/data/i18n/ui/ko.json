@@ -8191,7 +8191,7 @@
  "This device has little memory, so cards keep the normal pictures.": "이 기기는 메모리가 적어 카드가 일반 이미지를 유지합니다.",
  "HD card art is ready.": "HD 카드 이미지가 준비되었습니다.",
  "Autobattle": "자동 전투",
- "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays earn no achievements or records, and their run cannot enter Ultimate Collector.": "CPU가 캠페인 듀얼과 프리 듀얼을 대신 플레이합니다. 듀얼 중 '자동'을 누르면 직접 플레이할 수 있습니다. CPU가 플레이한 듀얼은 업적이나 기록을 얻지 않으며, 그 런은 얼티밋 컬렉터에 들어갈 수 없습니다.",
+ "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays set no records, and their run cannot enter Ultimate Collector.": "CPU가 캠페인 듀얼과 프리 듀얼을 대신 플레이합니다. 듀얼 중 '자동'을 누르면 직접 플레이할 수 있습니다. CPU가 플레이한 듀얼은 기록에 남지 않으며, 그 런은 얼티밋 컬렉터에 들어갈 수 없습니다.",
  "Play this Duel yourself": "이 듀얼을 직접 플레이",
  "Let the CPU play": "CPU에게 맡기기",
  "Runs that used Autobattle cannot enter Ultimate Collector.": "자동 전투를 사용한 런은 얼티밋 컬렉터에 들어갈 수 없습니다.",

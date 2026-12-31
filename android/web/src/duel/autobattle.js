@@ -1,7 +1,7 @@
 // Autobattle (Settings › Gameplay; user, 2026-12-31): the CPU plays the player's Duels for people who want to watch. It
 // answers the player's prompts the way Millennium Puzzlebox does (mobile.js partnerHolds and schedulePartner). The
 // "Auto" button on the Duel screen gives control back and hands it over again. A Duel in which the CPU answered even once
-// is marked, and game/run/autobattle.py leaves it out of achievements and records.
+// is marked, and game/run/autobattle.py leaves it out of records.
 import { cpuPlaysForYou } from "../relics/puzzlebox.js";
 
 /**
