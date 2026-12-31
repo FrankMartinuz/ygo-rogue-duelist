@@ -48160,3 +48160,10 @@ dialog:has(.reward-tally)::backdrop,
     padding-bottom: calc(14px + var(--safe-bottom));
   }
 }
+/* The price to reveal an opponent sits below the question mark, not over it. */
+@media (max-width: 650px) and (orientation: portrait) {
+  .route-page .route-lanes > .picked-lane > .encounter-reveal > span {
+    padding-bottom: 44px;
+    line-height: 1;
+  }
+}

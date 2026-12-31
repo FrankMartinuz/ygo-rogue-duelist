@@ -738,7 +738,7 @@ import {
   parsePackFilter,
 } from "./src/packs/pack-summary.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
-import { packWrapper } from "./src/packs/pack-wrapper.js";
+import { packPicture, setPackSources } from "./src/packs/pack-wrapper.js";
 import { pagedGrid, redrawKeepingImages } from "./src/deck/deck-paging.js";
 import { autoMore } from "./src/ui/auto-more.js";
 import { holdButton, installHoldButtons } from "./src/ui/hold-button.js";
@@ -1395,18 +1395,10 @@ const cardFrame = (id) => {
   );
 };
 // Pack info, including the Random Pack (random-cards.js), which is not a real booster in content.packs.
-// The picture of a pack (pack-wrapper.js): its name and how many different cards it can hold.
-const packPicture = (id) => {
-  const pack = packInfo(id);
-  return packWrapper(
-    id,
-    pack?.name,
-    new Set([...(pack?.common || []), ...(pack?.rare || [])]).size,
-  );
-};
 const packInfo = (id) =>
   content.packs.find((pack) => pack.id === id) ||
   (id === RANDOM_PACK.id ? RANDOM_PACK : undefined);
+setPackSources(packInfo, modAssetURL);
 
 // Copycat's Randomizer loadout builds its own deck, so it reads as that loadout, not as the deck-copying Copycat.
 const character = () => {
@@ -24596,9 +24588,7 @@ installMouseDetails(
         : null;
     }
 
-    const packId =
-      el.dataset.pack ||
-      el.getAttribute("src")?.match(/^assets\/packs\/(.+)\.jpg$/)?.[1];
+    const packId = el.dataset.pack || el.dataset.packArt;
 
     if (packId) return packDetails(packId);
 

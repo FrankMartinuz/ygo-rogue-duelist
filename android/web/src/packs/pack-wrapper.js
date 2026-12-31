@@ -1,6 +1,8 @@
 // Pack pictures that stay readable at thumbnail size: one wrapper shape for every pack, with its own colour and abstract
-// emblem, its name in large type and its card count. Used by the duelist select, route and shop screens (mobile.js).
-// Returns an SVG data address, so it goes wherever an <img> takes a src.
+// emblem, its name in large type in the player's language and its card count. Flat colours only (docs/STYLE_GUIDE.md).
+// Used by every screen that shows a pack, through packPicture. Returns an address for an <img> src.
+import { t } from "../core/i18n.js";
+
 const WIDTH = 300;
 const HEIGHT = 480;
 const MAX_LINES = 4;
@@ -63,9 +65,35 @@ export function packWrapper(id, name, size = 0) {
     text = lines
       .map(
         (line, index) =>
-          `<tspan x="24" y="${(top + index * lineHeight).toFixed(1)}">${escapeXml(line)}</tspan>`,
+          `<tspan x="150" y="${(top + index * lineHeight).toFixed(1)}">${escapeXml(line)}</tspan>`,
       )
       .join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}"><defs><linearGradient id="g" x2=".5" y2="1"><stop stop-color="hsl(${hue} 52% 46%)"/><stop offset="1" stop-color="hsl(${hue} 58% 17%)"/></linearGradient></defs><rect width="${WIDTH}" height="${HEIGHT}" rx="14" fill="url(#g)"/><path d="M0 26H${WIDTH}M0 454H${WIDTH}" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-dasharray="6 6"/><g transform="translate(150 118) scale(1.45)" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="4" stroke-linejoin="round">${emblem}</g><text fill="#fff" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="${fontSize}" font-weight="800">${text}</text>${size ? `<text x="24" y="436" fill="#fff" fill-opacity=".85" font-family="system-ui,-apple-system,sans-serif" font-size="32" font-weight="600">${Number(size)}</text>` : ""}</svg>`;
+  const paper = `hsl(${hue} 70% 85%)`,
+    band = `hsl(${hue} 55% 72%)`,
+    ink = `hsl(${hue} 35% 17%)`,
+    font = `font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}"><rect width="${WIDTH}" height="${HEIGHT}" rx="18" fill="${band}"/><path fill="${paper}" d="M0 28H${WIDTH}V452H0Z"/><g transform="translate(150 122) scale(1.45)" fill="${band}" stroke="${ink}" stroke-width="4" stroke-linejoin="round">${emblem}</g><g fill="${ink}" text-anchor="middle" ${font}><text font-size="${fontSize}" font-weight="700">${text}</text>${size ? `<text x="150" y="436" font-size="32" font-weight="600">${Number(size)}</text>` : ""}</g></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+let findPack = () => undefined,
+  modPicture = () => undefined;
+// mobile.js says how to find a pack by id and a mod's own picture by its path.
+export function setPackSources(find, picture) {
+  findPack = find;
+  modPicture = picture;
+}
+
+// The picture of the pack with this id: a mod's own file when there is one, else the drawn wrapper.
+export function packPicture(id) {
+  for (const type of ["jpg", "png", "webp"]) {
+    const own = modPicture(`assets/packs/${id}.${type}`);
+    if (own) return own;
+  }
+  const pack = findPack(id);
+  return packWrapper(
+    id,
+    t(pack?.name),
+    new Set([...(pack?.common || []), ...(pack?.rare || [])]).size,
+  );
 }
