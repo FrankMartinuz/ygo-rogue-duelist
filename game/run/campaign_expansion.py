@@ -6,6 +6,7 @@ android/mobile_backend.py for the solo game and by tag_campaign.py for Tag; a ru
 fields are kept for old saves (see load_run).
 """
 
+import autobattle
 import challenge_levels
 import easy_mode
 import game_path
@@ -2318,6 +2319,8 @@ def install(g) -> None:
         boss = run_timeline.is_boss(run)
         run["lp"] = max(0, int(result["lp"]))
         won = result["winner"] == 0
+        if autobattle.played(result):
+            run[autobattle.MARK] = True
         # A win effect can end the Duel at 0 LP before Phoenix Feather's save is applied (Gun, Shadox on Discord,
         # 2026-12-26): it is still a win, and the run goes on with the LP the save leaves.
         rescued = won and run["lp"] <= 0
@@ -2641,6 +2644,8 @@ def install(g) -> None:
             relic_fusions.fuse(run)
         stats = run.setdefault("stats", {})
         stats["coins_earned"] = stats.get("coins_earned", 0) + run["last_gold"]
+        if autobattle.played(result):
+            autobattle.note_coins(run, run["last_gold"])
         if boss and won:
             stats["bosses_defeated"] = stats.get("bosses_defeated", 0) + 1
         # Flawless needs a full record, so only runs counted from their first duel get this stat.
@@ -2661,7 +2666,7 @@ def install(g) -> None:
                     else 1
                 )
         run["personal_bests"] = []
-        if won and not mod_modes.no_progress(run):
+        if won and not mod_modes.no_progress(run) and not autobattle.played(result):
             # A first win only sets the records: there is nothing to beat yet.
             p = storage.profile()
             hit = max(
@@ -2726,6 +2731,7 @@ def install(g) -> None:
                     ),
                     0,
                 ),
+                **({autobattle.MARK: True} if autobattle.played(result) else {}),
             )
         )
         run["last_healing"] = {"before": int(result.get("lp", 0)), "after": run["lp"]}

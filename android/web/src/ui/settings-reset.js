@@ -35,6 +35,7 @@ export const SETTINGS_RESET_KEYS = {
     "onlineChat",
     "manualResponseWindow",
     "cpuDelay",
+    "autobattle",
   ],
   display: [
     "orientation",

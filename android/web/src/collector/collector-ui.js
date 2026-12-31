@@ -1492,8 +1492,9 @@ export class CollectorUI {
                 characterInfo &&
                 !characterInfo.copycat &&
                 !inDuel &&
-                !run.cheated;
-            return `<button class="save-slot" data-collector="select-import" data-source="${slot.slot}" ${eligible ? "" : "disabled"}><span class="slot-number">Slot ${slot.slot}${characterInfo ? " · " + esc(characterInfo.name) : ""}</span><span class="slot-portrait">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}</span><span class="slot-detail">${run ? `Loop ${(run.loop || 0) + 1} · Duel ${Math.min(9, (run.round || 0) + 1)}/9<br>${Number(run.lp || 0).toLocaleString()} LP<br><small>Last played: ${esc(lastPlayed(run.last_played_at))}</small>` : "Empty"}</span><b class="slot-action">${inDuel ? "In a duel: import it between duels" : eligible ? "Select this run" : run?.cheated ? "Changed with cheats: cannot be imported" : run ? "Copycat cannot be imported" : "Empty"}</b></button>`;
+                !run.cheated &&
+                !run.autobattled;
+            return `<button class="save-slot" data-collector="select-import" data-source="${slot.slot}" ${eligible ? "" : "disabled"}><span class="slot-number">Slot ${slot.slot}${characterInfo ? " · " + esc(characterInfo.name) : ""}</span><span class="slot-portrait">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}</span><span class="slot-detail">${run ? `Loop ${(run.loop || 0) + 1} · Duel ${Math.min(9, (run.round || 0) + 1)}/9<br>${Number(run.lp || 0).toLocaleString()} LP<br><small>Last played: ${esc(lastPlayed(run.last_played_at))}</small>` : "Empty"}</span><b class="slot-action">${inDuel ? "In a duel: import it between duels" : eligible ? "Select this run" : run?.cheated ? "Changed with cheats: cannot be imported" : run?.autobattled ? "Used Autobattle: cannot be imported" : run ? "Copycat cannot be imported" : "Empty"}</b></button>`;
           })
           .join("") +
         "</div>";
@@ -1986,6 +1987,7 @@ export class CollectorUI {
       if (
         !saved?.run ||
         saved.run.cheated ||
+        saved.run.autobattled ||
         this.content.characters[saved.run.character]?.copycat
       )
         return;

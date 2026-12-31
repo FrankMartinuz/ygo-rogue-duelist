@@ -8157,5 +8157,11 @@
  "The pictures could not be saved. Try again later.": "No se pudieron guardar las imágenes. Inténtalo más tarde.",
  "Compatibility Mode is on, so cards keep the normal pictures. Turn it off to use HD card art.": "El Modo de compatibilidad está activado, así que las cartas conservan las imágenes normales. Desactívalo para usar las ilustraciones HD.",
  "This device has little memory, so cards keep the normal pictures.": "Este dispositivo tiene poca memoria, así que las cartas conservan las imágenes normales.",
- "HD card art is ready.": "Las ilustraciones HD están listas."
+ "HD card art is ready.": "Las ilustraciones HD están listas.",
+ "Autobattle": "Combate automático",
+ "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays earn no achievements or records, and their run cannot enter Ultimate Collector.": "La CPU juega tus Duelos de campaña y Duelos libres. Pulsa Auto en un Duelo para tomar el control. Los Duelos que juega no dan logros ni récords, y su partida no puede entrar en Ultimate Collector.",
+ "Play this Duel yourself": "Jugar este Duelo tú mismo",
+ "Let the CPU play": "Dejar que juegue la CPU",
+ "Runs that used Autobattle cannot enter Ultimate Collector.": "Las partidas que usaron el combate automático no pueden entrar en Ultimate Collector.",
+ "Used Autobattle: cannot be imported": "Usó el combate automático: no se puede importar"
 }

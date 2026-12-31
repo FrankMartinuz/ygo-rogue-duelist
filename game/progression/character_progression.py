@@ -6,6 +6,7 @@ unlock rules and sleeve rewards read). duel() runs after each duel. Both are cal
 
 from collections import Counter
 
+import autobattle
 import duel_rewards
 from game_types import Profile, Run
 
@@ -40,12 +41,14 @@ def observe(profile: Profile, run: Run) -> None:
         not run.get("secret_challenge")
         and run.get("stage") == "complete"
         and not run.get("card_purchases", run.get("purchased", 0))
+        and not autobattle.played(run)
     ):
         profile["frugal_run"] = 1
     if (
         not run.get("secret_challenge")
         and run.get("stage") == "complete"
         and not run.get("relics_bought", 0)
+        and not autobattle.played(run)
     ):
         profile["relicless_shop"] = 1
     import sleeve_progress
@@ -90,6 +93,9 @@ def _conditions(run: Run, cards, result, metrics, boss):
 
 
 def duel(game, run: Run, result, won, boss) -> None:
+    """Records the one-duel unlocks and card sleeve feats of a finished duel; one Autobattle played earns none."""
+    if autobattle.played(result):
+        return
     cards = [game.BY_ID[c] for c in game.deck(run) if not game.is_extra(c)]
     metrics = duel_rewards.metrics(run, result.get("events", []), game.BY_ID)
     conditions = _conditions(run, cards, result, metrics, boss)

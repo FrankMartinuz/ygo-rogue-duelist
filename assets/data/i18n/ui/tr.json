@@ -8108,5 +8108,11 @@
  "The pictures could not be saved. Try again later.": "Görseller kaydedilemedi. Daha sonra yeniden dene.",
  "Compatibility Mode is on, so cards keep the normal pictures. Turn it off to use HD card art.": "Uyumluluk Modu açık, bu yüzden kartlar normal görselleri koruyor. HD kart görsellerini kullanmak için kapat.",
  "This device has little memory, so cards keep the normal pictures.": "Bu cihazın belleği az, bu yüzden kartlar normal görselleri koruyor.",
- "HD card art is ready.": "HD kart görselleri hazır."
+ "HD card art is ready.": "HD kart görselleri hazır.",
+ "Autobattle": "Otomatik Savaş",
+ "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays earn no achievements or records, and their run cannot enter Ultimate Collector.": "CPU, sefer Düellolarını ve Serbest Düelloları senin yerine oynar. Kontrolü almak için Düelloda Otomatik'e bas. Oynadığı Düellolar başarım veya rekor kazandırmaz ve serüvenleri Nihai Koleksiyoncu'ya giremez.",
+ "Play this Duel yourself": "Bu Düelloyu kendin oyna",
+ "Let the CPU play": "CPU oynasın",
+ "Runs that used Autobattle cannot enter Ultimate Collector.": "Otomatik Savaş kullanılan serüvenler Nihai Koleksiyoncu'ya giremez.",
+ "Used Autobattle: cannot be imported": "Otomatik Savaş kullanıldı: içe aktarılamaz"
 }

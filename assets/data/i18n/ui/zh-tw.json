@@ -8209,5 +8209,11 @@
  "The pictures could not be saved. Try again later.": "無法儲存圖片。請稍後再試。",
  "Compatibility Mode is on, so cards keep the normal pictures. Turn it off to use HD card art.": "兼容模式已開啟，卡片保留普通圖片。關閉後即可使用高清卡圖。",
  "This device has little memory, so cards keep the normal pictures.": "此裝置記憶體較小，卡片保留普通圖片。",
- "HD card art is ready.": "高清卡圖已就緒。"
+ "HD card art is ready.": "高清卡圖已就緒。",
+ "Autobattle": "自動戰鬥",
+ "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays earn no achievements or records, and their run cannot enter Ultimate Collector.": "由CPU代打你的戰役決鬥和自由決鬥。決鬥中按「自動」即可自己接手。CPU代打的決鬥不會獲得成就或紀錄，其流程也無法進入終極收藏家。",
+ "Play this Duel yourself": "自己進行這場決鬥",
+ "Let the CPU play": "讓CPU代打",
+ "Runs that used Autobattle cannot enter Ultimate Collector.": "使用過自動戰鬥的流程無法進入終極收藏家。",
+ "Used Autobattle: cannot be imported": "已使用自動戰鬥：無法匯入"
 }

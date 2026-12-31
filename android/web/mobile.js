@@ -524,6 +524,11 @@ import {
   inkNoticeMarkup,
 } from "./src/relics/reprint-order-ui.js";
 import { cpuAnswers, cpuPlaysForYou } from "./src/relics/puzzlebox.js";
+import {
+  autobattleAllowed,
+  autobattleButton,
+  updateAutobattleButton,
+} from "./src/duel/autobattle.js";
 
 import { DraftUI } from "./src/draft/draft-ui.js";
 import {
@@ -2066,8 +2071,14 @@ async function executeCommand(payload) {
   if (statsRequest.action === "finish") resetDraftFilters(false);
   if (statsRequest.action === "finish" && statsDuel) {
     recordStat("duels", statsDuel);
-    recordStat(statsRequest.value.winner === 0 ? "wins" : "losses", statsDuel);
-    recordCpuResult(cpuDuel, cpuCharacter, statsRequest.value.winner === 0);
+    // Win rates are the players' own: a Duel the CPU played (autobattle.js) counts as a Duel only.
+    if (!duelAutobattled) {
+      recordStat(
+        statsRequest.value.winner === 0 ? "wins" : "losses",
+        statsDuel,
+      );
+      recordCpuResult(cpuDuel, cpuCharacter, statsRequest.value.winner === 0);
+    }
     recordRunResult(result.run);
   }
   return result.result;
@@ -8060,6 +8071,15 @@ document.addEventListener("change", async (e) => {
   applyDisplayOptions(state.settings);
   await command("settings", state.settings);
 });
+// Autobattle checkbox. In a Duel it takes effect once the settings window closes.
+document.addEventListener("change", async (e) => {
+  if (!e.target.matches("[data-autobattle]")) return;
+  state.settings.autobattle = e.target.checked;
+  autobattlePaused = false;
+  if (screen === "duel")
+    modal.addEventListener("close", refreshAutobattle, { once: true });
+  await command("settings", state.settings);
+});
 // Randomized Cards checkbox (random_cards.py allowed).
 document.addEventListener("change", async (e) => {
   if (!e.target.matches("[data-randomized-cards]")) return;
@@ -8852,6 +8872,12 @@ function manualResponseWindowSetting() {
 // The gameplay options group of the settings screen.
 function gameplaySettings() {
   return (
+    settingToggle(
+      "Autobattle",
+      "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays earn no achievements or records, and their run cannot enter Ultimate Collector.",
+      "data-autobattle",
+      !!state.settings.autobattle,
+    ) +
     settingToggle(
       "Stack Duplicate Cards",
       "Copies of a card show as one card in the deck editor.",
@@ -10287,6 +10313,8 @@ async function startSandbox(setup) {
     const main = shuffleCPUMainDecks(setup.decks, seed);
     const lps = setup.destiny?.lp || setup.lp || [8000, 8000];
     engine.humanSeats = [0];
+    autobattlePaused = false;
+    duelAutobattled = false;
     const passives =
       relics.passives +
       (setup.destiny?.passives ? "\n" + setup.destiny.passives : "") +
@@ -10507,6 +10535,7 @@ async function finishSandbox(winner) {
 // in cheat mode). New card sleeves toast as after any command; completed achievements follow (notices). Ordinary Free
 // Duels and watched CPU duels never send it. A failure only skips the credit.
 async function creditFreeTournamentDuel(winner) {
+  if (duelAutobattled) return;
   try {
     await command("free-tournament-duel", {
       won: winner === 0,
@@ -10693,6 +10722,8 @@ async function startDuel(resume = false, opponent = null) {
     duelAnimations.delete(engine);
     if (!resume) summonMusic.delete(engine);
     engine.humanSeats = [0];
+    autobattlePaused = false;
+    duelAutobattled = !!saved.autobattled;
     // Starting the core holds the page for a moment: not while the duelists are still coming in.
     await card.entered();
     snapshot = engine.start(
@@ -10717,6 +10748,7 @@ async function startDuel(resume = false, opponent = null) {
         duel: (state.run.round || 0) + 1,
         opponent: state.run.duel?.opponent ?? state.run.opponent,
       };
+    if (duelAutobattled) markAutobattled();
 
     if (resume)
       for (const response of saved.responses)
@@ -12289,7 +12321,7 @@ function renderDuel() {
   )
     track(screenMusic());
   if (sandbox?.tag) syncFreeTag();
-  if (sandbox?.tag || puzzleboxDuel()) {
+  if (sandbox?.tag || cpuPlaysDuel()) {
     if (partnerHolds() && !partnerHidden) {
       const owner = engine,
         pending = engine.pending,
@@ -12416,7 +12448,7 @@ function renderDuel() {
       })
       .join(
         "",
-      )}</div><div class="duel-tools duel-tools-left">${relicIndicatorMarkup()}</div><div class="duel-tools duel-tools-right">${tagUI ? `<span class="duel-room-code" aria-label="Room code">${esc(tagUI.session?.code || "")}</span>` : ""}${cheatVisible() ? cheatButton() : ""}${tagUI ? (syncOnlineChat(tagUI), chatDuelButton()) : ""}${squareBtn("Log", "log", logBoxIcon, "duel-log-button")}${squareBtn("Options", "duel-options", navigationIcons.settings, "duel-options-button")}</div></section></div>`,
+      )}</div><div class="duel-tools duel-tools-left">${relicIndicatorMarkup()}</div><div class="duel-tools duel-tools-right">${tagUI ? `<span class="duel-room-code" aria-label="Room code">${esc(tagUI.session?.code || "")}</span>` : ""}${cheatVisible() ? cheatButton() : ""}${autobattleShown() ? autobattleButton(!autobattlePaused) : ""}${tagUI ? (syncOnlineChat(tagUI), chatDuelButton()) : ""}${squareBtn("Log", "log", logBoxIcon, "duel-log-button")}${squareBtn("Options", "duel-options", navigationIcons.settings, "duel-options-button")}</div></section></div>`,
   );
 
   // A redraw during the Battle Phase guard keeps BP disabled until the guard's timer ends (the drawn board says phaseOpen).
@@ -13429,11 +13461,11 @@ async function playDuelCue(
         revealedCardsUi,
       ),
     );
-    // With Millennium Puzzlebox nobody has to be there to close it (Mars92, Discord Dec 27).
+    // With Millennium Puzzlebox or Autobattle nobody has to be there to close it (Mars92, Discord Dec 27).
     const hold = tagUI?.watching
         ? tagUI.revealHold()
-        : puzzleboxDuel()
-          ? PUZZLEBOX_REVEAL_MS
+        : cpuPlaysDuel()
+          ? CPU_REVEAL_MS
           : null,
       shut =
         hold == null
@@ -13466,7 +13498,7 @@ async function playDuelCue(
         (cue.player === 0 || pair?.player === 0) &&
         !cue.relic &&
         !state.settings.autoToss &&
-        !puzzleboxDuel() &&
+        !cpuPlaysDuel() &&
         !tagUI &&
         !(sandbox?.tag && owner.activeSeats?.[0] === 1) &&
         !(await waitForTossStart(
@@ -15128,6 +15160,7 @@ const refusedYujo = (m, r) =>
 async function respond(response) {
   if (inspectionPaused()) return;
   if (partnerHolds() && !partnerAnswer) return;
+  const autobattled = partnerAnswer && autobattling();
   // The question of how to Summon comes right after the Summon was picked; any other answer means it was not asked.
   if (summonProcedure && summonProcedure.asked !== promptKey())
     summonProcedure = null;
@@ -15164,6 +15197,7 @@ async function respond(response) {
     return;
   }
   busy = true;
+  if (autobattled) markAutobattled();
   chainOverride = false;
   removeActions();
   pickSet.clear();
@@ -15210,6 +15244,7 @@ async function respond(response) {
     await command("response", {
       response: encode(response),
       checkpoint: phaseCheckpoint(before, snapshot),
+      ...(autobattled ? { autobattled } : {}),
     }).catch((error) => {
       if (!snapshot?.finished) throw error;
       console.error("The last answer could not be recorded:", error);
@@ -15557,15 +15592,51 @@ function scheduleAI() {
 let partnerAnswer = false;
 // Millennium Puzzlebox (puzzlebox.js): in the campaign the CPU answers the player's own prompts the same way, in both
 // players' turns.
-const PUZZLEBOX_REVEAL_MS = 1600; // how long cards revealed in a Duel the CPU plays for you stay on screen
+const CPU_REVEAL_MS = 1600; // how long cards revealed in a Duel the CPU plays for you stay on screen
 const puzzleboxContext = () => ({ sandbox, tag: tagUI, lesson });
 const puzzleboxDuel = () =>
   screen === "duel" && cpuPlaysForYou(state.run, puzzleboxContext());
+// Autobattle (autobattle.js): the CPU answers the player's prompts the same way while the setting is on, until the player
+// presses Auto. Each new Duel starts with the CPU playing again.
+let autobattlePaused = false,
+  duelAutobattled = false; // the CPU answered at least one prompt of this Duel
+const autobattleShown = () =>
+  screen === "duel" &&
+  !!state.settings.autobattle &&
+  autobattleAllowed(state.run, puzzleboxContext());
+const autobattling = () => autobattleShown() && !autobattlePaused;
+const cpuPlaysDuel = () => puzzleboxDuel() || autobattling();
+// Marks this Duel as played by Autobattle; its replay too, so a study of the players' own moves can leave it out.
+function markAutobattled() {
+  duelAutobattled = true;
+  if (engine.replayRecord) engine.replayRecord.autobattled = true;
+}
+// The CPU or the player takes the seat over. While an answer plays out only the button changes: the Duel redraws after it.
+function refreshAutobattle() {
+  if (screen !== "duel" || !engine || duelEnding) return;
+  if (busy) {
+    updateAutobattleButton(
+      app.querySelector(".autobattle-button"),
+      !autobattlePaused,
+    );
+    return;
+  }
+  clearTimeout(aiTimer);
+  removeActions();
+  pickSet.clear();
+  placeSet = [];
+  stagedChoice = null;
+  heldChainPrompt = null;
+  clearAnsweredPrompt();
+  renderDuel();
+  scheduleAI();
+}
 // Whether the CPU, not the player, answers the player's side's prompt now.
 const partnerHolds = () =>
   (sandbox?.tag && engine?.partnerActs) ||
   (screen === "duel" &&
-    cpuAnswers(state.run, engine?.pending, puzzleboxContext()));
+    cpuAnswers(state.run, engine?.pending, puzzleboxContext())) ||
+  (engine?.pending?.player === 0 && autobattling());
 // In a free Tag duel, answers the partner's prompts on a timer; respond() takes no answer from the player meanwhile (partnerAnswer marks the partner's own).
 function schedulePartner() {
   if (screen !== "duel" || !engine?.pending) return;
@@ -15598,7 +15669,12 @@ function schedulePartner() {
           (engine.inDamageStep ? 50 : 120) + cpuDelay(),
         );
     } catch (e) {
-      toast("Partner paused: " + e.message);
+      // Autobattle that cannot decide hands the prompt to the player instead of stopping the Duel.
+      if (autobattling()) {
+        console.error("Autobattle:", e);
+        autobattlePaused = true;
+        refreshAutobattle();
+      } else toast("Partner paused: " + e.message);
     }
   }, 0);
 }
@@ -16403,6 +16479,7 @@ document.addEventListener("click", async (e) => {
     !modal.contains(el) &&
     el.dataset.do !== "duel-options" &&
     el.dataset.do !== "toggle-chain" &&
+    el.dataset.do !== "toggle-autobattle" &&
     el.dataset.do !== "golden-card" &&
     el.dataset.do !== "log" &&
     el.dataset.do !== "duel-emotes" &&
@@ -17537,6 +17614,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
     ![
       "close",
       "toggle-chain",
+      "toggle-autobattle",
       "choose-monster-type",
       "golden-card",
       "relic-pick",
@@ -17971,6 +18049,12 @@ async function action(a, el = { dataset: {} }, silent = false) {
   if (a === "tutorial-back") {
     go(tutorialReturn);
     if (screen === "duel") scheduleAI();
+    return;
+  }
+  // The Duel screen's Auto button: the player takes over, or the CPU plays on.
+  if (a === "toggle-autobattle") {
+    autobattlePaused = !autobattlePaused;
+    refreshAutobattle();
     return;
   }
   // Cycles the chain mode always, sometimes, never (button in the duel).
@@ -23487,11 +23571,12 @@ function renderPersonalStats() {
 }
 
 let deviceStatsTab = "collectors";
-// Wins and losses per opponent from Run History timelines. Runs saved before timelines were recorded can't add to it.
+// Wins and losses per opponent from Run History timelines, without the Duels Autobattle played. Runs saved before timelines were recorded can't add to it.
 function opponentRecords(rows) {
   const tally = new Map();
   for (const row of rows)
     for (const x of row.timeline || []) {
+      if (x.autobattled) continue; // the CPU's result, not the player's
       const total = tally.get(x.opponent) || {
         opponent: x.opponent,
         w: 0,

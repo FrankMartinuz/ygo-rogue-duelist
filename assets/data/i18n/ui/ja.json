@@ -8193,5 +8193,11 @@
  "The pictures could not be saved. Try again later.": "画像を保存できませんでした。後でもう一度お試しください。",
  "Compatibility Mode is on, so cards keep the normal pictures. Turn it off to use HD card art.": "互換モードがオンのため、カードは通常の画像のままです。HDカード画像を使うにはオフにしてください。",
  "This device has little memory, so cards keep the normal pictures.": "この端末はメモリが少ないため、カードは通常の画像のままです。",
- "HD card art is ready.": "HDカード画像の準備ができました。"
+ "HD card art is ready.": "HDカード画像の準備ができました。",
+ "Autobattle": "オートバトル",
+ "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays earn no achievements or records, and their run cannot enter Ultimate Collector.": "CPUがキャンペーンのデュエルとフリーデュエルを代わりにプレイします。デュエル中に「自動」を押すと自分で操作できます。CPUがプレイしたデュエルでは実績や記録は得られず、そのランはアルティメット・コレクターに入れません。",
+ "Play this Duel yourself": "このデュエルを自分でプレイ",
+ "Let the CPU play": "CPUに任せる",
+ "Runs that used Autobattle cannot enter Ultimate Collector.": "オートバトルを使ったランはアルティメット・コレクターに入れません。",
+ "Used Autobattle: cannot be imported": "オートバトル使用済み：インポートできません"
 }
