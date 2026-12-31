@@ -9,6 +9,11 @@ $touch: 44px;
 $phone: "(max-width: 650px) and (orientation: portrait)";
 $phone-on-side: "(orientation: landscape) and (max-height: 500px)";
 
+/* The menu button is for upright phones. */
+.page > header .header-menu-toggle:not(#_) {
+  display: none !important;
+}
+
 /* ---- Header: title, LP, coins and square buttons; phones open the buttons from one of them ---- */
 .route-page.route-page > header {
   display: flex;
@@ -51,9 +56,6 @@ $phone-on-side: "(orientation: landscape) and (max-height: 500px)";
     height: $touch;
     background: palette.$raised;
     border: 0;
-  }
-  .header-menu-toggle.header-menu-toggle {
-    display: none !important;
   }
 }
 @media #{$phone} {
@@ -520,6 +522,7 @@ $phone-on-side: "(orientation: landscape) and (max-height: 500px)";
     text-transform: none;
     background: palette.$action !important;
     border: 0 !important;
+    border-radius: 0 !important;
   }
   > .opponent > button.primary .start-label {
     display: inline !important;

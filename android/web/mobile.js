@@ -738,6 +738,7 @@ import {
   parsePackFilter,
 } from "./src/packs/pack-summary.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
+import { mountShopTabs, refreshShopTabs } from "./src/shop/shop-tabs.js";
 import { mountHeaderMenu } from "./src/ui/header-menu.js";
 import { packPicture, setPackSources } from "./src/packs/pack-wrapper.js";
 import { pagedGrid, redrawKeepingImages } from "./src/deck/deck-paging.js";
@@ -958,6 +959,7 @@ import {
 import {
   addedArchetypeLines,
   cardFacts,
+  cardTypeLabel,
   displayCardText,
 } from "./src/cards/card-inspection.js";
 import {
@@ -5206,7 +5208,9 @@ function positionShopkeeper() {
     aside = root?.querySelector(".shop-layout>aside"),
     keeper = root?.querySelector(".secret-shopkeeper");
   if (!root || !aside || !keeper) return;
-  const relicless = state?.run?.challenge_level === -1,
+  const relicless =
+      state?.run?.challenge_level === -1 &&
+      !root.classList.contains("has-shop-tabs"),
     landscape = matchMedia("(orientation: landscape)").matches;
   if (relicless) {
     if (keeper.parentElement !== root) root.append(keeper);
@@ -7194,6 +7198,7 @@ function renderShop() {
     if (x.kind === "single") {
       name = card(x.id).name;
       img = image(x.id);
+      description = cardTypeLabel(card(x.id));
     } else if (x.kind === "deck") {
       name = x.name + " · Adds to collection";
       img = "assets/decks/" + x.art + ".jpg";
@@ -7208,7 +7213,7 @@ function renderShop() {
       description = a[2];
       img = relicImage(content.artifactInfo[x.id].art);
     }
-    return `<div class="shop-product ${x.sold || restockLocked(run, x) ? "sold" : ""} ${!x.sold && !restockLocked(run, x) && !canPay(run, x.price) ? "fx-cant-afford" : ""} ${shopSelection.has(i) ? "chosen" : ""} ${isShopUltra(x, content.cards) ? "shop-ultra" : ""}${x.kind === "pack" && isFavouritePack(x.id) ? " favourite-pack" : ""}${x.kind === "deck" ? " shop-deck" : ""}${relicLockClass(run, x)}${banishArmed === i && x.kind === "artifact" && !x.sold ? " banish-armed" : ""}">${x.kind === "pack" ? packStar(x.id, name, "shop-pack-fav") + packStarBadge(x.id) : ""}<div class="product-art" data-shop-item="${i}">${relicLockButton(run, x, i)}${relicBanishButton(x, i, banishArmed === i, priceMarkup(run, relicBanishPrice(run)), canPay(run, relicBanishPrice(run)))}${x.kind === "artifact" ? relicArtwork(img, `data-do="item-info" data-index="${i}"`) : `<img ${x.kind === "single" ? `data-inspect="${x.id}"` : x.kind === "artifact" || x.kind === "deck" || x.kind === "pack" || x.kind === "mod" ? `data-do="item-info" data-index="${i}"` : ""} src="${img}">`}<span class="price-badge">${x.sold ? "SOLD" : restockLocked(run, x) ? "LOCKED" : priceMarkup(run, x.price)}</span>${xrayButton(run, x, i)}${x.kind === "single" && owned.get(x.id) ? ownedBadge(owned.get(x.id), copyLimit) : ""}<button class="purchase-check" role="checkbox" aria-checked="${shopSelection.has(i)}" aria-label="Select ${esc(name)}" data-do="select-purchase" data-index="${i}" ${x.sold || restockLocked(run, x) || ((character().copycat || character().engine_deck) && x.kind !== "artifact") ? "disabled" : ""}><span class="purchase-tick" aria-hidden="true"></span></button></div>${x.kind === "artifact" || x.kind === "mod" ? `<small>${esc(name)}</small>` : ""}</div>`;
+    return `<div class="shop-product ${x.sold || restockLocked(run, x) ? "sold" : ""} ${!x.sold && !restockLocked(run, x) && !canPay(run, x.price) ? "fx-cant-afford" : ""} ${shopSelection.has(i) ? "chosen" : ""} ${isShopUltra(x, content.cards) ? "shop-ultra" : ""}${x.kind === "pack" && isFavouritePack(x.id) ? " favourite-pack" : ""}${x.kind === "deck" ? " shop-deck" : ""}${relicLockClass(run, x)}${banishArmed === i && x.kind === "artifact" && !x.sold ? " banish-armed" : ""}">${x.kind === "pack" ? packStar(x.id, name, "shop-pack-fav") + packStarBadge(x.id) : ""}<div class="product-art" data-shop-item="${i}">${relicLockButton(run, x, i)}${relicBanishButton(x, i, banishArmed === i, priceMarkup(run, relicBanishPrice(run)), canPay(run, relicBanishPrice(run)))}${x.kind === "artifact" ? relicArtwork(img, `data-do="item-info" data-index="${i}"`) : `<img ${x.kind === "single" ? `data-inspect="${x.id}"` : x.kind === "artifact" || x.kind === "deck" || x.kind === "pack" || x.kind === "mod" ? `data-do="item-info" data-index="${i}"` : ""} src="${img}">`}<span class="price-badge">${x.sold ? "SOLD" : restockLocked(run, x) ? "LOCKED" : priceMarkup(run, x.price)}</span>${xrayButton(run, x, i)}${x.kind === "single" && owned.get(x.id) ? ownedBadge(owned.get(x.id), copyLimit) : ""}<button class="purchase-check" role="checkbox" aria-checked="${shopSelection.has(i)}" aria-label="Select ${esc(name)}" data-do="select-purchase" data-index="${i}" ${x.sold || restockLocked(run, x) || ((character().copycat || character().engine_deck) && x.kind !== "artifact") ? "disabled" : ""}><span class="purchase-tick" aria-hidden="true"></span></button></div><small class="product-name">${esc(name)}</small>${description ? `<p class="product-text">${esc(description)}</p>` : ""}</div>`;
   };
 
   shell(
@@ -7255,7 +7260,7 @@ function renderShop() {
         (total, i) => total + (run.shop[i]?.sold ? 0 : run.shop[i]?.price || 0),
         0,
       ),
-    )}</strong></span></button>${fixed ? "" : lookupButton("shop-lookup")}<button class="shop-reroll-counter" title="Rerolls the entire shop" aria-label="Reroll entire shop for ${payCost(run, shopRerollPrice(run))} ${lpPay(run) ? "LP" : "coins"}" data-do="shop-reroll" ${!canPay(run, shopRerollPrice(run)) || (fixed && run.challenge_level === -1) ? "disabled" : ""}><b>REROLL</b><span>${currencyIcon(run)}<strong>${payCost(run, shopRerollPrice(run))}</strong></span></button>${deckButtonLabel(run) ? `<button class="shop-edit-deck" data-do="draft"><span>${deckButtonLabel(run)}</span></button>` : ""}<button class="shop-next" data-do="routes" aria-label="Next Duel!" title="Next Duel!">${swordsIcon("shop-next-swords")}</button></div>${fixedDeck(run, character()) ? bountyBanner(run) : "" /* no deck editor to show it in (user, 2026-11-08) */}${run.challenge_level === -1 ? "" : `<h3>${run.challenge_level === -1 ? "LVL -1 · Relics disabled" : "Relics"} ${character().copycat || character().engine_deck ? "— relics only" : ""}</h3><div class="relics">${run.shop.map((x, i) => (x.kind === "artifact" ? product(x, i) : "")).join("")}</div>`}${run.shop.some((x) => x.kind === "mod") ? `<h3 class="mod-shop-heading">Specials</h3><div class="relics mod-shop-items">${run.shop.map((x, i) => (x.kind === "mod" ? product(x, i) : "")).join("")}</div>` : ""}<div class="shop-reference-buttons">${btn("?", "shop-tour", 'aria-label="Shop tour" title="Shop tour"', "shop-tour-button")}${btn("Coin scorecard", "scorecard")}${btn("Relics", "relic-ledger")}${run.loop > 0 && !restockOne(run) && !character().copycat && !character().engine_deck ? `<button class="shop-buy-all" data-do="buy-all-stock" title="Buy every card, pack and deck you can afford" aria-label="Buy every card, pack and deck you can afford">Buy all</button>` : ""}<button class="shop-reroll-landscape" title="Rerolls the entire shop" aria-label="Reroll entire shop for ${payCost(run, shopRerollPrice(run))} ${lpPay(run) ? "LP" : "coins"}" data-do="shop-reroll" ${!canPay(run, shopRerollPrice(run)) || (fixed && run.challenge_level === -1) ? "disabled" : ""}><b>REROLL</b><span>${currencyIcon(run)}<strong>${payCost(run, shopRerollPrice(run))}</strong></span></button></div></aside></div>`,
+    )}</strong></span></button>${fixed ? "" : lookupButton("shop-lookup")}<button class="shop-reroll-counter" title="Rerolls the entire shop" aria-label="Reroll entire shop for ${payCost(run, shopRerollPrice(run))} ${lpPay(run) ? "LP" : "coins"}" data-do="shop-reroll" ${!canPay(run, shopRerollPrice(run)) || (fixed && run.challenge_level === -1) ? "disabled" : ""}><b>REROLL</b><span>${currencyIcon(run)}<strong>${payCost(run, shopRerollPrice(run))}</strong></span></button>${deckButtonLabel(run) ? `<button class="shop-edit-deck" data-do="draft"><span>${deckButtonLabel(run)}</span></button>` : ""}<button class="shop-next" data-do="routes" aria-label="Next Duel!" title="Next Duel!">${swordsIcon("shop-next-swords")}</button></div>${fixedDeck(run, character()) ? bountyBanner(run) : "" /* no deck editor to show it in (user, 2026-11-08) */}${run.challenge_level === -1 ? "" : `<h3>${run.challenge_level === -1 ? "LVL -1 · Relics disabled" : "Relics"} ${character().copycat || character().engine_deck ? "— relics only" : ""}</h3><div class="relics">${run.shop.map((x, i) => (x.kind === "artifact" ? product(x, i) : "")).join("")}</div>`}${run.shop.some((x) => x.kind === "mod") ? `<h3 class="mod-shop-heading">Specials</h3><div class="relics mod-shop-items">${run.shop.map((x, i) => (x.kind === "mod" ? product(x, i) : "")).join("")}</div>` : ""}<div class="shop-reference-buttons">${btn("?", "shop-tour", 'aria-label="Shop tour" title="Shop tour"', "shop-tour-button")}${btn("Coin scorecard", "scorecard")}${btn(fixed ? "Relics" : "Your relics", "relic-ledger")}${run.loop > 0 && !restockOne(run) && !character().copycat && !character().engine_deck ? `<button class="shop-buy-all" data-do="buy-all-stock" title="Buy every card, pack and deck you can afford" aria-label="Buy every card, pack and deck you can afford">Buy all</button>` : ""}<button class="shop-reroll-landscape" title="Rerolls the entire shop" aria-label="Reroll entire shop for ${payCost(run, shopRerollPrice(run))} ${lpPay(run) ? "LP" : "coins"}" data-do="shop-reroll" ${!canPay(run, shopRerollPrice(run)) || (fixed && run.challenge_level === -1) ? "disabled" : ""}><b>REROLL</b><span>${currencyIcon(run)}<strong>${payCost(run, shopRerollPrice(run))}</strong></span></button></div></aside></div>`,
     `<span class="shop-header-lp">${run.lp.toLocaleString()} LP</span>`,
     "shop shop-compact" +
       (character().copycat || character().engine_deck
@@ -7265,6 +7270,13 @@ function renderShop() {
       (run.challenge_level === -1 ? " relicless-shop" : ""),
   );
   mountRunStrip();
+  if (!fixed) {
+    mountShopTabs(
+      app.querySelector(".page"),
+      JSON.stringify([run.started_at, run.loop, run.round]),
+    );
+    mountHeaderMenu(app.querySelector(".page"));
+  }
   requestAnimationFrame(positionShopkeeper);
   polishShop(app, JSON.stringify([run.started_at, run.character]), run.gold);
   const visit = JSON.stringify([run.started_at, run.loop, run.round]);
@@ -7314,6 +7326,7 @@ function syncShopSelection() {
       ),
     );
   if (cost && cost.textContent !== text) cost.textContent = text;
+  refreshShopTabs(root);
   return true;
 }
 // Blood Toll (shadow relic): purchases cost 10 LP per coin instead of coins (payment.py), keeping 1 LP.

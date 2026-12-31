@@ -1,0 +1,863 @@
+/* ==== The shop in tabs (src/shop/shop-tabs.js) ====
+   Phones: the open tab, then the buttons in a row of their own. Wider screens: the goods on the left, the cart and the
+   buttons on the right. The older shop layouts place its parts one by one with !important, so these rules carry the
+   weight of an id (:not(#_)) and use !important for places and sizes. */
+@use "cut";
+@use "palette";
+
+$touch: 44px;
+
+.product-text,
+.shelf .product-name {
+  display: none;
+}
+
+.page.shop.has-shop-tabs:not(#_) {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+
+  /* ---- Header ---- */
+  > header {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 1 / 1;
+    width: 100%;
+    gap: 14px;
+    align-items: center;
+    height: auto;
+    padding: 12px 16px 14px;
+    border: 0;
+
+    > .run-strip {
+      display: none;
+    }
+    h2 {
+      display: block;
+      flex: 1;
+      width: auto;
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .tools {
+      position: static;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      width: auto;
+      margin: 0;
+    }
+    .tools > button {
+      @include cut.corners(10px);
+      min-width: $touch;
+      height: $touch;
+    }
+  }
+  .shop-header-lp {
+    font-size: 15px;
+    font-weight: 400;
+    color: palette.$muted;
+  }
+  .shop-balance {
+    position: static !important;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    font-size: 20px;
+    background: none;
+    border: 0;
+    transform: none;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+    strong {
+      font-size: 20px;
+      color: palette.$text;
+      text-shadow: none;
+    }
+  }
+  .shop-tabs {
+    display: flex;
+    order: 3;
+    gap: 8px;
+    width: 100%;
+
+    button {
+      @include cut.corners(10px);
+      display: flex;
+      flex: 1;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      height: 48px;
+      padding: 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: palette.$muted;
+      background: palette.$raised;
+      border: 0;
+    }
+    svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+    }
+    button[aria-pressed="true"] {
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+  }
+
+  /* ---- The goods: every part of the shop in one column that scrolls, and only the open tab's ---- */
+  .shop-layout {
+    position: static;
+    display: flex !important;
+    flex-direction: column;
+    grid-area: 2 / 1;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 16px 16px 0;
+    margin: 0;
+    overflow: hidden auto;
+    background: palette.$surface;
+  }
+  :is(.shop-stock, .shop-layout > aside) {
+    display: contents !important;
+  }
+  .shop-layout :is(.shop-stock, aside) > * {
+    flex: none;
+  }
+  .shop-layout
+    :is(.shop-stock, aside)
+    > :not(.shop-counter, .shop-reference-buttons) {
+    margin: 0 !important;
+  }
+  &:not([data-shop-tab="cards"])
+    :is(
+      .shop-stock > h3:first-child,
+      .singles-featured,
+      .general-stock-heading,
+      .singles-general
+    ),
+  &:not([data-shop-tab="packs"]) :is(.booster-heading, .packs),
+  &:not([data-shop-tab="relics"])
+    :is(aside > h3, aside > .relics, aside > .mod-shop-heading) {
+    display: none !important;
+  }
+  .shop-layout h3 {
+    position: static;
+    font-family: inherit;
+    text-shadow: none;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .shop-layout h3 .run-strip-heading {
+    flex: 1;
+    min-width: 0;
+  }
+  .shop-layout h3 > .run-strip {
+    position: static;
+    display: flex;
+    width: auto;
+    margin: 0;
+
+    .run-strip-label {
+      display: none;
+    }
+  }
+  .shop-layout :is(.shelf, .packs, .relics) {
+    position: static;
+    display: grid;
+    grid-template: auto / repeat(5, minmax(0, 1fr));
+    gap: 12px 8px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .shop-layout .packs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 11px;
+  }
+  .shop-layout .relics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* ---- One item: picture, name, price. Its tick covers it, unseen, so a press anywhere ticks it. ---- */
+  .shop-product {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .product-art {
+    display: contents;
+  }
+  .product-art > img {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    object-fit: contain;
+    transform: none;
+  }
+  .shop-product.chosen {
+    outline: 0;
+  }
+  .shop-ultra > .product-art > img {
+    outline: 2px solid palette.$gold;
+  }
+  .shop-product.chosen > .product-art > img {
+    outline: 3px solid palette.$action;
+  }
+  .shop-product::before,
+  .shop-product::after,
+  .shop-product > .act-glow {
+    display: none;
+  }
+  .owned-badge {
+    inset: 4px auto auto 4px;
+    z-index: 2;
+  }
+  .price-badge {
+    position: static;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    order: 2;
+    width: auto;
+    min-width: 0;
+    height: 32px;
+    padding: 0 4px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    color: palette.$text;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 3px;
+    transform: none;
+
+    img {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+    }
+  }
+  .shop-product.chosen .price-badge {
+    color: palette.$action-text;
+    background: palette.$action;
+  }
+  .shop-product.fx-cant-afford:not(.chosen) .price-badge {
+    color: palette.$red;
+  }
+  /* The gold coin needs a rim on the peach. */
+  :is(.shop-product.chosen .price-badge, .shop-buy:enabled) img {
+    border-radius: 50%;
+    outline: 2px solid palette.$action-deep;
+  }
+  .shop-product.sold {
+    opacity: 0.45;
+  }
+  .purchase-check {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    .purchase-tick {
+      display: none;
+    }
+    &::before,
+    &::after {
+      display: none;
+    }
+    &:focus-visible {
+      outline: 2px solid palette.$blue;
+      outline-offset: 2px;
+    }
+  }
+  :is(
+    .relic-lock,
+    .relic-banish,
+    .relic-banish-confirm,
+    .xray-pack,
+    .shop-pack-fav
+  ) {
+    z-index: 2;
+  }
+
+  .shelf .shop-product small {
+    display: none;
+  }
+  .packs .product-art > img {
+    aspect-ratio: 4 / 7;
+  }
+  .packs .price-badge {
+    margin-top: auto;
+  }
+  .packs .product-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    order: 1;
+    height: auto;
+    min-height: 40px;
+    max-height: none;
+    overflow: visible;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$text;
+    text-align: center;
+    white-space: normal;
+  }
+  .packs .price-badge {
+    @include cut.corners(10px);
+    height: 40px;
+    font-size: 17px;
+  }
+  .packs .shop-pack-fav {
+    top: 4px;
+    right: 4px;
+  }
+
+  /* A relic is a row: picture, name and what it does, price above its lock and banish. */
+  .relics .shop-product {
+    display: grid !important;
+    grid-template: auto 1fr / 60px minmax(0, 1fr) 84px;
+    gap: 6px 14px;
+    min-height: 100px;
+    padding: 12px;
+    background: palette.$raised;
+  }
+  .relics .shop-product.chosen {
+    outline: 3px solid palette.$action;
+  }
+  .relics .product-art > img {
+    @include cut.corners(11px);
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+    width: 60px;
+    height: 60px;
+    padding: 4px;
+    background: palette.$surface;
+    outline: 0;
+  }
+  .relics .product-name {
+    grid-area: 1 / 2;
+    overflow: visible;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$text;
+    text-align: left;
+    white-space: normal;
+  }
+  .relics .product-text {
+    display: block;
+    grid-area: 2 / 2;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.35;
+    color: palette.$muted;
+    text-align: left;
+  }
+  .relics .price-badge {
+    @include cut.corners(10px);
+    grid-area: 1 / 3;
+    align-self: start;
+    height: 32px;
+    background: palette.$surface;
+  }
+  .relics .shop-product.chosen .price-badge {
+    background: palette.$action;
+  }
+  .relics :is(.relic-lock, .relic-banish) {
+    position: static;
+    display: grid;
+    grid-area: 2 / 3;
+    place-items: center;
+    align-self: end;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    color: palette.$text;
+    background: palette.$line;
+    border: 0;
+    border-radius: 0;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  .relics .relic-lock {
+    justify-self: start;
+  }
+  .relics .relic-lock[aria-pressed="true"] {
+    color: palette.$action-text;
+    background: palette.$action;
+  }
+  .relics .relic-banish {
+    justify-self: end;
+  }
+
+  /* ---- The rest: tour, scorecard, relics owned ---- */
+  .shop-reference-buttons {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    order: 8;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 0 0 12px;
+    margin: auto 0 0 !important;
+
+    > button {
+      @include cut.corners(10px);
+      position: static;
+      flex: 1 1 auto;
+      width: auto;
+      height: $touch;
+      font-size: 13px;
+      font-weight: 600;
+      transform: none;
+    }
+    > .shop-reroll-landscape {
+      display: none;
+    }
+  }
+
+  /* ---- The counter ---- */
+  .shop-counter {
+    position: sticky !important;
+    bottom: 0;
+    z-index: 3;
+    display: grid !important;
+    grid-template: auto / 1.5fr 1.1fr 0.8fr;
+    order: 9;
+    gap: 10px 8px;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 14px 16px calc(14px + var(--safe-bottom));
+    margin: 0 -16px !important;
+    background: palette.$ink;
+    border: 0;
+
+    > .shop-detail {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+    > .card-lookup-button,
+    > .keeper {
+      display: none !important;
+    }
+    > button:not(.keeper) {
+      @include cut.corners(13px);
+      position: static;
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      place-self: stretch;
+      width: auto;
+      min-width: 0;
+      height: 48px;
+      padding: 0 8px;
+      margin: 0;
+      font-size: 16px !important;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+      white-space: normal;
+      letter-spacing: 0;
+      transform: none;
+      translate: none;
+
+      > :is(b, span),
+      strong {
+        position: static;
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        width: auto;
+        margin: 0;
+        font-size: inherit !important;
+        line-height: inherit;
+        color: inherit;
+        text-shadow: none;
+      }
+      svg {
+        flex: none;
+        width: 20px;
+        height: 20px;
+      }
+      img {
+        width: 16px;
+        height: 16px;
+      }
+    }
+    > .shop-buy {
+      grid-area: 2 / 1 / 3 / -1;
+      height: 54px;
+      font-size: 17px !important;
+      color: palette.$action-text;
+      background: palette.$action;
+
+      &:disabled {
+        color: palette.$muted;
+        background: palette.$raised;
+        opacity: 1;
+      }
+    }
+    .buy-count {
+      font-style: normal;
+    }
+    .buy-count:empty {
+      display: none;
+    }
+    > .shop-reroll-counter {
+      grid-area: 3 / 1;
+      color: palette.$ink;
+      background: palette.$purple;
+    }
+    > :is(.shop-reroll-counter, .shop-edit-deck) {
+      gap: 6px;
+      font-size: 14px !important;
+
+      * {
+        white-space: normal !important;
+      }
+    }
+    > .shop-reroll-counter:disabled {
+      opacity: 0.45;
+    }
+    > .shop-edit-deck {
+      grid-area: 3 / 2;
+      color: palette.$text;
+      background: palette.$raised;
+    }
+    > .shop-next {
+      grid-area: 3 / 3;
+      color: palette.$ink;
+      background: palette.$blue;
+
+      svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+  }
+  .shop-detail:not([hidden]) {
+    @include cut.corners(13px);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    background: palette.$raised;
+
+    > img {
+      flex: none;
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    > .card-picture {
+      object-fit: cover;
+      object-position: 50% 32%;
+    }
+    > span {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    b {
+      font-size: 16px;
+      line-height: 1.15;
+    }
+    small {
+      display: -webkit-box;
+      overflow: hidden;
+      font-size: 13px;
+      line-height: 1.25;
+      color: palette.$muted;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    button {
+      @include cut.corners(10px);
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: $touch;
+      height: $touch;
+      padding: 0;
+      color: palette.$text;
+      background: palette.$line;
+      border: 0;
+    }
+    button svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  .shop-cart {
+    display: none;
+  }
+}
+
+/* PC, tablets on their side and phones on their side: goods left, counter right. */
+@media (min-width: 700px) and (orientation: landscape) {
+  .page.shop.has-shop-tabs:not(#_) {
+    > header {
+      flex-wrap: nowrap;
+      gap: 24px;
+      padding: 14px 28px;
+
+      h2 {
+        flex: none;
+        font-size: 28px;
+      }
+      .shop-tabs {
+        order: 0;
+        width: auto;
+        max-width: 620px;
+        flex: 1;
+      }
+      .tools {
+        margin-left: auto;
+      }
+    }
+    .shop-layout {
+      --counter: clamp(260px, 27vw, 400px);
+      position: relative;
+      gap: 16px;
+      padding: 24px calc(var(--counter) + 28px) 0 28px;
+    }
+    .shop-layout h3 {
+      font-size: 20px;
+    }
+    .shop-layout .shelf {
+      gap: 24px;
+    }
+    .shelf .product-art > img {
+      width: auto;
+      margin: 0 auto;
+      max-height: max(90px, calc((100vh - 400px) / 2));
+    }
+    .shop-layout .packs {
+      gap: 32px;
+    }
+    .packs .product-art > img {
+      max-height: max(120px, calc(100vh - 380px));
+    }
+    .packs .product-name {
+      font-size: 19px;
+    }
+    .shelf .price-badge {
+      @include cut.corners(10px);
+      height: 38px;
+      font-size: 18px;
+    }
+    .relics .shop-product {
+      grid-template-columns: 96px minmax(0, 1fr) 100px;
+      gap: 6px 22px;
+      padding: 18px;
+    }
+    .relics .product-art > img {
+      width: 96px;
+      height: 96px;
+    }
+    .relics .product-name {
+      font-size: 21px;
+    }
+    .relics .product-text {
+      font-size: 17px;
+    }
+    .shop-counter {
+      position: fixed !important;
+      top: var(--shop-top, 74px);
+      right: 0;
+      bottom: 0;
+      grid-template: auto auto minmax(0, 1fr) auto auto auto / 1.4fr 1fr;
+      width: clamp(260px, 27vw, 400px);
+      padding: 0 28px 24px;
+      margin: 0 !important;
+
+      > .shop-detail {
+        grid-area: 1 / 1 / 2 / -1;
+      }
+      > .shop-cart {
+        grid-area: 2 / 1 / 3 / -1;
+      }
+      > .keeper {
+        position: relative !important;
+        inset: auto !important;
+        display: block !important;
+        grid-area: 3 / 1 / 4 / -1;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        background: none;
+        border: 0;
+        transform: none;
+
+        > img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          max-height: none;
+          object-fit: contain;
+          object-position: bottom;
+          transform: none;
+        }
+      }
+      > .shop-buy {
+        grid-area: 4 / 1 / 5 / -1;
+        height: 64px;
+        font-size: 19px !important;
+      }
+      > .shop-reroll-counter {
+        grid-area: 5 / 1;
+      }
+      > .shop-edit-deck {
+        grid-area: 5 / 2;
+      }
+      > .shop-next {
+        grid-area: 6 / 1 / 7 / 3;
+      }
+    }
+    .shop-cart:not([hidden]) {
+      @include cut.corners(13px);
+      display: block;
+      max-height: 30vh;
+      padding: 14px 20px;
+      overflow: hidden auto;
+      background: palette.$surface;
+
+      ul {
+        display: grid;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      li {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 16px;
+      }
+      .cart-price {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-weight: 700;
+      }
+      .cart-price img {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .page.shop.has-shop-tabs:not(#_) {
+    > header {
+      gap: 12px;
+      padding: 6px 12px;
+
+      h2 {
+        display: none;
+      }
+      .shop-tabs button {
+        height: $touch;
+        font-size: 14px;
+      }
+    }
+    .shop-layout {
+      gap: 8px;
+      padding: 10px calc(var(--counter) + 12px) 0 12px;
+    }
+    .shop-layout .shelf {
+      gap: 8px;
+    }
+    .shop-counter {
+      gap: 6px;
+      padding: 0 12px 8px;
+
+      > :is(.shop-reroll-counter, .shop-edit-deck) > svg {
+        display: none;
+      }
+      > button:not(.keeper) {
+        height: $touch;
+        font-size: 13px !important;
+      }
+    }
+    .shop-cart:not([hidden]) {
+      display: none;
+    }
+  }
+}
+/* Narrow counters: the price matters more than the arrows. */
+@media (max-width: 1199px) {
+  .page.shop.has-shop-tabs:not(#_) .shop-counter > .shop-reroll-counter > svg {
+    display: none;
+  }
+}

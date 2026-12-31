@@ -62,12 +62,12 @@ const SHOP_STEPS = [
     text: "BUY buys everything you ticked at once. The price is shown under it.",
   },
   {
-    part: ".shop-layout .packs",
+    part: '.shop-layout .packs,.shop-tabs [data-tab="packs"]',
     title: "Booster packs and decks",
     text: "Booster packs open into random cards for your collection. Decks add all of their cards.",
   },
   {
-    part: ".shop-layout .relics",
+    part: '.shop-layout .relics,.shop-tabs [data-tab="relics"]',
     title: "Relics",
     text: "Relics help you for the rest of the run. Tap one to tick it. Hold it (right-click on a computer) to read it.",
   },

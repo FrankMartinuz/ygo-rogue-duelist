@@ -6,8 +6,7 @@ import { createScreenTour } from "../shop/shop-tour.js";
 
 const STEPS = [
   {
-    part: ".routes .opponent",
-    all: true,
+    part: ".road-signs",
     title: "Choose your opponent",
     text: "These are the duelists you can fight next. Pick one of them: each one offers different rewards.",
   },
