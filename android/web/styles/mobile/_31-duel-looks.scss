@@ -446,19 +446,8 @@
   margin: 0;
 }
 @media (max-height: 500px) {
-  .draft-deck-page > header {
-    padding-block: 2px;
-    min-height: 0;
-  }
-  .draft-deck-page > header h2 {
-    font-size: 16px;
-  }
   .draft-deck-page {
     position: relative;
-  }
-  .draft-deck-page > header button {
-    min-height: 34px !important;
-    padding: 4px 12px;
   }
   /* The count and Ready arrow ride in the header row. */
   .draft-deck-page .draft-scroll > .draft-summary {

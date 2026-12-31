@@ -8318,5 +8318,13 @@
  "Regress for {0} ★": "回溯换取{0} ★",
  "Next ★ at {0} coins earned.": "获得{0}枚硬币后得到下一颗★。",
  "Turn order": "回合顺序",
- "with {0}": "搭档：{0}"
+ "with {0}": "搭档：{0}",
+ "Move to the Deck": "移到卡组",
+ "Move to the Side Deck": "移到副卡组",
+ "Add to the Side Deck": "加入副卡组",
+ "Remove from the Side Deck": "从副卡组移除",
+ "{0} owned · {1} in the Side Deck": "拥有{0}张 · 副卡组中{1}张",
+ "{0} deck checks · {1} UC restrictions": "{0}项卡组提示 · {1}项UC限制",
+ "Deck size and copies OK · {0} UC restrictions": "卡组张数无误 · {0}项UC限制",
+ "Saved draft": "已保存的草稿"
 }

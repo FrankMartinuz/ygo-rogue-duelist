@@ -39,6 +39,11 @@ import {
   resetDeckFilters,
   updateDeckSplit,
 } from "../deck/deck-editor-view.js";
+import {
+  mountSharedDesk,
+  openDeskPane,
+  tapOnlyShows,
+} from "../deck/shared-desk.js";
 import { revealPrice } from "../relics/jar-relics.js";
 
 import {
@@ -220,6 +225,8 @@ import {
 } from "../campaign/run-card.js";
 import { assetURL } from "../core/startup-assets.js";
 import { fitButtonLabels } from "../shop/label-fit.js";
+import { mountShopTabs } from "../shop/shop-tabs.js";
+import { cardTypeLabel } from "../cards/card-inspection.js";
 import {
   deckKindsMarkup,
   extraDeckMarkup,
@@ -540,7 +547,7 @@ export class TagUI {
   }
   // The page frame (title with room code, tools, exit button) around `body`.
   header(body, tools = "", classes = "") {
-    return `<div class="page tag-page ${classes}"><header><h2>Tag duels${this.session?.code && this.started() ? " · " + this.session.code : ""}</h2><div class="tools">${chatSlot("landscape")}${tools} ${button(exitIcon, "exit", 'class="navigation-icon-button" aria-label="Exit" title="Exit"')}</div></header>${this.status && !this.correctingCode() ? `<div class="tag-status" role="status">${esc(this.status)}</div>` : ""}${body}${this.session && (this.session.seat ?? this.session.peer.seat) === 0 && (!this.view || this.view.phase === "lobby") && !classes.includes("online-page") ? `<footer class="settings-footer">${button("Back", "back")}</footer>` : ""}</div>`;
+    return `<div class="page tag-page ${classes}"><header><h2>Tag duels${this.session?.code && this.started() ? " · " + this.session.code : ""}</h2><div class="tools">${chatSlot(classes.includes("tag-offline-draft") && this.tab === "deck" ? "any" : "landscape")}${tools} ${button(exitIcon, "exit", 'class="navigation-icon-button" aria-label="Exit" title="Exit"')}</div></header>${this.status && !this.correctingCode() ? `<div class="tag-status" role="status">${esc(this.status)}</div>` : ""}${body}${this.session && (this.session.seat ?? this.session.peer.seat) === 0 && (!this.view || this.view.phase === "lobby") && !classes.includes("online-page") ? `<footer class="settings-footer">${button("Back", "back")}</footer>` : ""}</div>`;
   }
 
   // Wide screens: the deck tab splits into Deck and Collection panes, like solo (mobile.js checkDraftSplit).
@@ -928,6 +935,7 @@ export class TagUI {
     // ★ in the search window keeps this player's cards marked Yes (user, 2026-11-20).
     searchMarks("tag-deck", () => this.view?.run);
     // Shared with Draft Duels (deck-editor-view.js); the order holds still while cards are tapped.
+    openDeskPane(this);
     const order = deckOrder(this, {
         pool: run.pool,
         selected: run.selected,
@@ -1011,7 +1019,7 @@ export class TagUI {
                 .map((i) => lookup(run.pool[i]))
                 .filter((c) => c && !isExtraDeckCard(c))
                 .map((c) => Number(c.data.type)),
-            )} · ${extraDeckMarkup(run.selected.filter((i) => isExtraDeckCard(lookup(run.pool[i]))).length)}${/* The default copy limit is not stated (user, Dec 15) */ run.artifacts.includes("broken_limiter") ? " · No copy limit (Broken Limiter)." : ""}${/* 50K survey, Dec 10: Attribute/Type counts as in solo */ deckTraitsLine(run.selected.map((i) => lookup(run.pool[i])).filter((card) => card && !isExtraDeckCard(card)))}</p><p class="draft-inspect-help">${fixed ? "Fixed deck is read-only." : !locked ? "" : inFinale ? "You are ready · tapping a card cancels it" : "Locked in · tapping a card unlocks your pick"}${inFinale ? ` ${clockMarkup(this.finaleClock.left)}` : ""}</p></div>${ready}</div>${bountyBanner(run)}${deckToolbar(this, { searchKey: "tag-deck", sorts: TAG_DECK_SORTS, idPrefix: "tag", action: (label, name, attrs) => button(label, name, attrs) })}${cards}</div>`
+            )} · ${extraDeckMarkup(run.selected.filter((i) => isExtraDeckCard(lookup(run.pool[i]))).length)}${/* The default copy limit is not stated (user, Dec 15) */ run.artifacts.includes("broken_limiter") ? ' <span class="deck-copy-limit">No copy limit (Broken Limiter).</span>' : ""}${/* 50K survey, Dec 10: Attribute/Type counts as in solo */ deckTraitsLine(run.selected.map((i) => lookup(run.pool[i])).filter((card) => card && !isExtraDeckCard(card)))}</p><p class="draft-inspect-help">${fixed ? "Fixed deck is read-only." : !locked ? "" : inFinale ? "You are ready · tapping a card cancels it" : "Locked in · tapping a card unlocks your pick"}${inFinale ? ` ${clockMarkup(this.finaleClock.left)}` : ""}</p></div>${ready}</div>${bountyBanner(run)}${deckToolbar(this, { searchKey: "tag-deck", sorts: TAG_DECK_SORTS, idPrefix: "tag", action: (label, name, attrs) => button(label, name, attrs) })}${cards}</div>`
           : `<div class="tag-pick-bar">${boss ? "<h2>Boss Duel</h2>" : ""}${coins}<div class="tag-draft-controls" role="status" aria-live="polite">${pickLine}</div></div><div class="routes tag-routes">${opponents}</div>`;
 
     // The shop's deck editor trades too (user, 2026-11-23; AngelSad on Discord looked for it there on 2026-11-22).
@@ -1103,6 +1111,27 @@ export class TagUI {
       idPrefix: "tag",
       render: () => this.render(),
     });
+    if (this.tab === "deck")
+      mountSharedDesk(this.root, this, {
+        key: "tag",
+        run,
+        locked: !!fixed || !tagDeckEditable(view),
+        heading: fixed ? "View deck" : "Edit deck",
+        labels: inShop
+          ? { next: "Back to shop", icon: "back" }
+          : inFinale
+            ? { next: "Back", icon: "back" }
+            : null,
+        lookup,
+        image: this.image,
+        info: this.content.artifactInfo,
+        inspect: (id, index) => this.inspect(id, index),
+        toggle: (index) =>
+          this.action("card", { dataset: { index: String(index) } }).catch(
+            (error) => this.error(error),
+          ),
+        render: () => this.render(),
+      });
   }
 
   // Reopening Tag after a reload or app restart goes straight back into a run in progress, with the same seat token and
@@ -1654,7 +1683,13 @@ export class TagUI {
                   : this.content.packs.find(
                       (candidate) => candidate.id === item.id,
                     )?.name,
-        theirs = partnerCart.has(i);
+        theirs = partnerCart.has(i),
+        description =
+          item.kind === "single"
+            ? cardTypeLabel(this.cardById(item.id))
+            : item.kind === "artifact"
+              ? this.content.artifacts[item.id][2]
+              : "";
 
       const art =
         item.kind === "single"
@@ -1665,7 +1700,7 @@ export class TagUI {
               ? `assets/decks/${item.art}.jpg`
               : packPicture(item.id);
 
-      return `<div class="shop-product ${item.sold ? "sold" : ""} ${!item.sold && item.price > run.gold ? "fx-cant-afford" : ""} ${this.selection.has(i) ? "chosen" : ""} ${theirs ? "teammate-pick" : ""} ${isShopUltra(item, this.content.cards) ? "shop-ultra" : ""}${item.kind === "pack" && isFavouritePack(item.id) ? " favourite-pack" : ""}${item.kind === "deck" ? " shop-deck" : ""}${relicLockClass(run, item)}${this.banishArmed?.index === i && this.banishArmed.id === item.id && item.kind === "artifact" && !item.sold && !asked.has(i) ? " banish-armed" : ""}${asked.has(i) ? " banish-asked" : ""}">${item.kind === "pack" ? packStar(item.id, name, "shop-pack-fav") : ""}<div class="product-art" data-shop-item="${i}">${relicLockButton(run, item, i, 'data-tag="relic-lock"')}${asked.has(i) ? relicBanishRequest(i, asked.get(i) === seat, `<span>${relicBanishPrice(run)}</span><img class="price-coin" src="assets/ui/coins.png" alt="gold">`, run.gold >= relicBanishPrice(run), partnerArt) : relicBanishButton(item, i, this.banishArmed?.index === i && this.banishArmed.id === item.id, `<span>${relicBanishPrice(run)}</span><img class="price-coin" src="assets/ui/coins.png" alt="gold">`, run.gold >= relicBanishPrice(run), "data-tag", "Ask to banish")}${item.kind === "artifact" ? relicArtwork(art, `data-tag="item" data-index="${i}"`) : `<img data-tag="item" data-index="${i}" src="${art}" alt="${esc(name)}">`}<span class="price-badge">${item.sold ? "SOLD" : `<span>${item.price}</span><img class="price-coin" src="assets/ui/coins.png" alt="gold">`}</span>${item.kind === "single" && owned.get(item.id) ? ownedBadge(owned.get(item.id), copyLimit) : ""}${theirs ? `<span class="tag-cart-badge" title="${partnerName} picked this">${partnerArt}</span>` : ""}<button class="purchase-check" role="checkbox" aria-checked="${this.selection.has(i)}" aria-label="${theirs ? partnerName + " picked " + esc(name) : "Select " + esc(name)}" data-tag="select" data-index="${i}" ${!canAct || item.sold || theirs || asked.has(i) || (fixed && item.kind !== "artifact") ? "disabled" : ""}><span class="purchase-tick" aria-hidden="true"></span></button></div>${item.kind === "artifact" ? `<small>${esc(name)}</small>` : ""}</div>`;
+      return `<div class="shop-product ${item.sold ? "sold" : ""} ${!item.sold && item.price > run.gold ? "fx-cant-afford" : ""} ${this.selection.has(i) ? "chosen" : ""} ${theirs ? "teammate-pick" : ""} ${isShopUltra(item, this.content.cards) ? "shop-ultra" : ""}${item.kind === "pack" && isFavouritePack(item.id) ? " favourite-pack" : ""}${item.kind === "deck" ? " shop-deck" : ""}${relicLockClass(run, item)}${this.banishArmed?.index === i && this.banishArmed.id === item.id && item.kind === "artifact" && !item.sold && !asked.has(i) ? " banish-armed" : ""}${asked.has(i) ? " banish-asked" : ""}">${item.kind === "pack" ? packStar(item.id, name, "shop-pack-fav") : ""}<div class="product-art" data-shop-item="${i}">${relicLockButton(run, item, i, 'data-tag="relic-lock"')}${asked.has(i) ? relicBanishRequest(i, asked.get(i) === seat, `<span>${relicBanishPrice(run)}</span><img class="price-coin" src="assets/ui/coins.png" alt="gold">`, run.gold >= relicBanishPrice(run), partnerArt) : relicBanishButton(item, i, this.banishArmed?.index === i && this.banishArmed.id === item.id, `<span>${relicBanishPrice(run)}</span><img class="price-coin" src="assets/ui/coins.png" alt="gold">`, run.gold >= relicBanishPrice(run), "data-tag", "Ask to banish")}${item.kind === "artifact" ? relicArtwork(art, `data-tag="item" data-index="${i}"`) : `<img data-tag="item" data-index="${i}" src="${art}" alt="${esc(name)}">`}<span class="price-badge">${item.sold ? "SOLD" : `<span>${item.price}</span><img class="price-coin" src="assets/ui/coins.png" alt="gold">`}</span>${item.kind === "single" && owned.get(item.id) ? ownedBadge(owned.get(item.id), copyLimit) : ""}${theirs ? `<span class="tag-cart-badge" title="${partnerName} picked this">${partnerArt}</span>` : ""}<button class="purchase-check" role="checkbox" aria-checked="${this.selection.has(i)}" aria-label="${theirs ? partnerName + " picked " + esc(name) : "Select " + esc(name)}" data-tag="select" data-index="${i}" ${!canAct || item.sold || theirs || asked.has(i) || (fixed && item.kind !== "artifact") ? "disabled" : ""}><span class="purchase-tick" aria-hidden="true"></span></button></div><small class="product-name">${esc(name)}</small>${description ? `<p class="product-text">${esc(description)}</p>` : ""}</div>`;
     };
 
     // A lock-in button: pressing it again cancels. Locked, it greys out and says who it waits for.
@@ -1766,7 +1801,7 @@ export class TagUI {
               .map(({ x: item, i }) => product(item, i))
               .join(
                 "",
-              )}</div><h3>Booster packs${favouritesInStock(run.shop.filter((item) => item.kind === "pack" && !item.sold && isFavouritePack(item.id)).length)}${favouritesClear()}</h3><div class="packs" style="--pack-columns:${run.shop.filter((item) => ["pack", "deck"].includes(item.kind)).length}">${favouritesFirst(
+              )}</div><h3 class="booster-heading">Booster packs${favouritesInStock(run.shop.filter((item) => item.kind === "pack" && !item.sold && isFavouritePack(item.id)).length)}${favouritesClear()}</h3><div class="packs" style="--pack-columns:${run.shop.filter((item) => ["pack", "deck"].includes(item.kind)).length}">${favouritesFirst(
               run.shop
                 .map((item, i) => ({ x: item, i }))
                 .filter(({ x: item }) => ["pack", "deck"].includes(item.kind)),
@@ -1774,7 +1809,7 @@ export class TagUI {
             )
               .map(({ x: item, i }) => product(item, i))
               .join("")}</div></div>`
-      }<aside><div class="shop-counter"><button class="keeper secret-shopkeeper" data-tag="poke" aria-label="Shopkeeper"><img src="assets/shopkeeper.png" alt="Shopkeeper"><span class="keeper-hit" data-tag="poke" aria-hidden="true"></span></button><div class="shop-balance" aria-label="${coinLabel(run.gold)} gold"><img src="assets/ui/coins.png" alt=""><strong>${coinLabel(run.gold)}</strong></div>${buyButton}${rerollButton("shop-reroll-counter")}${fixedDeck(run, characterInfo) ? button("View deck", characterInfo.copycat ? "view-deck" : "deck", 'class="shop-edit-deck"') : button("Edit deck", "deck", 'class="shop-edit-deck"')}${nextButton}</div>${run.challenge_level === -1 ? "" : `<h3>Relics${fixed ? " — relics only" : ""}</h3><div class="relics">${run.shop.map((item, i) => (item.kind === "artifact" ? product(item, i) : "")).join("")}</div>`}<div class="shop-reference-buttons">${chatSlot("landscape")}${button("Coin scorecard", "scorecard")}${button("Relics", "relics")}${rerollButton("shop-reroll-landscape")}</div></aside></div>`,
+      }<aside><div class="shop-counter"><button class="keeper secret-shopkeeper" data-tag="poke" aria-label="Shopkeeper"><img src="assets/shopkeeper.png" alt="Shopkeeper"><span class="keeper-hit" data-tag="poke" aria-hidden="true"></span></button><div class="shop-balance" aria-label="${coinLabel(run.gold)} gold"><img src="assets/ui/coins.png" alt=""><strong>${coinLabel(run.gold)}</strong></div>${buyButton}${rerollButton("shop-reroll-counter")}${fixedDeck(run, characterInfo) ? button("View deck", characterInfo.copycat ? "view-deck" : "deck", 'class="shop-edit-deck"') : button("Edit deck", "deck", 'class="shop-edit-deck"')}${nextButton}</div>${run.challenge_level === -1 ? "" : `<h3>Relics${fixed ? " — relics only" : ""}</h3><div class="relics">${run.shop.map((item, i) => (item.kind === "artifact" ? product(item, i) : "")).join("")}</div>`}<div class="shop-reference-buttons">${chatSlot()}${button("Coin scorecard", "scorecard")}${button("Relics", "relics")}${rerollButton("shop-reroll-landscape")}</div></aside></div>`,
       turn +
         `<span class="shop-header-lp">${run.lp.toLocaleString()} LP</span>`,
       "shop shop-compact tag-shop" +
@@ -1790,6 +1825,10 @@ export class TagUI {
         dialog: (title, html) => this.dialog(title, html),
       },
       { shop: true },
+    );
+    mountShopTabs(
+      this.root.querySelector(".tag-page"),
+      JSON.stringify([this.session?.code, run.started_at, run.loop, run.round]),
     );
     polishShop(
       this.root,
@@ -3103,6 +3142,7 @@ export class TagUI {
 
       // What the tap meant when it was drawn (deck-stacks.js tapIntent): a full stack takes every copy out, − one copy.
       // It is resolved against the deck after any wait, so a quick second tap on a stale tile never puts a copy back.
+      if (tapOnlyShows(this.root, this, el)) return;
       const tap = steadyTap(this.view.run, tapIntent(el, "index"));
 
       // Editing a locked-in deck unlocks the pick first; press the swords again when it's done.

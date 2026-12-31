@@ -60,6 +60,11 @@ import {
   updateDeckSplit,
 } from "../deck/deck-editor-view.js";
 import {
+  mountSharedDesk,
+  openDeskPane,
+  tapOnlyShows,
+} from "../deck/shared-desk.js";
+import {
   savedDeckSort,
   savedDeckStatus,
 } from "../deck/deck-sort-preference.js";
@@ -1782,6 +1787,7 @@ export class DraftUI extends CollectorUI {
       ok =
         this.validateDeck(this.deckFromPicked(), pool, this.content.cards)
           .length === 0;
+    openDeskPane(this);
     const order = deckOrder(this, {
         pool,
         selected: picked,
@@ -1810,13 +1816,28 @@ export class DraftUI extends CollectorUI {
         .map((i) => lookup(pool[i]))
         .filter((c) => c && !isExtraDeckCard(c))
         .map((c) => Number(c.data.type)),
-    )} · ${extraDeckMarkup(extra)}${/* 50K survey, Dec 10: Attribute/Type counts as in solo */ deckTraitsLine(picked.map((i) => lookup(pool[i])).filter((card) => card && !isExtraDeckCard(card)))}</p><p class="draft-inspect-help">Tap to select · Hold to inspect</p>${this.room?.relics?.[this.seat]?.length ? `<div class="draft-editor-relics draft-relic-set">${this.relicIcons(this.seat)}</div>` : ""}</div><button class="tag-choose-opponent draft-next deck-count-arrow" data-collector="ready-draft" ${ok && this.paired() ? "" : "disabled"} aria-label="${main}/${min}+ main deck cards — Ready for Duel"><span><span class="tag-next-label"><strong>${main}/${min}+</strong></span></span></button></div>${deckToolbar(this, { searchKey: DECK_SEARCH, sorts: DRAFT_DECK_SORTS, idPrefix: "draft-online", action: (label, name, attrs) => button(label, name, attrs) })}${deckCardsArea(this, order, picked, cardMarkup, { run: { ...run, card_mods: undefined }, attr: "data-index", extra: 'data-collector="toggle"' })}</div></div>`;
+    )} · ${extraDeckMarkup(extra)}${/* 50K survey, Dec 10: Attribute/Type counts as in solo */ deckTraitsLine(picked.map((i) => lookup(pool[i])).filter((card) => card && !isExtraDeckCard(card)))}</p>${this.room?.relics?.[this.seat]?.length ? `<div class="draft-editor-relics draft-relic-set">${this.relicIcons(this.seat)}</div>` : ""}</div><button class="tag-choose-opponent draft-next deck-count-arrow" data-collector="ready-draft" ${ok && this.paired() ? "" : "disabled"} aria-label="${main}/${min}+ main deck cards — Ready for Duel"><span><span class="tag-next-label"><strong>${main}/${min}+</strong></span></span></button></div>${deckToolbar(this, { searchKey: DECK_SEARCH, sorts: DRAFT_DECK_SORTS, idPrefix: "draft-online", action: (label, name, attrs) => button(label, name, attrs) })}${deckCardsArea(this, order, picked, cardMarkup, { run: { ...run, card_mods: undefined }, attr: "data-index", extra: 'data-collector="toggle"' })}</div></div>`;
     if (keep)
       restoreDeckScroll(this.root.querySelector(".draft-online-scroll"), keep);
     wireDeckToolbar(this.root, this, {
       searchKey: DECK_SEARCH,
       cards: () => pool.map(lookup),
       idPrefix: "draft-online",
+      render: () => this.renderEditor(),
+    });
+    mountSharedDesk(this.root, this, {
+      key: "draft",
+      run: { ...run, selected: picked },
+      heading: "Edit deck",
+      labels: { next: "Ready" },
+      lookup,
+      image: this.image,
+      info,
+      inspect: (id) => this.inspect(id),
+      toggle: (index) =>
+        this.enqueue(() =>
+          this.action("toggle", { dataset: { index: String(index) } }),
+        ),
       render: () => this.renderEditor(),
     });
     deckReadyFeedback(this.root, main, min, this);
@@ -1921,6 +1942,7 @@ export class DraftUI extends CollectorUI {
     }
     if (this.mode === "editor") {
       if (action === "toggle") {
+        if (tapOnlyShows(this.root, this, el)) return;
         if (el.dataset.stackClear)
           for (const i of el.dataset.stackClear.split(",").map(Number))
             this.toggleCard(i);

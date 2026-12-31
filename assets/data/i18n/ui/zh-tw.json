@@ -8338,5 +8338,13 @@
  "Regress for {0} ★": "回溯換取{0} ★",
  "Next ★ at {0} coins earned.": "獲得{0}枚硬幣後得到下一顆★。",
  "Turn order": "回合順序",
- "with {0}": "搭檔：{0}"
+ "with {0}": "搭檔：{0}",
+ "Move to the Deck": "移到牌組",
+ "Move to the Side Deck": "移到備牌",
+ "Add to the Side Deck": "加入備牌",
+ "Remove from the Side Deck": "從備牌移除",
+ "{0} owned · {1} in the Side Deck": "擁有{0}張 · 備牌中{1}張",
+ "{0} deck checks · {1} UC restrictions": "{0}項牌組提示 · {1}項UC限制",
+ "Deck size and copies OK · {0} UC restrictions": "牌組張數無誤 · {0}項UC限制",
+ "Saved draft": "已儲存的草稿"
 }

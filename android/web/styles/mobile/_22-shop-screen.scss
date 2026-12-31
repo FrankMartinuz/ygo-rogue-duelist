@@ -1,26 +1,6 @@
 /* The keeper meets the relic frame across the heading row and both grid gaps. */
 @use "palette";
 
-.shop-compact.relic-only-shop:not(.relicless-shop) .shop-layout > aside {
-  --relic-heading-height: 22px;
-}
-.shop-compact.relic-only-shop:not(.relicless-shop) .shop-counter .keeper {
-  bottom: calc(-1 * (var(--relic-heading-height) + 12px)) !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-}
-.shop-compact.relic-only-shop:not(.relicless-shop) .shop-counter .keeper img {
-  display: block !important;
-  object-position: center bottom !important;
-  margin: 0 !important;
-}
-@media (orientation: landscape) {
-  .shop-compact.relic-only-shop:not(.relicless-shop) .shop-layout > aside {
-    --relic-heading-height: 18px;
-  }
-}
-
 /* Keep opposing hand cards clear of the board, in either phone orientation. */
 .duel:not(.cpu-watch) .field-wrap {
   padding-top: clamp(24px, 5dvh, 42px);
@@ -66,9 +46,6 @@
   visibility: visible;
   max-width: var(--deck-slot-size);
   text-align: center;
-}
-.relic-only-shop.deck-editing-shop .shop-edit-deck {
-  display: block;
 }
 .starting-deck {
   display: grid;
@@ -1138,28 +1115,6 @@ $curse-tints: (
     .shop-reroll-landscape {
     display: none !important;
   }
-  .shop-compact.relic-only-shop:not(.relicless-shop) .shop-counter .shop-buy {
-    left: 0 !important;
-    right: auto !important;
-    bottom: 8px !important;
-    width: clamp(57px, 7vw, 85px) !important;
-  }
-  .shop-compact.relic-only-shop:not(.relicless-shop)
-    .shop-counter
-    .shop-reroll-counter {
-    left: 0 !important;
-    right: auto !important;
-    bottom: calc(16px + clamp(57px, 7vw, 85px)) !important;
-    width: clamp(57px, 7vw, 85px) !important;
-    height: 44px !important;
-  }
-  .shop-compact.relic-only-shop:not(.relicless-shop)
-    .shop-counter
-    .shop-edit-deck {
-    left: 0 !important;
-    right: auto !important;
-    bottom: calc(92px + clamp(57px, 7vw, 85px)) !important;
-  }
 }
 
 .zone.field-spell-zone.empty .field-spell-icon {
@@ -1293,29 +1248,6 @@ dialog.cpu-test-picker::backdrop {
   .shop-compact.relicless-shop > .secret-shopkeeper {
     display: none !important;
     visibility: hidden !important;
-  }
-}
-/* Copycat's first loadout and Dueling Engine have no card stock, so their portrait shop has room for Solomon
-   behind the counter (user, 2026-11-21). */
-@media (orientation: portrait) {
-  .shop-compact.relic-only-shop:not(.relicless-shop)
-    .shop-counter
-    > .secret-shopkeeper {
-    display: block !important;
-    visibility: visible !important;
-    left: 7% !important;
-    width: 90% !important;
-  }
-  .shop-compact.relic-only-shop:not(.relicless-shop)
-    .shop-layout
-    > aside
-    > :is(h3, .relics) {
-    position: relative;
-    z-index: 7;
-  }
-  .shop-compact.relic-only-shop.relicless-shop > .secret-shopkeeper {
-    display: block !important;
-    visibility: visible !important;
   }
 }
 

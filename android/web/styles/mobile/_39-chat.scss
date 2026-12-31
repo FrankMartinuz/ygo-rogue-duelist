@@ -256,9 +256,6 @@
 :where(:root[data-duel-theme="kaiba-hologram"]) input.switch:checked::after {
   background: #d6f0fb;
 }
-:where(:root[data-duel-theme="kaiba-hologram"]) .cde footer > button {
-  background: #267594;
-}
 :where(:root[data-duel-theme="kaiba-hologram"])
   .cpu-category-tabs
   button[aria-pressed="true"] {

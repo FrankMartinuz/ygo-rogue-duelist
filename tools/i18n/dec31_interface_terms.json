@@ -127,7 +127,15 @@
   "Regress for {0} ★": "تراجع مقابل {0} ★",
   "Next ★ at {0} coins earned.": "★ التالية عند كسب {0} عملة.",
   "Turn order": "ترتيب الأدوار",
-  "with {0}": "مع {0}"
+  "with {0}": "مع {0}",
+  "Move to the Deck": "نقل إلى المجموعة",
+  "Move to the Side Deck": "نقل إلى المجموعة الجانبية",
+  "Add to the Side Deck": "إضافة إلى المجموعة الجانبية",
+  "Remove from the Side Deck": "إزالة من المجموعة الجانبية",
+  "{0} owned · {1} in the Side Deck": "تملك {0} · {1} في المجموعة الجانبية",
+  "{0} deck checks · {1} UC restrictions": "{0} من تنبيهات المجموعة · {1} من قيود UC",
+  "Deck size and copies OK · {0} UC restrictions": "حجم المجموعة والنسخ صحيحان · {0} من قيود UC",
+  "Saved draft": "مسودة محفوظة"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -257,7 +265,15 @@
   "Regress for {0} ★": "Zurücksetzen für {0} ★",
   "Next ★ at {0} coins earned.": "Nächster ★ bei {0} verdienten Münzen.",
   "Turn order": "Zugreihenfolge",
-  "with {0}": "mit {0}"
+  "with {0}": "mit {0}",
+  "Move to the Deck": "Ins Deck verschieben",
+  "Move to the Side Deck": "Ins Side Deck verschieben",
+  "Add to the Side Deck": "Zum Side Deck hinzufügen",
+  "Remove from the Side Deck": "Aus dem Side Deck entfernen",
+  "{0} owned · {1} in the Side Deck": "{0} im Besitz · {1} im Side Deck",
+  "{0} deck checks · {1} UC restrictions": "{0} Deck-Hinweise · {1} UC-Beschränkungen",
+  "Deck size and copies OK · {0} UC restrictions": "Deckgröße und Kopien in Ordnung · {0} UC-Beschränkungen",
+  "Saved draft": "Gespeicherter Entwurf"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -387,7 +403,15 @@
   "Regress for {0} ★": "Retroceder por {0} ★",
   "Next ★ at {0} coins earned.": "Próxima ★ al ganar {0} monedas.",
   "Turn order": "Orden de turnos",
-  "with {0}": "con {0}"
+  "with {0}": "con {0}",
+  "Move to the Deck": "Mover al Deck",
+  "Move to the Side Deck": "Mover al Side Deck",
+  "Add to the Side Deck": "Añadir al Side Deck",
+  "Remove from the Side Deck": "Quitar del Side Deck",
+  "{0} owned · {1} in the Side Deck": "{0} en propiedad · {1} en el Side Deck",
+  "{0} deck checks · {1} UC restrictions": "{0} avisos del Deck · {1} restricciones de UC",
+  "Deck size and copies OK · {0} UC restrictions": "Tamaño y copias correctos · {0} restricciones de UC",
+  "Saved draft": "Borrador guardado"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -517,7 +541,15 @@
   "Regress for {0} ★": "Régresser pour {0} ★",
   "Next ★ at {0} coins earned.": "Prochaine ★ à {0} pièces gagnées.",
   "Turn order": "Ordre des tours",
-  "with {0}": "avec {0}"
+  "with {0}": "avec {0}",
+  "Move to the Deck": "Mettre dans le Deck",
+  "Move to the Side Deck": "Mettre dans le Side Deck",
+  "Add to the Side Deck": "Ajouter au Side Deck",
+  "Remove from the Side Deck": "Retirer du Side Deck",
+  "{0} owned · {1} in the Side Deck": "{0} possédée(s) · {1} dans le Side Deck",
+  "{0} deck checks · {1} UC restrictions": "{0} alertes du Deck · {1} restrictions UC",
+  "Deck size and copies OK · {0} UC restrictions": "Taille et copies correctes · {0} restrictions UC",
+  "Saved draft": "Brouillon enregistré"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -647,7 +679,15 @@
   "Regress for {0} ★": "Mundur untuk {0} ★",
   "Next ★ at {0} coins earned.": "★ berikutnya saat {0} koin diperoleh.",
   "Turn order": "Urutan giliran",
-  "with {0}": "bersama {0}"
+  "with {0}": "bersama {0}",
+  "Move to the Deck": "Pindahkan ke Deck",
+  "Move to the Side Deck": "Pindahkan ke Side Deck",
+  "Add to the Side Deck": "Tambahkan ke Side Deck",
+  "Remove from the Side Deck": "Hapus dari Side Deck",
+  "{0} owned · {1} in the Side Deck": "Punya {0} · {1} di Side Deck",
+  "{0} deck checks · {1} UC restrictions": "{0} peringatan Deck · {1} batasan UC",
+  "Deck size and copies OK · {0} UC restrictions": "Ukuran dan salinan Deck sesuai · {0} batasan UC",
+  "Saved draft": "Draf tersimpan"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -777,7 +817,15 @@
   "Regress for {0} ★": "Regredisci per {0} ★",
   "Next ★ at {0} coins earned.": "Prossima ★ a {0} monete guadagnate.",
   "Turn order": "Ordine dei turni",
-  "with {0}": "con {0}"
+  "with {0}": "con {0}",
+  "Move to the Deck": "Sposta nel Deck",
+  "Move to the Side Deck": "Sposta nel Side Deck",
+  "Add to the Side Deck": "Aggiungi al Side Deck",
+  "Remove from the Side Deck": "Togli dal Side Deck",
+  "{0} owned · {1} in the Side Deck": "{0} posseduta/e · {1} nel Side Deck",
+  "{0} deck checks · {1} UC restrictions": "{0} avvisi sul Deck · {1} restrizioni UC",
+  "Deck size and copies OK · {0} UC restrictions": "Numero di carte e copie a posto · {0} restrizioni UC",
+  "Saved draft": "Bozza salvata"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -907,7 +955,15 @@
   "Regress for {0} ★": "{0} ★でやり直す",
   "Next ★ at {0} coins earned.": "次の★は獲得コイン{0}枚で。",
   "Turn order": "ターン順",
-  "with {0}": "パートナー：{0}"
+  "with {0}": "パートナー：{0}",
+  "Move to the Deck": "デッキに移す",
+  "Move to the Side Deck": "サイドデッキに移す",
+  "Add to the Side Deck": "サイドデッキに加える",
+  "Remove from the Side Deck": "サイドデッキから外す",
+  "{0} owned · {1} in the Side Deck": "所持{0}枚・サイドデッキに{1}枚",
+  "{0} deck checks · {1} UC restrictions": "デッキの注意{0}件・UC制限{1}件",
+  "Deck size and copies OK · {0} UC restrictions": "枚数はOK・UC制限{0}件",
+  "Saved draft": "保存した下書き"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -1037,7 +1093,15 @@
   "Regress for {0} ★": "{0} ★ 받고 되돌리기",
   "Next ★ at {0} coins earned.": "다음 ★: 코인 {0}개 획득 시.",
   "Turn order": "턴 순서",
-  "with {0}": "파트너: {0}"
+  "with {0}": "파트너: {0}",
+  "Move to the Deck": "덱으로 옮기기",
+  "Move to the Side Deck": "사이드 덱으로 옮기기",
+  "Add to the Side Deck": "사이드 덱에 넣기",
+  "Remove from the Side Deck": "사이드 덱에서 빼기",
+  "{0} owned · {1} in the Side Deck": "보유 {0}장 · 사이드 덱에 {1}장",
+  "{0} deck checks · {1} UC restrictions": "덱 확인 {0}건 · UC 제한 {1}건",
+  "Deck size and copies OK · {0} UC restrictions": "덱 장수 이상 없음 · UC 제한 {0}건",
+  "Saved draft": "저장된 초안"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1167,7 +1231,15 @@
   "Regress for {0} ★": "Regredir por {0} ★",
   "Next ★ at {0} coins earned.": "Próxima ★ com {0} moedas ganhas.",
   "Turn order": "Ordem dos turnos",
-  "with {0}": "com {0}"
+  "with {0}": "com {0}",
+  "Move to the Deck": "Mover para o Deck",
+  "Move to the Side Deck": "Mover para o Side Deck",
+  "Add to the Side Deck": "Adicionar ao Side Deck",
+  "Remove from the Side Deck": "Remover do Side Deck",
+  "{0} owned · {1} in the Side Deck": "{0} possuída(s) · {1} no Side Deck",
+  "{0} deck checks · {1} UC restrictions": "{0} avisos do Deck · {1} restrições UC",
+  "Deck size and copies OK · {0} UC restrictions": "Tamanho e cópias corretos · {0} restrições UC",
+  "Saved draft": "Rascunho salvo"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1297,7 +1369,15 @@
   "Regress for {0} ★": "{0} ★ için geri dön",
   "Next ★ at {0} coins earned.": "Sonraki ★: {0} jeton kazanınca.",
   "Turn order": "Tur sırası",
-  "with {0}": "{0} ile"
+  "with {0}": "{0} ile",
+  "Move to the Deck": "Desteye taşı",
+  "Move to the Side Deck": "Yan Desteye taşı",
+  "Add to the Side Deck": "Yan Desteye ekle",
+  "Remove from the Side Deck": "Yan Desteden çıkar",
+  "{0} owned · {1} in the Side Deck": "{0} sende · {1} Yan Destede",
+  "{0} deck checks · {1} UC restrictions": "{0} deste uyarısı · {1} UC kısıtlaması",
+  "Deck size and copies OK · {0} UC restrictions": "Deste boyutu ve kopyalar uygun · {0} UC kısıtlaması",
+  "Saved draft": "Kayıtlı taslak"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1427,7 +1507,15 @@
   "Regress for {0} ★": "回溯换取{0} ★",
   "Next ★ at {0} coins earned.": "获得{0}枚硬币后得到下一颗★。",
   "Turn order": "回合顺序",
-  "with {0}": "搭档：{0}"
+  "with {0}": "搭档：{0}",
+  "Move to the Deck": "移到卡组",
+  "Move to the Side Deck": "移到副卡组",
+  "Add to the Side Deck": "加入副卡组",
+  "Remove from the Side Deck": "从副卡组移除",
+  "{0} owned · {1} in the Side Deck": "拥有{0}张 · 副卡组中{1}张",
+  "{0} deck checks · {1} UC restrictions": "{0}项卡组提示 · {1}项UC限制",
+  "Deck size and copies OK · {0} UC restrictions": "卡组张数无误 · {0}项UC限制",
+  "Saved draft": "已保存的草稿"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1557,6 +1645,14 @@
   "Regress for {0} ★": "回溯換取{0} ★",
   "Next ★ at {0} coins earned.": "獲得{0}枚硬幣後得到下一顆★。",
   "Turn order": "回合順序",
-  "with {0}": "搭檔：{0}"
+  "with {0}": "搭檔：{0}",
+  "Move to the Deck": "移到牌組",
+  "Move to the Side Deck": "移到備牌",
+  "Add to the Side Deck": "加入備牌",
+  "Remove from the Side Deck": "從備牌移除",
+  "{0} owned · {1} in the Side Deck": "擁有{0}張 · 備牌中{1}張",
+  "{0} deck checks · {1} UC restrictions": "{0}項牌組提示 · {1}項UC限制",
+  "Deck size and copies OK · {0} UC restrictions": "牌組張數無誤 · {0}項UC限制",
+  "Saved draft": "已儲存的草稿"
  }
 }

@@ -1,18 +1,5 @@
 /* Deck editor UI pass and "+ New Deck" (user, 2026-11-25). */
 @use "palette";
-
-.cde-deck-head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-}
-.cde-breakdown {
-  display: inline-flex;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 400;
-}
 .collector-breakdown {
   display: flex;
   flex-wrap: wrap;
@@ -40,79 +27,6 @@
   min-height: 44px;
   padding: 0 18px;
   font-weight: 700;
-}
-/* Deck count per card type (Monster, Spell, Trap) with a coloured mark before each. */
-.cde-type {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: palette.$raised;
-  border: 1px solid palette.$line;
-  color: palette.$text;
-}
-.cde-type b {
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-.cde-type:before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex: none;
-}
-.cde-m:before {
-  background: palette.$action;
-}
-.cde-s:before {
-  background: palette.$blue;
-}
-.cde-t:before {
-  background: palette.$red-deep;
-}
-/* Deck tiles: copy count badge, empty state, Test button and the deck check summary (green OK, orange problems). */
-.cde-deck-grid {
-  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
-}
-.cde-copies {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  z-index: 2;
-  min-width: 24px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: palette.$surface;
-  border: 1px solid transparent;
-  color: #ffffff;
-  font-size: 12px;
-  line-height: 18px;
-  text-align: center;
-  pointer-events: none;
-  font-variant-numeric: tabular-nums;
-}
-.cde-empty {
-  grid-column: 1/-1;
-  padding: 18px 8px;
-  text-align: center;
-  color: palette.$muted;
-  border: 1px dashed palette.$edge;
-  border-radius: 8px;
-}
-.cde .cde-test {
-  font-weight: 700;
-}
-.cde footer details {
-  flex: 1;
-  min-width: 0;
-}
-.cde-checks-ok > summary {
-  color: palette.$green;
-}
-.cde-checks-bad > summary {
-  color: palette.$action;
 }
 /* "+ New Deck" button across the deck list (cpu-viewer.js). */
 .cpu-new-deck {
@@ -146,16 +60,6 @@
     min-height: 52px;
     font-size: 18px;
   }
-  .cde-deck-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .cde-breakdown {
-    font-size: 11px;
-  }
-}
-.cde .cde-save {
-  font-weight: 700;
-  min-width: 104px;
 }
 /* Custom decks tab in the deck editor's picker: each deck shows the first card added to it (user, 2026-11-25). */
 .cde-custom-grid {
@@ -223,28 +127,6 @@
   background-size: 131% auto;
   background-position: 50% 38.4%;
   border: 1px solid palette.$edge;
-}
-@media (max-width: 600px) {
-  .cde-select {
-    flex-wrap: wrap;
-    row-gap: 6px;
-  }
-  .cde-select > .cde-selected-deck {
-    flex: 1 1 100%;
-  }
-  .cde-select > button:not(.cde-selected-deck) {
-    flex: 1 1 0;
-    min-width: 0;
-    padding-inline: 6px;
-  }
-  .cde .cde-save {
-    min-width: 0;
-  }
-}
-@media (max-width: 600px) {
-  .cde-select > button {
-    white-space: nowrap;
-  }
 }
 @media (max-width: 600px) {
   .cpu-setup .roster.cpu-own-roster {

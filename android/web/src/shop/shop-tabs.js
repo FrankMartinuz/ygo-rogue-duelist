@@ -1,6 +1,6 @@
 // The shop in three tabs, Cards, Packs and Relics (mockup approved 2026-12-31), with the last ticked item and the cart
-// beside the buttons. mobile.js calls mountShopTabs after it draws a shop that sells all three, and refreshShopTabs when
-// a tick changes. Everything is read from the shop's own markup, and styles/mobile/_55-shop-tabs.scss places it, so mods
+// beside the buttons. The solo shop (mobile.js) and the Tag shop (tag-ui.js) call mountShopTabs after they draw, and
+// refreshShopTabs when a tick changes. A shop that sells only relics opens on them, without tabs. Everything is read from the shop's own markup, and styles/mobile/_55-shop-tabs.scss places it, so mods
 // find every part where it was.
 const TABS = [
   ["cards", "Cards"],
@@ -29,6 +29,8 @@ const ICONS = {
 
 let tab = "cards",
   visit = null,
+  // How far the open tab was scrolled: a Tag shop is drawn again at every tick.
+  scrolled = 0,
   lastItem = null;
 
 const itemOf = (page, index) =>
@@ -36,7 +38,10 @@ const itemOf = (page, index) =>
     .querySelector(`.shop-layout [data-shop-item="${index}"]`)
     ?.closest(".shop-product");
 const chosenItems = (page) => [
-  ...page.querySelectorAll(".shop-layout .shop-product.chosen"),
+  // In Tag the teammate's picks are paid together with the player's own.
+  ...page.querySelectorAll(
+    ".shop-layout .shop-product:is(.chosen,.teammate-pick)",
+  ),
 ];
 const indexOf = (item) =>
   item.querySelector("[data-shop-item]").dataset.shopItem;
@@ -48,7 +53,7 @@ export function showShopTab(page, next) {
   page.dataset.shopTab = next;
   for (const button of page.querySelectorAll(".shop-tabs button"))
     button.setAttribute("aria-pressed", button.dataset.tab === next);
-  page.querySelector(".shop-layout").scrollTop = 0;
+  page.querySelector(".shop-layout").scrollTop = scrolled = 0;
 }
 
 // The item ticked last (or the newest one still ticked) and the list of what is ticked.
@@ -76,6 +81,8 @@ export function refreshShopTabs(page) {
         name = document.createElement("span"),
         price = item.querySelector(".price-badge").cloneNode(true);
       name.textContent = nameOf(item);
+      const partner = item.querySelector(".tag-cart-badge>img");
+      if (partner) name.prepend(partner.cloneNode());
       price.className = "cart-price";
       row.append(name, price);
       return row;
@@ -94,11 +101,13 @@ export function mountShopTabs(page, key) {
     visit = key;
     tab = "cards";
     lastItem = null;
+    scrolled = 0;
   }
   page.classList.add("has-shop-tabs");
   header.querySelector("h2").textContent = "Shop";
-  const tabs = TABS.filter(
-      ([name]) => name !== "relics" || page.querySelector("aside>.relics"),
+  const goods = page.querySelector(".shop-stock"),
+    tabs = TABS.filter(([name]) =>
+      name === "relics" ? page.querySelector("aside>.relics") : goods,
     ),
     nav = document.createElement("nav");
   nav.className = "shop-tabs";
@@ -112,13 +121,15 @@ export function mountShopTabs(page, key) {
     const button = event.target.closest("[data-tab]");
     if (button) showShopTab(page, button.dataset.tab);
   });
-  header.querySelector("h2").after(nav);
+  if (tabs.length > 1) header.querySelector("h2").after(nav);
+  const turn = header.querySelector(".tag-shop-turn");
+  if (turn) header.append(turn);
   header
     .querySelector(".tools")
     .prepend(counter.querySelector(".shop-balance"));
   counter.insertAdjacentHTML(
     "afterbegin",
-    `<div class="shop-detail" hidden><img alt=""><span><b></b><small></small></span><button type="button" data-do="item-info" aria-label="Details">${ICONS.read}</button></div><section class="shop-cart" hidden><ul></ul></section>`,
+    `<div class="shop-detail" hidden><img alt=""><span><b></b><small></small></span><button type="button" ${turn ? 'data-tag="item"' : 'data-do="item-info"'} aria-label="Details">${ICONS.read}</button></div><section class="shop-cart" hidden><ul></ul></section>`,
   );
   const buy = counter.querySelector(".shop-buy");
   buy.insertAdjacentHTML("afterbegin", ICONS.buy);
@@ -137,6 +148,15 @@ export function mountShopTabs(page, key) {
     },
     true,
   );
-  showShopTab(page, tabs.some(([name]) => name === tab) ? tab : "cards");
+  const layout = page.querySelector(".shop-layout"),
+    place = scrolled;
+  showShopTab(
+    page,
+    tabs.some(([name]) => name === tab) ? tab : tabs[0]?.[0] || "relics",
+  );
+  layout.scrollTop = scrolled = place;
+  layout.addEventListener("scroll", () => (scrolled = layout.scrollTop), {
+    passive: true,
+  });
   refreshShopTabs(page);
 }

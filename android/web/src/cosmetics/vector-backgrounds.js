@@ -287,10 +287,11 @@ export function installVectorBackgrounds(app, modal, settings = () => ({})) {
       // Deck editors show the polar lights (user, Dec 15); the Paper Look keeps its own blackboard, so no backdrop there.
       else if (
         page.matches(".deck-rework") ||
-        page.querySelector(".deck-bar-row,.cde")
+        page.querySelector(".deck-bar-row")
       )
         kind =
-          document.documentElement.dataset.duelTheme === "paper"
+          document.documentElement.dataset.duelTheme === "paper" ||
+          page.matches(".deck-desk") // flat, as the approved mockup
             ? null
             : "duel-aurora";
       else if (page.matches(".duel")) kind = settings().duelScene || "duel";

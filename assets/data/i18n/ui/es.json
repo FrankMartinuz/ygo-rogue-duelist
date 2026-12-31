@@ -8286,5 +8286,13 @@
  "Regress for {0} ★": "Retroceder por {0} ★",
  "Next ★ at {0} coins earned.": "Próxima ★ al ganar {0} monedas.",
  "Turn order": "Orden de turnos",
- "with {0}": "con {0}"
+ "with {0}": "con {0}",
+ "Move to the Deck": "Mover al Deck",
+ "Move to the Side Deck": "Mover al Side Deck",
+ "Add to the Side Deck": "Añadir al Side Deck",
+ "Remove from the Side Deck": "Quitar del Side Deck",
+ "{0} owned · {1} in the Side Deck": "{0} en propiedad · {1} en el Side Deck",
+ "{0} deck checks · {1} UC restrictions": "{0} avisos del Deck · {1} restricciones de UC",
+ "Deck size and copies OK · {0} UC restrictions": "Tamaño y copias correctos · {0} restricciones de UC",
+ "Saved draft": "Borrador guardado"
 }

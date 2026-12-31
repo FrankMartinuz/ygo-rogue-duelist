@@ -78,6 +78,12 @@ import {
   updateDeckSplit,
 } from "../deck/deck-editor-view.js";
 import {
+  mountSharedDesk,
+  openDeskPane,
+  tapOnlyShows,
+} from "../deck/shared-desk.js";
+import { deckKindsMarkup } from "../deck/deck-counts.js";
+import {
   savedDeckSort,
   savedDeckStatus,
 } from "../deck/deck-sort-preference.js";
@@ -175,22 +181,6 @@ const HUB_HANDOVER_WAIT =
   "Waiting for your opponent’s game to catch up. Try again in a moment.";
 const BETWEEN_DUELS =
   "You can only import a run between duels, not during a duel. Finish the duel first, then import the run.";
-// Monster / Spell / Trap counts of the Main Deck, as in the Free Duels deck editor (CITYDRIVER, 2026-11-26).
-// Monster / Spell / Trap counts as a small HTML strip (type bits 1, 2, 4)
-const typeBreakdown = (ids, lookup) => {
-  const countOf = (bit) =>
-    ids.filter((id) => (lookup(id)?.data?.type ?? 0) & bit).length;
-  return `<p class="cde-breakdown collector-breakdown">${[
-    ["m", 1, "Monsters"],
-    ["s", 2, "Spells"],
-    ["t", 4, "Traps"],
-  ]
-    .map(
-      ([kind, bit, label]) =>
-        `<span class="cde-type cde-${kind}"><span>${label}</span><b>${countOf(bit)}</b></span>`,
-    )
-    .join("")}</p>`;
-};
 // Icon for a card limited to 1 or 2 copies across all decks (nothing for 3)
 const collectorLimitIcon = (limit) =>
   limit < MAX_COPIES
@@ -1699,6 +1689,7 @@ export class CollectorUI {
     this.editorView = { ...view, run, pool };
     const used = nameCounts(pool, this.zones, (id) => lookup(id)?.name),
       limit = (id) => this.nameLimit(lookup(id)?.name);
+    openDeskPane(this);
     const order = deckOrder(this, {
         pool: ids,
         selected: view.selected,
@@ -1741,22 +1732,6 @@ export class CollectorUI {
         siding ? room.startDecks[this.seat] : null,
       ),
       target = siding ? room.startDecks[this.seat].main.length : MIN_MAIN_DECK;
-    // The two sections lead the filter row, so short landscape phones keep the card area.
-    const sections = siding
-      ? ""
-      : [
-          ["deck", "Deck"],
-          ["side", "Side Deck"],
-        ]
-          .map(([section, label]) =>
-            button(
-              label,
-              "section",
-              `data-section="${section}" class="${this.section === section ? "active" : ""}" aria-pressed="${this.section === section}"`,
-            ),
-          )
-          .join("") +
-        '<span class="collector-section-gap" aria-hidden="true"></span>';
     // Ready locks the deck; Unready opens it again (CITYDRIVER, 2026-11-26).
     const readied = siding && room.ready[this.seat];
     const arrow = readied
@@ -1770,7 +1745,7 @@ export class CollectorUI {
     // The deck editor's buttons; between duels (siding) there is no Deselect all.
     const action = (label, name, attrs) =>
       siding && name === "deselect-all" ? "" : button(label, name, attrs);
-    return `<div class="page draft-deck-page collector-deck-editor${siding ? " collector-siding" : ""}"><header><h2>Ultimate Collector</h2>${chatSlot()}<div class="tools">${button("Help", "help")}${button("Back", "back")}</div></header><div class="scroll draft-scroll collector-deck-scroll">${this.status ? `<p role="status">${esc(this.status)}</p>` : ""}${siding && this.notice ? `<p role="status" class="collector-timeout-notice">${esc(this.notice)}</p>` : ""}<div class="draft-summary"><div><p class="draft-count">${deck.main.length} / ${siding ? target : "40–60"} main · ${deck.side.length} / 15 side · ${deck.extra.length} / 15 Fusion</p>${typeBreakdown(deck.main, lookup)}<p class="draft-inspect-help">${siding ? "Tap a card to move it between Main and Side (Fusion cards use Fusion)." : "Tap to select"} · Hold a card to inspect · Drag to scroll</p></div>${arrow}</div>${deckToolbar(this, { searchKey: COLLECTOR_SEARCH, sorts: COLLECTOR_DECK_SORTS, idPrefix: "collector", action }).replace('<div class="draft-tabs deck-filter-row">', '<div class="draft-tabs deck-filter-row">' + sections)}${deckCardsArea(this, order, view.selected, cardMarkup, stack)}</div>${footer}</div>`;
+    return `<div class="page draft-deck-page collector-deck-editor${siding ? " collector-siding" : ""}"><header><h2>Ultimate Collector</h2>${chatSlot()}<div class="tools">${button("Help", "help")}${button("Back", "back")}</div></header><div class="scroll draft-scroll collector-deck-scroll">${this.status ? `<p role="status">${esc(this.status)}</p>` : ""}${siding && this.notice ? `<p role="status" class="collector-timeout-notice">${esc(this.notice)}</p>` : ""}<div class="draft-summary"><div><p class="draft-count"><span class="deck-size">${deck.main.length} / ${siding ? target : "40–60"} main</span> ${deckKindsMarkup(deck.main.map((id) => Number(lookup(id)?.data.type)))} <span class="deck-zones">${deck.side.length} / 15 side · ${deck.extra.length} / 15 Fusion</span></p></div>${arrow}</div>${deckToolbar(this, { searchKey: COLLECTOR_SEARCH, sorts: COLLECTOR_DECK_SORTS, idPrefix: "collector", action })}${deckCardsArea(this, order, view.selected, cardMarkup, stack)}</div>${footer}</div>`;
   }
   // Draws the deck editor / siding screen.
   renderDeckEditor() {
@@ -1797,6 +1772,7 @@ export class CollectorUI {
       idPrefix: "collector",
       render: () => this.render(),
     });
+    this.mountDesk();
     if (this.mode === "editor")
       deckReadyFeedback(this.root, this.draft.main.length, MIN_MAIN_DECK, this);
     if (!this.onEditorResize && typeof window !== "undefined") {
@@ -1815,6 +1791,67 @@ export class CollectorUI {
       window.addEventListener("resize", this.onEditorResize, { passive: true });
     }
     this.checkCollectorSplit();
+  }
+  // The page's parts on the shared desk (shared-desk.js): Deck, Side Deck and Collection, or Deck and Side Deck between
+  // two duels.
+  mountDesk() {
+    const siding = this.mode === "siding",
+      side = !siding && this.section === "side",
+      view = this.editorView,
+      deck = this.draft;
+    mountSharedDesk(this.root, this, {
+      key: siding ? "siding" : `collector-${this.section}`,
+      run: { ...view.run, selected: view.selected },
+      locked: siding && !!this.room.ready[this.seat],
+      heading: siding ? "Side Deck" : "Edit deck",
+      labels: {
+        next: siding ? "Ready" : "Done",
+        icon: siding ? "duel" : "done",
+        ...(siding
+          ? {
+              out: "Side Deck",
+              add: "Move to the Deck",
+              remove: "Move to the Side Deck",
+            }
+          : side
+            ? {
+                in: "Side Deck",
+                add: "Add to the Side Deck",
+                remove: "Remove from the Side Deck",
+                held: "in the Side Deck",
+              }
+            : {}),
+      },
+      sections: siding
+        ? null
+        : [
+            {
+              key: "deck",
+              label: "Deck",
+              count: deck.main.length + deck.extra.length,
+              active: !side,
+            },
+            {
+              key: "side",
+              label: "Side Deck",
+              count: deck.side.length,
+              active: side,
+            },
+          ],
+      setSection: (section) => {
+        this.deckStatus = "In";
+        this.enqueue(() => this.action("section", { dataset: { section } }));
+      },
+      lookup: (id) => this.cardById(id),
+      image: this.image,
+      info: this.content.artifactInfo,
+      inspect: (id) => this.inspect(id),
+      toggle: (index) =>
+        this.enqueue(() =>
+          this.action("toggle", { dataset: { index: String(index) } }),
+        ),
+      render: () => this.render(),
+    });
   }
   // A tile's ★/✕ (card-marks.js; mobile.js routes the tap here). Shown at once, then kept in collector.json.
   // Cycles a card's mark (card-marks.js) and saves it; not available in Draft rooms.
@@ -2090,6 +2127,7 @@ export class CollectorUI {
       (this.mode === "editor" || this.mode === "siding") &&
       this.editorView
     ) {
+      if (tapOnlyShows(this.root, this, el)) return;
       this.tapCard(el);
       playUISound("deck-select");
     }

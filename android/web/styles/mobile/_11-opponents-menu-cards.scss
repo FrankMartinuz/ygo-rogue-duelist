@@ -989,16 +989,6 @@ dialog:has(.coin-bonuses)::backdrop {
 .portrait[data-unlocked-level="5"] {
   background-color: palette.$gold-deep;
 }
-/* Relic-only shop, enemy hand buttons, view-field button, return prompt, sort-cards and personal stats. */
-.relic-only-shop .shop-stock {
-  display: none;
-}
-.relic-only-shop .shop-layout {
-  grid-template-columns: 1fr;
-}
-.relic-only-shop .shop-edit-deck {
-  display: none;
-}
 .enemy-hand button {
   pointer-events: auto;
   background: none;
@@ -1061,12 +1051,6 @@ dialog:has(.coin-bonuses)::backdrop {
     height: 27dvh;
     max-height: 230px;
     justify-self: center;
-  }
-  .relic-only-shop .shop-layout {
-    display: block;
-  }
-  .relic-only-shop .relics {
-    min-height: 30dvh;
   }
   .tag-duel-banner {
     font-size: 10px;
