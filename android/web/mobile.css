@@ -41527,96 +41527,14 @@ button.fusion-hint:focus-visible b {
   grid-column: 1/-1;
 }
 
-/* Watch CPU duel and Run History replays on the duel screen (watch-duel.js, user Dec 10): the playback bar. */
-#watch-bar {
-  position: fixed;
-  top: calc(var(--safe-top) + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 40;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 6px;
-  max-width: calc(100vw - 12px);
-  padding: 4px 6px;
-  border-radius: 12px;
-  background: rgba(39, 42, 59, 0.85);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-#watch-bar .watch-status {
-  color: var(--ui-accent);
-  padding: 0 4px;
-  white-space: nowrap;
-}
-
-#watch-bar .watch-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-}
-
-#watch-bar button,
-#watch-bar select {
-  border: 0;
-  border-radius: 9px;
-  padding: 3px 8px;
-  background: #353950;
-  color: #fff;
-  font: inherit;
-  min-height: 22px;
-}
-
-#watch-bar button:disabled {
-  opacity: 0.45;
-}
-
-#watch-bar .replay-modifiers {
-  display: flex;
-  gap: 3px;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-#watch-bar .replay-modifiers button {
-  padding: 0;
-  width: 26px;
-  height: 26px;
-  background: none;
-}
-
-#watch-bar .replay-modifiers img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .duel-room-code:empty {
   display: none;
 }
 
-#watch-bar.docked {
-  top: auto;
-  bottom: calc(var(--safe-bottom, 0px) + 10px);
-  left: var(--watch-left);
-  transform: none;
-  width: var(--watch-width);
-  max-width: none;
-  box-sizing: border-box;
-}
-
-#watch-bar select {
-  background: #353950;
-}
-
+/* The controls of a watched duel are in _74-watch-bar.scss. */
 #watch-bar option {
   background: #272a3b;
-  color: #fff;
+  color: #f6f4fb;
 }
 
 /* Watch CPU duel tournaments (cpu-tournament.js, user Dec 10): the setup page, a two-sided portrait bracket with lines on the
@@ -66091,4 +66009,289 @@ dialog.cpu-test-picker:not(#_#_) .cpu-test-deck[aria-pressed=true]::before {
 #modal:not(#_) > .t-settings input[type=number] {
   width: 96px;
   background: #1c1e2b;
+}
+
+/* ==== Controls of a watched duel or replay (mockup 66 of 2026-12-31) ====
+   Markup in src/replays/watch-duel.js, placed by mobile.js watchPresenter. The bar takes the place of the row of turn
+   buttons, which do nothing while watching: the foot of an upright board, the right column of a wide one. */
+body:has(> #watch-bar) .duel:not(#_#_) .duel-tools-right > :is(#chain-toggle, .duel-turn-buttons) {
+  display: none;
+}
+
+#watch-bar:not(#_) {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  box-sizing: border-box;
+  display: grid;
+  grid-template: "head more" auto "buttons speed" auto "extra extra" auto/minmax(0, 1fr) auto;
+  gap: 8px 6px;
+  align-items: center;
+  width: auto;
+  max-width: none;
+  padding: 8px 10px calc(8px + var(--safe-bottom, 0px));
+  font-size: 13px;
+  font-weight: 600;
+  color: #f6f4fb;
+  background: #272a3b;
+  border-radius: 0;
+  transform: none;
+}
+#watch-bar:not(#_) button,
+#watch-bar:not(#_) select {
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+}
+#watch-bar:not(#_) button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#watch-bar:not(#_) button > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+#watch-bar:not(#_) button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#watch-bar:not(#_) button:disabled {
+  color: #868db0;
+  background: #353950;
+  filter: none;
+  opacity: 1;
+}
+#watch-bar:not(#_) .watch-head {
+  display: grid;
+  grid-area: head;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: center;
+}
+#watch-bar:not(#_) .watch-status {
+  grid-column: 1/-1;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  white-space: normal;
+}
+#watch-bar:not(#_) .watch-head small {
+  font-size: 12px;
+  color: #bcc2da;
+}
+#watch-bar:not(#_) progress {
+  appearance: none;
+  height: 5px;
+  overflow: hidden;
+  background: #4b5070;
+  border: 0;
+  border-radius: 0;
+}
+#watch-bar:not(#_) progress::-webkit-progress-bar {
+  background: #4b5070;
+  border-radius: 0;
+}
+#watch-bar:not(#_) progress::-webkit-progress-value {
+  background: #f7dfa0;
+  border-radius: 0;
+}
+#watch-bar:not(#_) progress::-moz-progress-bar {
+  background: #f7dfa0;
+}
+#watch-bar:not(#_) progress {
+  grid-row: 2;
+  grid-column: 1;
+  width: 100%;
+}
+#watch-bar:not(#_) progress::-webkit-progress-value {
+  background: #a9cff9;
+}
+#watch-bar:not(#_) progress::-moz-progress-bar {
+  background: #a9cff9;
+}
+#watch-bar:not(#_) .watch-more {
+  display: flex;
+  grid-area: more;
+  gap: 6px;
+}
+#watch-bar:not(#_) .watch-more button {
+  width: 38px;
+  min-height: 38px;
+}
+#watch-bar:not(#_) .watch-buttons {
+  display: flex;
+  grid-area: buttons;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+#watch-bar:not(#_) .watch-buttons button {
+  flex: 1 1 0;
+  min-height: 46px;
+}
+#watch-bar:not(#_) .watch-buttons .watch-play {
+  color: #33201c;
+  background: #ffbf9f;
+}
+#watch-bar:not(#_) .watch-buttons .watch-play:disabled {
+  color: #868db0;
+  background: #353950;
+}
+#watch-bar:not(#_) select {
+  grid-area: speed;
+  width: 84px;
+  min-height: 46px;
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+#watch-bar:not(#_) .watch-speeds {
+  display: none;
+}
+#watch-bar:not(#_) .replay-modifiers {
+  display: flex;
+  grid-area: extra;
+  gap: 5px;
+  max-width: 100%;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+#watch-bar:not(#_) .replay-modifiers button {
+  position: relative;
+  flex: none;
+  width: 30px;
+  min-height: 30px;
+  background: #1c1e2b;
+  clip-path: none;
+}
+#watch-bar:not(#_) .replay-modifiers img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#watch-bar:not(#_) {
+  /* The right column of a wide board. */
+}
+@media (orientation: landscape) {
+  #watch-bar:not(#_) {
+    inset: auto 0 0 auto;
+    grid-template: "head" auto "buttons" auto "speed" auto "more" auto "extra" auto/minmax(0, 1fr);
+    gap: 10px;
+    width: clamp(136px, 18vw, 260px);
+    padding: clamp(8px, 1.6vw, 24px);
+  }
+  #watch-bar:not(#_) select,
+  #watch-bar:not(#_) .watch-options {
+    display: none;
+  }
+  #watch-bar:not(#_) .watch-speeds {
+    display: grid;
+    grid-area: speed;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+  #watch-bar:not(#_) .watch-speeds button {
+    min-height: 36px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  #watch-bar:not(#_) .watch-speeds button.active {
+    color: #33201c;
+    background: #ffbf9f;
+  }
+  #watch-bar:not(#_) .watch-buttons {
+    gap: 5px;
+  }
+  #watch-bar:not(#_) .watch-buttons button {
+    min-height: 40px;
+  }
+  #watch-bar:not(#_) .watch-more {
+    flex-direction: column;
+  }
+  #watch-bar:not(#_) .watch-more button {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 14px;
+    text-align: left;
+  }
+  #watch-bar:not(#_) .watch-more button > span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #watch-bar:not(#_) .watch-more {
+    /* The board has its own log button above. */
+  }
+  #watch-bar:not(#_) .watch-more [data-cpu=log] {
+    display: none;
+  }
+}
+
+@media (orientation: portrait) {
+  body:has(> #watch-bar) .duel:not(#_#_) {
+    --foot: 112px;
+  }
+  body:has(> #watch-bar) .duel:not(#_#_) .duel-tools-right {
+    display: none;
+  }
+  body:has(> #watch-bar .replay-modifiers) .duel:not(#_#_) {
+    --foot: 150px;
+  }
+}
+/* A phone held sideways: the controls take the phases' place, the status names the turn. */
+@media (orientation: landscape) and (max-height: 500px) {
+  body:has(> #watch-bar) .duel:not(#_#_) .phases {
+    display: none;
+  }
+  #watch-bar:not(#_) {
+    gap: 6px;
+    padding: 6px;
+  }
+  #watch-bar:not(#_) .watch-speeds {
+    display: none;
+  }
+  #watch-bar:not(#_) select {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+  }
+  #watch-bar:not(#_) .watch-buttons {
+    gap: 3px;
+  }
+  #watch-bar:not(#_) .watch-buttons button {
+    min-height: 34px;
+  }
+  #watch-bar:not(#_) .watch-buttons button > svg {
+    width: 15px;
+    height: 15px;
+  }
+  #watch-bar:not(#_) .watch-more button {
+    min-height: 32px;
+    font-size: 11px;
+  }
 }

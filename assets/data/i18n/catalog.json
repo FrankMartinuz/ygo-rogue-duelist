@@ -47488,5 +47488,11 @@
   "en": "Free Duels don't unlock achievements, except in Tournament mode.",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Skip to the end",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

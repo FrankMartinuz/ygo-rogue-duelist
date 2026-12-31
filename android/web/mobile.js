@@ -21665,7 +21665,7 @@ const watchPresenter = (() => {
     if (viewer.done?.()) return "End of recording";
     return `Turn ${duelState.turn} · ${who[duelState.player] ?? ""}`;
   }
-  // Creates the playback bar (#watch-bar) once, docks it and redraws its controls.
+  // Creates the playback bar (#watch-bar) once and redraws its controls.
   function drawBar(viewer) {
     if (!owner || owner.viewer !== viewer) return;
     if (!bar) {
@@ -21673,6 +21673,13 @@ const watchPresenter = (() => {
       bar.id = "watch-bar";
       bar.className = "watch-bar";
       bar.addEventListener("click", (e) => {
+        const gap = e.target.closest("[data-watch-gap]");
+        if (gap && owner) {
+          owner.viewer.speed = Number(gap.dataset.watchGap);
+          owner.viewer.schedule();
+          drawBar(owner.viewer);
+          return;
+        }
         const b = e.target.closest("[data-cpu]");
         if (!b || !owner) return;
         e.preventDefault();
@@ -21695,13 +21702,6 @@ const watchPresenter = (() => {
       });
       document.body.append(bar);
     }
-    // Wide screens: in the side panel's free lower part, clear of the LP bars; phones: over the board's top.
-    const side = document.querySelector(".duel .inspection"),
-      rect = side?.offsetParent ? side.getBoundingClientRect() : null,
-      docked = !!rect && rect.width >= 150 && rect.height >= 300;
-    bar.classList.toggle("docked", docked);
-    bar.style.setProperty("--watch-left", docked ? rect.left + "px" : "");
-    bar.style.setProperty("--watch-width", docked ? rect.width + "px" : "");
     const duelState = viewer.state,
       replay = typeof viewer.done === "function",
       finished = !!duelState.finished || !!viewer.done?.() || !!viewer.error;
@@ -21714,6 +21714,9 @@ const watchPresenter = (() => {
       canBack: !!viewer.decisions?.length,
       canFlag: replay ? !!viewer.onFlag : !!viewer.options.flag,
       replay,
+      moves: replay
+        ? [viewer.decisions?.length || 0, viewer.responses?.length || 0]
+        : null,
       extra: viewer.modifiersMarkup?.() || "",
       bracket: !!viewer.match,
       skip: viewer.match ? viewer.skipLabel?.() : "",

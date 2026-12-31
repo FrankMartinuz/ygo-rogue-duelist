@@ -239,6 +239,10 @@ export class ReplayViewer extends CPUViewer {
       this.error = "";
       return this.start(true);
     }
+    if (action === "end") {
+      this.error = "";
+      return this.start(true, { replay: this.responses });
+    }
     if (action === "log") {
       this.paused = true;
       clearTimeout(this.timer);
