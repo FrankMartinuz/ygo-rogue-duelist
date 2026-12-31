@@ -1,0 +1,1133 @@
+/* ==== Screens of a run ====
+   Coins and cards after a duel, the shadow relic choice, the relics of the run and the save slots (mockups of
+   2026-12-31). A screen has a bar with its title and tools, the content on a lighter ground and a bar with its buttons.
+   Older layouts of these screens use long selectors: the :not(#_) outweigh them. */
+@use "cut";
+@use "palette";
+
+$phone: "(max-width: 650px) and (orientation: portrait)";
+$low: "(max-height: 480px)";
+
+/* A bar's round of buttons: icon squares at the top, wide ones at the bottom. */
+@mixin icon-button {
+  @include cut.corners(9px);
+  display: grid;
+  flex: none;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  color: palette.$text;
+  background: palette.$raised;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  place-items: center;
+}
+@mixin wide-button {
+  @include cut.corners(12px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 52px;
+  padding: 6px 18px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: palette.$text;
+  text-transform: none;
+  letter-spacing: 0;
+  background: palette.$raised;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+@mixin main-button {
+  color: palette.$action-text;
+  background: palette.$action;
+
+  &:disabled {
+    color: palette.$muted;
+    background: palette.$raised;
+  }
+}
+
+/* ---- Cards won in a duel ---- */
+/* These two windows carried a moving background of their own (vector-backgrounds.js). */
+#modal:not(#_):has(> :is(.reward-screen, .reward-tally)) {
+  background: palette.$surface !important;
+
+  > .game-vector-background {
+    display: none;
+  }
+}
+#modal:not(#_):has(> .reward-screen) {
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: var(--modal-viewport-height, 100dvh);
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: palette.$surface;
+  border: 0;
+  border-radius: 0;
+
+  > .modal-head {
+    display: none;
+  }
+}
+#modal:not(#_) > .reward-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+
+  > header {
+    display: flex;
+    flex: none;
+    gap: 14px;
+    align-items: center;
+    width: auto;
+    padding: calc(12px + env(safe-area-inset-top)) 24px 12px;
+    margin: 0;
+    background: palette.$ink;
+    border: 0;
+
+    h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+    }
+  }
+  .reward-gain {
+    flex: 1;
+    font-size: 14px;
+    text-align: left;
+
+    strong {
+      font-size: 16px;
+      color: palette.$gold;
+    }
+    small {
+      display: block;
+      font-size: 13px;
+      color: palette.$muted;
+    }
+    img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  .reward-wallet {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: palette.$text;
+
+    b {
+      font: inherit;
+      color: inherit;
+    }
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  .reward-shortcuts {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+  }
+  .reward-shortcut {
+    @include icon-button;
+
+    > :is(svg, img) {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  .reward-slot-grid {
+    flex: 1 1 0;
+    gap: 16px 14px;
+    width: min(100%, 1080px);
+    min-height: 0;
+    max-height: 660px;
+    padding: 20px 24px;
+    margin: auto;
+  }
+  .reward-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .reward-slot-frame {
+    @include cut.corners(13px);
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 0 0;
+    overflow: hidden;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .reward-card {
+    position: relative;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .reward-card > img {
+    object-fit: contain;
+  }
+  .reward-center-arrow {
+    display: none;
+  }
+  .reward-start-label {
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: palette.$action-text;
+    text-shadow: none;
+    background: palette.$action;
+    @include cut.corners(8px);
+  }
+  .reward-name {
+    position: static;
+    flex: none;
+    width: auto;
+    padding: 8px 8px 9px;
+    margin: 0;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$text;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: none;
+  }
+  .reward-rarity {
+    position: static;
+    flex: none;
+    order: 3;
+    width: auto;
+    padding: 5px 4px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$text;
+    text-align: center;
+    text-transform: none;
+    letter-spacing: 0;
+    background: palette.$edge;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    animation: none;
+  }
+  .rare-reward .reward-rarity {
+    color: palette.$ink;
+    background: palette.$gold;
+  }
+  .ultra-reward .reward-rarity {
+    color: palette.$ink;
+    background: palette.$purple;
+  }
+  .reward-slot:not(.landed) .reward-rarity {
+    visibility: hidden;
+  }
+  .reward-reroll {
+    @include wide-button;
+    flex: none;
+    min-height: 44px;
+    font-size: 15px;
+    color: palette.$ink;
+    background: palette.$purple;
+
+    &:disabled {
+      color: palette.$muted;
+      background: palette.$raised;
+    }
+    b {
+      font: inherit;
+      color: inherit;
+    }
+  }
+  .reward-view {
+    @include wide-button;
+    min-height: 44px;
+  }
+  .deck-selected .reward-slot-frame {
+    background: palette.$action;
+  }
+  .reward-status {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+
+    &:empty {
+      display: none;
+    }
+  }
+  > footer {
+    display: flex;
+    flex: none;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: 16px 24px calc(18px + env(safe-area-inset-bottom));
+    margin: 0;
+    background: palette.$ink;
+    border: 0;
+
+    > button {
+      @include wide-button;
+      flex: 0 1 280px;
+    }
+    > .reward-spin-all {
+      color: palette.$ink;
+      background: palette.$gold;
+    }
+    > .reward-confirm {
+      @include main-button;
+    }
+    > [hidden] {
+      display: none;
+    }
+  }
+}
+
+/* ---- Coins won in a duel ---- */
+#modal:not(#_):has(> .reward-tally) {
+  width: min(860px, 92vw);
+  background: palette.$surface;
+}
+#modal:not(#_) > .reward-tally {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr);
+  gap: 32px;
+  align-items: center;
+
+  .reward-tally-sum {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+
+    > small {
+      font-size: 14px;
+      color: palette.$muted;
+    }
+  }
+  .reward-tally-total {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: -8px 0 0;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1;
+    color: palette.$gold;
+    background: none;
+    -webkit-text-stroke: 0;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  .reward-best {
+    @include cut.corners(11px);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    padding: 14px 16px;
+    margin: 0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: palette.$text;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0;
+    background: palette.$gold-deep;
+
+    svg {
+      flex: none;
+      width: 22px;
+      height: 22px;
+    }
+  }
+  .reward-tally-wallet {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    font-size: 15px;
+    color: palette.$muted;
+
+    img {
+      width: 18px;
+      height: 18px;
+    }
+    b {
+      font-size: 18px;
+      color: palette.$text;
+    }
+  }
+  .reward-tally-lines {
+    max-height: min(54vh, 480px);
+    padding-right: 4px;
+    overflow: hidden auto;
+  }
+  .reward-line,
+  .battle-bonuses > summary {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 2px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: palette.$text;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid palette.$line;
+
+    > b {
+      flex: none;
+      font-weight: 700;
+      color: palette.$gold;
+    }
+  }
+  .battle-bonuses {
+    margin: 0;
+    background: none;
+    border: 0;
+
+    > summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+  }
+  .battle-bonus-list {
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    background: none;
+    border: 0;
+  }
+}
+
+@media #{$phone} {
+  #modal:not(#_):has(> .reward-tally) {
+    width: 100vw;
+  }
+  #modal:not(#_) > .reward-tally {
+    display: block;
+    padding: 4px 16px 16px;
+
+    .reward-tally-sum {
+      margin-bottom: 12px;
+    }
+    .reward-tally-lines {
+      max-height: none;
+      padding: 0;
+      overflow: visible;
+    }
+    .reward-tally-wallet {
+      order: 9;
+    }
+  }
+  #modal:not(#_) > .reward-screen {
+    > header {
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding-inline: 16px;
+
+      h2 {
+        flex: 1;
+        font-size: 19px;
+      }
+    }
+    .reward-gain {
+      display: flex;
+      flex: 0 0 100%;
+      gap: 10px;
+      align-items: center;
+      order: 4;
+    }
+    .reward-slot-grid {
+      gap: 14px 12px;
+      padding: 16px;
+    }
+    > footer {
+      padding-inline: 16px;
+
+      > button {
+        flex: 1 1 0;
+      }
+    }
+  }
+}
+@media #{$low} {
+  #modal:not(#_) > .reward-screen {
+    > header {
+      padding-block: 6px;
+    }
+    .reward-slot-grid {
+      padding-block: 8px;
+    }
+    > footer {
+      padding-block: 8px;
+
+      > button {
+        min-height: 44px;
+      }
+    }
+  }
+}
+
+/* ---- The shadow relic choice ---- */
+#app > .cursed-reward:not(#_) {
+  display: grid;
+  grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: palette.$ink;
+  border: 0;
+
+  > header {
+    display: contents;
+
+    > * {
+      grid-column: 1 / 3;
+      padding: 0 16px;
+      margin: 0;
+      font-family: inherit;
+      text-align: center;
+    }
+    > h1 {
+      grid-area: 1 / 1;
+      align-self: center;
+      padding: 0 0 0 24px;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: palette.$text;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: 0;
+      text-shadow: none;
+    }
+    > small {
+      grid-row: 2;
+      padding-top: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: palette.$purple;
+      letter-spacing: 0;
+    }
+    > p {
+      grid-row: 3;
+      padding-top: 4px;
+      font-size: 14px;
+      color: palette.$muted;
+    }
+    > .cursed-standing {
+      grid-row: 4;
+      font-weight: 700;
+      color: palette.$text;
+    }
+  }
+  > .cursed-reward-topbar {
+    position: static;
+    display: flex;
+    grid-area: 1 / 2;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 24px 12px 12px;
+    margin: 0;
+
+    > button {
+      @include icon-button;
+    }
+  }
+  .cursed-options {
+    display: grid;
+    grid-row: 5;
+    grid-column: 1 / 3;
+    grid-template: none / repeat(auto-fit, minmax(240px, 1fr));
+    grid-auto-rows: auto;
+    gap: 20px;
+    align-content: center;
+    width: min(100%, 1280px);
+    min-height: 0;
+    padding: 18px 24px;
+    margin: 0 auto;
+    overflow: hidden auto;
+
+    article {
+      @include cut.corners(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+      height: auto;
+      padding: 24px;
+      margin: 0;
+      position: relative;
+      isolation: isolate;
+      cursor: pointer;
+      background: palette.$purple-deep;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+
+      /* The border follows the cut corners: the ground lies on the border's colour. */
+      &::before {
+        @include cut.corners(13px);
+        position: absolute;
+        inset: 3px;
+        z-index: -1;
+        content: "";
+        background: palette.$surface;
+      }
+      &[aria-pressed="true"] {
+        background: palette.$purple;
+
+        &::before {
+          background: palette.$raised;
+        }
+      }
+      &:focus-visible {
+        background: palette.$action;
+        outline: 0;
+      }
+      > .relic-artwork {
+        order: -1;
+        width: clamp(96px, 20vh, 170px);
+        height: clamp(96px, 20vh, 170px);
+        padding: 8px;
+        margin: 0;
+        object-fit: contain;
+        background: palette.$ink;
+      }
+      > h2 {
+        margin: 0;
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: palette.$text;
+        text-align: center;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      > :is(.relic-benefit, .relic-drawback) {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        padding: 10px 12px;
+        margin: 0;
+        font-size: 15px;
+        text-align: left;
+        background: palette.$green-deep;
+        border: 0;
+        border-radius: 0;
+
+        &::before {
+          flex: none;
+          font-weight: 700;
+          line-height: 1.35;
+          color: palette.$text;
+          content: "+";
+        }
+        p {
+          margin: 0;
+          font-size: inherit;
+          line-height: 1.35;
+          color: palette.$text;
+          text-align: left;
+        }
+      }
+      > .relic-drawback {
+        background: palette.$red-deep;
+
+        &::before {
+          content: "−";
+        }
+      }
+    }
+  }
+  &.picks-one article > button:not(.fusion-hint) {
+    display: none;
+  }
+  > footer {
+    display: flex;
+    flex-wrap: wrap;
+    grid-row: 6;
+    grid-column: 1 / 3;
+    gap: 12px;
+    justify-content: center;
+    padding: 14px 24px calc(18px + env(safe-area-inset-bottom));
+    margin: 0;
+    background: palette.$ink;
+
+    > button {
+      @include wide-button;
+      flex: 0 1 280px;
+
+      &:disabled {
+        color: palette.$muted;
+      }
+    }
+    > [data-do="cursed-reroll"]:not(:disabled),
+    > [data-tag="cursed-reroll"]:not(:disabled) {
+      color: palette.$ink;
+      background: palette.$purple;
+    }
+    > .shadow-take {
+      @include main-button;
+    }
+  }
+}
+@media #{$phone} {
+  #app > .cursed-reward:not(#_) {
+    > header > h1 {
+      padding-left: 16px;
+      font-size: 18px;
+    }
+    > .cursed-reward-topbar {
+      padding: 10px 16px 10px 8px;
+
+      > .run-strip {
+        display: none;
+      }
+    }
+    .cursed-options {
+      grid-template: none / minmax(0, 1fr);
+      gap: 12px;
+      align-content: start;
+      padding: 14px 16px;
+
+      article {
+        display: grid;
+        grid-template: auto / 72px minmax(0, 1fr);
+        gap: 8px 12px;
+        align-items: start;
+        padding: 12px;
+
+        > * {
+          grid-column: 2;
+        }
+        > .relic-artwork {
+          grid-row: 1 / 5;
+          grid-column: 1;
+          width: 72px;
+          height: 72px;
+          padding: 4px;
+        }
+        > h2 {
+          font-size: 17px;
+          text-align: left;
+        }
+        > :is(.relic-benefit, .relic-drawback) {
+          padding: 8px 10px;
+          font-size: 14px;
+        }
+      }
+    }
+    > footer {
+      gap: 10px;
+      padding-inline: 16px;
+
+      > button {
+        flex: 1 1 40%;
+      }
+      > .shadow-take {
+        flex-basis: 100%;
+      }
+    }
+  }
+}
+
+/* ---- The relics of the run ---- */
+#modal:not(#_):has(> .relic-ledger) {
+  width: min(980px, 92vw);
+}
+.relic-ledger.window-body:not(#_#_) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  > p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.35;
+    color: palette.$muted;
+    text-align: left;
+  }
+  .run-challenge-level {
+    @include cut.corners(11px);
+    flex: none;
+    padding: 0 14px;
+    margin: 0;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+
+    > summary {
+      min-height: 52px;
+      padding: 0;
+    }
+  }
+  .relic-ledger-tools {
+    display: grid;
+    flex: none;
+    grid-template: auto / 2fr 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+
+    > * {
+      @include cut.corners(9px);
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      padding: 0 12px;
+      margin: 0;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      color: palette.$text;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+    }
+    > ::placeholder {
+      color: palette.$muted;
+    }
+  }
+  .relic-ledger-split {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 340px);
+    gap: 16px;
+    align-items: start;
+    min-height: 0;
+    margin: 0;
+  }
+  .relic-icon-grid {
+    display: grid;
+    grid-template: none / repeat(auto-fill, minmax(68px, 1fr));
+    gap: 10px;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    background: none;
+    border: 0;
+
+    > h4 {
+      grid-column: 1 / -1;
+      margin: 6px 0 0;
+      font-size: 15px;
+    }
+    > button {
+      @include cut.corners(9px);
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1;
+      padding: 6px;
+      background: palette.$ink;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+
+      &.cursed {
+        background: palette.$purple-deep;
+      }
+      &.fused {
+        background: palette.$blue-deep;
+      }
+      &.permanent-curse {
+        background: palette.$red-deep;
+      }
+      &[aria-selected="true"] {
+        background: palette.$action;
+      }
+      > img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: palette.$ink;
+        border: 0;
+        border-radius: 0;
+      }
+    }
+  }
+  .relic-ledger-detail {
+    grid-area: 1 / 2 / 3 / 3;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+  .relic-card:not([hidden]) {
+    @include cut.corners(13px);
+    display: grid;
+    grid-template: auto / 80px minmax(0, 1fr);
+    gap: 8px 14px;
+    align-content: start;
+    align-items: start;
+    width: auto;
+    min-height: 0;
+    padding: 16px;
+    margin: 0;
+    text-align: left;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    > * {
+      grid-column: 1 / 3;
+      margin: 0;
+      text-align: left;
+    }
+    > .relic-card-art {
+      position: relative;
+      grid-row: 1 / 4;
+      grid-column: 1;
+      width: 80px;
+      height: 80px;
+      padding: 6px;
+      background: palette.$ink;
+
+      > img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+    > :is(h3, .relic-card-status, .relic-card-price) {
+      grid-column: 2;
+    }
+    > h3 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: palette.$text;
+    }
+    > .relic-card-text {
+      grid-column: 2;
+      font-size: 15px;
+      line-height: 1.35;
+
+      p {
+        margin: 0;
+        font-size: inherit;
+        text-align: left;
+      }
+    }
+    > button:not(.fusion-hint) {
+      @include wide-button;
+      background: palette.$red-deep;
+    }
+  }
+  .started-fusions {
+    grid-column: 1;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    > h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: palette.$text;
+      text-align: left;
+    }
+  }
+}
+@media #{$phone} {
+  .relic-ledger.window-body:not(#_#_) {
+    .relic-ledger-tools {
+      grid-template: auto auto / 1fr 1fr;
+
+      > input {
+        grid-column: 1 / 3;
+      }
+    }
+    .relic-ledger-split {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .relic-icon-grid {
+      grid-template: none / repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+
+/* ---- The save slots ---- */
+.run-slots.window-body:not(#_#_) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  > .run-slot {
+    @include cut.corners(13px);
+    display: grid;
+    flex: none;
+    grid-template: auto / 88px minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 14px;
+    margin: 0;
+    text-align: left;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+  }
+  > .run-slot.empty,
+  > .run-slot.empty:disabled {
+    grid-template: 76px / auto auto;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: palette.$muted;
+    clip-path: none;
+    background: none;
+    border: 2px dashed palette.$edge;
+    filter: none;
+
+    > .slot-detail {
+      width: auto;
+    }
+  }
+  .slot-portrait {
+    @include cut.corners(9px);
+    position: relative;
+    width: 88px;
+    height: 88px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background: palette.$blue-deep;
+    border: 0;
+    border-radius: 0;
+
+    > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      background: none;
+      border: 0;
+      border-radius: 0;
+    }
+    > .level-badge {
+      position: absolute;
+      inset: auto 0 0 auto;
+      margin: 0;
+      transform: none;
+    }
+  }
+  .slot-detail {
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .slot-name {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .slot-number,
+  .slot-detail > small {
+    font-size: 13px;
+    color: palette.$muted;
+  }
+  .slot-action {
+    @include cut.corners(9px);
+    padding: 12px 18px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: palette.$action-text;
+    text-align: center;
+    background: palette.$action;
+    border: 0;
+    border-radius: 0;
+  }
+}
+#modal:not(#_):has(> .run-slots) {
+  width: min(680px, 92vw);
+}
+@media #{$phone} {
+  #modal:not(#_):has(> :is(.run-slots, .relic-ledger)) {
+    width: 100vw;
+  }
+  .run-slots.window-body:not(#_#_) > .run-slot:not(.empty) {
+    grid-template: auto / 88px minmax(0, 1fr);
+
+    > .slot-action {
+      grid-column: 1 / 3;
+    }
+  }
+}

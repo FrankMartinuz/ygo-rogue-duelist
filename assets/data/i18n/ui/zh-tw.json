@@ -8263,5 +8263,8 @@
  "{0} marks of {1}": "{1} 個印記中的 {0} 枚",
  "Left after unlocking: {0}": "解鎖後剩餘：{0}",
  "Unlock with {0} marks": "用 {0} 個印記解鎖",
- "Boss marks: {0}": "首領印記：{0}"
+ "Boss marks: {0}": "首領印記：{0}",
+ "Coins earned": "獲得的金幣",
+ "Total": "總計",
+ "Take {0}": "選擇{0}"
 }

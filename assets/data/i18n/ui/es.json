@@ -8211,5 +8211,8 @@
  "{0} marks of {1}": "{0} marcas de {1}",
  "Left after unlocking: {0}": "Quedan tras desbloquear: {0}",
  "Unlock with {0} marks": "Desbloquear con {0} marcas",
- "Boss marks: {0}": "Marcas de jefe: {0}"
+ "Boss marks: {0}": "Marcas de jefe: {0}",
+ "Coins earned": "Monedas ganadas",
+ "Total": "Total",
+ "Take {0}": "Tomar {0}"
 }

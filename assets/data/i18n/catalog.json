@@ -47074,5 +47074,23 @@
   "en": "Boss marks: {0}",
   "kind": "pattern",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Coins earned",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Total",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Take {0}",
+  "kind": "pattern",
+  "ctx": "interface"
  }
 ]

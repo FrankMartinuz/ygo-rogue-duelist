@@ -485,6 +485,8 @@ import {
   explainNetworkError,
 } from "./src/multiplayer/online-status.js";
 import { mountRunProgress } from "./src/campaign/run-progress.js";
+import { mountShadowChoice } from "./src/relics/shadow-choice.js";
+import { tallyMarkup } from "./src/rewards/reward-tally.js";
 import { runSlotsMarkup } from "./src/campaign/run-slots.js";
 import {
   ROSTER_EMPTY,
@@ -7076,6 +7078,7 @@ function renderCursedRelics() {
     content,
     dialog,
   });
+  mountShadowChoice(app.querySelector(".cursed-reward"), { tr });
 }
 
 // A small count of copies already in your card pool, so a fourth copy is not bought by mistake.
@@ -15949,9 +15952,22 @@ function showVictoryReceipt() {
   rewardPresentation = null;
 
   dialog(
-    "",
-    `<section class="reward-tally">${deckMinimumNotice(state.run)}${disposedCardsNotice(state.run, { esc, cardName: (id) => card(id)?.name || "" })}${spinToWinMarkup(state.run, { content, esc, curseIconFile, cardName: (id) => card(id)?.name || "" })}<strong class="reward-tally-total">+${Number(state.run.last_gold || 0).toLocaleString()} <img class="earned-coin" src="assets/ui/coins.png" alt="coins"></strong>${(state.run.personal_bests || []).map((x) => `<p class="reward-best">${esc(x)}</p>`).join("")}<div class="reward-tally-lines">${victoryRewardsMarkup(state.run.last_rewards, content.battleBonusLabels, secretCoinLabels(), state.run.last_reward_notes)}</div><button class="primary" data-do="reward-slots" autofocus>Continue</button></section>`,
-    false,
+    "Coin breakdown",
+    tallyMarkup(
+      {
+        total: Number(state.run.last_gold || 0),
+        gold: state.run.gold,
+        bests: state.run.personal_bests || [],
+        notices: `${deckMinimumNotice(state.run)}${disposedCardsNotice(state.run, { esc, cardName: (id) => card(id)?.name || "" })}${spinToWinMarkup(state.run, { content, esc, curseIconFile, cardName: (id) => card(id)?.name || "" })}`,
+        lines: victoryRewardsMarkup(
+          state.run.last_rewards,
+          content.battleBonusLabels,
+          secretCoinLabels(),
+          state.run.last_reward_notes,
+        ),
+      },
+      { esc },
+    ),
   );
 
   // Spin to Win's reels (relics_dec25) roll before the total counts up.

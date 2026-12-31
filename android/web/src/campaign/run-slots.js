@@ -32,5 +32,5 @@ export function runSlotsMarkup(slots, { content, newRun = false }) {
       : `<span class="slot-number">Slot ${slot.slot}</span><span class="slot-detail">Empty</span>${newRun ? '<b class="slot-action">Start here</b>' : ""}`;
     return `<button class="save-slot run-slot${slot.run ? "" : " empty"}" data-do="${newRun ? "new-slot" : "load-slot"}" data-slot="${slot.slot}" ${!newRun && !slot.run ? "disabled" : ""}>${inside}</button>`;
   };
-  return `<div class="save-slot-grid run-slots${newRun ? " new-run" : ""}">${slots.map(row).join("")}</div>`;
+  return `<div class="window-body save-slot-grid run-slots${newRun ? " new-run" : ""}">${slots.map(row).join("")}</div>`;
 }

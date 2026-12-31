@@ -49,7 +49,10 @@
   "{0} marks of {1}": "{0} علامات من {1}",
   "Left after unlocking: {0}": "المتبقي بعد الفتح: {0}",
   "Unlock with {0} marks": "افتح بـ {0} علامات",
-  "Boss marks: {0}": "علامات الزعماء: {0}"
+  "Boss marks: {0}": "علامات الزعماء: {0}",
+  "Coins earned": "العملات المكتسبة",
+  "Total": "المجموع",
+  "Take {0}": "خذ {0}"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -101,7 +104,10 @@
   "{0} marks of {1}": "{0} von {1} Marken",
   "Left after unlocking: {0}": "Übrig nach dem Freischalten: {0}",
   "Unlock with {0} marks": "Mit {0} Marken freischalten",
-  "Boss marks: {0}": "Boss-Marken: {0}"
+  "Boss marks: {0}": "Boss-Marken: {0}",
+  "Coins earned": "Verdiente Münzen",
+  "Total": "Gesamt",
+  "Take {0}": "{0} nehmen"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -153,7 +159,10 @@
   "{0} marks of {1}": "{0} marcas de {1}",
   "Left after unlocking: {0}": "Quedan tras desbloquear: {0}",
   "Unlock with {0} marks": "Desbloquear con {0} marcas",
-  "Boss marks: {0}": "Marcas de jefe: {0}"
+  "Boss marks: {0}": "Marcas de jefe: {0}",
+  "Coins earned": "Monedas ganadas",
+  "Total": "Total",
+  "Take {0}": "Tomar {0}"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -205,7 +214,10 @@
   "{0} marks of {1}": "{0} marques sur {1}",
   "Left after unlocking: {0}": "Restantes après le déblocage : {0}",
   "Unlock with {0} marks": "Débloquer avec {0} marques",
-  "Boss marks: {0}": "Marques de boss : {0}"
+  "Boss marks: {0}": "Marques de boss : {0}",
+  "Coins earned": "Pièces gagnées",
+  "Total": "Total",
+  "Take {0}": "Prendre {0}"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -257,7 +269,10 @@
   "{0} marks of {1}": "{0} dari {1} tanda",
   "Left after unlocking: {0}": "Sisa setelah membuka: {0}",
   "Unlock with {0} marks": "Buka dengan {0} tanda",
-  "Boss marks: {0}": "Tanda bos: {0}"
+  "Boss marks: {0}": "Tanda bos: {0}",
+  "Coins earned": "Koin didapat",
+  "Total": "Total",
+  "Take {0}": "Ambil {0}"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -309,7 +324,10 @@
   "{0} marks of {1}": "{0} marchi su {1}",
   "Left after unlocking: {0}": "Dopo lo sblocco: {0}",
   "Unlock with {0} marks": "Sblocca con {0} marchi",
-  "Boss marks: {0}": "Marchi dei Boss: {0}"
+  "Boss marks: {0}": "Marchi dei Boss: {0}",
+  "Coins earned": "Monete guadagnate",
+  "Total": "Totale",
+  "Take {0}": "Prendi {0}"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -361,7 +379,10 @@
   "{0} marks of {1}": "印 {1}個のうち{0}個",
   "Left after unlocking: {0}": "解放後の残り：{0}",
   "Unlock with {0} marks": "印{0}個で解放",
-  "Boss marks: {0}": "ボスの印：{0}"
+  "Boss marks: {0}": "ボスの印：{0}",
+  "Coins earned": "獲得コイン",
+  "Total": "合計",
+  "Take {0}": "{0}を選ぶ"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -413,7 +434,10 @@
   "{0} marks of {1}": "표식 {1}개 중 {0}개",
   "Left after unlocking: {0}": "해금 후 남는 수: {0}",
   "Unlock with {0} marks": "표식 {0}개로 해금",
-  "Boss marks: {0}": "보스 표식: {0}"
+  "Boss marks: {0}": "보스 표식: {0}",
+  "Coins earned": "획득한 코인",
+  "Total": "합계",
+  "Take {0}": "{0} 선택"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -465,7 +489,10 @@
   "{0} marks of {1}": "{0} marcas de {1}",
   "Left after unlocking: {0}": "Restam após desbloquear: {0}",
   "Unlock with {0} marks": "Desbloquear com {0} marcas",
-  "Boss marks: {0}": "Marcas de chefe: {0}"
+  "Boss marks: {0}": "Marcas de chefe: {0}",
+  "Coins earned": "Moedas ganhas",
+  "Total": "Total",
+  "Take {0}": "Pegar {0}"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -517,7 +544,10 @@
   "{0} marks of {1}": "{1} nişandan {0} tanesi",
   "Left after unlocking: {0}": "Kilit açıldıktan sonra kalan: {0}",
   "Unlock with {0} marks": "{0} nişanla aç",
-  "Boss marks: {0}": "Boss nişanları: {0}"
+  "Boss marks: {0}": "Boss nişanları: {0}",
+  "Coins earned": "Kazanılan altın",
+  "Total": "Toplam",
+  "Take {0}": "{0} al"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -569,7 +599,10 @@
   "{0} marks of {1}": "{1} 个印记中的 {0} 个",
   "Left after unlocking: {0}": "解锁后剩余：{0}",
   "Unlock with {0} marks": "用 {0} 个印记解锁",
-  "Boss marks: {0}": "首领印记：{0}"
+  "Boss marks: {0}": "首领印记：{0}",
+  "Coins earned": "获得的金币",
+  "Total": "总计",
+  "Take {0}": "选择{0}"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -621,6 +654,9 @@
   "{0} marks of {1}": "{1} 個印記中的 {0} 枚",
   "Left after unlocking: {0}": "解鎖後剩餘：{0}",
   "Unlock with {0} marks": "用 {0} 個印記解鎖",
-  "Boss marks: {0}": "首領印記：{0}"
+  "Boss marks: {0}": "首領印記：{0}",
+  "Coins earned": "獲得的金幣",
+  "Total": "總計",
+  "Take {0}": "選擇{0}"
  }
 }

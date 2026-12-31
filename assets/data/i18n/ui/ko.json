@@ -8243,5 +8243,8 @@
  "{0} marks of {1}": "표식 {1}개 중 {0}개",
  "Left after unlocking: {0}": "해금 후 남는 수: {0}",
  "Unlock with {0} marks": "표식 {0}개로 해금",
- "Boss marks: {0}": "보스 표식: {0}"
+ "Boss marks: {0}": "보스 표식: {0}",
+ "Coins earned": "획득한 코인",
+ "Total": "합계",
+ "Take {0}": "{0} 선택"
 }

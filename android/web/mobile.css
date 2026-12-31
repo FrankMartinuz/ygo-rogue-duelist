@@ -53240,3 +53240,1193 @@ body.toss-animating .lesson-coach {
   line-height: 1.4;
   color: #f6f4fb;
 }
+
+/* ==== Screens of a run ====
+   Coins and cards after a duel, the shadow relic choice, the relics of the run and the save slots (mockups of
+   2026-12-31). A screen has a bar with its title and tools, the content on a lighter ground and a bar with its buttons.
+   Older layouts of these screens use long selectors: the :not(#_) outweigh them. */
+/* A bar's round of buttons: icon squares at the top, wide ones at the bottom. */
+/* ---- Cards won in a duel ---- */
+/* These two windows carried a moving background of their own (vector-backgrounds.js). */
+#modal:not(#_):has(> :is(.reward-screen, .reward-tally)) {
+  background: #272a3b !important;
+}
+#modal:not(#_):has(> :is(.reward-screen, .reward-tally)) > .game-vector-background {
+  display: none;
+}
+
+#modal:not(#_):has(> .reward-screen) {
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: var(--modal-viewport-height, 100vh);
+  height: var(--modal-viewport-height, 100dvh);
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #272a3b;
+  border: 0;
+  border-radius: 0;
+}
+#modal:not(#_):has(> .reward-screen) > .modal-head {
+  display: none;
+}
+
+#modal:not(#_) > .reward-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+}
+#modal:not(#_) > .reward-screen > header {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  align-items: center;
+  width: auto;
+  padding: calc(12px + env(safe-area-inset-top)) 24px 12px;
+  margin: 0;
+  background: #1c1e2b;
+  border: 0;
+}
+#modal:not(#_) > .reward-screen > header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+#modal:not(#_) > .reward-screen .reward-gain {
+  flex: 1;
+  font-size: 14px;
+  text-align: left;
+}
+#modal:not(#_) > .reward-screen .reward-gain strong {
+  font-size: 16px;
+  color: #f7dfa0;
+}
+#modal:not(#_) > .reward-screen .reward-gain small {
+  display: block;
+  font-size: 13px;
+  color: #bcc2da;
+}
+#modal:not(#_) > .reward-screen .reward-gain img {
+  width: 16px;
+  height: 16px;
+}
+#modal:not(#_) > .reward-screen .reward-wallet {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f6f4fb;
+}
+#modal:not(#_) > .reward-screen .reward-wallet b {
+  font: inherit;
+  color: inherit;
+}
+#modal:not(#_) > .reward-screen .reward-wallet img {
+  width: 20px;
+  height: 20px;
+}
+#modal:not(#_) > .reward-screen .reward-shortcuts {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+#modal:not(#_) > .reward-screen .reward-shortcut {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  display: grid;
+  flex: none;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  place-items: center;
+}
+#modal:not(#_) > .reward-screen .reward-shortcut > :is(svg, img) {
+  width: 22px;
+  height: 22px;
+}
+#modal:not(#_) > .reward-screen .reward-slot-grid {
+  flex: 1 1 0;
+  gap: 16px 14px;
+  width: min(100%, 1080px);
+  min-height: 0;
+  max-height: 660px;
+  padding: 20px 24px;
+  margin: auto;
+}
+#modal:not(#_) > .reward-screen .reward-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#modal:not(#_) > .reward-screen .reward-slot-frame {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 0 0;
+  overflow: hidden;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#modal:not(#_) > .reward-screen .reward-card {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#modal:not(#_) > .reward-screen .reward-card > img {
+  object-fit: contain;
+}
+#modal:not(#_) > .reward-screen .reward-center-arrow {
+  display: none;
+}
+#modal:not(#_) > .reward-screen .reward-start-label {
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #33201c;
+  text-shadow: none;
+  background: #ffbf9f;
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+#modal:not(#_) > .reward-screen .reward-name {
+  position: static;
+  flex: none;
+  width: auto;
+  padding: 8px 8px 9px;
+  margin: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+}
+#modal:not(#_) > .reward-screen .reward-rarity {
+  position: static;
+  flex: none;
+  order: 3;
+  width: auto;
+  padding: 5px 4px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #868db0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+#modal:not(#_) > .reward-screen .rare-reward .reward-rarity {
+  color: #1c1e2b;
+  background: #f7dfa0;
+}
+#modal:not(#_) > .reward-screen .ultra-reward .reward-rarity {
+  color: #1c1e2b;
+  background: #cfbff7;
+}
+#modal:not(#_) > .reward-screen .reward-slot:not(.landed) .reward-rarity {
+  visibility: hidden;
+}
+#modal:not(#_) > .reward-screen .reward-reroll {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 52px;
+  padding: 6px 18px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  flex: none;
+  min-height: 44px;
+  font-size: 15px;
+  color: #1c1e2b;
+  background: #cfbff7;
+}
+#modal:not(#_) > .reward-screen .reward-reroll:disabled {
+  color: #bcc2da;
+  background: #353950;
+}
+#modal:not(#_) > .reward-screen .reward-reroll b {
+  font: inherit;
+  color: inherit;
+}
+#modal:not(#_) > .reward-screen .reward-view {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 52px;
+  padding: 6px 18px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  min-height: 44px;
+}
+#modal:not(#_) > .reward-screen .deck-selected .reward-slot-frame {
+  background: #ffbf9f;
+}
+#modal:not(#_) > .reward-screen .reward-status {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+}
+#modal:not(#_) > .reward-screen .reward-status:empty {
+  display: none;
+}
+#modal:not(#_) > .reward-screen > footer {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  padding: 16px 24px calc(18px + env(safe-area-inset-bottom));
+  margin: 0;
+  background: #1c1e2b;
+  border: 0;
+}
+#modal:not(#_) > .reward-screen > footer > button {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 52px;
+  padding: 6px 18px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  flex: 0 1 280px;
+}
+#modal:not(#_) > .reward-screen > footer > .reward-spin-all {
+  color: #1c1e2b;
+  background: #f7dfa0;
+}
+#modal:not(#_) > .reward-screen > footer > .reward-confirm {
+  color: #33201c;
+  background: #ffbf9f;
+}
+#modal:not(#_) > .reward-screen > footer > .reward-confirm:disabled {
+  color: #bcc2da;
+  background: #353950;
+}
+#modal:not(#_) > .reward-screen > footer > [hidden] {
+  display: none;
+}
+
+/* ---- Coins won in a duel ---- */
+#modal:not(#_):has(> .reward-tally) {
+  width: min(860px, 92vw);
+  background: #272a3b;
+}
+
+#modal:not(#_) > .reward-tally {
+  display: grid;
+  grid-template: minmax(0, 1fr)/minmax(0, 2fr) minmax(0, 3fr);
+  gap: 32px;
+  align-items: center;
+}
+#modal:not(#_) > .reward-tally .reward-tally-sum {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+#modal:not(#_) > .reward-tally .reward-tally-sum > small {
+  font-size: 14px;
+  color: #bcc2da;
+}
+#modal:not(#_) > .reward-tally .reward-tally-total {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: -8px 0 0;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  color: #f7dfa0;
+  background: none;
+  -webkit-text-stroke: 0;
+}
+#modal:not(#_) > .reward-tally .reward-tally-total img {
+  width: 40px;
+  height: 40px;
+}
+#modal:not(#_) > .reward-tally .reward-best {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6f4fb;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #6b5a3d;
+}
+#modal:not(#_) > .reward-tally .reward-best svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+#modal:not(#_) > .reward-tally .reward-tally-wallet {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 15px;
+  color: #bcc2da;
+}
+#modal:not(#_) > .reward-tally .reward-tally-wallet img {
+  width: 18px;
+  height: 18px;
+}
+#modal:not(#_) > .reward-tally .reward-tally-wallet b {
+  font-size: 18px;
+  color: #f6f4fb;
+}
+#modal:not(#_) > .reward-tally .reward-tally-lines {
+  max-height: min(54vh, 480px);
+  padding-right: 4px;
+  overflow: hidden auto;
+}
+#modal:not(#_) > .reward-tally .reward-line,
+#modal:not(#_) > .reward-tally .battle-bonuses > summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 2px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #f6f4fb;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #4b5070;
+}
+#modal:not(#_) > .reward-tally .reward-line > b,
+#modal:not(#_) > .reward-tally .battle-bonuses > summary > b {
+  flex: none;
+  font-weight: 700;
+  color: #f7dfa0;
+}
+#modal:not(#_) > .reward-tally .battle-bonuses {
+  margin: 0;
+  background: none;
+  border: 0;
+}
+#modal:not(#_) > .reward-tally .battle-bonuses > summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+#modal:not(#_) > .reward-tally .battle-bonus-list {
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  #modal:not(#_):has(> .reward-tally) {
+    width: 100vw;
+  }
+  #modal:not(#_) > .reward-tally {
+    display: block;
+    padding: 4px 16px 16px;
+  }
+  #modal:not(#_) > .reward-tally .reward-tally-sum {
+    margin-bottom: 12px;
+  }
+  #modal:not(#_) > .reward-tally .reward-tally-lines {
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+  }
+  #modal:not(#_) > .reward-tally .reward-tally-wallet {
+    order: 9;
+  }
+  #modal:not(#_) > .reward-screen > header {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding-inline: 16px;
+  }
+  #modal:not(#_) > .reward-screen > header h2 {
+    flex: 1;
+    font-size: 19px;
+  }
+  #modal:not(#_) > .reward-screen .reward-gain {
+    display: flex;
+    flex: 0 0 100%;
+    gap: 10px;
+    align-items: center;
+    order: 4;
+  }
+  #modal:not(#_) > .reward-screen .reward-slot-grid {
+    gap: 14px 12px;
+    padding: 16px;
+  }
+  #modal:not(#_) > .reward-screen > footer {
+    padding-inline: 16px;
+  }
+  #modal:not(#_) > .reward-screen > footer > button {
+    flex: 1 1 0;
+  }
+}
+@media (max-height: 480px) {
+  #modal:not(#_) > .reward-screen > header {
+    padding-block: 6px;
+  }
+  #modal:not(#_) > .reward-screen .reward-slot-grid {
+    padding-block: 8px;
+  }
+  #modal:not(#_) > .reward-screen > footer {
+    padding-block: 8px;
+  }
+  #modal:not(#_) > .reward-screen > footer > button {
+    min-height: 44px;
+  }
+}
+/* ---- The shadow relic choice ---- */
+#app > .cursed-reward:not(#_) {
+  display: grid;
+  grid-template: auto auto auto auto minmax(0, 1fr) auto/minmax(0, 1fr) auto;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #1c1e2b;
+  border: 0;
+}
+#app > .cursed-reward:not(#_) > header {
+  display: contents;
+}
+#app > .cursed-reward:not(#_) > header > * {
+  grid-column: 1/3;
+  padding: 0 16px;
+  margin: 0;
+  font-family: inherit;
+  text-align: center;
+}
+#app > .cursed-reward:not(#_) > header > h1 {
+  grid-area: 1/1;
+  align-self: center;
+  padding: 0 0 0 24px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+#app > .cursed-reward:not(#_) > header > small {
+  grid-row: 2;
+  padding-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #cfbff7;
+  letter-spacing: 0;
+}
+#app > .cursed-reward:not(#_) > header > p {
+  grid-row: 3;
+  padding-top: 4px;
+  font-size: 14px;
+  color: #bcc2da;
+}
+#app > .cursed-reward:not(#_) > header > .cursed-standing {
+  grid-row: 4;
+  font-weight: 700;
+  color: #f6f4fb;
+}
+#app > .cursed-reward:not(#_) > .cursed-reward-topbar {
+  position: static;
+  display: flex;
+  grid-area: 1/2;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 24px 12px 12px;
+  margin: 0;
+}
+#app > .cursed-reward:not(#_) > .cursed-reward-topbar > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  display: grid;
+  flex: none;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  place-items: center;
+}
+#app > .cursed-reward:not(#_) .cursed-options {
+  display: grid;
+  grid-row: 5;
+  grid-column: 1/3;
+  grid-template: none/repeat(auto-fit, minmax(240px, 1fr));
+  grid-auto-rows: auto;
+  gap: 20px;
+  align-content: center;
+  width: min(100%, 1280px);
+  min-height: 0;
+  padding: 18px 24px;
+  margin: 0 auto;
+  overflow: hidden auto;
+}
+#app > .cursed-reward:not(#_) .cursed-options article {
+  border-radius: 0;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  height: auto;
+  padding: 24px;
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+  background: #5a4d88;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  /* The border follows the cut corners: the ground lies on the border's colour. */
+}
+#app > .cursed-reward:not(#_) .cursed-options article::before {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  content: "";
+  background: #272a3b;
+}
+#app > .cursed-reward:not(#_) .cursed-options article[aria-pressed=true] {
+  background: #cfbff7;
+}
+#app > .cursed-reward:not(#_) .cursed-options article[aria-pressed=true]::before {
+  background: #353950;
+}
+#app > .cursed-reward:not(#_) .cursed-options article:focus-visible {
+  background: #ffbf9f;
+  outline: 0;
+}
+#app > .cursed-reward:not(#_) .cursed-options article > .relic-artwork {
+  order: -1;
+  width: clamp(96px, 20vh, 170px);
+  height: clamp(96px, 20vh, 170px);
+  padding: 8px;
+  margin: 0;
+  object-fit: contain;
+  background: #1c1e2b;
+}
+#app > .cursed-reward:not(#_) .cursed-options article > h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#app > .cursed-reward:not(#_) .cursed-options article > :is(.relic-benefit, .relic-drawback) {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  margin: 0;
+  font-size: 15px;
+  text-align: left;
+  background: #3c6555;
+  border: 0;
+  border-radius: 0;
+}
+#app > .cursed-reward:not(#_) .cursed-options article > :is(.relic-benefit, .relic-drawback)::before {
+  flex: none;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f6f4fb;
+  content: "+";
+}
+#app > .cursed-reward:not(#_) .cursed-options article > :is(.relic-benefit, .relic-drawback) p {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.35;
+  color: #f6f4fb;
+  text-align: left;
+}
+#app > .cursed-reward:not(#_) .cursed-options article > .relic-drawback {
+  background: #7b4457;
+}
+#app > .cursed-reward:not(#_) .cursed-options article > .relic-drawback::before {
+  content: "−";
+}
+#app > .cursed-reward:not(#_).picks-one article > button:not(.fusion-hint) {
+  display: none;
+}
+#app > .cursed-reward:not(#_) > footer {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row: 6;
+  grid-column: 1/3;
+  gap: 12px;
+  justify-content: center;
+  padding: 14px 24px calc(18px + env(safe-area-inset-bottom));
+  margin: 0;
+  background: #1c1e2b;
+}
+#app > .cursed-reward:not(#_) > footer > button {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 52px;
+  padding: 6px 18px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  flex: 0 1 280px;
+}
+#app > .cursed-reward:not(#_) > footer > button:disabled {
+  color: #bcc2da;
+}
+#app > .cursed-reward:not(#_) > footer > [data-do=cursed-reroll]:not(:disabled),
+#app > .cursed-reward:not(#_) > footer > [data-tag=cursed-reroll]:not(:disabled) {
+  color: #1c1e2b;
+  background: #cfbff7;
+}
+#app > .cursed-reward:not(#_) > footer > .shadow-take {
+  color: #33201c;
+  background: #ffbf9f;
+}
+#app > .cursed-reward:not(#_) > footer > .shadow-take:disabled {
+  color: #bcc2da;
+  background: #353950;
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  #app > .cursed-reward:not(#_) > header > h1 {
+    padding-left: 16px;
+    font-size: 18px;
+  }
+  #app > .cursed-reward:not(#_) > .cursed-reward-topbar {
+    padding: 10px 16px 10px 8px;
+  }
+  #app > .cursed-reward:not(#_) > .cursed-reward-topbar > .run-strip {
+    display: none;
+  }
+  #app > .cursed-reward:not(#_) .cursed-options {
+    grid-template: none/minmax(0, 1fr);
+    gap: 12px;
+    align-content: start;
+    padding: 14px 16px;
+  }
+  #app > .cursed-reward:not(#_) .cursed-options article {
+    display: grid;
+    grid-template: auto/72px minmax(0, 1fr);
+    gap: 8px 12px;
+    align-items: start;
+    padding: 12px;
+  }
+  #app > .cursed-reward:not(#_) .cursed-options article > * {
+    grid-column: 2;
+  }
+  #app > .cursed-reward:not(#_) .cursed-options article > .relic-artwork {
+    grid-row: 1/5;
+    grid-column: 1;
+    width: 72px;
+    height: 72px;
+    padding: 4px;
+  }
+  #app > .cursed-reward:not(#_) .cursed-options article > h2 {
+    font-size: 17px;
+    text-align: left;
+  }
+  #app > .cursed-reward:not(#_) .cursed-options article > :is(.relic-benefit, .relic-drawback) {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  #app > .cursed-reward:not(#_) > footer {
+    gap: 10px;
+    padding-inline: 16px;
+  }
+  #app > .cursed-reward:not(#_) > footer > button {
+    flex: 1 1 40%;
+  }
+  #app > .cursed-reward:not(#_) > footer > .shadow-take {
+    flex-basis: 100%;
+  }
+}
+/* ---- The relics of the run ---- */
+#modal:not(#_):has(> .relic-ledger) {
+  width: min(980px, 92vw);
+}
+
+.relic-ledger.window-body:not(#_#_) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.relic-ledger.window-body:not(#_#_) > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #bcc2da;
+  text-align: left;
+}
+.relic-ledger.window-body:not(#_#_) .run-challenge-level {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  flex: none;
+  padding: 0 14px;
+  margin: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+}
+.relic-ledger.window-body:not(#_#_) .run-challenge-level > summary {
+  min-height: 52px;
+  padding: 0;
+}
+.relic-ledger.window-body:not(#_#_) .relic-ledger-tools {
+  display: grid;
+  flex: none;
+  grid-template: auto/2fr 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+}
+.relic-ledger.window-body:not(#_#_) .relic-ledger-tools > * {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+}
+.relic-ledger.window-body:not(#_#_) .relic-ledger-tools > ::placeholder {
+  color: #bcc2da;
+}
+.relic-ledger.window-body:not(#_#_) .relic-ledger-split {
+  display: grid;
+  grid-template: auto minmax(0, 1fr)/minmax(0, 1fr) minmax(0, 340px);
+  gap: 16px;
+  align-items: start;
+  min-height: 0;
+  margin: 0;
+}
+.relic-ledger.window-body:not(#_#_) .relic-icon-grid {
+  display: grid;
+  grid-template: none/repeat(auto-fill, minmax(68px, 1fr));
+  gap: 10px;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+}
+.relic-ledger.window-body:not(#_#_) .relic-icon-grid > h4 {
+  grid-column: 1/-1;
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+.relic-ledger.window-body:not(#_#_) .relic-icon-grid > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 6px;
+  background: #1c1e2b;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.relic-ledger.window-body:not(#_#_) .relic-icon-grid > button.cursed {
+  background: #5a4d88;
+}
+.relic-ledger.window-body:not(#_#_) .relic-icon-grid > button.fused {
+  background: #3f5684;
+}
+.relic-ledger.window-body:not(#_#_) .relic-icon-grid > button.permanent-curse {
+  background: #7b4457;
+}
+.relic-ledger.window-body:not(#_#_) .relic-icon-grid > button[aria-selected=true] {
+  background: #ffbf9f;
+}
+.relic-ledger.window-body:not(#_#_) .relic-icon-grid > button > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #1c1e2b;
+  border: 0;
+  border-radius: 0;
+}
+.relic-ledger.window-body:not(#_#_) .relic-ledger-detail {
+  grid-area: 1/2/3/3;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  display: grid;
+  grid-template: auto/80px minmax(0, 1fr);
+  gap: 8px 14px;
+  align-content: start;
+  align-items: start;
+  width: auto;
+  min-height: 0;
+  padding: 16px;
+  margin: 0;
+  text-align: left;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) > * {
+  grid-column: 1/3;
+  margin: 0;
+  text-align: left;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) > .relic-card-art {
+  position: relative;
+  grid-row: 1/4;
+  grid-column: 1;
+  width: 80px;
+  height: 80px;
+  padding: 6px;
+  background: #1c1e2b;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) > .relic-card-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) > :is(h3, .relic-card-status, .relic-card-price) {
+  grid-column: 2;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) > h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) > .relic-card-text {
+  grid-column: 2;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) > .relic-card-text p {
+  margin: 0;
+  font-size: inherit;
+  text-align: left;
+}
+.relic-ledger.window-body:not(#_#_) .relic-card:not([hidden]) > button:not(.fusion-hint) {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 52px;
+  padding: 6px 18px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  background: #7b4457;
+}
+.relic-ledger.window-body:not(#_#_) .started-fusions {
+  grid-column: 1;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.relic-ledger.window-body:not(#_#_) .started-fusions > h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f6f4fb;
+  text-align: left;
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  .relic-ledger.window-body:not(#_#_) .relic-ledger-tools {
+    grid-template: auto auto/1fr 1fr;
+  }
+  .relic-ledger.window-body:not(#_#_) .relic-ledger-tools > input {
+    grid-column: 1/3;
+  }
+  .relic-ledger.window-body:not(#_#_) .relic-ledger-split {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .relic-ledger.window-body:not(#_#_) .relic-icon-grid {
+    grid-template: none/repeat(5, minmax(0, 1fr));
+  }
+}
+/* ---- The save slots ---- */
+.run-slots.window-body:not(#_#_) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.run-slots.window-body:not(#_#_) > .run-slot {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  display: grid;
+  flex: none;
+  grid-template: auto/88px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 14px;
+  margin: 0;
+  text-align: left;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+.run-slots.window-body:not(#_#_) > .run-slot.empty,
+.run-slots.window-body:not(#_#_) > .run-slot.empty:disabled {
+  grid-template: 76px/auto auto;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #bcc2da;
+  clip-path: none;
+  background: none;
+  border: 2px dashed #868db0;
+  filter: none;
+}
+.run-slots.window-body:not(#_#_) > .run-slot.empty > .slot-detail,
+.run-slots.window-body:not(#_#_) > .run-slot.empty:disabled > .slot-detail {
+  width: auto;
+}
+.run-slots.window-body:not(#_#_) .slot-portrait {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  position: relative;
+  width: 88px;
+  height: 88px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #3f5684;
+  border: 0;
+  border-radius: 0;
+}
+.run-slots.window-body:not(#_#_) .slot-portrait > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.run-slots.window-body:not(#_#_) .slot-portrait > .level-badge {
+  position: absolute;
+  inset: auto 0 0 auto;
+  margin: 0;
+  transform: none;
+}
+.run-slots.window-body:not(#_#_) .slot-detail {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+}
+.run-slots.window-body:not(#_#_) .slot-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+.run-slots.window-body:not(#_#_) .slot-number,
+.run-slots.window-body:not(#_#_) .slot-detail > small {
+  font-size: 13px;
+  color: #bcc2da;
+}
+.run-slots.window-body:not(#_#_) .slot-action {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  padding: 12px 18px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #33201c;
+  text-align: center;
+  background: #ffbf9f;
+  border: 0;
+  border-radius: 0;
+}
+
+#modal:not(#_):has(> .run-slots) {
+  width: min(680px, 92vw);
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  #modal:not(#_):has(> :is(.run-slots, .relic-ledger)) {
+    width: 100vw;
+  }
+  .run-slots.window-body:not(#_#_) > .run-slot:not(.empty) {
+    grid-template: auto/88px minmax(0, 1fr);
+  }
+  .run-slots.window-body:not(#_#_) > .run-slot:not(.empty) > .slot-action {
+    grid-column: 1/3;
+  }
+}

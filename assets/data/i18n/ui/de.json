@@ -8156,5 +8156,8 @@
  "{0} marks of {1}": "{0} von {1} Marken",
  "Left after unlocking: {0}": "Übrig nach dem Freischalten: {0}",
  "Unlock with {0} marks": "Mit {0} Marken freischalten",
- "Boss marks: {0}": "Boss-Marken: {0}"
+ "Boss marks: {0}": "Boss-Marken: {0}",
+ "Coins earned": "Verdiente Münzen",
+ "Total": "Gesamt",
+ "Take {0}": "{0} nehmen"
 }

@@ -8247,5 +8247,8 @@
  "{0} marks of {1}": "印 {1}個のうち{0}個",
  "Left after unlocking: {0}": "解放後の残り：{0}",
  "Unlock with {0} marks": "印{0}個で解放",
- "Boss marks: {0}": "ボスの印：{0}"
+ "Boss marks: {0}": "ボスの印：{0}",
+ "Coins earned": "獲得コイン",
+ "Total": "合計",
+ "Take {0}": "{0}を選ぶ"
 }
