@@ -35,7 +35,7 @@
 
 @media (orientation: portrait) and (max-height: 740px) {
   .page:not(.boss) .routes:not(.tag-routes) {
-    grid-template-rows: repeat(5, minmax(114px, 1fr));
+    grid-template-rows: repeat(var(--route-rows, 5), minmax(114px, 1fr));
     overflow-y: auto;
   }
   .page:not(.boss) .routes:not(.tag-routes) .opponent {
