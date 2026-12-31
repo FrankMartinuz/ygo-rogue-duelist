@@ -199,6 +199,7 @@ import {
 import { searchMarks } from "../cards/card-search.js";
 import { isExtraDeckCard } from "../engine/extra-deck.js";
 import { mountShadowChoice } from "../relics/shadow-choice.js";
+import { t } from "../core/i18n.js";
 import { mountRunProgress } from "../campaign/run-progress.js";
 import {
   mountRunCard,

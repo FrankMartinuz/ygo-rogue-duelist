@@ -1,0 +1,347 @@
+/* ==== Before and after a duel (mockups 17 and 26) ====
+   The versus card (src/campaign/duel-loading.js): the opponent over the player on phones, side by side on PC, each in
+   front of beams in their colour. The scene of a won duel (src/duel/win-scene.js): your duelist, four figures, the way on. */
+@use "cut";
+@use "palette";
+
+.duel-intro:not(#_):not(#_#_) {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  background: palette.$ink;
+
+  > .encounter-aura {
+    display: none;
+  }
+  > .versus-stage {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
+    gap: 4px;
+    align-items: stretch;
+    width: auto;
+    min-height: 0;
+  }
+  .versus-side {
+    --boss-deep: #{palette.$blue-deep};
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background: palette.$ink;
+
+    :is(.stone, .stone-lit, .tip, .floor) {
+      display: none;
+    }
+  }
+  .versus-opponent {
+    --boss-deep: #{palette.$red-deep};
+    order: -1;
+  }
+  .versus-mark {
+    display: none;
+  }
+  .versus-portraits,
+  .versus-portraits:has(> :nth-child(2)) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: 0;
+    height: auto;
+    border: 0;
+    box-shadow: none;
+  }
+  .versus-portrait {
+    position: relative;
+    height: 100%;
+
+    > img:not(#_) {
+      position: absolute;
+      inset: 5% 0 0;
+      width: 100%;
+      height: 95%;
+      object-fit: contain;
+      object-position: 72% 100%;
+    }
+    > strong {
+      right: auto;
+      bottom: 34px;
+      padding: 10px 14px 2px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: left;
+      text-shadow: none;
+      background: palette.$ink;
+    }
+  }
+  .versus-player .versus-portrait > img:not(#_) {
+    object-position: 28% 100%;
+  }
+  .versus-player .versus-portrait > strong {
+    right: 0;
+    left: auto;
+  }
+  .versus-lp {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    gap: 6px;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 2px 14px 10px;
+    margin: 0;
+    line-height: 1;
+    color: palette.$text;
+    background: palette.$ink;
+
+    small {
+      order: 2;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: palette.$muted;
+    }
+    strong {
+      font: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      text-shadow: none;
+    }
+  }
+  .versus-player .versus-lp {
+    right: 0;
+    left: auto;
+  }
+  .uc-opponent-tag {
+    top: 12px;
+    bottom: auto;
+  }
+
+  /* What stands under the two: the duel's number, the coin, a tip. */
+  > .cinematic-copy {
+    display: none;
+  }
+  > .versus-coin,
+  > .duel-loading,
+  > .loading-tip {
+    grid-column: 1;
+    justify-self: center;
+  }
+  > .versus-coin {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 20px 0;
+
+    &[hidden] {
+      visibility: hidden;
+    }
+    strong {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: palette.$text;
+    }
+  }
+  /* Tails has no eye. */
+  > .versus-coin.tails :is(.eye, .eye + .mark) {
+    fill: palette.$gold-deep;
+  }
+  .versus-coin-art {
+    flex: none;
+    width: 52px;
+    height: 52px;
+
+    .rim,
+    .mark {
+      fill: palette.$gold-deep;
+    }
+    .face {
+      fill: palette.$gold;
+    }
+    .eye {
+      fill: palette.$gold;
+    }
+  }
+  > .duel-loading {
+    margin: 12px 0 0;
+  }
+  > .loading-tip {
+    @include cut.corners(9px);
+    box-sizing: border-box;
+    width: min(520px, 100vw - 32px);
+    min-height: 96px;
+    padding: 10px 18px;
+    margin: 14px 0 calc(16px + env(safe-area-inset-bottom));
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+
+    small {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: palette.$muted;
+      text-transform: none;
+    }
+    b {
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+}
+@media (orientation: landscape) {
+  .duel-intro:not(#_):not(#_#_) {
+    > .versus-stage {
+      grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+    }
+    .versus-opponent {
+      order: 0;
+    }
+    .versus-portrait > img:not(#_),
+    .versus-player .versus-portrait > img:not(#_) {
+      object-position: 50% 100%;
+    }
+    .versus-player .versus-portrait > strong,
+    .versus-player .versus-lp {
+      right: auto;
+      left: 0;
+    }
+    .versus-portrait > strong {
+      bottom: 38px;
+      padding: 14px 24px 2px;
+      font-size: clamp(18px, 3vh, 28px);
+    }
+    .versus-lp {
+      height: 38px;
+      padding: 2px 24px 12px;
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 640px) {
+  .duel-intro:not(#_):not(#_#_) {
+    > .versus-coin {
+      padding-top: 8px;
+    }
+    .versus-coin-art {
+      width: 34px;
+      height: 34px;
+    }
+    > .duel-loading {
+      margin: 8px 0;
+    }
+  }
+}
+
+.win-scene:not(#_):not(#_#_) {
+  --boss-deep: #{palette.$blue-deep};
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  color: palette.$text;
+  background: palette.$ink;
+
+  .win-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+
+    > img {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: auto;
+      max-width: 100%;
+      height: 92%;
+      object-fit: contain;
+      object-position: bottom;
+      transform: translateX(-50%);
+    }
+    > h1 {
+      position: absolute;
+      top: calc(26px + env(safe-area-inset-top));
+      left: 0;
+      padding: 9px 26px;
+      margin: 0;
+      font-family: inherit;
+      font-size: clamp(28px, 5vh, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: palette.$ink;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: palette.$gold;
+    }
+    .stone {
+      fill: palette.$purple-deep;
+    }
+    .stone-lit {
+      fill: palette.$purple-deep;
+    }
+    .tip {
+      display: none;
+    }
+  }
+  footer {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    background: palette.$surface;
+    border: 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: min(900px, 100%);
+    margin: 0;
+
+    > div {
+      @include cut.corners(9px);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px;
+      text-align: center;
+      background: palette.$raised;
+    }
+    dd {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    dt {
+      font-size: 13px;
+      line-height: 1.2;
+      color: palette.$muted;
+    }
+  }
+  .win-next {
+    @include cut.corners(11px);
+    width: min(900px, 100%);
+    min-height: 52px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: palette.$action-text;
+    background: palette.$action;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+@media (min-width: 651px) {
+  .win-scene:not(#_):not(#_#_) dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

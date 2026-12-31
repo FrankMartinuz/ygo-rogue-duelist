@@ -578,9 +578,26 @@ import { disposedCardsNotice } from "./src/rewards/disposed-cards.js";
 
 import { wakeActGlowBlink } from "./src/duel/act-glow-blink.js";
 
-import { duelLogMarkup } from "./src/duel/duel-log-ui.js";
+import {
+  duelLogMarkup,
+  logTabs,
+  mountLogTabs,
+} from "./src/duel/duel-log-ui.js";
+import {
+  answerRow,
+  attackMarkup,
+  battleForecast,
+  chainListMarkup,
+} from "./src/duel/panel-prompt.js";
+import { damageDone, showWinScene } from "./src/duel/win-scene.js";
+import { tabsMarkup } from "./src/ui/window-tabs.js";
+import { mountPileWindow, pileTabs } from "./src/duel/pile-window.js";
 import { saveDuelWhenHidden } from "./src/duel/hidden-save.js";
-import { duelOptionsMarkup, surrenderMarkup } from "./src/duel/duel-options.js";
+import {
+  duelOptionsMarkup,
+  optionRow,
+  surrenderMarkup,
+} from "./src/duel/duel-options.js";
 import {
   dockActions,
   duelGlyph,
@@ -8528,6 +8545,26 @@ const quickSoundSettings = () =>
   (lineMuted(state.settings, "master") ? muteAllSetting() : "") +
   soundLine("music", "Music") +
   soundLine("sound", "Sound Effects");
+// The switches of Settings › Gameplay a duel's Options window repeats.
+const duelQuickToggles = () =>
+  settingToggle(
+    "Faster Animations",
+    "",
+    "data-faster-animations",
+    state.settings.fasterAnimations,
+  ) +
+  settingToggle(
+    "Auto-Pick Single Choices",
+    "",
+    "data-auto-pick-single",
+    state.settings.autoPickSingle !== false,
+  ) +
+  settingToggle(
+    "Auto-Placement",
+    "",
+    "data-auto-placement",
+    state.settings.autoPlacement,
+  );
 // Plays what a volume line sounds like now; Music is heard as it is.
 function playVolumeSample(line) {
   if (line === "voice") playUISound("kill-perfect.wav", { spoken: true });
@@ -10700,6 +10737,11 @@ const versusFace = (run, id) => ({
   ...content.characters[id],
   collector: !!run.fallen_routes?.[id],
 });
+// Who starts, on the versus card.
+const coinLine = (run) =>
+  run.first_player === 1
+    ? "Coin toss: tails - opponent starts."
+    : "Coin toss: heads - you start.";
 // Which duel of the run it is, as the opponent screen's title says it.
 const duelLabel = (run) =>
   `Loop ${(run.loop || 0) + 1} · Duel ${(run.round || 0) + 1} / ${runLength(run)}`;
@@ -10722,7 +10764,10 @@ async function startDuel(resume = false, opponent = null) {
       resetChainMode();
       await command("choose", opponent);
       await command("begin");
-      card.showLP([state.run.mobile_duel.lp, state.run.mobile_duel.enemyLP]);
+      card.showLP(
+        [state.run.mobile_duel.lp, state.run.mobile_duel.enemyLP],
+        coinLine(state.run),
+      );
       warmOpponents([state.run.opponent]);
       warmDeckArt(
         [
@@ -10796,12 +10841,6 @@ async function startDuel(resume = false, opponent = null) {
     await card.close();
     // The session's first finisher banner finds its styles and letters drawn (perf pass, 2026-12-26).
     juice.prewarmFinisher();
-    if (!resume)
-      toast(
-        state.run.first_player === 1
-          ? "Coin toss: tails - opponent starts."
-          : "Coin toss: heads - you start.",
-      );
     if (!resume) modDuelStartLine(content, state.run);
     if (resume) await updateCoinMilestones(true);
     if (snapshot.finished) {
@@ -11565,6 +11604,7 @@ function selectionEntries(pending = engine?.pending) {
 // Gods, Tribute Payment's extra Tribute) the core keeps the picked cards in unselect_cards, after select_cards; flag
 // 28265d18 (Dec 14): nothing marked them, so a player tapping toward Ra's 4 Tributes kept taking back their own picks.
 function targetPicked(m, i) {
+  if (attackTargetSelection(m)) return aimedTarget(m) === i;
   return m?.type === M.SELECT_UNSELECT_CARD
     ? i >= (m.select_cards?.length || 0)
     : pickSet.has(i);
@@ -11620,13 +11660,20 @@ function dragTribute(m) {
 // Double tap on a card just picked in a "choose up to N" selection confirms it when valid (PlaNow, Dec 20; see stageChoice).
 let lastPick = null;
 // Answers a selection prompt by toggling or confirming the card with index n.
-function chooseTarget(index) {
+function chooseTarget(index, direct = false) {
   const pending = engine.pending,
     entry = selectionEntries(pending).find((x) => x.i === index)?.c;
   if (!entry) return;
 
-  if (attackTargetSelection(pending))
+  // The first tap aims, the second one attacks; a dragged attack goes at once.
+  if (attackTargetSelection(pending)) {
+    if (!direct && aimedTarget(pending) !== index) {
+      attackAim = { key: promptKey(), index };
+      renderDuel();
+      return;
+    }
     return respond({ type: R.SELECT_CARD, indicies: [index] });
+  }
 
   if (targetKnown(entry))
     setPreview(entry.code, {
@@ -12063,7 +12110,7 @@ const attackDrag = installAttackDrag({
     const i = engine.choices().findIndex((a) => a.response.yes === yes);
     if (i >= 0) action("response", { dataset: { response: String(i) } });
   },
-  chooseTarget: (i) => chooseTarget(i),
+  chooseTarget: (i) => chooseTarget(i, true),
   rerender: () => renderDuel(),
   onStart: () => removeActions(),
 });
@@ -12317,6 +12364,68 @@ function fieldSelectBare(pending) {
   );
 }
 
+// The monster an attack is aimed at, before "Attack" is pressed: { key, index } (mockup of 2026-12-31). With a single
+// possible target it is that one from the start, so one tap still attacks.
+let attackAim = null;
+const aimedTarget = (pending) =>
+  attackAim?.key === promptKey()
+    ? attackAim.index
+    : pending.selects.length === 1
+      ? 0
+      : null;
+// Both monsters of the attack and what their numbers alone lead to, in the card panel.
+function attackPanel(pending) {
+  const seat = engine.attacker,
+    mine = snapshot.players[0].monsters[seat?.sequence],
+    aimed = pending.selects[aimedTarget(pending)],
+    foe = aimed && snapshot.players[1].monsters[aimed.sequence];
+  if (!mine) return "";
+  const hidden = !!foe && !(foe.position & POS_FACEUP),
+    // POS_FACEUP_DEFENSE | POS_FACEDOWN_DEFENSE
+    defending = !!foe && !!(foe.position & 12);
+  return attackMarkup({
+    attacker: {
+      name: esc(card(mine.code)?.name || ""),
+      image: image(mine.code),
+      value: statText(mine.attack),
+    },
+    target: foe && {
+      name: hidden ? "Hidden card" : esc(card(foe.code)?.name || ""),
+      image: hidden ? backFor(1) : image(foe.code),
+      value: hidden ? "?" : statText(defending ? foe.defense : foe.attack),
+    },
+    forecast:
+      foe &&
+      battleForecast(mine.attack, {
+        attack: foe.attack,
+        defense: foe.defense,
+        defending,
+        hidden,
+      }),
+  });
+}
+// The answers to a choice made on the board itself: cards on the field and in the hand, or the target of an attack.
+function boardAnswers(pending) {
+  if (promptHidden) return "";
+  if (attackTargetSelection(pending)) {
+    const cancel =
+      pending.can_cancel && !attackDrag.owesTarget
+        ? duelCancel("Cancel", "cancel-target")
+        : "";
+    return answerRow(
+      cancel +
+        duelConfirm(
+          "Attack",
+          "confirm-attack",
+          aimedTarget(pending) === null ? "disabled" : "",
+        ),
+    );
+  }
+  const entries = selectionEntries(pending);
+  if (!entries.length || !entries.every((x) => boardEntry(x.c))) return "";
+  const controls = fieldSelectionControls(pending);
+  return controls ? answerRow(controls) : "";
+}
 // Confirm / cancel / finish buttons for picking cards on the field.
 function fieldSelectionControls(pending) {
   if (pending?.type === M.SELECT_UNSELECT_CARD)
@@ -12461,14 +12570,14 @@ function renderDuel() {
   );
 
   rows.push(
-    `<div class="phases">${phases.map(([phase, label, name]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}><span class="phase-short">${label}</span><span class="phase-full">${name}</span></button>`).join("")}${selectionEntries(pending).length && !attackTargetSelection(pending) && selectionEntries(pending).every((x) => boardEntry(x.c)) ? fieldSelectionControls(pending) : ""}${attackTargetSelection(pending) && pending.can_cancel && !attackDrag.owesTarget ? duelCancel("Cancel attack", "cancel-target") : ""}</div>`,
+    `<div class="phases">${phases.map(([phase, label, name]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}><span class="phase-short">${label}</span><span class="phase-full">${name}</span></button>`).join("")}</div>`,
   );
 
   // patchHand's stand-in hand cards are not the template's, so the reconciler (duel-dom.js) would keep them for good.
   app.querySelectorAll(".hand-temp").forEach((node) => node.remove());
   renderDuelDOM(
     app,
-    `<div class="duel"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.name)}</span>${handCountMarkup(handCount)}</div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.name)}</span><strong>${lpText(board.lp[1])}</strong>${handCountMarkup(board.players[1].hand.length)}</div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}"><div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}<div class="hand"${handStyle}>${board.players[0].hand
+    `<div class="duel"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.name)}</span>${handCountMarkup(handCount)}</div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.name)}</span><strong>${lpText(board.lp[1])}</strong>${handCountMarkup(board.players[1].hand.length)}</div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}"><div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}${boardAnswers(pending)}<div class="hand"${handStyle}>${board.players[0].hand
       .map((entry, i) => {
         if (!entry) return "";
         if (!entry.code)
@@ -14519,12 +14628,19 @@ function reactionPanel(pending, entries, chosen) {
 
 // Buttons and text shown under a prompt for its reactions; resets the staging when the prompt changes.
 function reactionMarkup(pending) {
+  const entries = reactionChoices(pending);
   if (reactionOffer !== promptKey()) {
     reactionOffer = promptKey();
     reactionGroup = null;
+    // The only card that can answer is the one to read now.
+    if (entries.length === 1) {
+      const { choice, source } = entries[0],
+        code = choice.code || source?.code;
+      queueMicrotask(() => setPreview(code, reactionAnchor(source)));
+    }
   }
 
-  const entries = reactionChoices(pending),
+  const only = entries.length === 1,
     chosen = entries.find(reactionSelected),
     chain = !!engine.chainDepth;
 
@@ -14540,21 +14656,32 @@ function reactionMarkup(pending) {
   // as the chooser's Cancel does (CaptDarkMatter, Discord 2026-12-29).
   const picking = choices.length > 0,
     no = chain ? "Do not chain" : "Do not activate",
+    answer = (sign, label) =>
+      `<i aria-hidden="true">${sign}</i><span>${label}</span>`,
     cancel = chosen
       ? btn(
-          "✕",
+          answer("✕", "Back"),
           "choice-back",
           `aria-label="Back" title="Back" ${picking ? "disabled" : ""}`,
           "reaction-decline",
         )
       : btn(
-          "✕",
+          answer("✕", chain ? "Resolve" : "No"),
           "reaction-decline",
           `aria-label="${no}" title="${no}" ${decline && !picking ? "" : "disabled"}`,
           "reaction-decline",
-        );
+        ),
+    links = (engine.activeChain || []).filter((link) => !link.inactive),
+    question =
+      chosen || only
+        ? chain
+          ? "Chain effect?"
+          : "Activate effect?"
+        : chain
+          ? "Add a link?"
+          : "Activate a card?";
 
-  return `<div class="field-reaction" role="group" aria-label="${chain ? "Chain" : "Activate"} effect">${context ? `<div class="reaction-context">${esc(context)}</div>` : ""}<div class="reaction-buttons">${btn("✓", "choice-confirm", `aria-label="Confirm activation" title="Confirm" ${chosen && !picking ? "" : "disabled"}`, "reaction-confirm")}${cancel}</div></div>${picking ? "" : reactionPanel(pending, entries, chosen)}<button class="reaction-orb reaction-available" aria-label="Choose an effect from another location" title="Available effects from other locations" hidden>✦</button>${choices.length ? `<div class="reaction-picker" role="group" aria-label="Choose effect">${choices.map((x) => btn(`<img src="${image(x.choice.code || x.source?.code)}" alt=""><span>${esc(x.choice.label)}</span>`, "reaction-pick", `data-reaction-index="${x.index}"`, reactionSelected(x) ? "reaction-picked" : "")).join("")}${btn("Close", "reaction-close", "", "reaction-close")}</div>` : ""}`;
+  return `<div class="field-reaction" role="group" aria-label="${chain ? "Chain" : "Activate"} effect"><div class="reaction-context">${context && !links.length ? `<small>${esc(context)}</small>` : ""}<b>${question}</b></div><div class="reaction-buttons">${cancel}${btn(answer("✓", chain ? "Respond" : "Activate"), "choice-confirm", `aria-label="Confirm activation" title="Confirm" ${(chosen || only) && !picking ? "" : "disabled"}`, "reaction-confirm")}</div></div>${links.length && !chosen ? chainListMarkup(links.map((link) => ({ link: link.link, code: link.code, name: esc(card(link.code)?.name || engine.name(link.code)), image: image(link.code), mine: link.player === 0 }))) : ""}${picking ? "" : reactionPanel(pending, entries, chosen)}<button class="reaction-orb reaction-available" aria-label="Choose an effect from another location" title="Available effects from other locations" hidden>✦</button>${choices.length ? `<div class="reaction-picker" role="group" aria-label="Choose effect">${choices.map((x) => btn(`<img src="${image(x.choice.code || x.source?.code)}" alt=""><span>${esc(x.choice.label)}</span>`, "reaction-pick", `data-reaction-index="${x.index}"`, reactionSelected(x) ? "reaction-picked" : "")).join("")}${btn("Close", "reaction-close", "", "reaction-close")}</div>` : ""}`;
 }
 
 let promptHidden = false,
@@ -14670,7 +14797,7 @@ function promptMarkup(pending) {
   )
     return "";
 
-  if (attackTargetSelection(pending)) return "";
+  if (attackTargetSelection(pending)) return attackPanel(pending);
 
   if ([M.SELECT_PLACE, M.SELECT_DISFIELD].includes(pending.type))
     return placeSet.length
@@ -14753,12 +14880,12 @@ function promptMarkup(pending) {
     controls = "";
 
   if ([M.SELECT_CARD, M.SELECT_TRIBUTE, M.SELECT_SUM].includes(pending.type))
-    body = `<div class="cardgrid">${pending.selects.map((c, i) => `<button class="cardbtn ${pickSet.has(i) ? "selected" : ""}" data-target="${i}" ${targetKnown(c) ? `data-preview="${c.code}"` : ""}><img src="${targetKnown(c) ? image(c.code) : "assets/card-back.jpg"}">${placeBadge(c)}<span>${targetKnown(c) ? esc(card(c.code)?.name || engine.name(c.code)) : "Face-down card"}${pending.type === M.SELECT_SUM ? `<br>Value ${c.amount & 65535}${c.amount >>> 16 ? " / " + (c.amount >>> 16) : ""}` : ""}</span></button>`).join("")}</div>`;
+    body = `<div class="cardgrid">${pending.selects.map((c, i) => `<button class="cardbtn ${pickSet.has(i) ? "selected" : ""}" data-target="${i}" data-side="${c.controller ?? c.player ?? 0}" ${targetKnown(c) ? `data-preview="${c.code}"` : ""}><img src="${targetKnown(c) ? image(c.code) : "assets/card-back.jpg"}">${placeBadge(c)}<span>${targetKnown(c) ? esc(card(c.code)?.name || engine.name(c.code)) : "Face-down card"}${pending.type === M.SELECT_SUM ? `<br>Value ${c.amount & 65535}${c.amount >>> 16 ? " / " + (c.amount >>> 16) : ""}` : ""}</span></button>`).join("")}</div>`;
   else if (pending.type === M.SELECT_UNSELECT_CARD)
     body = `<div class="cardgrid">${selectionEntries(pending)
       .map(
         ({ c, i }) =>
-          `<button class="cardbtn" data-target="${i}"><img src="${targetKnown(c) ? image(c.code) : "assets/card-back.jpg"}">${placeBadge(c)}<span>${i < pending.select_cards.length ? "Select" : "Remove"} · ${targetKnown(c) ? esc(engine.name(c.code)) : "Hidden card"}</span></button>`,
+          `<button class="cardbtn" data-target="${i}" data-side="${c.controller ?? c.player ?? 0}"><img src="${targetKnown(c) ? image(c.code) : "assets/card-back.jpg"}">${placeBadge(c)}<span>${i < pending.select_cards.length ? "Select" : "Remove"} · ${targetKnown(c) ? esc(engine.name(c.code)) : "Hidden card"}</span></button>`,
       )
       .join("")}</div>`;
   else if ([M.SORT_CARD, M.SORT_CHAIN].includes(pending.type)) {
@@ -14862,14 +14989,54 @@ function promptMarkup(pending) {
   // Dec 25 (Mana, Discord): the window to pick a die result covered the opponent's monsters, whose Levels decide the pick.
   // A number prompt sits over the hand instead (.number-prompt), so the whole field stays visible.
   const place = pending.type === M.ANNOUNCE_NUMBER ? " number-prompt" : "";
+  if (listsCards) body = pickTabs(pending) + body;
   const heading = listsCards
     ? cardPickHeading(pending, subject)
     : `<h3>${wizardCall ? "Call heads or tails" : summonWayChoice(pending) ? `Choose how to ${engine.summonAsk?.set ? "Set" : "Summon"}` : names[pending.type] || "Resolve effect"}</h3>${[M.SELECT_CHAIN, M.SELECT_EFFECTYN].includes(pending.type) ? `<p class="prompt-context">${esc(promptContext(engine, pending))}</p>` : ""}${subject && !confirmation ? `<img class="prompt-card" data-preview="${subject}" src="${image(subject)}" alt="${esc(card(subject)?.name || "Card")}">` : ""}<p class="notice">${esc(promptNotice(pending))}</p>`;
-  const panel = `<section class="prompt${place}">${btn("View field", "view-field", "", "view-field-button")}${relicTag(pending)}${heading}${body}</section>`;
+  const shown = listsCards ? pickedCardRow(pending) : "";
+  const panel = `<section class="prompt${place}">${btn("View field", "view-field", "", "view-field-button")}${relicTag(pending)}${heading}${body}</section>${shown}`;
 
   return controls
     ? `<div class="selection-dialog">${panel}<div class="selection-actions">${controls}</div></div>`
     : panel;
+}
+
+// Whose cards the open list shows: { key, side } with side "all", "0" or "1".
+let pickSide = null;
+// Tabs over a list with cards of both players (mockup 20 of 2026-12-31); none when they are all of one side.
+function pickTabs(pending) {
+  const sides = selectionEntries(pending).map(
+      ({ c }) => c.controller ?? c.player ?? 0,
+    ),
+    theirs = sides.filter((side) => side === 1).length;
+  if (!theirs || theirs === sides.length) return "";
+  const open = pickSide?.key === promptKey() ? pickSide.side : "all";
+  return tabsMarkup(
+    [
+      ["all", `All <i>${sides.length}</i>`],
+      ["0", `You <i>${sides.length - theirs}</i>`],
+      ["1", `Opponent <i>${theirs}</i>`],
+    ],
+    "data-pick-side",
+    open,
+    "Cards",
+  );
+}
+document.addEventListener("click", (event) => {
+  const tab = event.target.closest?.("[data-pick-side]");
+  if (!tab) return;
+  pickSide = { key: promptKey(), side: tab.dataset.pickSide };
+  renderDuel();
+});
+// The card picked last, with its numbers, under the list; the eye opens its window.
+function pickedCardRow(pending) {
+  const picked = selectionEntries(pending).find(
+      (x) => x.i === [...pickSet].at(-1),
+    )?.c,
+    info = picked && targetKnown(picked) && card(picked.code);
+  if (!info) return "";
+  const stat = (value) => (value < 0 ? "?" : statText(value));
+  return `<div class="picked-card"><img src="${image(picked.code)}" alt=""><span><b>${esc(info.name)}</b><small>${esc(info.type)} · ${esc(info.race)}</small>${info.data.type & TYPE_MONSTER ? `<strong>ATK ${stat(info.atk)} / DEF ${stat(info.defense)}</strong>` : ""}</span><button type="button" class="pile-read" data-inspect="${picked.code}" aria-label="Details" title="Details">${duelGlyph("read")}</button></div>`;
 }
 
 // Unstable DNA opens on last Duel's Type and Attribute (itch.io, user 2026-11-22): one tap confirms. Per device, best effort.
@@ -14971,12 +15138,14 @@ async function openBehaviourReport(
       kind,
       text: esc(text),
       buttons:
+        btn("Cancel", "close") +
         btn(
           "Send report",
           "send-behaviour",
           session ? "disabled" : "",
-          "main-action",
-        ) + btn("Send unsent flags", "send-unsent-flags"),
+          "primary",
+        ),
+      unsent: btn("Send unsent flags", "send-unsent-flags"),
     }),
   );
 
@@ -15898,6 +16067,22 @@ async function completeDuel(winner) {
     throw error;
   }
   if (winner !== 0) track("defeat");
+  else {
+    const { total, biggest } = damageDone(engine.logs || []);
+    await showWinScene({
+      sprite: `assets/${esc(character()?.sprite || "")}`,
+      next: "Continue",
+      figures: [
+        ["LP left", statText(snapshot.lp[0])],
+        [
+          "Turns",
+          Math.max(1, snapshot.turn - (state.run.first_player === 1 ? 1 : 0)),
+        ],
+        ["Damage", statText(total)],
+        ["Biggest hit", statText(biggest)],
+      ],
+    });
+  }
   engine.destroy();
   snapshot = null;
   clearInterval(backgroundAnimationTimer);
@@ -16271,12 +16456,12 @@ function showPile(player, kind) {
     if (!summons.length) return toast("This pile is hidden.");
     return dialog(
       "Special Summon from your Deck",
-      `<div class="cardgrid pile-inspection pile-pictures">${summons
+      `<div class="window-body"><div class="cardgrid pile-inspection pile-pictures">${summons
         .map(
           (entry) =>
             `<div>${cardButton(entry.code, `data-inspect="${entry.code}"`)}${pileActionButtons(0, L.DECK, entry)}</div>`,
         )
-        .join("")}</div>`,
+        .join("")}</div></div>`,
     );
   }
   const watching = !!tagUI?.watching;
@@ -16298,7 +16483,7 @@ function showPile(player, kind) {
         { extra: "Extra Deck", grave: "Graveyard", banished: "Banished cards" }[
           kind
         ],
-      `<div class="cardgrid pile-inspection pile-pictures">${cards
+      `<div class="window-body">${kind === "extra" || watching ? "" : pileTabs(player, kind, (owner, pile) => (pile === "grave" && questionHidesGrave(engine, owner) ? "?" : snapshot.players[owner][pile].filter(Boolean).length))}<div class="cardgrid pile-inspection pile-pictures">${cards
         .map((entry) =>
           player === 0 ||
           watching ||
@@ -16320,8 +16505,30 @@ function showPile(player, kind) {
         )
         .join(
           "",
-        )}</div>${cards.length ? "" : "<p>This pile is empty.</p>"}${riteSpellsMarkup(player, kind)}`,
+        )}</div>${cards.length ? "" : "<p>This pile is empty.</p>"}${riteSpellsMarkup(player, kind)}<section class="pile-detail" hidden></section></div>`,
     );
+    mountPileWindow(modal, {
+      esc,
+      picture: image,
+      open: showPile,
+      facts: (id) => {
+        prioritizeLocalizedCard(id);
+        const info = card(id),
+          stat = (value) => (value < 0 ? "?" : statText(value));
+        return info.data.type & TYPE_MONSTER
+          ? {
+              name: info.name,
+              line: `${info.type} · ${info.race} · ${info.attribute}`,
+              stats: `ATK ${stat(info.atk)} / DEF ${stat(info.defense)}`,
+              text: displayCardText(info.desc),
+            }
+          : {
+              name: info.name,
+              line: `${info.type} · ${info.race}`,
+              text: displayCardText(info.desc),
+            };
+      },
+    });
   } finally {
     cardOwner = 0;
   }
@@ -17134,7 +17341,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
 
   // Opens the duel log window.
   if (a === "log") {
-    /* The song that is playing, at the top of the log (Colonelwheel on Discord, Dec 17; user, Dec 19) */ const song =
+    /* The song that is playing, under the log (Colonelwheel on Discord, Dec 17; user, Dec 19) */ const song =
         state.settings?.music && !music.paused && currentPick
           ? soundtrackById(currentPick)
           : null,
@@ -17144,15 +17351,15 @@ async function action(a, el = { dataset: {} }, silent = false) {
           : "";
     dialog(
       "Duel log",
-      songLine +
-        duelLogMarkup(
-          engine?.logs || [],
-          content.cards,
-          image,
-          engine?.logCodes,
-          state.run?.first_player === 1 ? 1 : 0,
-        ),
+      `<div class="window-body">${logTabs()}${duelLogMarkup(
+        engine?.logs || [],
+        content.cards,
+        image,
+        engine?.logCodes,
+        state.run?.first_player === 1 ? 1 : 0,
+      )}${songLine}</div>`,
     );
+    mountLogTabs(modal);
     return;
   }
 
@@ -17336,9 +17543,8 @@ async function action(a, el = { dataset: {} }, silent = false) {
       "Tutorial",
       duelOptionsMarkup(
         quickSoundSettings(),
-        btn("Log", "log") +
-          btn("Settings", "duel-settings") +
-          btn("Leave the tutorial", "lesson-leave"),
+        optionRow("Settings", "duel-settings") + optionRow("Log", "log"),
+        { leave: ["Leave the tutorial", "lesson-leave"] },
       ),
     );
     return;
@@ -17372,7 +17578,8 @@ async function action(a, el = { dataset: {} }, silent = false) {
         sandbox.setup.modDuel ? "Duel" : "Free Duel",
         duelOptionsMarkup(
           quickSoundSettings(),
-          `${sandbox.setup.tournament ? "" : `${btn("Your relics", "relic-ledger")}${btn("Opponent relics", "active-curses")}`}${btn("Log", "log")}${btn("Send a Flag", "flag-behaviour")}${btn("Settings", "duel-settings")}${sandbox.setup.destiny ? "" : sandbox.setup.tournament ? `${btn("Restart duel", "sandbox-rematch")}${btn("Back to the bracket", "sandbox-bracket")}${btn("Leave Free Duels", "sandbox-leave")}` : sandbox.setup.modDuel ? `${btn("Restart duel", "sandbox-rematch")}${btn("Leave duel", "sandbox-leave")}` : `${btn("Restart duel", "sandbox-rematch")}${btn("Change setup", "sandbox-setup")}${btn("Leave Free Duels", "sandbox-leave")}`}`,
+          `${sandbox.setup.tournament ? "" : `${optionRow("Your relics", "relic-ledger")}${optionRow("Opponent relics", "active-curses")}`}${optionRow("Log", "log")}${optionRow("Send a Flag", "flag-behaviour")}${optionRow("Settings", "duel-settings")}${sandbox.setup.destiny ? "" : sandbox.setup.tournament ? `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Back to the bracket", "sandbox-bracket")}${optionRow("Leave Free Duels", "sandbox-leave")}` : sandbox.setup.modDuel ? `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Leave duel", "sandbox-leave")}` : `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Change setup", "sandbox-setup")}${optionRow("Leave Free Duels", "sandbox-leave")}`}`,
+          { toggles: duelQuickToggles(), resume: "resume-duel" },
         ),
       );
       return;
@@ -17413,7 +17620,8 @@ async function action(a, el = { dataset: {} }, silent = false) {
       "Options",
       duelOptionsMarkup(
         quickSoundSettings(),
-        `${btn("Log", "log")}${btn("Settings", "duel-settings")}${btn("Exit", "pause")}${tagUI.spectating ? "" : btn("Surrender", "surrender")}${tagUI.pauseButton?.() || ""}`,
+        `${optionRow("Settings", "duel-settings")}${optionRow("Log", "log")}${tagUI.pauseButton?.() || ""}${tagUI.spectating ? "" : optionRow("Surrender", "surrender")}`,
+        { toggles: duelQuickToggles(), leave: ["Exit", "pause"] },
       ),
     );
     return;
@@ -17424,13 +17632,21 @@ async function action(a, el = { dataset: {} }, silent = false) {
       "Options",
       duelOptionsMarkup(
         quickSoundSettings(),
-        btn("Relics", "relic-ledger") +
-          btn("Log", "log") +
-          btn("Coin bonuses", "coin-bonuses") +
-          btn("Settings", "duel-settings") +
-          btn("Send a Flag", "flag-behaviour") +
-          btn("Surrender", "surrender") +
-          btn(tagUI ? "Exit" : "Save and quit", "pause", "", "main-action"),
+        optionRow("Settings", "duel-settings") +
+          optionRow("Log", "log") +
+          optionRow("Relics", "relic-ledger") +
+          optionRow("Coin bonuses", "coin-bonuses") +
+          optionRow(
+            "Send a Flag",
+            "flag-behaviour",
+            "A bug or a wrong move of the CPU",
+          ) +
+          optionRow("Surrender", "surrender", "This ends the current run."),
+        {
+          toggles: duelQuickToggles(),
+          leave: [tagUI ? "Exit" : "Save and quit", "pause"],
+          resume: tagUI ? "close" : "resume-duel",
+        },
       ),
     );
     return;
@@ -19599,7 +19815,18 @@ async function action(a, el = { dataset: {} }, silent = false) {
   }
 
   // Sends the staged choice to the engine.
+  if (a === "confirm-attack") {
+    const pending = engine?.pending;
+    if (attackTargetSelection(pending) && aimedTarget(pending) !== null)
+      return chooseTarget(aimedTarget(pending), true);
+    return;
+  }
   if (a === "choice-confirm") {
+    // One card can answer and it is on show: "Activate" needs no tap on the card first.
+    const [only, other] = reactionChoices();
+    if (!stagedChoice && only && !other) {
+      return respond(only.choice.response);
+    }
     const chosen = stagedChoice;
     if (!chosen || chosen.key !== promptKey()) {
       stagedChoice = null;

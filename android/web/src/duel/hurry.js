@@ -41,5 +41,5 @@ export function endHurry() {
 export const hurriesDuel = (target) =>
   !!target?.closest?.(".duel .field-wrap, .duel .hand, .duel .enemy-hand") &&
   !target.closest(
-    "dialog, .prompt, .selection-dialog, .field-selection, .field-reaction, .reaction-prompt, .phases, .duel-end",
+    "dialog, .prompt, .selection-dialog, .field-selection, .field-reaction, .reaction-prompt, .answer-row, .panel-prompt, .phases, .duel-end",
   );

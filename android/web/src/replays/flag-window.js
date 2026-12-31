@@ -16,10 +16,16 @@ const TEXT_CHARS =
 // The description as it is sent. No kind chosen: the text alone, so nobody has to choose one to report a problem.
 export const flagDescription = (kind, text) => kindPrefix(kind) + text.trim();
 
-// Body of the window. status: the line under the box; kind: the one chosen at the start; buttons: Send report and
-// Send unsent flags.
-export const flagWindowMarkup = ({ status, kind = "", text = "", buttons }) =>
-  `<div class="flag-kinds" role="group" aria-label="Kind of flag">${FLAG_KINDS.map((name) => `<button type="button" data-do="flag-kind" data-kind="${name}" aria-pressed="${name === kind}">${name}</button>`).join("")}</div><label for="behaviour-description">Describe what happened</label><textarea id="behaviour-description" maxlength="${TEXT_CHARS}" rows="5">${text}</textarea><p id="behaviour-status" role="status">${status}</p><div class="flag-actions">${buttons}</div>`;
+// Body of the window. status: the line under the box; kind: the one chosen at the start; buttons: Cancel and Send
+// report; unsent: the button that sends the flags kept on this device.
+export const flagWindowMarkup = ({
+  status,
+  kind = "",
+  text = "",
+  buttons,
+  unsent = "",
+}) =>
+  `<div class="window-body flag-window"><h3>What kind of problem?</h3><div class="flag-kinds" role="group" aria-label="Kind of flag">${FLAG_KINDS.map((name) => `<button type="button" data-do="flag-kind" data-kind="${name}" aria-pressed="${name === kind}">${name}</button>`).join("")}</div><label for="behaviour-description">Describe what happened</label><textarea id="behaviour-description" maxlength="${TEXT_CHARS}" rows="5">${text}</textarea><p id="behaviour-status" role="status">${status}</p><p class="flag-note">The replay of this Duel goes with it: moves, Decks and relics.</p>${unsent}</div><div class="window-actions flag-actions">${buttons}</div>`;
 
 // The kind chosen in the open window, or "".
 export const chosenFlagKind = (root = document) =>

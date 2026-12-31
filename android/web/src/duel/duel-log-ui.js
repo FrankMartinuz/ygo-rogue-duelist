@@ -4,6 +4,7 @@
 // Classes used by mobile.css: duel-log, log-turn, log-action, log-event, log-loss, log-you, log-opponent, log-thumbs,
 // log-text.
 import { isBattleCause, lossPart } from "../engine/log-lines.js";
+import { openTab, tabsMarkup } from "../ui/window-tabs.js";
 // Resolve only card names already present in the player-visible log text.
 // Never consult hidden engine zones to enrich an entry.
 // Per card list: the name->id map and the name regex, built once because logs are re-read on every open.
@@ -80,10 +81,36 @@ function lossSide(logs, i, cause) {
       "",
   );
 }
+// The tabs over the log; a row belongs to the first kind whose words it has, or to "All" alone.
+const FILTERS = [
+  ["all", "All"],
+  ["attack", "Attacks"],
+  ["effect", "Effects"],
+  ["lp", "LP"],
+];
+const kindOf = (text) =>
+  / LP\b/.test(text)
+    ? "lp"
+    : /\battacks?\b/.test(text)
+      ? "attack"
+      : /\bactivates?\b|\beffect\b/i.test(text)
+        ? "effect"
+        : "other";
+export const logTabs = () =>
+  tabsMarkup(FILTERS, "data-log-filter", "all", "Duel log");
+/** Lets the tabs of the open log window choose which rows show (styles/mobile/_64-duel-windows.scss hides the rest). */
+export function mountLogTabs(root) {
+  root.querySelector(".window-tabs")?.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-log-filter]");
+    if (!tab) return;
+    openTab(tab);
+    root.querySelector(".duel-log").dataset.show = tab.dataset.logFilter;
+  });
+}
 // A row about lost LP: how much, then what did it.
 function lossRow(logs, i, loss) {
   const cause = logs[i].slice(loss.length).replace(/^ · /, "");
-  return `<p class="log-event log-loss${lossSide(logs, i, cause)}"><b>${esc(loss)}</b>${cause ? ` <span>${esc(cause)}</span>` : ""}</p>`;
+  return `<p class="log-event log-loss${lossSide(logs, i, cause)}" data-kind="lp"${isBattleCause(cause) ? ' data-also="attack"' : ""}><b>${esc(loss)}</b>${cause ? ` <span>${esc(cause)}</span>` : ""}</p>`;
 }
 // Up to three card pictures for a log row.
 const thumbs = (ids, image) =>
@@ -100,8 +127,8 @@ function logRow(logs, i, cards, image, codes) {
   if (loss) return lossRow(logs, i, loss);
   const ids = logCards(text, cards, codes?.[i]);
   return ids.length
-    ? `<button class="log-action${side(text)}" data-do="log-action" data-cards="${ids.join(",")}">${image ? thumbs(ids, image) : ""}<span class="log-text">${esc(text)}</span><small>›</small></button>`
-    : `<p class="log-event${side(text)}">${esc(text)}</p>`;
+    ? `<button class="log-action${side(text)}" data-kind="${kindOf(text)}" data-do="log-action" data-cards="${ids.join(",")}">${image ? thumbs(ids, image) : ""}<span class="log-text">${esc(text)}</span><small>›</small></button>`
+    : `<p class="log-event${side(text)}" data-kind="${kindOf(text)}">${esc(text)}</p>`;
 }
 // HTML of the whole log. Lines like "Turn 3 · ..." become headings. `image(id)` gives a card picture URL, or null for
 // no thumbnails. `codes[i]`: line i's own cards (engine.js logCodes). Rows with cards are buttons
@@ -124,13 +151,11 @@ export function duelLogMarkup(
     const turn = Number(TURN.exec(text)?.[1]);
     if (turn) {
       const shown = turn - skippedTurns;
-      if (shown > 0)
-        html += `<h4 class="log-turn">${esc(text.replace(TURN, `Turn ${shown} · `))}</h4>`;
-      html += turnRows;
+      html += `<section class="log-group">${shown > 0 ? `<h4 class="log-turn${text.endsWith("Your turn") ? " log-you" : ""}">${esc(text.replace(TURN, `Turn ${shown} · `))}</h4>` : ""}${turnRows}</section>`;
       turnRows = "";
     } else turnRows += logRow(logs, i, cards, image, codes);
   });
-  html += turnRows;
+  if (turnRows) html += `<section class="log-group">${turnRows}</section>`;
   return `<div class="duel-log"><p class="log-help">Tap a highlighted action to read the cards involved.</p>${
     html || "<p>No actions yet.</p>"
   }</div>`;

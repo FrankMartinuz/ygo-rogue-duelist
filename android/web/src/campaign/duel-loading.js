@@ -2,6 +2,7 @@
 // loads behind it (user, 2026-12-25, UI ideas 31: one screen where a Time Wizard loading screen and this card followed
 // each other). Opened by mobile.js for campaign duels, Tag Duels, Free Duels and the tutorial.
 import { collectorTag, escapeEncounter as esc } from "./encounter-reveal.js";
+import { BOSS_BEAMS } from "./boss-scene.js";
 import { loadingTipPanel } from "../core/loading-tips.js";
 
 // How long the card of a new duel stays at least, its fade included (ms); shorter with reduced motion.
@@ -26,13 +27,17 @@ let shown = null;
 const portrait = ({ sprite, name, collector }) =>
   `<div class="versus-portrait"><img src="assets/${esc(sprite)}" alt=""><strong>${esc(name)}</strong>${collector ? collectorTag : ""}</div>`;
 
+// The coin that decides who starts: the eye is heads.
+const COIN =
+  '<svg class="versus-coin-art" viewBox="0 0 48 48" aria-hidden="true"><circle class="rim" cx="24" cy="24" r="23"/><circle class="face" cx="24" cy="24" r="18"/><path class="mark" d="M24 11L37 33H11Z"/><path class="eye" d="M16 26Q24 18 32 26Q24 34 16 26Z"/><circle class="mark" cx="24" cy="26" r="3"/></svg>';
+
 // One team: portraits and LP. The LP keep their place while they are not known yet.
 const side = (team, people) =>
-  `<div class="versus-side versus-${team}"><div class="versus-portraits">${people.map(portrait).join("")}</div><div class="versus-lp" hidden><small>LP</small><strong>0</strong></div></div>`;
+  `<div class="versus-side versus-${team}">${BOSS_BEAMS}<div class="versus-portraits">${people.map(portrait).join("")}</div><div class="versus-lp" hidden><small>LP</small><strong>0</strong></div></div>`;
 
 // The card's markup. `players` and `opponents` are characters ({ name, sprite, collector }), `label` says which duel it is.
 export const duelCardMarkup = ({ players, opponents, label = "" }) =>
-  `<div class="encounter-aura"></div><div class="cinematic-copy"><h1>IT’S TIME TO DUEL</h1>${label ? `<p>${esc(label)}</p>` : ""}</div><div class="versus-stage">${side("player", players)}<strong class="versus-mark">VS</strong>${side("opponent", opponents)}</div><div class="duel-loading"><i class="duel-loading-bar"></i><small>Loading the offline EDOPro core…</small></div>`;
+  `<div class="encounter-aura"></div><div class="cinematic-copy"><h1>IT’S TIME TO DUEL</h1>${label ? `<p>${esc(label)}</p>` : ""}</div><div class="versus-stage">${side("player", players)}<strong class="versus-mark">VS</strong>${side("opponent", opponents)}</div><div class="versus-coin" hidden>${COIN}<strong></strong></div><div class="duel-loading"><i class="duel-loading-bar"></i><small>Loading the offline EDOPro core…</small></div>`;
 
 // Both entrances use transforms and opacity only: they keep running while the duel's engine keeps the page busy.
 function playerEnters(card) {
@@ -54,7 +59,7 @@ const opponentEnters = (side) =>
   );
 
 // Shows the card and returns its controls:
-//   showLP([yours, theirs])   fills in the LP once the duel is set up; a new duel's opponent comes in then, never
+//   showLP([yours, theirs], coin)   fills in the LP once the duel is set up; a new duel's opponent comes in then, never
 //                             before (a deck that is not allowed must not reveal who was picked)
 //   entered()                 resolves when both sides stand still; work that blocks the page waits for it
 //   ready()                   resolves when the card was up long enough to be taken away
@@ -120,7 +125,14 @@ export function openDuelCard({
     });
 
   shown = {
-    showLP(points) {
+    // coin: the line that says who starts, for a new duel.
+    showLP(points, coin = "") {
+      const toss = coin && card.querySelector(".versus-coin");
+      if (toss) {
+        toss.querySelector("strong").textContent = coin;
+        toss.classList.toggle("tails", coin.includes("tails"));
+        toss.hidden = false;
+      }
       card.querySelectorAll(".versus-lp").forEach((element, team) => {
         element.querySelector("strong").textContent = Number(
           points[team],

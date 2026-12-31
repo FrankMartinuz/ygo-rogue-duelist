@@ -1,3 +1,5 @@
+// Since 2026-12-31 the duel board gives the buttons a fixed place (_65-duel-answers.scss: the box itself has none, so there is
+// nothing to follow); this still serves a look or a mod that lays the box out itself.
 // Places the confirm and cancel buttons of a chain or activation offer (mobile.js reactionMarkup) between the two fields, over
 // the middle card zone, and keeps them there while the board changes size: a phone that is turned, a resized window, or
 // Settings docked beside the board. Imported by mobile.js.
