@@ -1,0 +1,14 @@
+{
+  "about": "Challenge Level sharing: which level a duelist may start at. Read by tests/python/test_shared_level_starts.py and tests/js/shared_level_starts.test.mjs, so the Python rule and the screen's copy cannot drift apart. levels: best cleared level per duelist; mod_levels: levels mods add after 6; shared: what sharing opens; open: highest open level per duelist (9 has no clears).",
+  "cases": [
+    { "name": "no clears", "levels": {}, "shared": 0, "open": { "0": 0, "9": 0 } },
+    { "name": "level 0 opens level 1", "levels": { "0": 0 }, "shared": 1, "open": { "0": 1, "9": 1 } },
+    { "name": "level 4 opens level 5", "levels": { "0": 4 }, "shared": 5, "open": { "0": 5, "9": 5 } },
+    { "name": "level 5 opens level 6", "levels": { "0": 5 }, "shared": 6, "open": { "0": 6, "9": 6 } },
+    { "name": "level 6 is the top", "levels": { "0": 6 }, "shared": 6, "open": { "0": 6, "9": 6 } },
+    { "name": "the best duelist counts", "levels": { "0": 1, "1": 3, "2": 0 }, "shared": 4, "open": { "0": 4, "1": 4, "9": 4 } },
+    { "name": "unusable values are ignored", "levels": { "0": -1, "1": "x" }, "shared": 0, "open": { "0": 0, "9": 0 } },
+    { "name": "level 6 opens a mod's level 7 for its winner only", "levels": { "0": 6 }, "mod_levels": 2, "shared": 6, "open": { "0": 7, "9": 6 } },
+    { "name": "mods' levels are never shared", "levels": { "0": 7, "1": 2 }, "mod_levels": 2, "shared": 6, "open": { "0": 8, "1": 6, "9": 6 } }
+  ]
+}

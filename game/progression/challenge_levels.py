@@ -31,7 +31,7 @@ DESCRIPTIONS = [
 
 
 # Mods may add levels after 6 (challenges.json, mod_hooks.content_loaded appends their texts; user 2026-12-07): the top
-# level is the last text. Level 6 keeps its own rewards (the sleeve) and sharing stops at SHARED_CAP as before.
+# level is the last text. Level 6 keeps its own rewards (the sleeve); levels above SHARED_CAP are never shared.
 def top():
     """The highest level there is (6, or more when a mod adds levels)."""
     return len(DESCRIPTIONS) - 1
@@ -44,11 +44,12 @@ def highest(profile: Profile, character):
     )
 
 
-# Shared Challenge Level starts (user, 2026-11-26): once 3 different characters have beaten Level X, every character can
-# start at X, up to 5 (Level 6 is never shared). This only unlocks levels: character_levels still holds each character's
-# own clears, which the roster colours, "Completed" marks, sleeves and alternates read (user: colours change only when that
-# character beats a run). android/web/src/campaign/difficulty-preference.js sharedStart mirrors this.
-SHARED_CHARACTERS, SHARED_CAP = 3, 5
+# Shared Challenge Level starts (user, 2026-12-30): once any duelist has beaten Level X, every duelist can start at X+1,
+# up to Level 6; levels added by mods are earned by each duelist. This only unlocks levels: character_levels still holds
+# each duelist's own clears, which the roster colours, "Completed" marks, sleeves and alternates read.
+# android/web/src/campaign/difficulty-preference.js sharedStart mirrors this.
+SHARED_CHARACTERS = 1  # different duelists that must beat a level to open the next
+SHARED_CAP = 6  # the highest level sharing opens
 
 
 def shared_start(profile: Profile):
@@ -59,8 +60,6 @@ def shared_start(profile: Profile):
             levels.append(max(-1, min(top(), int(value))))
         except (TypeError, ValueError):
             pass
-    # User, 2026-11-30: 3 characters beating Level X let every character try the NEXT level (X+1), still capped at 5 (Level 6
-    # is never shared). Before, they could only start at X itself.
     return min(
         SHARED_CAP,
         max(
@@ -85,7 +84,7 @@ def validate(character, level: int):
     if level == -1 and storage.profile().get("relicless_unlocked"):
         return -1
     if not 0 <= level <= unlocked(storage.profile(), character):
-        raise ValueError("Beat the previous level with this character first.")
+        raise ValueError("Beat the previous level first.")
     return level
 
 
