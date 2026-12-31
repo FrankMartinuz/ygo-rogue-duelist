@@ -8071,5 +8071,8 @@
  "Pick a glowing card, or ✕ to activate this one.": "Pilih kartu yang menyala, atau ✕ untuk mengaktifkan yang ini.",
  "✓ to confirm, ✕ to go back.": "✓ untuk konfirmasi, ✕ untuk kembali.",
  "Legacy Animations": "Animasi Klasik",
- "Removes the animations added in version 0.2.72.": "Menghapus animasi yang ditambahkan di versi 0.2.72."
+ "Removes the animations added in version 0.2.72.": "Menghapus animasi yang ditambahkan di versi 0.2.72.",
+ "Unlock with {0} marks (you have {1})": "Buka dengan {0} tanda (kamu punya {1})",
+ "Boss marks: {0} / {1}": "Tanda bos: {0} / {1}",
+ "Costs 2 marks, one per boss beaten": "Butuh 2 tanda, satu per bos yang dikalahkan"
 }

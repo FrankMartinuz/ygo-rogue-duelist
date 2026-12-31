@@ -8082,5 +8082,8 @@
  "Pick a glowing card, or ✕ to activate this one.": "اختر بطاقة متوهجة، أو ✕ لتفعيل هذه البطاقة.",
  "✓ to confirm, ✕ to go back.": "✓ للتأكيد، ✕ للرجوع.",
  "Legacy Animations": "الرسوم المتحركة الكلاسيكية",
- "Removes the animations added in version 0.2.72.": "يزيل الرسوم المتحركة المضافة في الإصدار 0.2.72."
+ "Removes the animations added in version 0.2.72.": "يزيل الرسوم المتحركة المضافة في الإصدار 0.2.72.",
+ "Unlock with {0} marks (you have {1})": "افتح مقابل {0} علامات (لديك {1})",
+ "Boss marks: {0} / {1}": "علامات الزعماء: {0} / {1}",
+ "Costs 2 marks, one per boss beaten": "التكلفة علامتان، علامة عن كل زعيم تهزمه"
 }

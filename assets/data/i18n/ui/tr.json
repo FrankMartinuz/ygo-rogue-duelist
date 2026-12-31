@@ -8067,5 +8067,8 @@
  "Pick a glowing card, or ✕ to activate this one.": "Parlayan bir kart seç veya bunu etkinleştirmek için ✕.",
  "✓ to confirm, ✕ to go back.": "Onaylamak için ✓, geri dönmek için ✕.",
  "Legacy Animations": "Klasik Animasyonlar",
- "Removes the animations added in version 0.2.72.": "0.2.72 sürümünde eklenen animasyonları kaldırır."
+ "Removes the animations added in version 0.2.72.": "0.2.72 sürümünde eklenen animasyonları kaldırır.",
+ "Unlock with {0} marks (you have {1})": "{0} nişanla aç ({1} nişanın var)",
+ "Boss marks: {0} / {1}": "Boss nişanları: {0} / {1}",
+ "Costs 2 marks, one per boss beaten": "2 nişan gerekir, yenilen her boss için bir nişan"
 }
