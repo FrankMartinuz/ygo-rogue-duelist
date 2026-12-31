@@ -8302,5 +8302,14 @@
  "You take turns in the duels and share the shop.": "듀얼에서 번갈아 턴을 진행하고 상점을 공유합니다.",
  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "빠른 대전: 1대1, 유물 있음, 시작 유물 없음. 방을 만들면 설정을 고를 수 있습니다.",
  "Change": "변경",
- "Player 1": "플레이어 1"
+ "Player 1": "플레이어 1",
+ "Nice move": "좋은 수예요",
+ "Ready?": "준비됐나요?",
+ "Wait": "기다려요",
+ "Thanks": "고마워요",
+ "Tied": "무승부",
+ "Win and take 5 cards from your opponent.": "이기면 상대의 카드 5장을 가져옵니다.",
+ "Lose and this duelist is gone forever.": "지면 이 듀얼리스트를 영원히 잃습니다.",
+ "Best of three Duels.": "3판 2선승제.",
+ "Your collection lives on.": "당신의 컬렉션은 계속됩니다."
 }

@@ -8306,5 +8306,14 @@
  "You take turns in the duels and share the shop.": "デュエルでは交代でターンを行い、ショップは共有です。",
  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "クイックマッチ：1対1、レリックあり、初期レリックなし。ホストするとルーム設定を選べます。",
  "Change": "変更",
- "Player 1": "プレイヤー1"
+ "Player 1": "プレイヤー1",
+ "Nice move": "ナイスプレイ",
+ "Ready?": "準備はいい？",
+ "Wait": "待って",
+ "Thanks": "ありがとう",
+ "Tied": "引き分け",
+ "Win and take 5 cards from your opponent.": "勝つと相手のカードを5枚獲得します。",
+ "Lose and this duelist is gone forever.": "負けるとこのデュエリストは永久に失われます。",
+ "Best of three Duels.": "デュエル3本勝負。",
+ "Your collection lives on.": "あなたのコレクションは続きます。"
 }

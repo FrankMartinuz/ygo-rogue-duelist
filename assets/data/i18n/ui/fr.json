@@ -8248,5 +8248,14 @@
  "You take turns in the duels and share the shop.": "Vous jouez à tour de rôle dans les Duels et partagez la boutique.",
  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partie rapide : 1 contre 1, avec reliques, sans reliques de départ. En hébergeant, tu choisis les réglages de la salle.",
  "Change": "Changer",
- "Player 1": "Joueur 1"
+ "Player 1": "Joueur 1",
+ "Nice move": "Bien joué",
+ "Ready?": "Prêt ?",
+ "Wait": "Attends",
+ "Thanks": "Merci",
+ "Tied": "Égalité",
+ "Win and take 5 cards from your opponent.": "Si tu gagnes, tu prends 5 cartes à ton adversaire.",
+ "Lose and this duelist is gone forever.": "Si tu perds, ce duelliste disparaît pour toujours.",
+ "Best of three Duels.": "Au meilleur des trois Duels.",
+ "Your collection lives on.": "Ta collection continue."
 }

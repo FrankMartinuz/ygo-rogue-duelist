@@ -8302,5 +8302,14 @@
  "You take turns in the duels and share the shop.": "你们在决斗中轮流进行回合，并共用商店。",
  "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "快速匹配：1对1，有遗物，无初始遗物。创建房间可自选设置。",
  "Change": "更换",
- "Player 1": "玩家1"
+ "Player 1": "玩家1",
+ "Nice move": "打得漂亮",
+ "Ready?": "准备好了吗？",
+ "Wait": "等一下",
+ "Thanks": "谢谢",
+ "Tied": "平局",
+ "Win and take 5 cards from your opponent.": "获胜可得到对手的5张卡。",
+ "Lose and this duelist is gone forever.": "落败将永久失去这名决斗者。",
+ "Best of three Duels.": "三局两胜。",
+ "Your collection lives on.": "你的收藏得以延续。"
 }

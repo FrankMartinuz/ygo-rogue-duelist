@@ -111,7 +111,16 @@
   "You take turns in the duels and share the shop.": "تتناوبان في المبارزات وتتشاركان المتجر.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "المباراة السريعة: 1 ضد 1، مع الآثار ومن دون آثار البداية. الاستضافة تتيح لك اختيار إعدادات الغرفة.",
   "Change": "تغيير",
-  "Player 1": "اللاعب 1"
+  "Player 1": "اللاعب 1",
+  "Nice move": "حركة رائعة",
+  "Ready?": "جاهز؟",
+  "Wait": "انتظر",
+  "Thanks": "شكرًا",
+  "Tied": "تعادل",
+  "Win and take 5 cards from your opponent.": "إذا فزت تأخذ 5 بطاقات من خصمك.",
+  "Lose and this duelist is gone forever.": "إذا خسرت تفقد هذا المبارز إلى الأبد.",
+  "Best of three Duels.": "الأفضل من ثلاث مبارزات.",
+  "Your collection lives on.": "مجموعتك مستمرة."
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -225,7 +234,16 @@
   "You take turns in the duels and share the shop.": "Ihr wechselt euch in den Duellen ab und teilt euch den Shop.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Schnelles Spiel: 1 gegen 1, mit Relikten, ohne Startrelikte. Als Gastgeber wählst du die Raumeinstellungen.",
   "Change": "Ändern",
-  "Player 1": "Spieler 1"
+  "Player 1": "Spieler 1",
+  "Nice move": "Guter Zug",
+  "Ready?": "Bereit?",
+  "Wait": "Warte",
+  "Thanks": "Danke",
+  "Tied": "Unentschieden",
+  "Win and take 5 cards from your opponent.": "Bei einem Sieg erhältst du 5 Karten deines Gegners.",
+  "Lose and this duelist is gone forever.": "Bei einer Niederlage ist dieser Duellant für immer verloren.",
+  "Best of three Duels.": "Best of Three.",
+  "Your collection lives on.": "Deine Sammlung lebt weiter."
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -339,7 +357,16 @@
   "You take turns in the duels and share the shop.": "Os turnáis en los Duelos y compartís la tienda.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partida rápida: 1 contra 1, con reliquias y sin reliquias iniciales. Al crear una sala eliges sus ajustes.",
   "Change": "Cambiar",
-  "Player 1": "Jugador 1"
+  "Player 1": "Jugador 1",
+  "Nice move": "Buena jugada",
+  "Ready?": "¿Listo?",
+  "Wait": "Espera",
+  "Thanks": "Gracias",
+  "Tied": "Empate",
+  "Win and take 5 cards from your opponent.": "Si ganas, te llevas 5 cartas de tu adversario.",
+  "Lose and this duelist is gone forever.": "Si pierdes, este duelista desaparece para siempre.",
+  "Best of three Duels.": "Al mejor de tres Duelos.",
+  "Your collection lives on.": "Tu colección sigue viva."
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -453,7 +480,16 @@
   "You take turns in the duels and share the shop.": "Vous jouez à tour de rôle dans les Duels et partagez la boutique.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partie rapide : 1 contre 1, avec reliques, sans reliques de départ. En hébergeant, tu choisis les réglages de la salle.",
   "Change": "Changer",
-  "Player 1": "Joueur 1"
+  "Player 1": "Joueur 1",
+  "Nice move": "Bien joué",
+  "Ready?": "Prêt ?",
+  "Wait": "Attends",
+  "Thanks": "Merci",
+  "Tied": "Égalité",
+  "Win and take 5 cards from your opponent.": "Si tu gagnes, tu prends 5 cartes à ton adversaire.",
+  "Lose and this duelist is gone forever.": "Si tu perds, ce duelliste disparaît pour toujours.",
+  "Best of three Duels.": "Au meilleur des trois Duels.",
+  "Your collection lives on.": "Ta collection continue."
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -567,7 +603,16 @@
   "You take turns in the duels and share the shop.": "Kalian bergantian dalam Duel dan berbagi toko.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Quick Match: 1 lawan 1, dengan relik, tanpa relik awal. Sebagai host kamu memilih pengaturan ruang.",
   "Change": "Ganti",
-  "Player 1": "Pemain 1"
+  "Player 1": "Pemain 1",
+  "Nice move": "Langkah bagus",
+  "Ready?": "Siap?",
+  "Wait": "Tunggu",
+  "Thanks": "Terima kasih",
+  "Tied": "Seri",
+  "Win and take 5 cards from your opponent.": "Jika menang, kamu mengambil 5 kartu lawan.",
+  "Lose and this duelist is gone forever.": "Jika kalah, duelist ini hilang selamanya.",
+  "Best of three Duels.": "Terbaik dari tiga Duel.",
+  "Your collection lives on.": "Koleksimu tetap bertahan."
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -681,7 +726,16 @@
   "You take turns in the duels and share the shop.": "Vi alternate nei Duelli e condividete il negozio.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partita rapida: 1 contro 1, con reliquie, senza reliquie iniziali. Ospitando scegli tu le impostazioni della stanza.",
   "Change": "Cambia",
-  "Player 1": "Giocatore 1"
+  "Player 1": "Giocatore 1",
+  "Nice move": "Bella mossa",
+  "Ready?": "Pronto?",
+  "Wait": "Aspetta",
+  "Thanks": "Grazie",
+  "Tied": "Pareggio",
+  "Win and take 5 cards from your opponent.": "Se vinci prendi 5 carte dell'avversario.",
+  "Lose and this duelist is gone forever.": "Se perdi, questo duellante è eliminato per sempre.",
+  "Best of three Duels.": "Al meglio dei tre Duelli.",
+  "Your collection lives on.": "La tua collezione continua."
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -795,7 +849,16 @@
   "You take turns in the duels and share the shop.": "デュエルでは交代でターンを行い、ショップは共有です。",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "クイックマッチ：1対1、レリックあり、初期レリックなし。ホストするとルーム設定を選べます。",
   "Change": "変更",
-  "Player 1": "プレイヤー1"
+  "Player 1": "プレイヤー1",
+  "Nice move": "ナイスプレイ",
+  "Ready?": "準備はいい？",
+  "Wait": "待って",
+  "Thanks": "ありがとう",
+  "Tied": "引き分け",
+  "Win and take 5 cards from your opponent.": "勝つと相手のカードを5枚獲得します。",
+  "Lose and this duelist is gone forever.": "負けるとこのデュエリストは永久に失われます。",
+  "Best of three Duels.": "デュエル3本勝負。",
+  "Your collection lives on.": "あなたのコレクションは続きます。"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -909,7 +972,16 @@
   "You take turns in the duels and share the shop.": "듀얼에서 번갈아 턴을 진행하고 상점을 공유합니다.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "빠른 대전: 1대1, 유물 있음, 시작 유물 없음. 방을 만들면 설정을 고를 수 있습니다.",
   "Change": "변경",
-  "Player 1": "플레이어 1"
+  "Player 1": "플레이어 1",
+  "Nice move": "좋은 수예요",
+  "Ready?": "준비됐나요?",
+  "Wait": "기다려요",
+  "Thanks": "고마워요",
+  "Tied": "무승부",
+  "Win and take 5 cards from your opponent.": "이기면 상대의 카드 5장을 가져옵니다.",
+  "Lose and this duelist is gone forever.": "지면 이 듀얼리스트를 영원히 잃습니다.",
+  "Best of three Duels.": "3판 2선승제.",
+  "Your collection lives on.": "당신의 컬렉션은 계속됩니다."
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1023,7 +1095,16 @@
   "You take turns in the duels and share the shop.": "Vocês se revezam nos Duelos e dividem a loja.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Partida rápida: 1 contra 1, com relíquias, sem relíquias iniciais. Ao hospedar, você escolhe as configurações da sala.",
   "Change": "Trocar",
-  "Player 1": "Jogador 1"
+  "Player 1": "Jogador 1",
+  "Nice move": "Boa jogada",
+  "Ready?": "Pronto?",
+  "Wait": "Espera",
+  "Thanks": "Obrigado",
+  "Tied": "Empate",
+  "Win and take 5 cards from your opponent.": "Se vencer, você leva 5 cards do oponente.",
+  "Lose and this duelist is gone forever.": "Se perder, este duelista some para sempre.",
+  "Best of three Duels.": "Melhor de três Duelos.",
+  "Your collection lives on.": "Sua coleção continua."
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1137,7 +1218,16 @@
   "You take turns in the duels and share the shop.": "Düellolarda sırayla oynar ve mağazayı paylaşırsınız.",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "Hızlı Maç: 1'e 1, kalıntılar açık, başlangıç kalıntısı yok. Oda kurarsan ayarları sen seçersin.",
   "Change": "Değiştir",
-  "Player 1": "Oyuncu 1"
+  "Player 1": "Oyuncu 1",
+  "Nice move": "Güzel hamle",
+  "Ready?": "Hazır mısın?",
+  "Wait": "Bekle",
+  "Thanks": "Teşekkürler",
+  "Tied": "Berabere",
+  "Win and take 5 cards from your opponent.": "Kazanırsan rakibinden 5 kart alırsın.",
+  "Lose and this duelist is gone forever.": "Kaybedersen bu düellocu sonsuza dek gider.",
+  "Best of three Duels.": "Üç Düellonun en iyisi.",
+  "Your collection lives on.": "Koleksiyonun yaşamaya devam ediyor."
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1251,7 +1341,16 @@
   "You take turns in the duels and share the shop.": "你们在决斗中轮流进行回合，并共用商店。",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "快速匹配：1对1，有遗物，无初始遗物。创建房间可自选设置。",
   "Change": "更换",
-  "Player 1": "玩家1"
+  "Player 1": "玩家1",
+  "Nice move": "打得漂亮",
+  "Ready?": "准备好了吗？",
+  "Wait": "等一下",
+  "Thanks": "谢谢",
+  "Tied": "平局",
+  "Win and take 5 cards from your opponent.": "获胜可得到对手的5张卡。",
+  "Lose and this duelist is gone forever.": "落败将永久失去这名决斗者。",
+  "Best of three Duels.": "三局两胜。",
+  "Your collection lives on.": "你的收藏得以延续。"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1365,6 +1464,15 @@
   "You take turns in the duels and share the shop.": "你們在決鬥中輪流進行回合，並共用商店。",
   "Quick Match: 1v1, relics on, no starter relics. Host lets you choose the room's settings.": "快速配對：1對1，有遺物，無初始遺物。建立房間可自選設定。",
   "Change": "更換",
-  "Player 1": "玩家1"
+  "Player 1": "玩家1",
+  "Nice move": "打得漂亮",
+  "Ready?": "準備好了嗎？",
+  "Wait": "等一下",
+  "Thanks": "謝謝",
+  "Tied": "平手",
+  "Win and take 5 cards from your opponent.": "獲勝可得到對手的5張卡。",
+  "Lose and this duelist is gone forever.": "落敗將永久失去這名決鬥者。",
+  "Best of three Duels.": "三戰兩勝。",
+  "Your collection lives on.": "你的收藏得以延續。"
  }
 }
