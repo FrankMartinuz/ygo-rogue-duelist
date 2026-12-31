@@ -132,7 +132,7 @@ button.deck-bar-box.on {
   aspect-ratio: 59/86;
   border-radius: 3px;
   background: #d27a3a;
-  box-shadow: inset 0 0 0 1.5px #0009;
+  box-shadow: inset 0 0 0 1.5px palette.$ink;
 }
 .frame-face::after {
   content: "";
@@ -142,7 +142,7 @@ button.deck-bar-box.on {
   top: 20%;
   height: 42%;
   border-radius: 1px;
-  background: #0a1c24cc;
+  background: #0a1c24;
 }
 .frame-face.f-normal {
   background: #d9b96c;
@@ -172,10 +172,10 @@ button.deck-bar-box.on {
   background: #cc3f93;
 }
 .frame-face.f-monster {
-  background: linear-gradient(135deg, #d9b96c 50%, #d27a3a 50%);
+  background: #d27a3a;
 }
 .frame-face.f-spell-trap {
-  background: linear-gradient(135deg, #2fa86a 50%, #cc3f93 50%);
+  background: #cc3f93;
 }
 .frame-face.with-symbol::after {
   display: none;
@@ -236,14 +236,14 @@ button.deck-bar-box.on {
   padding: 0 8px;
   border: 1px solid var(--btn-line, palette.$edge);
   border-radius: var(--btn-radius, 5px);
-  background: rgba(palette.$ink, 0.8);
+  background: palette.$ink;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   outline-offset: 1px;
 }
 .deck-bar-search::placeholder {
-  color: #ffffffa6;
+  color: palette.$muted;
   opacity: 1;
 }
 .deck-bar-search::-webkit-search-cancel-button {
@@ -833,13 +833,13 @@ button.deck-bar-box.on {
     padding: 3px 8px;
     border: 1px solid var(--btn-line, palette.$edge);
     border-radius: var(--btn-radius, 5px);
-    background: rgba(palette.$ink, 0.6);
+    background: palette.$ink;
   }
   .deck-rework .deck-sort-row > .deck-traits-line:not(:empty) {
     padding: 3px 8px;
     border: 1px solid var(--btn-line, palette.$edge);
     border-radius: var(--btn-radius, 5px);
-    background: rgba(palette.$ink, 0.6);
+    background: palette.$ink;
   }
   #app .deck-rework .deck-sort-row {
     padding-right: 0;
@@ -879,7 +879,7 @@ button.deck-bar-box.on {
     padding: 3px 8px;
     border: 1px solid var(--btn-line, palette.$edge);
     border-radius: var(--btn-radius, 5px);
-    background: rgba(palette.$ink, 0.6);
+    background: palette.$ink;
     font-size: 12px;
   }
   .draft-scroll:has(> .draft-summary > .deck-count-arrow) > [role="status"] {
@@ -1190,8 +1190,7 @@ button.deck-bar-box.on {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  filter: drop-shadow(0 0 7px rgba(palette.$blue, 0.8))
-    drop-shadow(0 0 17px rgba(palette.$blue, 0.61));
+  filter: none;
 }
 .title .menu-frame-skin::before {
   content: "";

@@ -114,7 +114,7 @@
   justify-content: center;
   gap: 12px;
   padding: 15px;
-  background: rgba(palette.$raised, 0.96);
+  background: palette.$raised;
   border: 2px solid transparent;
   border-radius: 12px;
   min-width: 160px;
@@ -289,7 +289,7 @@ footer {
 .opponent-curses > div {
   margin: 4px 0;
   padding: 4px;
-  border-top: 1px solid rgba(palette.$action, 0.33);
+  border-top: 1px solid palette.$action-deep;
 }
 .opponent > .primary {
   margin-top: auto;
@@ -346,7 +346,7 @@ footer {
 }
 .duelist-selection .char-details {
   border-radius: 7px;
-  background: rgba(palette.$raised, 0.96);
+  background: palette.$raised;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -420,7 +420,7 @@ footer {
   left: 0;
   right: 0;
   font-size: 10px;
-  background: rgba(palette.$raised, 0.86);
+  background: palette.$raised;
 }
 /* Signature (starting) cards of the loadout. */
 .signature-cards {
@@ -729,5 +729,5 @@ footer {
 }
 .opponent > .primary {
   z-index: 2;
-  box-shadow: 0 -5px 8px rgba(palette.$surface, 0.8);
+  box-shadow: none;
 }

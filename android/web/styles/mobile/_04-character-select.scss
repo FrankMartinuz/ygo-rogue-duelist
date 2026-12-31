@@ -41,7 +41,7 @@
     -1px 1px 0 #000,
     1px -1px 0 #000,
     -1px -1px 0 #000;
-  background: linear-gradient(transparent, rgba(palette.$ink, 0.85));
+  background: palette.$ink;
   overflow-wrap: anywhere;
 }
 
@@ -93,7 +93,7 @@
   padding: 6px 10px;
   border: 1px solid palette.$edge;
   border-radius: 6px;
-  background: rgba(palette.$surface, 0.6);
+  background: palette.$surface;
 }
 .mod-deck-section > h3 {
   margin: 0 0 4px;
@@ -110,7 +110,7 @@
   padding: 6px 10px;
   border: 1px solid palette.$edge;
   border-radius: 6px;
-  background: rgba(palette.$surface, 0.6);
+  background: palette.$surface;
 }
 .mod-route-section > h3 {
   margin: 0 0 4px;
@@ -150,12 +150,7 @@
   padding: 7px 10px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: linear-gradient(
-    100deg,
-    rgba(palette.$gold-deep, 0.93),
-    rgba(palette.$raised, 0.96) 60%,
-    rgba(palette.$surface, 0.96)
-  );
+  background: palette.$gold-deep;
   box-shadow: none;
 }
 .bounty-banner > strong {
@@ -253,7 +248,7 @@
   overflow: hidden;
   white-space: nowrap;
   letter-spacing: 0.4px;
-  box-shadow: 0 1px 3px #000a;
+  box-shadow: none;
 }
 .misprint-badge img {
   display: block;
@@ -261,7 +256,7 @@
   height: 18px;
   object-fit: contain;
   image-rendering: pixelated;
-  filter: drop-shadow(0 1px 1px #000);
+  filter: none;
 }
 .misprint-attribute {
   left: 3px;
@@ -331,7 +326,7 @@
 }
 .character-select-page .portrait.selected {
   border-color: palette.$red;
-  box-shadow: 0 0 9px rgba(palette.$red, 0.4);
+  box-shadow: 0 0 0 2px palette.$red;
 }
 .character-select-page .portrait img {
   position: absolute;
@@ -356,7 +351,7 @@
   text-shadow:
     1px 2px 0 #000,
     -1px -1px 0 #000;
-  background: linear-gradient(transparent, rgba(palette.$ink, 0.6));
+  background: none;
   overflow-wrap: normal;
 }
 .character-select-page .portrait.locked span {
@@ -654,7 +649,7 @@ body.fusion-animating .prompt,
   height: 3px;
   border-radius: 50%;
   background: palette.$gold;
-  box-shadow: 0 0 5px palette.$gold;
+  box-shadow: 0 0 0 2px palette.$gold;
   opacity: 0;
   animation: duel-mote var(--duration) steps(var(--mote-steps, 20)) var(--delay)
     infinite;
@@ -738,21 +733,14 @@ body.fusion-animating .prompt,
   padding: 14px 12px;
   margin: 12px 0;
   text-align: center;
-  background: linear-gradient(
-    135deg,
-    palette.$gold-deep,
-    palette.$gold-deep 40%,
-    palette.$gold-deep
-  );
+  background: palette.$gold-deep;
   border: 2px solid transparent;
 }
 .level-unlock h2 {
   margin: 0;
   font-size: clamp(20px, 3vw, 30px);
   color: palette.$gold;
-  text-shadow:
-    0 0 12px palette.$gold,
-    0 2px 3px #000;
+  text-shadow: 0 2px 3px #000;
 }
 .level-unlock p {
   margin: 6px 0 0;
@@ -763,11 +751,7 @@ body.fusion-animating .prompt,
   position: absolute;
   inset: -40%;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    115deg,
-    transparent 0 40px,
-    rgba(palette.$gold, 0.14) 40px 80px
-  );
+  background: none;
   animation: unlock-sweep 3.2s linear infinite;
 }
 .level-unlock .unlock-motes,
@@ -786,7 +770,7 @@ body.fusion-animating .prompt,
   height: 4px;
   border-radius: 50%;
   background: palette.$gold;
-  box-shadow: 0 0 8px palette.$gold;
+  box-shadow: 0 0 0 2px palette.$gold;
   opacity: 0;
   animation: unlock-rise var(--duration) linear var(--delay) infinite;
 }
@@ -885,7 +869,7 @@ body.fusion-animating .prompt,
   gap: 4px;
   color: palette.$gold;
   text-shadow: 0 2px 3px #000;
-  background: rgba(palette.$surface, 0.75);
+  background: palette.$surface;
   padding: 4px 7px;
   border-radius: 7px;
 }
@@ -914,7 +898,7 @@ body.fusion-animating .prompt,
   gap: 3px;
   border: 2px solid transparent;
   border-radius: 10px;
-  box-shadow: 0 3px 8px #0008;
+  box-shadow: none;
 }
 .shop-buy > b {
   font-size: clamp(15px, 2vw, 23px);
@@ -940,7 +924,7 @@ body.fusion-animating .prompt,
   border-radius: 0;
   padding: 0 24% 0 5px;
   color: #ffffff;
-  filter: drop-shadow(0 2px 4px #000);
+  filter: none;
   font-weight: bold;
 }
 .shop-next span {

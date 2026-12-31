@@ -24,10 +24,10 @@ describe("relic rail VS divider", () => {
   it("is styled in both orientations with red and blue lines", () => {
     const css = read("android/web/mobile.css");
     expect(css).toMatch(
-      /\.relic-rail-vs \{[^}]*border-top: 2px solid #ff7a75;[^}]*border-bottom: 2px solid #7cc0ff;/,
+      /\.relic-rail-vs \{[^}]*border-top: 2px solid #f9b0b8;[^}]*border-bottom: 2px solid #a9cff9;/,
     );
     expect(css).toMatch(
-      /\.relic-rail-vs \{[^}]*order: 1;[^}]*border-right: 2px solid #ff7a75;[^}]*border-left: 2px solid #7cc0ff;/,
+      /\.relic-rail-vs \{[^}]*order: 1;[^}]*border-right: 2px solid #f9b0b8;[^}]*border-left: 2px solid #a9cff9;/,
     );
   });
 });

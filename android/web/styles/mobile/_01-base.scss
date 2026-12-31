@@ -64,7 +64,7 @@
   font-size: 14px;
   --gold: var(--ui-accent);
   --border: #{palette.$edge};
-  --panel: #{rgba(palette.$raised, 0.91)};
+  --panel: #{palette.$raised};
   --ui-accent: #{palette.$blue};
   --ui-accent-rgb: 124, 192, 255; // palette.$blue
 }
@@ -151,7 +151,7 @@ img {
   display: grid;
   place-content: center;
   text-align: center;
-  background: radial-gradient(ellipse, palette.$line, palette.$ink);
+  background: palette.$ink;
 }
 .loading h1 {
   font-size: 42px;
@@ -167,7 +167,7 @@ header {
   align-items: center;
   gap: 12px;
   padding: 10px 18px;
-  background: rgba(palette.$ink, 0.85);
+  background: palette.$ink;
   border-bottom: 1px solid palette.$edge;
   min-height: 60px;
 }
@@ -190,9 +190,7 @@ header .coins {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background:
-    linear-gradient(rgba(palette.$ink, 0.4), rgba(palette.$ink, 0.6)),
-    url("assets/character-select-background.png") center/cover;
+  background: url("assets/character-select-background.png") center/cover;
 }
 .scroll {
   overflow: auto;
@@ -234,7 +232,7 @@ header .coins {
 }
 .cardbtn.selected {
   border-color: var(--ui-accent);
-  box-shadow: 0 0 12px rgba(var(--ui-accent-rgb), 0.33);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .cardbtn b {
   position: absolute;
@@ -264,7 +262,7 @@ header .coins {
   position: relative;
   padding: 3px;
   min-height: 88px;
-  background: linear-gradient(palette.$edge, palette.$surface);
+  background: palette.$surface;
   border: 2px solid transparent;
   border-radius: 14px;
 }
@@ -283,7 +281,7 @@ header .coins {
 }
 .portrait.selected {
   border: 3px solid palette.$red;
-  box-shadow: 0 0 18px rgba(palette.$red, 0.47);
+  box-shadow: 0 0 0 2px palette.$red;
 }
 .portrait span {
   font-size: 10px;
@@ -292,7 +290,7 @@ header .coins {
 .char-details {
   overflow: auto;
   text-align: center;
-  background: rgba(palette.$raised, 0.87);
+  background: palette.$raised;
   border: 1px solid transparent;
   padding: 14px;
   border-radius: 20px;
@@ -323,7 +321,7 @@ header .coins {
   width: 30%;
   max-width: 330px;
   text-align: center;
-  background: rgba(palette.$raised, 0.93);
+  background: palette.$raised;
   border: 2px solid transparent;
   border-radius: 10px;
   padding: 14px;
@@ -344,25 +342,21 @@ header .coins {
   width: 48px;
 }
 .boss {
-  background:
-    linear-gradient(rgba(palette.$raised, 0.53), rgba(palette.$ink, 0.6)),
-    url("assets/character-select-background.png") center/cover;
+  background: url("assets/character-select-background.png") center/cover;
 }
 .boss .opponent {
   border-color: transparent;
-  background: rgba(palette.$raised, 0.93);
+  background: palette.$raised;
 }
 .boss-banner {
   text-align: center;
   padding: 12px;
   color: palette.$gold;
-  background: rgba(palette.$red-deep, 0.6);
+  background: palette.$red-deep;
 }
 /* Shop screen, first pass: layout, shelves, product tiles, pack art and the shopkeeper welcome. Later passes (.shop-compact) redo it for phones. */
 .shop {
-  background:
-    linear-gradient(rgba(palette.$ink, 0.2), rgba(palette.$ink, 0.4)),
-    url("assets/shop-background.png") center/cover;
+  background: url("assets/shop-background.png") center/cover;
 }
 .shop-layout {
   display: grid;
@@ -379,7 +373,7 @@ header .coins {
   border-bottom: 12px solid palette.$edge;
   margin-bottom: 16px;
   padding: 10px 10px 0;
-  background: rgba(palette.$surface, 0.53);
+  background: palette.$surface;
 }
 .shop-product {
   display: flex;
@@ -387,7 +381,7 @@ header .coins {
   text-align: center;
   gap: 6px;
   padding: 6px;
-  background: rgba(palette.$surface, 0.87);
+  background: palette.$surface;
   border: 1px solid transparent;
   border-radius: 4px;
 }
@@ -447,7 +441,7 @@ header .coins {
 .pack-art {
   height: 230px;
   cursor: pointer;
-  filter: drop-shadow(0 0 30px palette.$gold);
+  filter: none;
 }
 @keyframes reveal {
   from {
@@ -461,7 +455,7 @@ header .coins {
 }
 dialog {
   color: palette.$text;
-  background: rgba(palette.$raised, 0.97);
+  background: palette.$raised;
   border: 2px solid transparent;
   border-radius: 10px;
   max-width: min(90vw, 850px);
@@ -577,7 +571,7 @@ dialog .actions > button + button,
   background: palette.$raised;
   border: 2px solid transparent;
   color: #ffffff;
-  box-shadow: 0 8px 35px #000a;
+  box-shadow: none;
   padding: 16px;
   border-radius: 9px;
   z-index: 100;
@@ -591,13 +585,7 @@ dialog .actions > button + button,
 /* Title screen / main menu: the title, the card carousel, menu cards, the footer and the floating particles. */
 .title {
   height: 100dvh;
-  background:
-    radial-gradient(
-      ellipse,
-      rgba(palette.$line, 0.53),
-      rgba(palette.$ink, 0.93)
-    ),
-    url("assets/character-select-background.png") center/cover;
+  background: url("assets/character-select-background.png") center/cover;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -607,7 +595,7 @@ dialog .actions > button + button,
 .title h1 {
   padding-top: 20px;
   font-size: clamp(22px, 4vw, 48px);
-  text-shadow: 0 0 24px palette.$muted;
+  text-shadow: none;
   color: var(--ui-accent);
 }
 .carousel {
@@ -628,16 +616,11 @@ dialog .actions > button + button,
   border-radius: 4px;
   padding: 8px;
   color: palette.$surface;
-  background: linear-gradient(
-    120deg,
-    palette.$gold,
-    palette.$gold,
-    palette.$gold
-  );
+  background: palette.$gold;
   display: flex;
   flex-direction: column;
   transform: translate(-50%, -50%);
-  box-shadow: 0 8px 25px #000b;
+  box-shadow: none;
   transition:
     left 0.3s,
     scale 0.3s,
@@ -646,25 +629,20 @@ dialog .actions > button + button,
   animation: bob 4s ease-in-out infinite;
 }
 .menu-card.effect {
-  background: linear-gradient(
-    120deg,
-    palette.$gold,
-    palette.$action,
-    palette.$gold
-  );
+  background: palette.$action;
 }
 .menu-card.spell {
-  background: linear-gradient(120deg, #71ceb2, #258880, #77bfb3);
+  background: #258880;
 }
 .menu-card.trap {
-  background: linear-gradient(120deg, #d98dc1, #964477, #d392bd);
+  background: #964477;
 }
 .menu-card h3 {
   font-family: "YGO Card Name", Georgia, serif;
   font-weight: 600;
   font-size: clamp(15px, 2vw, 26px);
   border: 2px ridge palette.$gold;
-  box-shadow: 0 0 5px #0008;
+  box-shadow: none;
   margin: 0;
   padding: 5px;
   text-align: left;
@@ -709,7 +687,7 @@ dialog .actions > button + button,
   height: 3px;
   background: palette.$text;
   border-radius: 50%;
-  box-shadow: 0 0 9px palette.$blue;
+  box-shadow: 0 0 0 2px palette.$blue;
   animation: particle 8s linear infinite;
   pointer-events: none;
 }

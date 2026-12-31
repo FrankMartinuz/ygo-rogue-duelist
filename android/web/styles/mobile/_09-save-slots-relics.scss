@@ -34,7 +34,7 @@
   text-align: left;
   padding: 8px 10px;
   border-left: 3px solid palette.$green;
-  background: rgba(palette.$surface, 0.25);
+  background: palette.$surface;
   margin: 7px 0;
   font-size: clamp(12px, 1.1vw, 16px);
 }
@@ -43,7 +43,7 @@
 }
 .relic-drawback {
   border-color: palette.$red;
-  background: rgba(palette.$surface, 0.25);
+  background: palette.$surface;
 }
 .relic-drawback > b {
   color: palette.$red;
@@ -56,7 +56,7 @@
 /* Basket summary, collection nav, active relic strip, run timeline. */
 .basket-summary {
   border: 1px solid transparent;
-  background: rgba(palette.$surface, 0.8);
+  background: palette.$surface;
   border-radius: 8px;
   padding: 9px 12px;
   color: #ffffff;
@@ -111,7 +111,7 @@
 }
 .opponent .encounter-information > div {
   padding: 10px;
-  background: rgba(palette.$surface, 0.63);
+  background: palette.$surface;
   border-radius: 8px;
 }
 .opponent details {
@@ -155,8 +155,8 @@
   gap: 16px;
   flex-wrap: wrap;
   padding: 12px 18px calc(12px + var(--safe-bottom));
-  background: rgba(palette.$surface, 0.85);
-  border-top: 1px solid rgba(palette.$muted, 0.27);
+  background: palette.$surface;
+  border-top: 1px solid palette.$line;
   text-align: center;
 }
 .tag-lock-in > span {
@@ -196,7 +196,7 @@
   top: 2%;
   z-index: 3;
   background-size: contain;
-  filter: drop-shadow(0 1px 2px #000);
+  filter: none;
 }
 .field-selection {
   left: 50%;
@@ -347,7 +347,7 @@
   height: 20px;
   padding: 3px;
   border-radius: 6px;
-  background: rgba(palette.$surface, 0.85);
+  background: palette.$surface;
   color: #fff;
 }
 .run-numbers {
@@ -397,7 +397,7 @@
   height: 100%;
   padding: 2px;
   border-radius: 7px;
-  background: #0000004d;
+  background: palette.$ink;
   object-fit: contain;
 }
 .run-relic > span {
@@ -406,7 +406,7 @@
   bottom: 1px;
   padding: 0 3px;
   border-radius: 4px;
-  background: rgba(palette.$surface, 0.9);
+  background: palette.$surface;
   font-size: 11px;
 }
 .run-details {
@@ -523,7 +523,7 @@ dialog:has(.relic-ledger) {
   border: 0;
   border-radius: 0;
   background: transparent;
-  filter: drop-shadow(0 4px 5px #000a);
+  filter: none;
 }
 .tag-choose-opponent > span {
   display: flex;
@@ -743,25 +743,14 @@ dialog:has(.inspect) {
 }
 /* A translucent gold arrow with a restrained highlight. */
 .tag-choose-opponent > span {
-  background: linear-gradient(
-    120deg,
-    rgba(palette.$blue, 0.8),
-    rgba(palette.$blue, 0.8) 65%,
-    rgba(palette.$text, 0.8)
-  );
+  background: palette.$blue;
   isolation: isolate;
 }
 .tag-choose-opponent > span::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    #fff5 45%,
-    #fff8 50%,
-    transparent 72%
-  );
+  background: none;
   transform: translateX(-140%);
   animation: tag-arrow-shine 6s steps(5) infinite;
   pointer-events: none;
@@ -772,11 +761,7 @@ dialog:has(.inspect) {
 }
 .tag-choose-opponent:hover > span,
 .tag-choose-opponent:focus-visible > span {
-  background: linear-gradient(
-    120deg,
-    rgba(palette.$text, 0.8),
-    rgba(palette.$blue, 0.8)
-  );
+  background: palette.$blue;
 }
 /* The arrow's shine sweeps on the ambient clock's half-ticks (2026-11-09): the same ease-in-out sampled every 2.5%, steps(5) = 30 ms, about 33 frames a second while it moves and none in between (it redrew the deck editor at the display rate). */
 @keyframes tag-arrow-shine {

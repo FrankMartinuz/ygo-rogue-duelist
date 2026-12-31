@@ -160,13 +160,13 @@
 }
 /* Effect meaning is carried by tinted panels instead of repeated headings. */
 .relic-benefit {
-  background: rgba(palette.$green-deep, 0.7);
+  background: palette.$green-deep;
   border-left-color: palette.$green;
   border-radius: 4px;
   color: palette.$text;
 }
 .relic-drawback {
-  background: rgba(palette.$red-deep, 0.7);
+  background: palette.$red-deep;
   border-left-color: palette.$red;
   border-radius: 4px;
   color: palette.$text;
@@ -339,7 +339,7 @@
   z-index: 4;
   border: 1px solid transparent;
   border-radius: 5px;
-  background: rgba(palette.$surface, 0.92);
+  background: palette.$surface;
   color: #ffffff;
   padding: 2px 4px;
   font-size: clamp(10px, 1.5vw, 17px);
@@ -544,7 +544,7 @@
   max-width: 100%;
   margin: 12px 0;
   border: 1px solid transparent;
-  background: rgba(palette.$surface, 0.4);
+  background: palette.$surface;
   border-radius: 10px;
 }
 .character-stats-table {
@@ -558,7 +558,7 @@
 .character-stats-table th,
 .character-stats-table td {
   padding: 7px 10px;
-  border-bottom: 1px solid rgba(palette.$line, 0.4);
+  border-bottom: 1px solid palette.$line;
   text-align: center;
   white-space: nowrap;
 }
@@ -574,11 +574,7 @@
   position: sticky;
   left: 0;
   z-index: 1;
-  background: linear-gradient(
-    90deg,
-    palette.$raised 85%,
-    rgba(palette.$raised, 0)
-  );
+  background: palette.$ink;
   text-align: left;
   font-weight: 600;
 }
@@ -588,12 +584,12 @@
   text-align: left;
 }
 .character-stats-table tbody tr:nth-child(even) td {
-  background: #ffffff08;
+  background: palette.$raised;
 }
 .character-stats-table .cs-rate {
   font-weight: 700;
   color: #ffffff;
-  border-left: 1px solid rgba(palette.$edge, 0.4);
+  border-left: 1px solid palette.$edge;
 }
 .cs-rate small {
   display: block;
@@ -634,7 +630,7 @@
   width: 1em;
   height: 1em;
   object-fit: contain;
-  filter: drop-shadow(0 0 4px palette.$gold);
+  filter: none;
 }
 @keyframes coin-rise {
   0% {
@@ -693,7 +689,7 @@
   justify-content: center;
   gap: 12px;
   padding: 15px;
-  background: rgba(palette.$raised, 0.96);
+  background: palette.$raised;
   border: 2px solid transparent;
   border-radius: 12px;
   min-width: 160px;
@@ -775,11 +771,7 @@ img.relic-artwork {
   z-index: 245;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(
-    ellipse at 50% 28%,
-    rgba(palette.$gold, 0.21),
-    transparent 70%
-  );
+  background: none;
   animation: victory-arrive 0.5s ease-out both;
 }
 .victory-title {
@@ -789,9 +781,7 @@ img.relic-artwork {
   right: 5%;
   text-align: center;
   color: palette.$gold;
-  text-shadow:
-    0 3px 6px #000,
-    0 0 24px palette.$gold;
+  text-shadow: 0 3px 6px #000;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -811,11 +801,7 @@ img.relic-artwork {
 .victory-rays {
   position: absolute;
   inset: -70%;
-  background: repeating-conic-gradient(
-    from 0deg at 50% 50%,
-    rgba(palette.$gold, 0.07) 0deg 12deg,
-    transparent 12deg 36deg
-  );
+  background: none;
   animation: victory-rays 24s linear infinite;
 }
 @keyframes victory-arrive {
@@ -854,11 +840,11 @@ dialog:has(.coin-bonuses) {
   background: palette.$surface;
   border: 1px solid transparent;
   color: palette.$text;
-  box-shadow: 0 18px 60px #000b;
+  box-shadow: none;
 }
 dialog:has(.coin-bonuses)::backdrop {
   background: rgba(palette.$ink, 0.85);
-  backdrop-filter: blur(3px);
+  backdrop-filter: none;
 }
 .coin-bonuses {
   display: flex;
@@ -915,7 +901,7 @@ dialog:has(.coin-bonuses)::backdrop {
   object-fit: contain;
 }
 .coin-bonus-row.earned {
-  background: rgba(palette.$green-deep, 0.6);
+  background: palette.$green-deep;
 }
 .coin-bonus-row.earned small {
   color: palette.$green;
@@ -972,7 +958,7 @@ dialog:has(.coin-bonuses)::backdrop {
   display: grid;
   place-items: center;
   color: palette.$blue;
-  background: rgba(palette.$surface, 0.8);
+  background: palette.$surface;
   border-radius: 10px;
   padding: 8px;
 }
@@ -981,11 +967,11 @@ dialog:has(.coin-bonuses)::backdrop {
   height: 100%;
 }
 .run-history-row.run-won {
-  background: rgba(palette.$raised, 0.91);
+  background: palette.$raised;
   border-color: palette.$green;
 }
 .run-history-row.run-lost {
-  background: rgba(palette.$red-deep, 0.91);
+  background: palette.$red-deep;
   border-color: palette.$red;
 }
 .portrait[data-unlocked-level="1"] {

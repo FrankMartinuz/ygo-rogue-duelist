@@ -37,11 +37,7 @@
   position: relative;
   display: flex;
   height: 116px;
-  background: linear-gradient(
-    105deg,
-    palette.$line 49.6%,
-    palette.$red-deep 50.4%
-  );
+  background: palette.$red-deep;
 }
 .replay-side {
   display: flex;
@@ -86,7 +82,7 @@
   min-width: 0;
   min-height: 0;
   padding: 6px;
-  background: rgba(palette.$surface, 0.85);
+  background: palette.$surface;
   color: #ffffff;
 }
 /* A finger-sized tap area around the small button. */

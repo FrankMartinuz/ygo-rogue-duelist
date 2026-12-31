@@ -1,6 +1,6 @@
 // The interface has one palette (android/web/styles/mobile/_palette.scss). Colours written directly in a partial are the
 // exceptions: card colours, Duel Looks and special effects. palette-exceptions.json holds how many each partial has, and
-// that number may only go down.
+// that number may only go down. The same goes for what is not flat: gradients and see-through colours.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +25,12 @@ const ownColours = (scss) =>
     (colour) => !WHITE_OR_BLACK.test(colour),
   );
 
+// Gradients and see-through colours belong to the same exceptions: the look is flat.
+const NOT_FLAT =
+  /(?:linear|radial|conic)-gradient\(|rgba\(\s*palette\.|backdrop-filter:\s*(?!none)/g;
+const flatBreaks = (scss) =>
+  scss.replace(COMMENT_OR_TEXT, "").match(NOT_FLAT)?.length ?? 0;
+
 const partials = fs
   .readdirSync(PARTIALS)
   .filter((name) => name.endsWith(".scss") && name !== PALETTE_FILE);
@@ -37,6 +43,13 @@ describe("interface palette", () => {
     expect(
       colours.length,
       `use palette.$… from ${PALETTE_FILE}; colours found: ${colours.join(" ")}`,
-    ).toBeLessThanOrEqual(ALLOWED[name] ?? 0);
+    ).toBeLessThanOrEqual(ALLOWED.colours[name] ?? 0);
+  });
+  it.each(partials)("%s stays flat", (name) => {
+    const scss = fs.readFileSync(path.join(PARTIALS, name), "utf8");
+    expect(
+      flatBreaks(scss),
+      "no gradients, see-through palette colours or blurred backdrops",
+    ).toBeLessThanOrEqual(ALLOWED.notFlat[name] ?? 0);
   });
 });

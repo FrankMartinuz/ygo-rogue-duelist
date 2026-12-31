@@ -134,7 +134,7 @@
   height: 28px;
   object-fit: contain;
   border-radius: 5px;
-  background: #0006;
+  background: palette.$ink;
 }
 .prompt-relic small {
   flex: none;
@@ -287,7 +287,7 @@
   pointer-events: none;
   will-change: transform;
   border-radius: 3px;
-  box-shadow: 0 8px 18px #000a;
+  box-shadow: none;
   transform-origin: 50% 50%;
 }
 .attack-drag-card img {
@@ -299,9 +299,7 @@
   -webkit-user-drag: none;
 }
 .attack-drag-card.on-target {
-  box-shadow:
-    0 0 0 2px var(--ui-accent),
-    0 8px 18px #000a;
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .duel .zone.attack-drag-source img {
   opacity: 0.3;
@@ -330,15 +328,7 @@
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .randomized-title {
-    background: linear-gradient(
-      90deg,
-      palette.$red,
-      palette.$gold,
-      palette.$gold,
-      palette.$green,
-      palette.$blue,
-      palette.$purple
-    );
+    background: palette.$red;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -355,7 +345,7 @@
   gap: 8px;
   margin: 8px auto 4px;
   padding-top: 7px;
-  border-top: 1px solid #ffffff2a;
+  border-top: 1px solid palette.$line;
   font-size: 13px;
   text-align: left;
   max-width: 340px;
@@ -365,7 +355,7 @@
   height: 34px;
   object-fit: cover;
   border-radius: 6px;
-  box-shadow: 0 0 0 1px rgba(var(--ui-accent-rgb), 0.53);
+  box-shadow: 0 0 0 1px var(--ui-accent);
   flex: none;
 }
 .fusion-hint small {
@@ -387,7 +377,7 @@
 }
 /* An undiscovered fusion: its icon as a black silhouette with a faint gold rim (user 2026-11-23). */
 .fusion-hint.fusion-unknown img {
-  filter: brightness(0) drop-shadow(0 0 1.5px rgba(var(--ui-accent-rgb), 0.8));
+  filter: brightness(0);
   box-shadow: none;
   object-fit: contain;
 }
@@ -428,7 +418,7 @@
   width: 10px;
   height: 14px;
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #0007;
+  box-shadow: inset 0 0 0 1px palette.$ink;
 }
 .deck-frame-icon::after {
   content: "";
@@ -438,7 +428,7 @@
   top: 3px;
   height: 5px;
   border-radius: 1px;
-  background: #0a1c24bb;
+  background: #0a1c24;
 }
 .deck-frame-icon.monster {
   background: #ee7d32;
@@ -488,7 +478,7 @@
   background: palette.$surface;
   border: 1px solid transparent;
   border-radius: 8px;
-  box-shadow: 0 8px 20px #000a;
+  box-shadow: none;
   padding: 6px;
   display: flex;
   flex-direction: column;
@@ -550,21 +540,7 @@
   inset: 8%;
   pointer-events: none;
   opacity: 0.85;
-  background:
-    linear-gradient(
-      to top right,
-      transparent calc(50% - 1.5px),
-      palette.$red calc(50% - 1.5px),
-      palette.$red calc(50% + 1.5px),
-      transparent calc(50% + 1.5px)
-    ),
-    linear-gradient(
-      to bottom right,
-      transparent calc(50% - 1.5px),
-      palette.$red calc(50% - 1.5px),
-      palette.$red calc(50% + 1.5px),
-      transparent calc(50% + 1.5px)
-    );
+  background: none;
 }
 /* Drag to play hand cards (hand-drag.js, user 2026-11-22): the attack drag's card copy, an outline on the zone under it. */
 /* The hand never scrolls (its cards shrink to fit), so touch gives every move to the drag (fidget drags, 2026-11-23). */
@@ -577,7 +553,7 @@
    field when it can't be played, and fades while it waits on its zone for tributes. Only legal zones light up; the
    hovered one tints, and the one a card waits on glows. Transforms, opacity and outlines only. */
 .duel .hand [data-hand].hand-drag-source {
-  outline: 2px dashed rgba(var(--ui-accent-rgb), 0.53);
+  outline: 2px dashed var(--ui-accent);
   outline-offset: -3px;
   border-radius: 5px;
 }
@@ -591,13 +567,13 @@
     translate 160ms ease-out;
 }
 .duel .zone.hand-drag-legal {
-  outline: 2px dashed rgba(var(--ui-accent-rgb), 0.8);
+  outline: 2px dashed var(--ui-accent);
   outline-offset: 1px;
 }
 .duel .zone.hand-drag-over {
   outline: 3px solid var(--ui-accent);
   outline-offset: 2px;
-  background-color: rgba(palette.$gold, 0.14);
+  background-color: palette.$gold-deep;
 }
 .duel .zone.hand-drag-dest {
   outline: 3px solid var(--ui-accent);
@@ -612,7 +588,7 @@
   transition:
     transform 0.14s cubic-bezier(0.2, 0.8, 0.3, 1),
     opacity 0.12s;
-  box-shadow: 0 10px 22px #000b;
+  box-shadow: none;
 }
 .hand-drag-card.lifted img {
   transform: scale(1.1);
@@ -621,9 +597,7 @@
   transform: scale(var(--zone-scale, 1));
 }
 .hand-drag-card.on-target img {
-  box-shadow:
-    0 0 0 2px var(--ui-accent),
-    0 10px 22px #000b;
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .hand-drag-card.no-play img {
   opacity: 0.7;
@@ -708,7 +682,7 @@
   z-index: 998;
   pointer-events: none;
   border-radius: 8px;
-  box-shadow: 0 0 0 200vmax #0009;
+  box-shadow: none;
 }
 .shop-tour-hand {
   position: fixed;
@@ -757,7 +731,7 @@
     12px/1.5 ui-monospace,
     Consolas,
     monospace;
-  background: #0006;
+  background: palette.$ink;
   border: 1px solid transparent;
   border-radius: 6px;
   padding: 8px 10px;
@@ -829,7 +803,7 @@
 }
 @keyframes hotkey-listen {
   to {
-    box-shadow: 0 0 0 3px rgba(var(--ui-accent-rgb), 0.33);
+    box-shadow: 0 0 0 3px palette.$line;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -906,7 +880,7 @@
   letter-spacing: 0;
   color: #ffffff;
   background: palette.$line;
-  border: 1px solid rgba(var(--ui-accent-rgb), 0.53);
+  border: 1px solid var(--ui-accent);
   border-radius: 5px;
 }
 .deck-split-pane.deck-extra-pane > h3 {
@@ -945,19 +919,19 @@
   padding: 2px 6px;
   border: 1px solid palette.$muted;
   border-radius: 10px;
-  background: rgba(palette.$raised, 0.9);
+  background: palette.$raised;
   color: palette.$text;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
-  box-shadow: 0 2px 6px #0009;
+  box-shadow: none;
   pointer-events: none;
 }
 /* Ultimate Collector clock (CITYDRIVER, user 2026-11-24; collector-clock.js): red and larger from a minute left, a
    gentle opacity pulse while it runs; the pause bar under the reconnect notice; your deck on the prize screen. */
 .duel-portrait-timer.low {
-  background: rgba(palette.$red-deep, 0.95);
+  background: palette.$red-deep;
   border-color: palette.$red;
   color: #fff;
   font-weight: 800;
@@ -996,7 +970,7 @@
   color: palette.$text;
   font-size: clamp(12px, 1.9vw, 16px);
   text-align: center;
-  box-shadow: 0 4px 14px #0008;
+  box-shadow: none;
 }
 .collector-pause.asked {
   border-color: transparent;
@@ -1014,7 +988,7 @@
   padding: 6px 10px;
   border: 1px solid palette.$red;
   border-radius: 8px;
-  background: rgba(palette.$surface, 0.8);
+  background: palette.$surface;
   color: palette.$red;
 }
 .collector-own-toggle {
@@ -1025,7 +999,7 @@
   padding: 8px 10px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: rgba(palette.$surface, 0.7);
+  background: palette.$surface;
 }
 .collector-own-deck h3 {
   margin: 6px 0;
@@ -1057,7 +1031,7 @@
   width: auto;
   padding: 0 5px;
   border-radius: 8px;
-  background: #000c;
+  background: palette.$ink;
   color: #ffffff;
   font-size: 12px;
   line-height: 18px;
@@ -1187,7 +1161,7 @@ dialog.survey-modal {
   padding: 12px 14px;
   border: 2px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(120deg, palette.$line, palette.$raised);
+  background: palette.$raised;
 }
 .survey-banner h3 {
   margin: 0 0 4px;

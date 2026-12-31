@@ -4,67 +4,21 @@
 @use "palette";
 
 :where(html:not(.classic-field)) .zone {
-  border-color: rgba(palette.$muted, 0.3);
+  border-color: palette.$line;
   border-radius: 6px;
-  background:
-    radial-gradient(
-      120% 85% at 50% 0%,
-      rgba(palette.$purple, 0.2),
-      transparent 60%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(palette.$blue-deep, 0.55),
-      rgba(palette.$blue-deep, 0.65)
-    );
-  box-shadow:
-    inset 0 0 0 1px #0006,
-    inset 0 0 12px rgba(palette.$purple, 0.18),
-    0 2px 5px #0007;
+  background: palette.$blue-deep;
+  box-shadow: inset 0 0 0 1px palette.$ink;
 }
 :where(html:not(.classic-field)) .zone:where([data-zone*=",4,"]) {
-  background:
-    radial-gradient(
-      120% 85% at 50% 0%,
-      rgba(palette.$purple, 0.2),
-      transparent 60%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(palette.$blue-deep, 0.55),
-      rgba(palette.$blue-deep, 0.65)
-    );
+  background: palette.$blue-deep;
 }
 :where(html:not(.classic-field)) .zone:where([data-zone*=",8,"]) {
-  background:
-    radial-gradient(
-      120% 85% at 50% 0%,
-      rgba(palette.$blue, 0.2),
-      transparent 60%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(palette.$line, 0.55),
-      rgba(palette.$raised, 0.65)
-    );
+  background: palette.$raised;
 }
 :where(html:not(.classic-field)) .zone.pile {
   border-color: transparent;
-  background:
-    radial-gradient(
-      120% 85% at 50% 0%,
-      rgba(palette.$purple, 0.2),
-      transparent 60%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(palette.$blue-deep, 0.55),
-      rgba(palette.$blue-deep, 0.65)
-    );
-  box-shadow:
-    inset 0 0 0 1px #0006,
-    inset 0 0 12px rgba(palette.$purple, 0.18),
-    0 2px 5px #0007;
+  background: palette.$blue-deep;
+  box-shadow: inset 0 0 0 1px palette.$ink;
 }
 /* Zone labels stay hidden from view; screen readers still read them. */
 :where(html:not(.classic-field)) .zone .zone-name {
@@ -81,42 +35,29 @@
   .zone.pile.stacked
   > img {
   transform: translate(-1px, -2px) scale(0.95);
-  filter: drop-shadow(1px 1px 0 palette.$gold)
-    drop-shadow(1px 1px 0 palette.$action-deep)
-    drop-shadow(1px 1px 0 palette.$gold)
-    drop-shadow(1px 1px 0 palette.$action-deep)
-    drop-shadow(1px 1px 0 palette.$gold) drop-shadow(0 2px 3px #000c);
+  filter: none;
 }
 /* The phase timeline: dark segments on a gold track; the current phase lights up. */
 :where(html:not(.classic-field)) .phases {
-  background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(palette.$gold, 0.4) 10%,
-      rgba(palette.$gold, 0.4) 90%,
-      transparent
-    )
-    center/100% 1px no-repeat;
+  background: none;
 }
 :where(html:not(.classic-field)) .phases button {
   border-color: palette.$edge;
   border-radius: 9px;
-  background: linear-gradient(palette.$raised, palette.$surface);
+  background: palette.$surface;
   color: palette.$muted;
   text-shadow: 0 1px 1px #000a;
-  box-shadow:
-    inset 0 1px 0 #ffffff14,
-    0 1px 3px #0009;
+  box-shadow: inset 0 1px 0 palette.$line;
   letter-spacing: 0.04em;
 }
 :where(html:not(.classic-field)) .phases button.active {
   border-color: var(--ui-accent);
-  background: linear-gradient(palette.$text, palette.$text);
+  background: palette.$text;
   color: palette.$green-deep;
   text-shadow: none;
   box-shadow:
-    0 0 10px rgba(var(--ui-accent-rgb), 0.6),
-    inset 0 1px 0 #fffc;
+    0 0 0 2px var(--ui-accent),
+    inset 0 1px 0 #fff;
 }
 /* Hover and active feedback for run cards and buttons; keyboard focus ring. */
 @media (hover: hover) {
@@ -139,7 +80,7 @@
   aspect-ratio: 1080/1350;
   border-radius: 10px;
   background: palette.$ink;
-  box-shadow: 0 10px 28px #0009;
+  box-shadow: none;
 }
 .run-card-share {
   display: flex;
@@ -359,8 +300,8 @@
   padding: 12px 8px 10px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(palette.$raised, palette.$surface);
-  box-shadow: inset 0 1px 0 #ffffff14;
+  background: palette.$surface;
+  box-shadow: inset 0 1px 0 palette.$line;
 }
 .sc-stat b {
   display: flex;
@@ -386,7 +327,7 @@
 }
 .sc-stat.last {
   border-color: transparent;
-  background: linear-gradient(palette.$gold-deep, palette.$surface);
+  background: palette.$gold-deep;
 }
 .sc-legend {
   margin: -4px 0 0;
@@ -433,7 +374,7 @@
   padding: 12px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: rgba(palette.$surface, 0.85);
+  background: palette.$surface;
 }
 .sc-track {
   display: grid;
@@ -545,7 +486,7 @@
   padding: 6px 0;
 }
 .sc-row + .sc-row {
-  border-top: 1px solid #ffffff12;
+  border-top: 1px solid palette.$line;
 }
 .sc-name {
   font-size: 14px;

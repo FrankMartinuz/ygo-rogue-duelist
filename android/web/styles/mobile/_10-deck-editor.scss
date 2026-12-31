@@ -84,7 +84,7 @@
   background: var(--ui-active);
   border: 2px solid var(--ui-accent);
   padding: 6px;
-  box-shadow: 0 0 5px rgba(var(--ui-accent-rgb), 0.4);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .effect-search footer output {
   flex: 1;
@@ -125,7 +125,7 @@
   width: 44px;
   height: 44px;
   padding: 6px;
-  background: rgba(palette.$red-deep, 0.85);
+  background: palette.$red-deep;
   border: 1px solid palette.$red;
   border-radius: 8px;
   flex: none;
@@ -145,7 +145,7 @@
   border-color: palette.$purple;
 }
 .selection-actions {
-  background: rgba(palette.$raised, 0.96);
+  background: palette.$raised;
   border: 1px solid palette.$muted;
   border-radius: 8px;
   padding: 6px;
@@ -855,7 +855,7 @@ dialog:has(.inspect) .inspect {
   }
 }
 .reward-line + .reward-line {
-  border-top: 1px solid #ffffff1f;
+  border-top: 1px solid palette.$line;
 }
 .reward-line > b,
 .battle-bonuses summary > b {
@@ -879,7 +879,7 @@ dialog:has(.inspect) .inspect {
   margin-right: 8px;
 }
 .battle-bonus-list {
-  background: rgba(palette.$surface, 0.6);
+  background: palette.$surface;
   border-radius: 6px;
 }
 .battle-bonus-list .reward-line {
@@ -1031,7 +1031,7 @@ dialog:has(.inspect) .inspect {
   .portrait-relics {
     display: block;
     min-width: 0;
-    background: rgba(palette.$surface, 0.85);
+    background: palette.$surface;
     padding: 4px 7px;
     border-bottom: 1px solid palette.$edge;
   }

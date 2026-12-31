@@ -84,7 +84,7 @@
   min-width: 24px;
   padding: 1px 6px;
   border-radius: 999px;
-  background: rgba(palette.$surface, 0.9);
+  background: palette.$surface;
   border: 1px solid transparent;
   color: #ffffff;
   font-size: 12px;
@@ -125,12 +125,12 @@
   padding: 12px 18px;
   border-radius: 10px;
   border: 2px solid var(--ui-accent);
-  background: linear-gradient(palette.$gold-deep, palette.$surface);
+  background: palette.$gold-deep;
   color: #ffffff;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  box-shadow: 0 0 0 1px #00000066 inset;
+  box-shadow: 0 0 0 1px palette.$ink inset;
 }
 .cpu-new-deck b {
   font-size: 30px;
@@ -139,7 +139,7 @@
 .cpu-new-deck:hover,
 .cpu-new-deck:focus-visible {
   border-color: var(--ui-accent);
-  background: linear-gradient(palette.$gold-deep, palette.$surface);
+  background: palette.$gold-deep;
 }
 @media (max-width: 600px) {
   .cpu-new-deck {
@@ -404,21 +404,21 @@ button.draft-slot {
   user-select: none;
 }
 .draft-slot.mine {
-  outline: 2px solid rgba(var(--ui-accent-rgb), 0.6);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 .draft-slot.picked,
 .draft-slot.drop-target {
   outline: 2px solid palette.$blue;
   outline-offset: -2px;
-  background: rgba(palette.$blue, 0.13);
+  background: palette.$blue-deep;
 }
 .draft-slot.dragging {
   opacity: 0.4;
 }
 .draft-slot-ghost {
   cursor: grabbing;
-  box-shadow: 0 8px 24px #0009;
+  box-shadow: none;
 }
 .draft-team-hint {
   margin: 2px 0 6px;
@@ -546,7 +546,7 @@ button.draft-slot {
   display: block;
   width: 3px;
   border-radius: 1px;
-  background: #ffffff33;
+  background: palette.$raised;
 }
 .room-signal i:nth-child(1) {
   height: 5px;
@@ -618,9 +618,9 @@ button.draft-slot {
   height: auto;
   margin: 0;
   padding: 2px 7px;
-  border: 1px solid rgba(palette.$blue, 0.6);
+  border: 1px solid palette.$blue;
   border-radius: 8px;
-  background: rgba(palette.$surface, 0.85);
+  background: palette.$surface;
   box-shadow: none;
   color: palette.$blue;
   font-size: 10px;
@@ -648,7 +648,7 @@ button.draft-slot {
 .spectate-players .tag-player-portrait {
   border: 0;
   max-width: 170px;
-  background: #ffffff12;
+  background: palette.$raised;
 }
 .spectate-players .tag-player-portrait img {
   max-height: 100%;
@@ -765,9 +765,9 @@ button.draft-slot {
   align-items: center;
   gap: 3px;
   padding: 2px 7px;
-  border: 1px solid #ffffff4d;
+  border: 1px solid palette.$line;
   border-radius: 999px;
-  background: rgba(palette.$ink, 0.8);
+  background: palette.$ink;
   color: #ffffff;
   font-size: 13px;
   pointer-events: none;
@@ -906,7 +906,7 @@ button.fusion-hint {
   color: inherit;
   background: none;
   border: 0;
-  border-top: 1px solid #ffffff2a;
+  border-top: 1px solid palette.$line;
   border-radius: 0;
   padding: 7px 0 0;
   min-height: 0;
@@ -1106,7 +1106,7 @@ button.fusion-hint:focus-visible b {
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
-  border: 1px solid rgba(palette.$edge, 0.4);
+  border: 1px solid palette.$edge;
   border-radius: 10px;
   background: palette.$surface;
 }
@@ -1171,7 +1171,7 @@ button.fusion-hint:focus-visible b {
   font:
     900 20px/1 system-ui,
     sans-serif;
-  box-shadow: 0 0 0 1px #0006 inset;
+  box-shadow: 0 0 0 1px palette.$ink inset;
 }
 .cheat-button b {
   font-weight: 900;
@@ -1248,7 +1248,7 @@ button.fusion-hint:focus-visible b {
   font: inherit;
   background: palette.$surface;
   color: inherit;
-  border: 1px solid #ffffff33;
+  border: 1px solid palette.$line;
   border-radius: 6px;
   text-align: center;
 }
@@ -1263,7 +1263,7 @@ button.fusion-hint:focus-visible b {
   gap: 10px;
 }
 .cheat-side {
-  border: 1px solid #ffffff22;
+  border: 1px solid palette.$line;
   border-radius: 8px;
   padding: 8px;
   display: flex;
@@ -1296,7 +1296,7 @@ button.fusion-hint:focus-visible b {
   padding: 6px 8px;
   background: palette.$surface;
   color: inherit;
-  border: 1px solid #ffffff33;
+  border: 1px solid palette.$line;
   border-radius: 6px;
 }
 .cheat-chips {
@@ -1321,7 +1321,7 @@ button.fusion-hint:focus-visible b {
   align-items: center;
   gap: 3px;
   padding: 4px;
-  border: 1px solid #ffffff22;
+  border: 1px solid palette.$line;
   border-radius: 8px;
   background: palette.$surface;
   color: inherit;
@@ -1337,7 +1337,7 @@ button.fusion-hint:focus-visible b {
 .cheat-curses .cheat-tile img {
   object-fit: contain;
   padding: 8px;
-  background: #ffffff0d;
+  background: palette.$raised;
 }
 .cheat-tile span {
   font-size: 11px;
@@ -1402,7 +1402,7 @@ button.fusion-hint:focus-visible b {
   padding: 7px 9px;
   background: palette.$surface;
   color: inherit;
-  border: 1px solid #ffffff33;
+  border: 1px solid palette.$line;
   border-radius: 6px;
 }
 .cheat-suggest {
@@ -1510,8 +1510,8 @@ button.fusion-hint:focus-visible b {
   min-height: 96px;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid rgba(palette.$blue, 0.5);
-  background: rgba(palette.$surface, 0.85);
+  border: 1px solid palette.$blue;
+  background: palette.$surface;
   color: #ffffff;
   text-align: start;
 }
@@ -1594,10 +1594,10 @@ button.fusion-hint:focus-visible b {
   z-index: 60;
   width: min(280px, calc(100vw - 16px));
   padding: 10px 12px 12px;
-  border: 1px solid rgba(palette.$blue, 0.55);
+  border: 1px solid palette.$blue;
   border-radius: 10px;
   background: rgba(palette.$ink, 0.96);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  box-shadow: none;
   color: #fff;
   font-size: 14px;
   line-height: 1.35;

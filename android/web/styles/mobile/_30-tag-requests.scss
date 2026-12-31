@@ -24,9 +24,9 @@
   padding: 5px 6px;
   border: 1px solid palette.$red;
   border-radius: 6px;
-  background: rgba(palette.$ink, 0.9);
+  background: palette.$ink;
   color: #fff;
-  box-shadow: 0 3px 10px #000b;
+  box-shadow: none;
   line-height: 1.1;
   text-align: center;
 }
@@ -76,8 +76,8 @@
   border-color: palette.$red-deep;
 }
 .relic-banish-request .relic-banish-no {
-  border: 1px solid #ffffff4d;
-  background: rgba(palette.$ink, 0.8);
+  border: 1px solid palette.$line;
+  background: palette.$ink;
   color: #fff;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -125,7 +125,7 @@
   padding: 1px 8px;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: rgba(palette.$gold, 0.1);
+  background: palette.$raised;
   color: #ffffff;
   font-size: 0.8em;
   font-weight: 700;
@@ -141,7 +141,7 @@
   margin-left: 6px;
   padding: 1px 8px;
   min-height: 0;
-  border: 1px solid rgba(palette.$blue, 0.33);
+  border: 1px solid palette.$blue-deep;
   border-radius: 999px;
   background: palette.$surface;
   color: palette.$text;
@@ -197,12 +197,12 @@
 }
 .pack-fav-toggle[aria-pressed="true"] {
   border-color: var(--ui-accent);
-  background: linear-gradient(palette.$blue-deep, palette.$blue-deep);
+  background: palette.$blue-deep;
   color: #ffffff;
 }
 .pack-fav-toggle.everyones[aria-pressed="true"] {
   border-color: palette.$purple;
-  background: linear-gradient(palette.$purple-deep, palette.$purple-deep);
+  background: palette.$purple-deep;
 }
 .collection-empty {
   grid-column: 1/-1;
@@ -215,7 +215,7 @@
   background: palette.$surface;
   border: 1px solid transparent;
   border-radius: 10px;
-  box-shadow: 0 8px 24px #000b;
+  box-shadow: none;
   color: palette.$text;
   font-size: 13px;
 }
@@ -237,10 +237,10 @@
   padding: 8px 10px;
 }
 .fav-picker-head {
-  border-bottom: 1px solid #ffffff1f;
+  border-bottom: 1px solid palette.$line;
 }
 .fav-picker-foot {
-  border-top: 1px solid #ffffff1f;
+  border-top: 1px solid palette.$line;
   justify-content: flex-end;
 }
 .fav-picker-all {
@@ -265,7 +265,7 @@
   cursor: pointer;
 }
 .fav-picker-row:hover {
-  background: #ffffff12;
+  background: palette.$raised;
 }
 .fav-picker-row img {
   width: 32px;
@@ -380,7 +380,7 @@
   max-height: min(42dvh, 340px);
   padding: 8px;
   border-radius: 8px;
-  background: #00000033;
+  background: palette.$surface;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -525,39 +525,31 @@
 .deck-count-arrow:disabled:hover > span,
 .deck-count-arrow.needs-fill > span,
 .deck-count-arrow.needs-fill:hover > span {
-  background: rgba(palette.$edge, 0.87);
+  background: palette.$edge;
   color: palette.$ink;
 }
 .character-select-page .portrait[data-completed-level="0"],
 .level-badge[data-challenge-level="0"] {
-  background: linear-gradient(135deg, palette.$green-deep, palette.$green-deep);
+  background: palette.$green-deep;
 }
 .character-select-page .portrait[data-completed-level="1"],
 .level-badge[data-challenge-level="1"] {
-  background: linear-gradient(135deg, palette.$blue-deep, palette.$blue-deep);
+  background: palette.$blue-deep;
 }
 .character-select-page .portrait[data-completed-level="2"],
 .level-badge[data-challenge-level="2"] {
-  background: linear-gradient(
-    135deg,
-    palette.$purple-deep,
-    palette.$purple-deep
-  );
+  background: palette.$purple-deep;
 }
 .character-select-page .portrait[data-completed-level="3"],
 .level-badge[data-challenge-level="3"] {
-  background: linear-gradient(135deg, palette.$red-deep, palette.$red-deep);
+  background: palette.$red-deep;
 }
 .character-select-page .portrait[data-completed-level="4"],
 .level-badge[data-challenge-level="4"] {
-  background: linear-gradient(
-    135deg,
-    palette.$action-deep,
-    palette.$action-deep
-  );
+  background: palette.$action-deep;
 }
 .level-badge[data-challenge-level="-1"] {
-  background: linear-gradient(135deg, palette.$edge, palette.$line);
+  background: palette.$line;
 }
 
 /* Relic inspection (user request, 2026-11-11; relic-inspect.js). One relic: its art on a soft glow, name, status or
@@ -568,7 +560,7 @@ dialog:has(> .relic-card) {
   max-width: 94vw;
   max-height: 92dvh;
   border-color: transparent;
-  background: linear-gradient(palette.$raised, palette.$surface);
+  background: palette.$surface;
 }
 dialog:has(> .relic-card) > .modal-head {
   position: absolute;
@@ -606,12 +598,7 @@ dialog:has(> .relic-card) > .modal-head {
   padding: 12px;
   box-sizing: border-box;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--relic-glow) 34%, transparent),
-    color-mix(in srgb, var(--relic-glow) 10%, transparent) 48%,
-    transparent 70%
-  );
+  background: none;
   animation: relic-card-in 0.28s ease-out both;
 }
 .relic-card-art::after {
@@ -620,7 +607,7 @@ dialog:has(> .relic-card) > .modal-head {
   inset: auto 14% -2px;
   height: 10px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #0009, transparent 70%);
+  background: none;
   pointer-events: none;
 }
 .relic-card-art > .relic-artwork {
@@ -654,12 +641,7 @@ dialog:has(> .relic-card) > .modal-head {
   height: 2px;
   margin: 8px auto 0;
   border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--relic-glow),
-    transparent
-  );
+  background: none;
 }
 /* Status line (negated relics are dimmed), price, effect text (benefit, drawback) and extra notes. */
 .relic-card-status {
@@ -810,24 +792,22 @@ dialog:has(.relic-ledger) {
   min-width: 0;
   min-height: 0;
   padding: 5px;
-  border: 1px solid #ffffff24;
+  border: 1px solid palette.$line;
   border-radius: 10px;
   background: palette.$surface;
   overflow: hidden;
   cursor: pointer;
 }
 .relic-icon-grid > button.cursed {
-  border-color: rgba(palette.$purple, 0.47);
+  border-color: palette.$purple;
 }
 .relic-icon-grid > button.fused {
-  border-color: rgba(palette.$blue, 0.47);
+  border-color: palette.$blue;
 }
 .relic-icon-grid > button[aria-selected="true"] {
   border-color: var(--ui-accent);
   background: palette.$raised;
-  box-shadow:
-    0 0 0 2px var(--ui-accent),
-    0 0 10px rgba(var(--ui-accent-rgb), 0.4);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .relic-icon-grid > button.negated > .relic-artwork {
   filter: grayscale(1) brightness(0.7);
@@ -850,7 +830,7 @@ dialog:has(.relic-ledger) {
   padding: 12px;
   border: 1px solid transparent;
   border-radius: 12px;
-  background: linear-gradient(palette.$raised, palette.$surface);
+  background: palette.$surface;
 }
 /* The detail stands beside both the icons and the started fusions below them. */
 .relic-ledger-split:has(> .started-fusions) {
@@ -880,7 +860,7 @@ dialog:has(.relic-ledger) {
   min-width: 0;
   padding: 6px 10px;
   border-radius: 10px;
-  background: #ffffff0d;
+  background: palette.$raised;
 }
 .started-fusions li[hidden] {
   display: none;
@@ -903,7 +883,7 @@ dialog:has(.relic-ledger) {
   background: none;
 }
 .fusion-pieces > button:is(:hover, :focus-visible) {
-  background: #ffffff1f;
+  background: palette.$raised;
 }
 .fusion-pieces .relic-artwork {
   width: 100%;
@@ -911,8 +891,8 @@ dialog:has(.relic-ledger) {
   object-fit: contain;
 }
 .fusion-pieces > .fusion-missing {
-  border: 2px dashed #ffffff55;
-  color: #ffffffb0;
+  border: 2px dashed palette.$line;
+  color: palette.$muted;
 }
 .fusion-missing > .relic-artwork {
   opacity: 0.4;
@@ -1000,7 +980,7 @@ dialog:has(.relic-ledger) {
   list-style: none;
   margin: 8px 0 2px;
   padding: 8px 0 0;
-  border-top: 1px solid #ffffff1a;
+  border-top: 1px solid palette.$line;
   display: grid;
   gap: 6px;
 }
@@ -1129,7 +1109,7 @@ dialog:has(.relic-ledger) {
   margin-top: 0;
 }
 .relic-icon-grid > button.permanent-curse {
-  border-color: rgba(palette.$red, 0.53);
+  border-color: palette.$red;
   background: palette.$surface;
 }
 .relic-icon-grid > button.permanent-curse > .relic-artwork {
@@ -1183,7 +1163,7 @@ dialog:has(.relic-ledger) {
 .character-records th,
 .character-records td {
   padding: 8px 10px;
-  border-bottom: 1px solid #ffffff1c;
+  border-bottom: 1px solid palette.$line;
   text-align: center;
   white-space: nowrap;
 }
@@ -1227,7 +1207,7 @@ dialog:has(.relic-ledger) {
 .character-records tbody th small > i {
   font-style: normal;
   padding: 1px 6px;
-  border: 1px solid #ffffff24;
+  border: 1px solid palette.$line;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -1262,7 +1242,7 @@ dialog:has(.relic-ledger) {
   border-radius: 10px;
   background: rgba(palette.$surface, 0.95);
   color: palette.$text;
-  box-shadow: 0 6px 18px #000a;
+  box-shadow: none;
   font-size: 14px;
   line-height: 1.35;
   pointer-events: auto;
@@ -1348,15 +1328,13 @@ dialog:has(.relic-ledger) {
 .hand img.lesson-target,
 .inspection > img.lesson-target {
   outline: none !important;
-  filter: drop-shadow(0 0 2px var(--ui-accent))
-    drop-shadow(0 0 7px var(--ui-accent));
+  filter: none;
 }
 /* Its softer state on the duel's once-a-second "act-dim" switch (src/duel/act-glow-blink.js) instead of a filter
    animation, which restyled the card on every frame (smoke test 2026-12-25, item 10). */
 :root.act-dim .hand img.lesson-target,
 :root.act-dim .inspection > img.lesson-target {
-  filter: drop-shadow(0 0 2px var(--ui-accent))
-    drop-shadow(0 0 4px var(--ui-accent));
+  filter: none;
 }
 /* Still used by the shop tour (.shop-tour-target), which stays as it is (pending input 2026-12-27, item 52). */
 @keyframes lesson-glow {

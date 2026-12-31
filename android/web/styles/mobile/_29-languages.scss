@@ -11,15 +11,15 @@
   display: grid;
   place-items: center;
   padding: 6px;
-  background: rgba(palette.$surface, 0.8);
-  border: 1px solid rgba(palette.$edge, 0.53);
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
   border-radius: 10px;
 }
 .language-flag {
   width: 100%;
   height: auto;
   border-radius: 2px;
-  box-shadow: 0 0 0 1px #0006;
+  box-shadow: none;
   display: block;
 }
 /* Settings > Display > Language: the same flag button, with the language name. */
@@ -29,8 +29,8 @@
   gap: 10px;
   flex: none;
   padding: 6px 12px;
-  background: rgba(palette.$surface, 0.8);
-  border: 1px solid rgba(palette.$edge, 0.53);
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
   border-radius: 10px;
 }
 .settings-language-button .language-flag {
@@ -114,7 +114,7 @@
 }
 .tag-routes .tag-opponent.teammate-pick {
   border-color: palette.$blue;
-  box-shadow: 0 0 10px rgba(palette.$blue, 0.31);
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 /* Tag lock-in swords on an opponent (.locked once picked) and the Tag boss reroll. */
 .tag-routes .tag-opponent > .tag-swords {
@@ -139,7 +139,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(palette.$red-deep, palette.$red-deep);
+  background: palette.$red-deep;
   border: 2px solid transparent;
   color: #ffffff;
   font-weight: 800;
@@ -165,19 +165,17 @@
   outline-offset: -5px;
 }
 .tag-shop .tag-lock.tag-partner-locked:not(.tag-locked) {
-  box-shadow:
-    0 0 0 2px palette.$blue,
-    0 0 14px rgba(palette.$blue, 0.6);
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 .tag-shop .shop-next.tag-partner-locked:not(.tag-locked) {
-  filter: drop-shadow(0 0 7px palette.$blue);
+  filter: none;
 }
 .tag-lock-note {
   display: block;
   max-width: 100%;
   padding: 1px 4px;
   border-radius: 999px;
-  background: rgba(palette.$surface, 0.9);
+  background: palette.$surface;
   color: palette.$text;
   font-size: 9px;
   font-weight: 800;
@@ -200,7 +198,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(palette.$surface, 0.94);
+  background: palette.$surface;
   border: 2px solid palette.$blue;
   display: grid;
   place-items: center;
@@ -224,7 +222,7 @@
 /* The Tag deck builder's Trade button stands out from the other header buttons (user, 2026-11-18). Its own class keeps
    the Duel Looks' plain-button restyle off it. Same colours for "Cards received". */
 button.tag-trade-vote {
-  background: linear-gradient(palette.$text, palette.$text);
+  background: palette.$text;
   border: 1px solid transparent;
   color: palette.$surface;
   font-weight: bold;
@@ -703,7 +701,7 @@ html:not([lang^="en"]) .reward-start-label {
 }
 .character-stats-table .stats-sort:hover,
 .character-stats-table .stats-sort:focus-visible {
-  background: #ffffff14;
+  background: palette.$raised;
 }
 .stats-no-match {
   color: palette.$muted;
@@ -724,34 +722,26 @@ html:not([lang^="en"]) .reward-start-label {
   min-height: 0;
   padding: 0;
   margin: 0;
-  border: 1px solid #ffffff4d;
+  border: 1px solid palette.$line;
   border-radius: 50%;
-  background: rgba(palette.$ink, 0.8);
+  background: palette.$ink;
   color: palette.$text;
   font-size: 16px;
   line-height: 1;
-  box-shadow: 0 2px 6px #0009;
+  box-shadow: none;
   cursor: pointer;
   transition:
     transform 0.15s,
     background-color 0.15s;
 }
 .pack-fav[aria-pressed="true"] {
-  background: radial-gradient(
-    circle at 40% 35%,
-    palette.$text,
-    palette.$text 70%
-  );
+  background: palette.$text;
   border-color: var(--ui-accent);
   color: palette.$gold-deep;
 }
 /* A favourite of every character: lilac, so it stands apart from this character's own. */
 .pack-fav.everyones[aria-pressed="true"] {
-  background: radial-gradient(
-    circle at 40% 35%,
-    palette.$text,
-    palette.$purple 70%
-  );
+  background: palette.$purple;
   border-color: palette.$purple;
   color: palette.$purple-deep;
 }
@@ -783,11 +773,11 @@ html:not([lang^="en"]) .reward-start-label {
   min-height: 0;
   padding: 0;
   margin: 0;
-  border: 1px solid #ffffff4d;
+  border: 1px solid palette.$line;
   border-radius: 6px;
-  background: rgba(palette.$ink, 0.8);
+  background: palette.$ink;
   color: palette.$text;
-  box-shadow: 0 2px 6px #0009;
+  box-shadow: none;
   cursor: pointer;
   transition:
     transform 0.15s,
@@ -798,11 +788,7 @@ html:not([lang^="en"]) .reward-start-label {
   height: 16px;
 }
 .relic-lock[aria-pressed="true"] {
-  background: radial-gradient(
-    circle at 40% 35%,
-    palette.$text,
-    palette.$text 70%
-  );
+  background: palette.$text;
   border-color: var(--ui-accent);
   color: palette.$gold-deep;
 }
@@ -848,11 +834,11 @@ html:not([lang^="en"]) .reward-start-label {
   min-height: 0;
   padding: 0;
   margin: 0;
-  border: 1px solid #ffffff4d;
+  border: 1px solid palette.$line;
   border-radius: 6px;
-  background: rgba(palette.$ink, 0.8);
+  background: palette.$ink;
   color: palette.$red;
-  box-shadow: 0 2px 6px #0009;
+  box-shadow: none;
   cursor: pointer;
   transition:
     transform 0.15s,
@@ -906,7 +892,7 @@ html:not([lang^="en"]) .reward-start-label {
   border-radius: 6px;
   background: palette.$red;
   color: palette.$ink;
-  box-shadow: 0 3px 10px #000b;
+  box-shadow: none;
   cursor: pointer;
   font: inherit;
   line-height: 1.1;

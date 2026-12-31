@@ -1,9 +1,11 @@
 /* ==== The opponent screen as a night road (src/campaign/route-lanes.js) ==== */
+@use "palette";
+
 .route-page {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(#0a0b1e, #241640 42%, #0d1117 43%);
+  background: palette.$ink;
 }
 .road {
   position: absolute;
@@ -18,21 +20,24 @@
   position: absolute;
   inset: 24% 0 58%;
   background:
-    linear-gradient(#3a2a63, #1a1436) 4% 100% / 13% 62% no-repeat,
-    linear-gradient(#33265a, #1a1436) 19% 100% / 9% 88% no-repeat,
-    linear-gradient(#41306e, #1a1436) 32% 100% / 15% 48% no-repeat,
-    linear-gradient(#33265a, #1a1436) 66% 100% / 12% 72% no-repeat,
-    linear-gradient(#41306e, #1a1436) 82% 100% / 8% 96% no-repeat,
-    linear-gradient(#3a2a63, #1a1436) 98% 100% / 14% 56% no-repeat;
+    linear-gradient(palette.$purple-deep, palette.$purple-deep) 4% 100% / 13%
+      62% no-repeat,
+    linear-gradient(palette.$line, palette.$line) 19% 100% / 9% 88% no-repeat,
+    linear-gradient(palette.$purple-deep, palette.$purple-deep) 32% 100% / 15%
+      48% no-repeat,
+    linear-gradient(palette.$line, palette.$line) 66% 100% / 12% 72% no-repeat,
+    linear-gradient(palette.$purple-deep, palette.$purple-deep) 82% 100% / 8%
+      96% no-repeat,
+    linear-gradient(palette.$purple-deep, palette.$purple-deep) 98% 100% / 14%
+      56% no-repeat;
 }
 .road-glow {
   position: absolute;
   top: 42%;
   left: 0;
   right: 0;
-  height: 3px;
-  background: #ff9a5c;
-  box-shadow: 0 0 60px 18px #ff6f5c99;
+  height: 4px;
+  background: palette.$action;
 }
 .road-plane {
   position: absolute;
@@ -46,14 +51,14 @@
   transform: rotateX(62deg);
   transform-origin: 50% 0;
   background:
-    repeating-linear-gradient(#ffffff2e 0 46px, transparent 46px 110px) 50% 0 /
-      6px 110px repeat-y,
+    repeating-linear-gradient(palette.$edge 0 46px, transparent 46px 110px) 50%
+      0 / 6px 110px repeat-y,
     linear-gradient(
       90deg,
       transparent 30%,
-      #5ce1ff 30% 30.5%,
-      #161b2b 30.5% 69.5%,
-      #ff5ca8 69.5% 70%,
+      palette.$blue 30% 30.5%,
+      palette.$surface 30.5% 69.5%,
+      palette.$red 69.5% 70%,
       transparent 70%
     );
   animation: road-rush 0.5s linear infinite;
@@ -67,19 +72,18 @@
   animation: rider-sway 3.4s ease-in-out infinite alternate;
 }
 .rider-body {
-  fill: #38465c;
+  fill: palette.$edge;
 }
 .rider-machine {
-  fill: #10151f;
-  stroke: #5ce1ff;
+  fill: palette.$ink;
+  stroke: palette.$blue;
   stroke-width: 2;
 }
 .rider-light {
-  fill: #ff5c5c;
+  fill: palette.$red;
 }
 .rider-trail {
-  fill: #ff9a5c;
-  opacity: 0.7;
+  fill: palette.$action;
 }
 @keyframes road-rush {
   to {
@@ -133,9 +137,9 @@
       margin: 0 !important;
       padding: 0 12px 0 0 !important;
       overflow: hidden;
-      background: #171d27f0;
+      background: palette.$surface;
       border: 0;
-      border-left: 5px solid #5ce1ff;
+      border-left: 5px solid palette.$blue;
       border-radius: 6px 20px;
       animation: lane-in 0.35s calc(var(--lane) * 60ms) ease-out backwards;
     }
@@ -182,7 +186,7 @@
     }
     > .picked-lane {
       padding-bottom: 12px !important;
-      background: #222b38f7;
+      background: palette.$raised;
       border-left-color: var(--look-action);
       box-shadow: inset 0 0 0 2px var(--look-action);
     }
@@ -205,7 +209,7 @@
     }
     > .picked-lane > .encounter-pack {
       min-height: 68px !important;
-      background: #ffffff12;
+      background: palette.$line;
       border: 0;
       border-radius: 12px;
     }
@@ -216,7 +220,7 @@
       min-height: var(--look-touch) !important;
       margin: 10px 0 0 12px !important;
       font-size: 14px;
-      background: #ffffff12;
+      background: palette.$line;
       border: 0;
       border-radius: 12px;
     }

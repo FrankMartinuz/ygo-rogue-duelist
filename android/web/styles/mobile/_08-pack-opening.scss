@@ -165,7 +165,7 @@
   inset: 15% 10% 35%;
   pointer-events: none;
   color: #fff;
-  filter: drop-shadow(0 0 4px palette.$blue);
+  filter: none;
   font-size: 22px;
   text-align: left;
   animation: card-twinkle 2.3s steps(2) infinite;
@@ -291,7 +291,7 @@
 }
 /* Shop coin balance and Buy button (shop counter), then the reduced-motion fallback for the ultra pull effects. */
 .shop-balance {
-  background: rgba(palette.$surface, 0.53);
+  background: palette.$surface;
   border-radius: 12px;
   gap: 2px;
 }
@@ -301,7 +301,7 @@
 }
 .shop-buy,
 .shop-buy:disabled {
-  background: rgba(palette.$line, 0.49);
+  background: palette.$line;
   border-radius: 14px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -330,7 +330,7 @@
   border-radius: 10px;
   font-size: clamp(13px, 1.5vw, 18px);
   font-weight: 800;
-  box-shadow: 0 3px 10px #0008;
+  box-shadow: none;
 }
 .shop-edit-deck:hover,
 .shop-edit-deck:focus-visible {
@@ -397,8 +397,8 @@
   border: 2px solid palette.$muted;
   border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(145deg, palette.$line, palette.$surface);
-  box-shadow: 0 5px 14px #0005;
+  background: palette.$surface;
+  box-shadow: none;
 }
 .slot-portrait img {
   width: 100%;
@@ -417,7 +417,7 @@
 .save-slot:focus-visible .slot-portrait,
 .save-slot:hover:not(:disabled) .slot-portrait {
   border-color: var(--ui-accent);
-  box-shadow: 0 0 14px rgba(var(--ui-accent-rgb), 0.33);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 /* The solo slots as wide rows (campaign/run-slots.js): portrait with the run's level, how far it is, what a tap does.
    !important only where the tiles above have it. */
@@ -445,7 +445,7 @@
 }
 .run-slot.empty:disabled {
   border-color: transparent !important;
-  background: #ffffff0f !important;
+  background: palette.$raised !important;
 }
 .run-slot .slot-portrait {
   position: relative;
@@ -576,7 +576,7 @@
 }
 .selection-actions button {
   min-height: 44px;
-  box-shadow: 0 3px 12px #0009;
+  box-shadow: none;
 }
 /* Collection relics: relic art, tabs, undiscovered silhouette and the detail art. */
 .collection-relic-art {
@@ -602,7 +602,7 @@
   filter: brightness(0) opacity(0.55);
 }
 .relic-undiscovered span {
-  color: #ffffffa0;
+  color: palette.$muted;
 }
 /* Deck editing sits directly above Buy in both orientations. */
 .shop-counter .shop-edit-deck {
@@ -644,7 +644,7 @@
   gap: 8px;
 }
 .field-selection-panel {
-  background: rgba(palette.$surface, 0.91);
+  background: palette.$surface;
   border: 1px solid palette.$text;
   border-radius: 9px;
   padding: 6px;

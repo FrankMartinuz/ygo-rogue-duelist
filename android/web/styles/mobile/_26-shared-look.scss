@@ -7,7 +7,7 @@
 :root {
   --ui-bar-h: 56px;
   --ui-bar: #{palette.$surface};
-  --ui-line: #{rgba(palette.$edge, 0.4)};
+  --ui-line: #{palette.$edge};
   --ui-active: #{palette.$blue-deep};
   --ui-active-line: var(--ui-accent);
 }
@@ -25,7 +25,7 @@
   padding: 3px 12px;
   gap: 8px;
   flex-wrap: nowrap;
-  background: rgba(palette.$ink, 0.85);
+  background: palette.$ink;
   border-bottom: 1px solid palette.$edge;
 }
 .page > header h2 {
@@ -123,7 +123,7 @@
     width: auto;
     min-height: var(--ui-bar-h);
     padding: 3px 12px;
-    background: rgba(palette.$ink, 0.85);
+    background: palette.$ink;
     border-bottom: 1px solid palette.$edge;
   }
   .character-select-page:not(.draft-character-select):not(.cpu-setup)
@@ -583,12 +583,7 @@
   z-index: 2147483000;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at 50% 100%,
-    palette.$action-deep,
-    palette.$surface 55%,
-    palette.$ink
-  );
+  background: palette.$action-deep;
 }
 .reward-text {
   position: absolute;
@@ -610,9 +605,7 @@
 }
 .reward-text.big {
   color: palette.$gold;
-  text-shadow:
-    0 2px 6px #000,
-    0 0 14px rgba(palette.$gold, 0.4);
+  text-shadow: 0 2px 6px #000;
 }
 
 /* Duel Look setting (Settings, Display). No attribute means the default look. Static colours and overlays only: no filters on the video. */
@@ -1022,7 +1015,7 @@ body.reward-text-stage-on .floating-chain-control {
   min-width: 0;
   margin: 0;
   padding: 0;
-  border: 2px solid rgba(palette.$edge, 0.4);
+  border: 2px solid palette.$edge;
   border-radius: 8px;
   overflow: hidden;
   background: palette.$surface;
@@ -1155,7 +1148,7 @@ body.reward-text-stage-on .floating-chain-control {
   min-width: 0;
   margin: 0;
   padding: 0;
-  border: 2px solid rgba(palette.$edge, 0.4);
+  border: 2px solid palette.$edge;
   border-radius: 7px;
   overflow: hidden;
   background: palette.$surface;
@@ -1185,7 +1178,7 @@ body.reward-text-stage-on .floating-chain-control {
 }
 .sleeve-option:has(input:checked) {
   border-color: var(--ui-accent);
-  box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .sleeve-option:has(input:checked) span {
   color: #ffffff;
@@ -1210,12 +1203,7 @@ body.reward-text-stage-on .floating-chain-control {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    #ffffffa0 50%,
-    transparent 65%
-  );
+  background: none;
   transform: translateX(-130%);
   animation: sleeve-sheen 3.2s ease-in-out infinite;
 }
@@ -1227,7 +1215,7 @@ body.reward-text-stage-on .floating-chain-control {
 }
 .sleeve-option[data-tier="gold"]:not(.locked) {
   border-color: #ffd45c;
-  box-shadow: 0 0 10px #ffd45c99;
+  box-shadow: 0 0 0 2px #ffd45c;
 }
 .sleeve-option[data-tier="gold"]:not(.locked)::after {
   animation-duration: 2.4s;
@@ -1312,8 +1300,8 @@ html.compatibility-mode img[src$="sleeves/cards/rainbow.jpg"] {
   border-radius: 12px;
   background: palette.$ink;
   box-shadow:
-    0 0 14px palette.$red,
-    0 0 6px palette.$blue;
+    0 0 0 2px palette.$red,
+    0 0 0 2px palette.$blue;
   text-align: left;
 }
 .sleeve-unlock img {
@@ -1321,7 +1309,7 @@ html.compatibility-mode img[src$="sleeves/cards/rainbow.jpg"] {
   flex: none;
   aspect-ratio: 428/614;
   border-radius: 6px;
-  box-shadow: 0 2px 8px #000a;
+  box-shadow: none;
 }
 .sleeve-unlock h2 {
   margin: 2px 0 4px;
@@ -1340,17 +1328,7 @@ html.compatibility-mode img[src$="sleeves/cards/rainbow.jpg"] {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: linear-gradient(
-    100deg,
-    palette.$red,
-    palette.$action,
-    palette.$gold,
-    palette.$green,
-    palette.$blue,
-    palette.$purple,
-    palette.$red,
-    palette.$red
-  );
+  background: palette.$red;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -99,8 +99,8 @@ From Clean Code, applied where it helps and never at the cost of section 1:
   comments only.
 - New CSS: class selectors, no ids, no `!important` unless overriding an inline style the game sets, shorthands
   (`padding: 4px 8px`), names in `kebab-case`, shared rules in one class instead of copies.
-- Colours come from the palette, `android/web/styles/mobile/_palette.scss`: `@use "palette";`, then `palette.$surface` or
-  `rgba(palette.$surface, 0.8)`. Only card colours, Duel Looks and special effects have their own;
+- Colours come from the palette, `android/web/styles/mobile/_palette.scss`: `@use "palette";`, then `palette.$surface`. The look is flat:
+  no gradients, see-through colours, glows or shadows. Only card colours, Duel Looks and special effects have their own;
   `tests/js/palette.test.mjs` fails when a partial gains one.
 - HTML: lowercase tags and attributes, double-quoted attributes, 2-space indent, no inline styles in new markup.
 

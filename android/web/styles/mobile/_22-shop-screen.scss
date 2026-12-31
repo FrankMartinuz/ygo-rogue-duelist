@@ -106,7 +106,7 @@
   border: 2px solid transparent;
   border-radius: 12px;
   background: palette.$raised;
-  box-shadow: 0 0 0 100vmax #0008;
+  box-shadow: none;
   overflow: hidden;
 }
 .deck-preview-overlay > .modal-head {
@@ -143,46 +143,41 @@
 }
 .character-select-page .portrait[data-completed-level="0"],
 .level-badge[data-challenge-level="0"] {
-  background: linear-gradient(135deg, palette.$green, palette.$green-deep);
+  background: palette.$green-deep;
   border-color: palette.$green;
 }
 .character-select-page .portrait[data-completed-level="1"],
 .level-badge[data-challenge-level="1"] {
-  background: linear-gradient(135deg, palette.$blue, palette.$blue-deep);
+  background: palette.$blue-deep;
   border-color: palette.$blue;
 }
 .character-select-page .portrait[data-completed-level="2"],
 .level-badge[data-challenge-level="2"] {
-  background: linear-gradient(135deg, palette.$purple, palette.$purple-deep);
+  background: palette.$purple-deep;
   border-color: palette.$purple;
 }
 .character-select-page .portrait[data-completed-level="3"],
 .level-badge[data-challenge-level="3"] {
-  background: linear-gradient(135deg, palette.$red, palette.$red-deep);
+  background: palette.$red-deep;
   border-color: palette.$red;
 }
 .character-select-page .portrait[data-completed-level="4"],
 .level-badge[data-challenge-level="4"] {
-  background: linear-gradient(135deg, palette.$action, palette.$action-deep);
+  background: palette.$action-deep;
   border-color: palette.$action;
 }
 .character-select-page .portrait[data-completed-level="5"],
 .level-badge[data-challenge-level="5"] {
-  background: linear-gradient(
-    135deg,
-    palette.$gold,
-    palette.$gold,
-    palette.$gold
-  );
+  background: palette.$gold;
   border-color: palette.$gold;
 }
 .level-badge[data-challenge-level="5"] {
   color: palette.$gold-deep;
-  text-shadow: 0 1px palette.$gold;
-  box-shadow: 0 0 10px rgba(palette.$gold, 0.53);
+  text-shadow: none;
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 .level-badge[data-challenge-level="-1"] {
-  background: linear-gradient(135deg, palette.$edge, palette.$line);
+  background: palette.$line;
   border-color: palette.$text;
 }
 .character-select-page .portrait.selected {
@@ -208,20 +203,20 @@
 }
 .character-select-page .portrait .relicless-clear-star {
   right: 3%;
-  background: rgba(palette.$ink, 0.85)
+  background: palette.$ink
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cfilter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='1.3'/%3E%3C/filter%3E%3Cpath filter='url%28%23g%29' fill='%2374d8ff' d='M12 3.2l2.65 5.75 6.25.7-4.66 4.28 1.28 6.17L12 16.95l-5.52 3.15 1.28-6.17L3.1 9.65l6.25-.7z'/%3E%3Cpath fill='%23e5f9ff' d='M12 3.2l2.65 5.75 6.25.7-4.66 4.28 1.28 6.17L12 16.95l-5.52 3.15 1.28-6.17L3.1 9.65l6.25-.7z'/%3E%3C/svg%3E")
     center/80% no-repeat;
   color: transparent;
   font: normal 0/0 Arial;
   overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(palette.$text, 0.44);
+  box-shadow: 0 0 0 1px palette.$edge;
 }
 /* Easy mode clear (user, 2026-12-12): Fluent Emoji's cherry blossom (MIT, assets/CREDITS.md), the Easy run card's flower. */
 .character-select-page .portrait .easy-clear-flower {
   left: 3%;
-  background: rgba(palette.$ink, 0.85)
-    url("assets/ui/flower-cherry-blossom.svg") center/80% no-repeat;
-  box-shadow: 0 0 0 1px rgba(palette.$red, 0.5);
+  background: palette.$ink url("assets/ui/flower-cherry-blossom.svg") center/80%
+    no-repeat;
+  box-shadow: 0 0 0 1px palette.$red;
 }
 
 /* Card inspection tabs, collection sources and per-card deck stats. */
@@ -354,14 +349,10 @@
    opponent's relics in the duel strip have a red ring and glow, so they never read as your own. Static, no animation. */
 .active-curse-strip [data-enemy-relic] {
   border-radius: 6px;
-  background: radial-gradient(
-    circle,
-    rgba(palette.$red, 0.35),
-    transparent 70%
-  ) !important;
+  background: none !important;
   box-shadow:
     inset 0 0 0 2px palette.$red,
-    0 0 5px rgba(palette.$red, 0.7) !important;
+    0 0 0 2px palette.$red !important;
 }
 /* User, Dec 23 (option C): a VS divider between the opponent's relics and curses and your relics in the duel's relic
    rail; red on the opponent's side, pastel blue on yours. */
@@ -403,7 +394,7 @@
     min-height: 0;
     min-width: 0;
     padding: 3px;
-    background: rgba(palette.$surface, 0.85);
+    background: palette.$surface;
     overflow: hidden;
   }
   .portrait-relics .active-relic-strip {
@@ -509,9 +500,8 @@
   background: palette.$surface;
   border-color: #fff;
   box-shadow:
-    0 0 10px rgba(palette.$red, 0.67),
-    0 0 4px palette.$blue,
-    inset 0 0 12px 3px #ffffffaa;
+    0 0 0 2px palette.$red,
+    0 0 0 2px palette.$blue;
 }
 .character-select-page .portrait[data-completed-level="6"]::before {
   content: "";
@@ -523,30 +513,12 @@
   border-radius: 0;
   box-shadow: none;
   opacity: 1;
-  background: linear-gradient(
-      90deg,
-      palette.$red,
-      palette.$action,
-      palette.$gold,
-      palette.$green,
-      palette.$blue,
-      palette.$purple,
-      palette.$red,
-      palette.$red
-    )
-    0 0/50% 100% repeat-x;
+  background: palette.$red;
   will-change: transform;
   animation: roster-rainbow 6s linear infinite;
 }
 .character-select-page .portrait[data-completed-level="6"]::after {
-  background: linear-gradient(
-    110deg,
-    transparent 42%,
-    #ffffff2e 47%,
-    #ffffffaa 50%,
-    #ffffff2e 53%,
-    transparent 58%
-  );
+  background: none;
 }
 .character-select-page
   .portrait[data-completed-level="6"]:nth-child(6n + 2)::before {
@@ -574,26 +546,15 @@
   }
 }
 .level-badge[data-challenge-level="6"] {
-  background: linear-gradient(
-      100deg,
-      palette.$red,
-      palette.$action,
-      palette.$gold,
-      palette.$green,
-      palette.$blue,
-      palette.$purple,
-      palette.$red,
-      palette.$red
-    )
-    0 50%/200% 100%;
+  background: palette.$red;
   border-color: #fff;
   color: #fff;
   text-shadow:
     0 1px 2px #000d,
     0 0 5px #000a;
   box-shadow:
-    0 0 10px palette.$red,
-    0 0 4px palette.$blue;
+    0 0 0 2px palette.$red,
+    0 0 0 2px palette.$blue;
   animation: badge-rainbow 6s steps(120) infinite;
 }
 /* Perf (Dec 20): stepped at 20 pictures a second like the rainbow sleeve; a linear background-position loop repainted
@@ -685,14 +646,12 @@
   width: 50px;
   height: 50px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 3px #0009);
+  filter: none;
 }
 .type-choice-grid .icon-choice[aria-pressed="true"] {
   border: 2px solid var(--ui-accent);
   background: #345369;
-  box-shadow:
-    0 0 10px rgba(var(--ui-accent-rgb), 0.53),
-    inset 0 0 8px rgba(var(--ui-accent-rgb), 0.2);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .prompt .type-choice-grid {
   flex: 0 1 auto;
@@ -867,7 +826,7 @@
     padding: 0;
     border: 0;
     border-bottom: 1px solid palette.$red-deep;
-    background: rgba(palette.$red-deep, 0.5);
+    background: palette.$red-deep;
     align-items: center;
     gap: 4px;
   }
@@ -1053,7 +1012,7 @@ $curse-tints: (
   width: 64px;
   height: 12px;
   border-radius: 6px;
-  background: #ffffff26;
+  background: palette.$raised;
   overflow: hidden;
 }
 .title-completion-bar em {
@@ -1074,11 +1033,7 @@ $curse-tints: (
 .title-completion-bar i {
   display: block;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--completion-a, palette.$gold),
-    var(--completion-b, palette.$gold)
-  );
+  background: palette.$gold;
   box-shadow: var(--completion-glow, none);
 }
 /* The completion bar takes the current Duel Look's accent (user, 2026-11-23). */
@@ -1226,11 +1181,11 @@ dialog.cpu-test-picker {
   background: palette.$surface;
   border: 1px solid transparent;
   color: palette.$text;
-  box-shadow: 0 18px 60px #000b;
+  box-shadow: none;
 }
 dialog.cpu-test-picker::backdrop {
   background: rgba(palette.$ink, 0.85);
-  backdrop-filter: blur(3px);
+  backdrop-filter: none;
 }
 .cpu-test-picker > header {
   display: flex;
@@ -1293,11 +1248,11 @@ dialog.cpu-test-picker::backdrop {
 /* Super Rare pulls use a restrained tier above Rare, without the Ultra reveal effects. */
 .pack-pull.turned.super-rare {
   border: 2px solid #d6c4f4;
-  box-shadow: 0 0 17px #b89bdf66;
-  background: linear-gradient(140deg, #443755, #171528);
+  box-shadow: 0 0 0 2px #b89bdf;
+  background: #171528;
 }
 .pack-pull.super-rare b {
-  background: linear-gradient(90deg, #f2eaff, #c9aff1, #f7efff);
+  background: #f7efff;
   color: #291c37;
 }
 
@@ -1385,13 +1340,7 @@ dialog.cpu-test-picker::backdrop {
 }
 .shatter-flash {
   border-radius: 8px;
-  background: radial-gradient(
-    ellipse at 48% 42%,
-    palette.$text 0%,
-    rgba(palette.$gold, 0.87) 24%,
-    rgba(palette.$red, 0.4) 48%,
-    transparent 72%
-  );
+  background: none;
 }
 .shatter-card {
   position: absolute;
@@ -1404,13 +1353,11 @@ dialog.cpu-test-picker::backdrop {
   position: absolute;
   inset: 0;
   background: center/contain no-repeat;
-  filter: drop-shadow(0 0 3px palette.$action);
+  filter: none;
 }
 .tribute-rise {
   border-radius: 6px;
-  box-shadow:
-    0 0 14px palette.$gold,
-    inset 0 0 18px rgba(palette.$gold, 0.6);
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 .tribute-rise > img {
   position: absolute;
@@ -1429,7 +1376,7 @@ dialog.cpu-test-picker::backdrop {
   width: 3px;
   height: 42%;
   border-radius: 2px;
-  background: linear-gradient(transparent, palette.$gold);
+  background: none;
   animation: tribute-mote 0.5s ease-out both;
 }
 .tribute-rise i:nth-of-type(1) {
@@ -1483,13 +1430,7 @@ dialog.cpu-test-picker::backdrop {
   top: -140%;
   bottom: 0;
   border-radius: 50% 50% 6px 6px;
-  background: linear-gradient(
-    to top,
-    var(--fx-color),
-    #ffffffd9 28%,
-    var(--fx-color) 55%,
-    transparent
-  );
+  background: none;
   opacity: 0.7;
 }
 .summon-dust i {
@@ -1499,7 +1440,7 @@ dialog.cpu-test-picker::backdrop {
   height: 6px;
   border-radius: 50%;
   background: palette.$gold;
-  box-shadow: 0 0 5px #fff4;
+  box-shadow: none;
   animation: summon-dust 0.52s ease-out both;
 }
 .summon-dust i:nth-child(1) {
@@ -1540,13 +1481,7 @@ dialog.cpu-test-picker::backdrop {
    screen-edge glows on the losing or gaining side. */
 .impact-burst {
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #fff 0%,
-    rgba(palette.$gold, 0.8) 20%,
-    rgba(palette.$red, 0.33) 42%,
-    transparent 68%
-  );
+  background: none;
 }
 .impact-burst i {
   position: absolute;
@@ -1557,7 +1492,7 @@ dialog.cpu-test-picker::backdrop {
   margin-top: -1.5px;
   transform-origin: 0 50%;
   border-radius: 2px;
-  background: linear-gradient(90deg, #fff, rgba(palette.$action, 0));
+  background: none;
 }
 .impact-burst i:nth-child(1) {
   transform: rotate(-18deg) translateX(22%);
@@ -1578,43 +1513,22 @@ dialog.cpu-test-picker::backdrop {
   z-index: 6;
 }
 .life-flash {
-  background: linear-gradient(90deg, #ffffff22, #ffffffcc, #ffffff22);
+  background: none;
 }
 .life-flash.heal {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(palette.$green, 0.87),
-    transparent
-  );
+  background: none;
 }
 .life-edge {
-  background: radial-gradient(
-    ellipse 80% 55% at 50% 100%,
-    rgba(palette.$red, 0.44),
-    transparent 70%
-  );
+  background: none;
 }
 .life-edge.enemy {
-  background: radial-gradient(
-    ellipse 80% 55% at 50% 0%,
-    rgba(palette.$red, 0.44),
-    transparent 70%
-  );
+  background: none;
 }
 .life-edge.heal {
-  background: radial-gradient(
-    ellipse 80% 55% at 50% 100%,
-    rgba(palette.$green, 0.33),
-    transparent 70%
-  );
+  background: none;
 }
 .life-edge.enemy.heal {
-  background: radial-gradient(
-    ellipse 80% 55% at 50% 0%,
-    rgba(palette.$green, 0.33),
-    transparent 70%
-  );
+  background: none;
 }
 /* Chain links: numbered badge on a card in the chain (red when negated, hidden when .quiet), activation flare,
    negation slash, target lock and the beam between linked cards. */
@@ -1633,18 +1547,16 @@ dialog.cpu-test-picker::backdrop {
     700 12px/1 Arial,
     sans-serif;
   color: palette.$surface;
-  background: radial-gradient(circle at 35% 30%, #fff, var(--fx-color) 62%);
-  border: 1px solid #fffa;
+  background: #fff;
+  border: 1px solid palette.$edge;
   box-shadow:
     0 0 8px var(--fx-color),
     0 1px 3px #000c;
   pointer-events: none;
 }
 .chain-link-badge.negated {
-  background: radial-gradient(circle at 35% 30%, #fff, palette.$red 62%);
-  box-shadow:
-    0 0 8px palette.$red,
-    0 1px 3px #000c;
+  background: palette.$red;
+  box-shadow: 0 0 0 2px palette.$red;
 }
 .chain-link-badge.quiet {
   display: none;
@@ -1660,10 +1572,7 @@ dialog.cpu-test-picker::backdrop {
   position: absolute;
   inset: -35%;
   border-radius: 50%;
-  background: repeating-conic-gradient(
-    var(--fx-color) 0deg 5deg,
-    transparent 5deg 30deg
-  );
+  background: none;
   opacity: 0.4;
   -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 68%);
   mask-image: radial-gradient(circle, #000 25%, transparent 68%);
@@ -1689,9 +1598,7 @@ dialog.cpu-test-picker::backdrop {
   margin-top: -2px;
   border-radius: 2px;
   background: palette.$red;
-  box-shadow:
-    0 0 8px palette.$red,
-    0 0 2px #fff;
+  box-shadow: 0 0 0 2px palette.$red;
   transform: rotate(52deg);
 }
 .negation-slash i + i {
@@ -1702,7 +1609,7 @@ dialog.cpu-test-picker::backdrop {
   width: 28%;
   height: 20%;
   border: 3px solid palette.$gold;
-  filter: drop-shadow(0 0 3px palette.$gold);
+  filter: none;
 }
 .target-lock i:nth-child(1) {
   left: -6%;
@@ -1735,19 +1642,14 @@ dialog.cpu-test-picker::backdrop {
 .link-beam {
   transform-origin: 0 50%;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--fx-color), #fff, var(--fx-color));
+  background: #fff;
   box-shadow: 0 0 10px var(--fx-color);
 }
 /* Phase change glint and the turn / duel cue banners. */
 .phase-glint {
   border-radius: 3px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(palette.$gold, 0.87),
-    transparent
-  );
-  box-shadow: 0 0 12px palette.$gold;
+  background: none;
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 .duel-cue.managed-cue {
   animation: none;
@@ -1762,8 +1664,8 @@ dialog.cpu-test-picker::backdrop {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, palette.$gold, transparent);
-  box-shadow: 0 0 8px palette.$gold;
+  background: none;
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 /* The floating LP number pops in, settles, then drifts up and fades. */
 .float-lp {

@@ -52,7 +52,7 @@
   margin: 0 0 12px;
   padding: 6px 12px;
   border-radius: 10px;
-  background: #ffffff0d;
+  background: palette.$raised;
 }
 .owned-relics > small {
   opacity: 0.85;
@@ -77,7 +77,7 @@
   background: none;
 }
 .owned-relic-icons button:is(:hover, :focus-visible) {
-  background: #ffffff1f;
+  background: palette.$raised;
 }
 .owned-relic-icons button[aria-pressed="true"] {
   border-color: var(--ui-accent);
@@ -114,7 +114,7 @@
   margin: 0 0 12px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: #ffffff0d;
+  background: palette.$raised;
   line-height: 1.4;
 }
 .type-choice-relic .relic-artwork {
@@ -141,9 +141,7 @@
   height: 100dvh;
   padding: 14px 20px;
   overflow: hidden;
-  background:
-    linear-gradient(rgba(palette.$ink, 0.53), rgba(palette.$ink, 0.73)),
-    url("assets/cursed-relic-background.png") center/cover;
+  background: url("assets/cursed-relic-background.png") center/cover;
   color: palette.$text;
 }
 .cursed-reward > header {
@@ -193,8 +191,8 @@
   min-width: 0;
   padding: 14px 16px;
   border-radius: 18px;
-  background: rgba(palette.$red-deep, 0.5);
-  box-shadow: 0 8px 30px #0008;
+  background: palette.$red-deep;
+  box-shadow: none;
 }
 .cursed-options h2 {
   margin: 0;
@@ -230,10 +228,8 @@
   margin-top: auto;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(#ffffff, var(--ui-accent) 70%);
-  box-shadow:
-    0 0 0 3px #00000059,
-    0 4px 12px #0008;
+  background: #fff;
+  box-shadow: none;
   color: palette.$surface;
   font-size: 16px;
   font-weight: 700;
@@ -248,7 +244,7 @@
   grid-area: 3 / 1 / auto / -1;
   padding: 6px;
   border-radius: 12px;
-  background: rgba(palette.$ink, 0.87);
+  background: palette.$ink;
   text-align: center;
 }
 .cursed-reward > footer button {
@@ -440,7 +436,7 @@
   padding: 10px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: rgba(palette.$surface, 0.9);
+  background: palette.$surface;
   text-align: center;
 }
 .relic-offer-options h3 {
@@ -532,7 +528,7 @@
   height: var(--pick-height);
   padding: 12px;
   border-radius: 12px;
-  background: #ffffff0d;
+  background: palette.$raised;
 }
 .card-pick-side > .card-pick-text {
   flex: 1;
@@ -768,24 +764,12 @@ span.card-pick-art {
 .fx-danger.own {
   bottom: 0;
   transform-origin: bottom;
-  background: linear-gradient(
-    to top,
-    rgba(palette.$red, 0.9),
-    rgba(palette.$red-deep, 0.42) 30%,
-    rgba(palette.$red-deep, 0.14) 58%,
-    rgba(palette.$red-deep, 0)
-  );
+  background: none;
 }
 .fx-danger.enemy {
   top: 0;
   transform-origin: top;
-  background: linear-gradient(
-    to bottom,
-    rgba(palette.$red, 0.9),
-    rgba(palette.$red-deep, 0.42) 30%,
-    rgba(palette.$red-deep, 0.14) 58%,
-    rgba(palette.$red-deep, 0)
-  );
+  background: none;
 }
 .fx-danger::after {
   content: "";
@@ -837,24 +821,19 @@ span.card-pick-art {
    a separate class from selectable), a picked activation and a picked target. */
 .zone[data-fx-power].selectable {
   border-color: var(--ui-accent);
-  box-shadow:
-    0 0 14px var(--ui-accent),
-    inset 0 0 12px rgba(var(--ui-accent-rgb), 0.4);
+  box-shadow: 0 0 14px var(--ui-accent);
   z-index: 2;
 }
 .zone[data-fx-power].reaction-available {
   border-color: palette.$text;
-  box-shadow:
-    0 0 14px 2px var(--ui-accent),
-    inset 0 0 12px rgba(var(--ui-accent-rgb), 0.67);
+  box-shadow: 0 0 14px 2px var(--ui-accent);
   z-index: 2;
 }
 .zone[data-fx-power].reaction-picked {
   border-color: var(--ui-accent);
   box-shadow:
     0 0 0 2px var(--ui-accent),
-    0 0 20px var(--ui-accent),
-    inset 0 0 14px rgba(var(--ui-accent-rgb), 0.6);
+    0 0 20px var(--ui-accent);
   z-index: 2;
 }
 .zone[data-fx-power].target-picked {
@@ -873,7 +852,7 @@ body.settings-dialog-open .floating-chain-control {
 }
 .no-fx-flames
   .zone[data-fx-power]:not(.selectable, .reaction-available, .reaction-picked) {
-  background: rgba(palette.$raised, 0.7);
+  background: palette.$raised;
   border-color: palette.$muted;
 }
 .fx-blaze {
@@ -885,20 +864,10 @@ body.settings-dialog-open .floating-chain-control {
   position: absolute;
   inset: 38% -4% -4%;
   border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(palette.$action, 0.7),
-    rgba(palette.$red, 0.25) 60%,
-    transparent
-  );
+  background: none;
 }
 .fx-blaze.blue .fx-glow {
-  background: radial-gradient(
-    closest-side,
-    rgba(palette.$blue, 0.75),
-    rgba(palette.$blue-deep, 0.28) 60%,
-    transparent
-  );
+  background: none;
 }
 .fx-flame {
   position: absolute;
@@ -1024,15 +993,11 @@ body.settings-dialog-open .floating-chain-control {
 }
 .float-lp.fx-dmg.t4 {
   color: palette.$red;
-  text-shadow:
-    3px 3px #000,
-    0 0 10px palette.$red;
+  text-shadow: 3px 3px #000;
 }
 .float-lp.fx-dmg.t5 {
   color: #fff;
-  text-shadow:
-    3px 3px #000,
-    0 0 10px palette.$red;
+  text-shadow: 3px 3px #000;
 }
 .float-lp.fx-dmg.t4::before,
 .float-lp.fx-dmg.t5::before,
@@ -1042,41 +1007,21 @@ body.settings-dialog-open .floating-chain-control {
   inset: -35% -18%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(palette.$red, 0.55),
-    rgba(palette.$red, 0.18) 60%,
-    transparent
-  );
+  background: none;
 }
 .float-lp.fx-dmg.t5::before {
-  background: radial-gradient(
-    closest-side,
-    rgba(palette.$gold, 0.7),
-    rgba(palette.$red, 0.3) 55%,
-    transparent
-  );
+  background: none;
 }
 .fx-hit-flash {
   position: fixed;
   inset: 0;
   z-index: 2100;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at 50% var(--y, 70%),
-    rgba(palette.$text, 0.9),
-    rgba(palette.$red, 0.55) 40%,
-    rgba(palette.$red-deep, 0) 75%
-  );
+  background: none;
   opacity: 0;
 }
 .fx-hit-flash.fx-white {
-  background: radial-gradient(
-    ellipse at 50% 55%,
-    rgba(255, 255, 255, 0.9),
-    rgba(palette.$text, 0.35) 45%,
-    transparent 75%
-  );
+  background: none;
 }
 .fx-shockwave {
   position: fixed;
@@ -1086,7 +1031,7 @@ body.settings-dialog-open .floating-chain-control {
   margin: -400px 0 0 -400px;
   border-radius: 50%;
   pointer-events: none;
-  border: 8px solid rgba(palette.$action, 0.9);
+  border: 8px solid palette.$action;
   opacity: 0;
 }
 /* Finishers: PERFECT for exact lethal, then a new word for every 1000 overkill, each fancier. */
@@ -1101,9 +1046,7 @@ body.settings-dialog-open .floating-chain-control {
     serif;
   letter-spacing: 0.06em;
   color: palette.$gold;
-  text-shadow:
-    0 0 8px palette.$red,
-    3px 3px #000;
+  text-shadow: 3px 3px #000;
   white-space: nowrap;
   translate: -50% -50%;
 }
@@ -1143,46 +1086,19 @@ body.settings-dialog-open .floating-chain-control {
   text-shadow: none;
 }
 .fx-banner.lv3 .word b {
-  background-image: linear-gradient(
-    180deg,
-    palette.$gold 15%,
-    palette.$action 60%,
-    palette.$red-deep
-  );
+  background-image: linear-gradient(palette.$red-deep, palette.$red-deep);
 }
 .fx-banner.lv4 .word b {
-  background-image: linear-gradient(
-    180deg,
-    #fff 10%,
-    palette.$gold 40%,
-    palette.$red 75%,
-    palette.$red-deep
-  );
+  background-image: linear-gradient(palette.$red-deep, palette.$red-deep);
 }
 .fx-banner.lv5 .word b {
-  background-image: linear-gradient(
-    180deg,
-    palette.$red 10%,
-    palette.$purple 45%,
-    palette.$purple-deep 85%
-  );
+  background-image: linear-gradient(palette.$purple-deep, palette.$purple-deep);
 }
 .fx-banner.lv6 .word b {
-  background-image: linear-gradient(
-    180deg,
-    palette.$gold 5%,
-    palette.$red 45%,
-    palette.$ink 92%
-  );
+  background-image: linear-gradient(palette.$red, palette.$red);
 }
 .fx-banner.lv7 .word b {
-  background-image: linear-gradient(
-    180deg,
-    #fff 0%,
-    palette.$gold 25%,
-    palette.$blue 55%,
-    palette.$purple 82%
-  );
+  background-image: linear-gradient(palette.$purple, palette.$purple);
 }
 .fx-banner:is(.lv4, .lv5, .lv6, .lv7) small {
   letter-spacing: 0.24em;
@@ -1196,48 +1112,36 @@ body.settings-dialog-open .floating-chain-control {
   letter-spacing: inherit;
 }
 .fx-banner:is(.lv6, .lv7) .word::before {
-  color: rgba(palette.$blue, 0.5);
+  color: palette.$blue;
   translate: 4px -2px;
 }
 .fx-banner:is(.lv6, .lv7) .word::after {
-  color: rgba(palette.$red, 0.5);
+  color: palette.$red;
   translate: -4px 2px;
 }
 .fx-banner.lv5::before,
 .fx-banner.lv7::before {
-  background: radial-gradient(
-    closest-side,
-    rgba(palette.$purple, 0.5),
-    rgba(palette.$purple-deep, 0.18) 60%,
-    transparent
-  );
+  background: none;
 }
 .fx-finish-ring {
   border-width: 6px;
 }
 .fx-finish-ring.lv5 {
-  border-color: rgba(palette.$purple, 0.85);
+  border-color: palette.$purple;
 }
 .fx-finish-ring.lv6 {
-  border-color: rgba(palette.$red, 0.85);
+  border-color: palette.$red;
 }
 .fx-finish-ring.lv7 {
-  border-color: rgba(palette.$blue, 0.9);
+  border-color: palette.$blue;
 }
 .fx-perfect {
   color: palette.$text;
   letter-spacing: 0.16em;
-  text-shadow:
-    0 0 8px palette.$blue,
-    3px 3px #000;
+  text-shadow: 3px 3px #000;
 }
 .fx-perfect::before {
-  background: radial-gradient(
-    closest-side,
-    rgba(palette.$blue, 0.45),
-    rgba(palette.$blue, 0.12) 60%,
-    transparent
-  );
+  background: none;
 }
 .fx-perfect .word {
   visibility: hidden;
@@ -1267,15 +1171,8 @@ body.settings-dialog-open .floating-chain-control {
   height: 3px;
   pointer-events: none;
   transform-origin: left;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #fff 12%,
-    palette.$text 50%,
-    #fff 88%,
-    transparent
-  );
-  box-shadow: 0 0 10px palette.$blue;
+  background: none;
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 /* Reprint Order (relics_dec27, 2026-12-27): the card choice is laid out like the Card Picker, with Reprint and Skip side by
    side; the result shows the old effect struck through above the new one (approved mockup). */
@@ -1316,7 +1213,7 @@ body.settings-dialog-open .floating-chain-control {
   line-height: 1.4;
 }
 .reprint-old {
-  background: #ffffff0d;
+  background: palette.$raised;
   opacity: 0.6;
 }
 .reprint-old p {
@@ -1324,7 +1221,7 @@ body.settings-dialog-open .floating-chain-control {
 }
 .reprint-new {
   border: 1px solid palette.$blue;
-  background: rgba(palette.$blue, 0.13);
+  background: palette.$blue-deep;
 }
 .reprint-old small,
 .reprint-new small {

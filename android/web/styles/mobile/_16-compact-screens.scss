@@ -166,7 +166,7 @@
   inset: 0;
   z-index: 8;
   background: #fff;
-  box-shadow: 0 0 26px palette.$text;
+  box-shadow: 0 0 0 2px palette.$text;
   pointer-events: none;
   border-radius: inherit;
 }
@@ -197,7 +197,7 @@
   max-width: 100%;
   padding: 1px 2px;
   border-radius: 0 0 0 4px;
-  background: rgba(palette.$surface, 0.92);
+  background: palette.$surface;
   color: #ffffff;
   font:
     700 9px/1 Arial,
@@ -222,7 +222,7 @@
   border: 1px solid transparent;
   border-top: 2px solid transparent;
   border-radius: 12px;
-  background: linear-gradient(135deg, palette.$raised, palette.$raised);
+  background: palette.$raised;
   min-width: 0;
 }
 .settings-organized h2 {
@@ -275,7 +275,7 @@
   font-weight: 600;
 }
 .settings-organized details + details {
-  border-top: 1px solid rgba(palette.$edge, 0.33);
+  border-top: 1px solid palette.$line;
   margin-top: 8px;
 }
 .settings-organized details p {
@@ -323,7 +323,7 @@
   padding: 10px 18px;
   display: flex;
   justify-content: center;
-  border-top: 1px solid rgba(palette.$edge, 0.4);
+  border-top: 1px solid palette.$edge;
   background: palette.$surface;
 }
 .settings-footer button {
@@ -378,11 +378,11 @@
   text-align: left;
 }
 .settings-tabs button:hover {
-  background: rgba(palette.$raised, 0.6);
+  background: palette.$raised;
 }
 .settings-tabs button.active {
-  background: linear-gradient(90deg, palette.$line, palette.$raised);
-  border-color: rgba(var(--ui-accent-rgb), 0.6);
+  background: palette.$raised;
+  border-color: var(--ui-accent);
   color: var(--ui-accent);
   box-shadow: inset 3px 0 0 var(--ui-accent);
 }
@@ -393,7 +393,7 @@
   border: 1px solid transparent;
   border-top: 2px solid transparent;
   border-radius: 12px;
-  background: linear-gradient(135deg, palette.$raised, palette.$raised);
+  background: palette.$raised;
 }
 .settings-pane h2 {
   font:
@@ -414,7 +414,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 14px 0;
-  border-bottom: 1px solid rgba(palette.$edge, 0.27);
+  border-bottom: 1px solid palette.$line;
   cursor: pointer;
 }
 .set-row:last-child {
@@ -557,7 +557,7 @@
   align-items: center;
   gap: 12px;
   padding-block: 4px;
-  border-bottom: 1px solid rgba(palette.$edge, 0.27);
+  border-bottom: 1px solid palette.$line;
 }
 .sound-line:last-child {
   border-bottom: 0;
@@ -619,7 +619,7 @@
   margin: 10px 0 14px;
   padding: 12px;
   border-radius: 10px;
-  background: rgba(palette.$surface, 0.6);
+  background: palette.$surface;
 }
 .size-example-cards {
   display: flex;
@@ -784,7 +784,7 @@ input.switch:focus-visible {
   padding: 14px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: rgba(palette.$surface, 0.4);
+  background: palette.$surface;
 }
 .settings-pane .set-group > summary {
   cursor: pointer;
@@ -851,7 +851,7 @@ input.switch:focus-visible {
   inset: 0 0 0 auto;
   padding-right: max(20px, env(safe-area-inset-right));
   border-radius: 14px 0 0 14px;
-  box-shadow: 0 0 24px #000a;
+  box-shadow: none;
 }
 #modal.duel-settings-dock::backdrop {
   background: transparent;
@@ -914,11 +914,11 @@ input.switch:focus-visible {
   white-space: nowrap;
 }
 .duel-set-tabs button:hover {
-  background: rgba(palette.$raised, 0.6);
+  background: palette.$raised;
 }
 .duel-set-tabs button.active {
-  background: linear-gradient(palette.$line, palette.$raised);
-  border-color: rgba(var(--ui-accent-rgb), 0.6);
+  background: palette.$raised;
+  border-color: var(--ui-accent);
   color: var(--ui-accent);
 }
 .duel-set-pane[hidden] {
@@ -930,7 +930,7 @@ input.switch:focus-visible {
 .duel-set-pane h3 {
   margin: 14px 0 0;
   padding-top: 10px;
-  border-top: 1px solid rgba(palette.$edge, 0.33);
+  border-top: 1px solid palette.$line;
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1201,11 +1201,7 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   border: 1px solid transparent;
   border-radius: 9px;
   padding: 5px;
-  background: radial-gradient(
-    ellipse at center,
-    palette.$line,
-    palette.$surface
-  );
+  background: palette.$surface;
   overflow: hidden;
 }
 .reward-card {
@@ -1255,7 +1251,7 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   font-size: var(--reward-font, 12px);
   line-height: 1;
   border: 1px solid transparent;
-  background: linear-gradient(palette.$red-deep, palette.$red-deep);
+  background: palette.$red-deep;
   color: #ffffff;
   border-radius: 6px;
   flex: 0 0 auto;
@@ -1307,8 +1303,8 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   padding: 6px;
   border: 1px solid transparent;
   border-radius: 7px;
-  background: linear-gradient(145deg, palette.$line, palette.$raised);
-  box-shadow: inset 0 1px #ffffff22;
+  background: palette.$raised;
+  box-shadow: inset 0 1px palette.$line;
 }
 .reward-shortcut img {
   display: block;
@@ -1338,7 +1334,7 @@ dialog:has(> .reward-screen) > .modal-head h2 {
   overflow: auto;
   color: palette.$text;
   background: rgba(palette.$ink, 0.8);
-  backdrop-filter: blur(4px);
+  backdrop-filter: none;
 }
 .reward-overlay > header {
   display: flex;

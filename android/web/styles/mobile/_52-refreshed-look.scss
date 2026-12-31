@@ -7,7 +7,7 @@
   --look-ink: #{palette.$ink};
   --look-surface: #{palette.$surface};
   --look-raised: #{palette.$raised};
-  --look-line: #ffffff1f;
+  --look-line: #{palette.$line};
   --look-text: #{palette.$text};
   --look-muted: #{palette.$muted};
   --look-action: #{palette.$action};
@@ -39,7 +39,7 @@ button:focus-visible {
   background: var(--look-surface);
   border: 1px solid var(--look-line);
   border-radius: 20px;
-  box-shadow: 0 24px 70px #000c;
+  box-shadow: none;
 }
 #modal:not(.card-inspect-modal) > .modal-head {
   background: var(--look-surface);
@@ -76,7 +76,7 @@ button.main-action {
 .title .language-button,
 .title .mods-button,
 .title .discord-link {
-  background: rgba(palette.$surface, 0.85);
+  background: palette.$surface;
   border: 0;
   border-radius: 12px;
 }
@@ -119,7 +119,7 @@ button.main-action {
   border-radius: 12px;
 }
 .variant-selector button:is(.active, .selected, [aria-pressed="true"]) {
-  background: rgba(palette.$action, 0.15);
+  background: palette.$action-deep;
   border-color: var(--look-action);
 }
 .duelist-hero {
@@ -138,7 +138,7 @@ button.main-action {
   text-transform: none;
   text-shadow: none;
   -webkit-text-stroke: 0;
-  background: linear-gradient(transparent, rgba(palette.$ink, 0.9));
+  background: palette.$ink;
 }
 .duelist-selection > .start-run {
   flex: none;

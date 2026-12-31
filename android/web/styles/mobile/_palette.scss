@@ -1,40 +1,40 @@
-/* The palette: every colour of the interface. Partials load it with `@use "palette";` and write palette.$surface, or
-   rgba(palette.$surface, 0.8) for a see-through one. White and black stay plain, for highlights and shadows.
+/* The palette: every colour of the interface. Partials load it with `@use "palette";` and write palette.$surface, never a see-through
+   one: the look is flat, with pastel fills and no gradients, glows or shadows. White and black stay plain.
    Only card colours, Duel Looks and special effects may use others; tests/js/palette.test.mjs counts them.
    Each hue has a light tone (text, icons, borders) and a deep one (backgrounds under light text). */
 
 /* Backgrounds, from the page to what lies on top of it */
-$ink: #0d1117;
-$surface: #171d27;
-$raised: #222b38;
+$ink: #1c1e2b;
+$surface: #272a3b;
+$raised: #353950;
 
 /* Lines and text */
-$line: #3a4656;
-$edge: #6b7a8d;
-$muted: #a9b4c2;
-$text: #f2f4f7;
+$line: #4b5070;
+$edge: #868db0;
+$muted: #bcc2da;
+$text: #f6f4fb;
 
 /* The main action of a screen */
-$action: #ff9a5c;
-$action-deep: #8a4420;
-$action-text: #26120a;
+$action: #ffbf9f;
+$action-deep: #7a4c46;
+$action-text: #33201c;
 
 /* Selection, links, your side of the duel */
-$blue: #7cc0ff;
-$blue-deep: #1d4a73;
+$blue: #a9cff9;
+$blue-deep: #3f5684;
 
 /* Gains, done */
-$green: #62d394;
-$green-deep: #1c5a3c;
+$green: #b2e5c4;
+$green-deep: #3c6555;
 
 /* Danger, losses, the opponent's side */
-$red: #ff7a75;
-$red-deep: #7a2529;
+$red: #f9b0b8;
+$red-deep: #7b4457;
 
 /* Coins, rewards, rarity */
-$gold: #f2c865;
-$gold-deep: #5c4517;
+$gold: #f7dfa0;
+$gold-deep: #6b5a3d;
 
 /* Shadow relics and curses */
-$purple: #bd93ff;
-$purple-deep: #4b2f7d;
+$purple: #cfbff7;
+$purple-deep: #5a4d88;

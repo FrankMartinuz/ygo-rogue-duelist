@@ -149,9 +149,9 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(palette.$surface, 0.93);
+  background: palette.$surface;
   color: #ffffff;
-  border: 1px solid rgba(var(--ui-accent-rgb), 0.53);
+  border: 1px solid var(--ui-accent);
   font:
     700 16px/1 Arial,
     sans-serif;
@@ -394,7 +394,7 @@
   place-items: center;
   padding: 8px;
   color: palette.$blue;
-  background: rgba(palette.$surface, 0.8);
+  background: palette.$surface;
   border: 0;
   border-radius: 10px;
 }
@@ -448,8 +448,8 @@
   align-items: flex-start;
   padding: 10px;
   border-radius: 8px;
-  background: rgba(palette.$surface, 0.8);
-  border: 1px solid rgba(palette.$edge, 0.4);
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
 }
 .mod-row.off {
   opacity: 0.62;
@@ -509,12 +509,12 @@
   border-radius: 8px;
   object-fit: cover;
   background: palette.$ink;
-  border: 1px solid rgba(palette.$blue, 0.2);
+  border: 1px solid palette.$blue-deep;
 }
 .mod-icon.none {
   display: grid;
   place-items: center;
-  color: rgba(palette.$blue, 0.67);
+  color: palette.$blue;
 }
 .mod-icon.none svg {
   width: 26px;
@@ -565,7 +565,7 @@
   gap: 4px;
   place-content: center;
   min-height: 116px;
-  border: 2px dashed rgba(palette.$blue, 0.53);
+  border: 2px dashed palette.$blue;
   border-radius: 10px;
   background: none;
 }
@@ -606,13 +606,13 @@
   background: palette.$raised;
 }
 .mod-note.warn {
-  background: rgba(palette.$action-deep, 0.8);
+  background: palette.$action-deep;
 }
 .mod-warning {
   padding: 10px;
   border-radius: 8px;
-  background: rgba(palette.$action-deep, 0.8);
-  border: 1px solid rgba(palette.$red, 0.4);
+  background: palette.$action-deep;
+  border: 1px solid palette.$red-deep;
 }
 .mod-warning p {
   margin: 6px 0 0;
@@ -643,8 +643,8 @@
 .mod-work-message {
   padding: 7px 10px;
   border-radius: 6px;
-  background: rgba(palette.$raised, 0.95);
-  border: 1px solid rgba(palette.$blue, 0.2);
+  background: palette.$raised;
+  border: 1px solid palette.$blue-deep;
   overflow-wrap: anywhere;
 }
 .mod-work-task p {
@@ -698,11 +698,11 @@
   min-width: 0;
 }
 .mod-work-message.done {
-  border-color: rgba(palette.$green, 0.4);
+  border-color: palette.$green-deep;
 }
 .mod-work-message.error {
-  background: rgba(palette.$action-deep, 0.95);
-  border-color: rgba(palette.$red, 0.4);
+  background: palette.$action-deep;
+  border-color: palette.$red-deep;
 }
 .mod-work-message button {
   flex: none;
@@ -746,7 +746,7 @@
 }
 .mod-test-box {
   background: palette.$surface;
-  border: 1px solid rgba(palette.$blue, 0.33);
+  border: 1px solid palette.$blue-deep;
   border-radius: 10px;
   padding: 18px;
   color: palette.$text;

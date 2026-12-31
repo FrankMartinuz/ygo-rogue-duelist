@@ -72,7 +72,7 @@
 }
 .collector-prizes .cardbtn.selected {
   border-color: var(--ui-accent);
-  box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 
 /* Roster of nine save slots on its own (no introduction): a size container so the 3x3 grid fits the space with
@@ -250,7 +250,7 @@
 .duel-defeat-notice strong {
   font-size: clamp(48px, 12vw, 110px);
   color: palette.$red;
-  text-shadow: 0 0 24px palette.$red-deep;
+  text-shadow: none;
 }
 .duel-defeat-notice p {
   max-width: 600px;
@@ -310,7 +310,7 @@
   font-weight: 900;
   font-style: normal;
   line-height: 1;
-  box-shadow: 0 1px 5px #000;
+  box-shadow: none;
   pointer-events: none;
 }
 :is(.collector-deck-editor, .collector-prizes) .collector-limit-icon.limit-2 {
@@ -334,7 +334,7 @@
   font-weight: 900;
   font-style: normal;
   line-height: 1;
-  box-shadow: 0 1px 5px #000;
+  box-shadow: none;
   pointer-events: none;
 }
 .cardbtn .deck-rules-mark.limit-0 {
@@ -360,7 +360,7 @@
   width: 180px;
   height: 220px;
   object-fit: contain;
-  filter: drop-shadow(0 0 24px palette.$gold);
+  filter: none;
   animation: goldenCenter 1.4s ease both;
 }
 @keyframes goldenCenter {

@@ -8,9 +8,7 @@
 /* iOS: keep prompts and event animations; avoid continuous offscreen/paint-heavy decoration. */
 .ios-web .zone.selectable {
   animation: none;
-  box-shadow:
-    0 0 8px var(--ui-accent),
-    inset 0 0 6px rgba(var(--ui-accent-rgb), 0.27);
+  box-shadow: 0 0 8px var(--ui-accent);
 }
 .ios-web .zone img,
 .ios-web .field-character {
@@ -303,9 +301,9 @@
   padding: 9px 13px;
   border: 1px solid transparent;
   border-radius: 9px;
-  background: rgba(palette.$surface, 0.93);
+  background: palette.$surface;
   color: #ffffff;
-  box-shadow: 0 3px 12px #0008;
+  box-shadow: none;
   pointer-events: none;
   text-align: center;
   font-size: clamp(11px, 1.7vw, 15px);
@@ -501,7 +499,7 @@
 .cloud-sync-side {
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(var(--ui-accent-rgb), 0.08);
+  background: palette.$raised;
 }
 .cloud-sync-side h3 {
   margin: 0 0 6px;
@@ -685,11 +683,7 @@
 .legendary-summon-light {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    var(--summon-color),
-    transparent 72%
-  );
+  background: none;
 }
 .legendary-summon-art {
   position: relative;
@@ -720,7 +714,7 @@
   max-height: 60%;
   object-fit: contain;
   border-radius: 12px;
-  box-shadow: 0 0 28px rgba(palette.$gold, 0.53);
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 .relic-ask strong {
   color: #fff;
@@ -745,15 +739,15 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse, palette.$line, palette.$ink 70%);
-  border: 1px solid rgba(palette.$edge, 0.33);
+  background: palette.$ink;
+  border: 1px solid palette.$line;
   border-radius: 10px;
   color: palette.$muted;
 }
 .encounter-mystery > span {
   font: bold 88px Georgia;
   color: #ffffff;
-  text-shadow: 0 0 30px palette.$blue;
+  text-shadow: none;
 }
 .encounter-mystery h2 {
   font-size: 18px;
@@ -765,14 +759,7 @@
 }
 /* Boss page: one centred opponent card with its banner, rewards and Challenge button. */
 .boss {
-  background:
-    radial-gradient(
-      ellipse at 50% 35%,
-      rgba(palette.$red-deep, 0.47),
-      transparent 55%
-    ),
-    linear-gradient(rgba(palette.$ink, 0.91), rgba(palette.$ink, 0.92)),
-    url("assets/character-select-background.png") center/cover;
+  background: url("assets/character-select-background.png") center/cover;
 }
 .boss .routes {
   flex: 1;
@@ -783,14 +770,8 @@
   width: min(420px, 90vw);
   max-width: 420px;
   border: 1px solid transparent;
-  background: linear-gradient(
-    135deg,
-    rgba(palette.$surface, 0.93),
-    rgba(palette.$ink, 0.96)
-  );
-  box-shadow:
-    0 0 45px rgba(palette.$red-deep, 0.27),
-    inset 0 0 35px rgba(palette.$gold, 0.05);
+  background: palette.$ink;
+  box-shadow: none;
 }
 .boss-banner {
   background: none;
@@ -825,7 +806,7 @@
 .boss .opponent > .primary {
   width: 100%;
   border-color: palette.$action;
-  background: linear-gradient(palette.$red-deep, palette.$red-deep);
+  background: palette.$red-deep;
 }
 .boss-reroll {
   color: #ffffff;
@@ -849,22 +830,11 @@
 .encounter-aura {
   position: absolute;
   inset: -40%;
-  background: conic-gradient(
-    from 30deg,
-    transparent,
-    rgba(palette.$red, 0.2),
-    transparent,
-    rgba(palette.$gold, 0.13),
-    transparent
-  );
+  background: none;
   transform: rotate(-15deg);
 }
 .boss-reel .encounter-aura {
-  background: radial-gradient(
-    ellipse,
-    rgba(palette.$red-deep, 0.4),
-    transparent 55%
-  );
+  background: none;
 }
 .cinematic-copy {
   z-index: 1;
@@ -878,7 +848,7 @@
 .cinematic-copy h1 {
   font: bold clamp(24px, 5vw, 60px) Georgia;
   letter-spacing: 4px;
-  text-shadow: 0 0 24px palette.$red-deep;
+  text-shadow: none;
 }
 .cinematic-reels {
   display: flex;
@@ -892,19 +862,15 @@
   height: min(330px, 50vh);
   overflow: hidden;
   border-block: 2px solid palette.$action;
-  background: linear-gradient(
-    palette.$ink,
-    rgba(palette.$red-deep, 0.33),
-    palette.$ink
-  );
+  background: palette.$ink;
   text-align: center;
-  box-shadow: 0 0 40px rgba(palette.$red, 0.13);
+  box-shadow: none;
 }
 .cinematic-window img {
   height: 90%;
   width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 20px rgba(palette.$action, 0.67));
+  filter: none;
 }
 .cinematic-window strong {
   position: absolute;
@@ -921,12 +887,12 @@
 .cinematic-line {
   width: 70%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, palette.$gold, transparent);
+  background: none;
   margin-top: 24px;
 }
 .landed .cinematic-window {
   border-color: palette.$gold;
-  box-shadow: 0 0 55px rgba(palette.$action, 0.4);
+  box-shadow: 0 0 0 2px palette.$action;
 }
 /* Hearts floating up during the legendary summon of Dark Magician Girl (legendary-summon.js). */
 .legendary-heart {
@@ -936,7 +902,7 @@
   bottom: 5%;
   color: palette.$red;
   font-size: clamp(18px, 4vw, 45px);
-  text-shadow: 0 0 18px palette.$red;
+  text-shadow: none;
   pointer-events: none;
   animation: heart-float 2.8s ease-out both;
   animation-delay: var(--heart-delay);
@@ -1011,9 +977,7 @@ button.encounter-reveal {
 button.encounter-reveal:hover:not(:disabled),
 button.encounter-reveal:focus-visible {
   border-color: var(--ui-accent);
-  box-shadow:
-    0 0 0 1px rgba(var(--ui-accent-rgb), 0.53),
-    0 0 18px rgba(var(--ui-accent-rgb), 0.2);
+  box-shadow: 0 0 0 1px var(--ui-accent);
   translate: 0 -1px;
 }
 button.encounter-reveal:disabled {
@@ -1031,7 +995,7 @@ button.encounter-reveal:disabled {
   justify-content: center;
   gap: 5px;
   padding: 14px 4px 7px;
-  background: linear-gradient(transparent, rgba(palette.$ink, 0.8) 55%);
+  background: palette.$ink;
   color: palette.$gold;
   font:
     700 13px/1.2 Arial,
@@ -1262,13 +1226,9 @@ button.encounter-reveal:disabled {
   justify-content: center;
   gap: 26px;
   padding: 14px 20px 18px;
-  background: linear-gradient(
-    0deg,
-    rgba(palette.$ink, 0.93),
-    rgba(palette.$ink, 0.87)
-  );
-  border-top: 1px solid rgba(palette.$gold, 0.25);
-  box-shadow: 0 -12px 35px #0003;
+  background: palette.$ink;
+  border-top: 1px solid palette.$gold-deep;
+  box-shadow: none;
   z-index: 2;
 }
 .boss-wallet {
@@ -1278,21 +1238,15 @@ button.encounter-reveal:disabled {
   padding: 8px 22px 8px 12px;
   min-width: 185px;
   border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    rgba(palette.$surface, 0.91),
-    rgba(palette.$ink, 0.92)
-  );
+  background: palette.$ink;
   border: 1px solid transparent;
-  box-shadow:
-    inset 0 1px #fff1,
-    0 4px 16px #0006;
+  box-shadow: inset 0 1px palette.$line;
 }
 .boss-wallet > img {
   width: 48px;
   height: 48px;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px rgba(palette.$gold, 0.4));
+  filter: none;
 }
 .boss-wallet small {
   display: block;
@@ -1306,9 +1260,7 @@ button.encounter-reveal:disabled {
   color: palette.$gold;
   font-size: 40px;
   line-height: 1.08;
-  text-shadow:
-    0 2px 2px #000,
-    0 0 20px rgba(palette.$gold, 0.27);
+  text-shadow: 0 2px 2px #000;
 }
 .boss-reroll-shop {
   display: flex;
@@ -1320,29 +1272,22 @@ button.encounter-reveal:disabled {
   padding: 12px 22px;
   border-radius: 12px;
   border: 2px solid palette.$red;
-  background: linear-gradient(
-    140deg,
-    palette.$red-deep,
-    palette.$red-deep 70%,
-    palette.$red-deep
-  );
+  background: palette.$red-deep;
   box-shadow:
-    inset 0 2px 0 rgba(palette.$red, 0.2),
-    0 5px 0 palette.$raised,
-    0 10px 28px #0008;
+    inset 0 2px 0 palette.$red-deep,
+    0 5px 0 palette.$raised;
   color: #ffffff;
 }
 .boss-reroll-shop:hover:not(:disabled) {
   filter: brightness(1.12);
   box-shadow:
-    inset 0 2px 0 rgba(palette.$red, 0.4),
-    0 5px 0 palette.$raised,
-    0 0 28px rgba(palette.$red, 0.27);
+    inset 0 2px 0 palette.$red-deep,
+    0 5px 0 palette.$raised;
 }
 .boss-reroll-shop:active:not(:disabled) {
   transform: translateY(3px);
   box-shadow:
-    inset 0 2px 0 rgba(palette.$red, 0.2),
+    inset 0 2px 0 palette.$red-deep,
     0 2px 0 palette.$raised;
 }
 .boss-reroll-label {
@@ -1362,7 +1307,7 @@ button.encounter-reveal:disabled {
   gap: 9px;
   align-items: center;
   padding-left: 20px;
-  border-left: 1px solid rgba(palette.$action, 0.33);
+  border-left: 1px solid palette.$action-deep;
 }
 .boss-reroll-price img {
   width: 30px;
@@ -1531,12 +1476,12 @@ button.encounter-reveal:disabled {
   gap: 6px;
   height: min(44vh, 340px);
   border-bottom: 2px solid transparent;
-  background: linear-gradient(transparent, rgba(palette.$edge, 0.2));
-  box-shadow: 0 18px 35px -20px rgba(palette.$blue, 0.53);
+  background: none;
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 .versus-opponent .versus-portraits {
-  background: linear-gradient(transparent, rgba(palette.$red-deep, 0.27));
-  box-shadow: 0 18px 35px -20px rgba(palette.$red, 0.53);
+  background: none;
+  box-shadow: 0 0 0 2px palette.$red;
 }
 .versus-portrait {
   position: relative;
@@ -1549,10 +1494,10 @@ button.encounter-reveal:disabled {
   height: 92%;
   object-fit: contain;
   object-position: bottom;
-  filter: drop-shadow(0 0 16px rgba(palette.$blue, 0.4));
+  filter: none;
 }
 .versus-opponent .versus-portrait > img {
-  filter: drop-shadow(0 0 16px rgba(palette.$red, 0.4));
+  filter: none;
 }
 .versus-portrait > strong {
   position: absolute;
@@ -1567,9 +1512,7 @@ button.encounter-reveal:disabled {
 .versus-mark {
   font: italic 900 clamp(32px, 7vw, 80px) Georgia;
   color: var(--ui-accent);
-  text-shadow:
-    0 3px 0 palette.$raised,
-    0 0 30px rgba(var(--ui-accent-rgb), 0.45);
+  text-shadow: 0 3px 0 palette.$raised;
   transform: rotate(-8deg);
 }
 .versus-lp {
@@ -1579,21 +1522,11 @@ button.encounter-reveal:disabled {
   gap: 10px;
   margin: 18px auto 0;
   padding: 7px 18px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(palette.$raised, 0.87),
-    transparent
-  );
+  background: palette.$ink;
   color: palette.$text;
 }
 .versus-opponent .versus-lp {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(palette.$red-deep, 0.87),
-    transparent
-  );
+  background: none;
   color: palette.$red;
 }
 /* Not known yet: the LP keep their place. */
@@ -1614,7 +1547,7 @@ button.encounter-reveal:disabled {
 }
 .duel-intro .cinematic-copy h1 {
   margin: 0;
-  text-shadow: 0 0 24px rgba(var(--ui-accent-rgb), 0.5);
+  text-shadow: none;
 }
 .duel-intro .cinematic-copy p {
   margin: 8px 0 0;
@@ -1633,7 +1566,7 @@ button.encounter-reveal:disabled {
   height: 6px;
   overflow: hidden;
   border-radius: 3px;
-  background: #ffffff26;
+  background: palette.$raised;
 }
 .duel-loading-bar::before {
   content: "";
@@ -1772,7 +1705,7 @@ button.encounter-reveal:disabled {
   justify-content: center;
   font: bold clamp(36px, 9vh, 88px) Georgia;
   color: #ffffff;
-  text-shadow: 0 0 26px rgba(palette.$muted, 0.53);
+  text-shadow: none;
 }
 @media (orientation: portrait) {
   .routes .opponent .encounter-mystery {
@@ -1791,7 +1724,7 @@ button.encounter-reveal:disabled {
   justify-content: center;
   gap: 7px;
   border: 1px solid transparent;
-  background: linear-gradient(palette.$line, palette.$raised);
+  background: palette.$raised;
   color: #ffffff;
   font-size: 14px;
   padding: 7px;

@@ -13,7 +13,7 @@
   place-items: center;
   padding: 7px;
   color: #ffffff;
-  background: rgba(palette.$surface, 0.8);
+  background: palette.$surface;
   border: 0;
   border-radius: 10px;
 }
@@ -50,8 +50,8 @@
     400 28px/1 Arial,
     sans-serif;
   color: palette.$text;
-  background: rgba(palette.$surface, 0.8);
-  border: 1px solid rgba(palette.$edge, 0.53);
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
   border-radius: 10px;
 }
 .title .close-game-button:hover,
@@ -155,8 +155,8 @@ button.start-run.start-run-unlock:disabled {
   overflow-wrap: anywhere;
   font-size: 11px;
   line-height: 1.35;
-  background: rgba(palette.$surface, 0.8);
-  border: 1px solid rgba(palette.$muted, 0.33);
+  background: palette.$surface;
+  border: 1px solid palette.$line;
   border-radius: 6px;
   user-select: text;
   -webkit-user-select: text;
@@ -177,9 +177,9 @@ button.start-run.start-run-unlock:disabled {
   min-height: 0;
   padding: 6px;
   border-radius: 8px;
-  background: rgba(palette.$surface, 0.85);
+  background: palette.$surface;
   border: 2px solid transparent;
-  box-shadow: 0 2px 8px #000a;
+  box-shadow: none;
 }
 .duelist-hero .char-settings-gear .navigation-icon {
   width: 100%;
@@ -218,12 +218,12 @@ button.start-run.start-run-unlock:disabled {
 .char-mark-sample.yes {
   color: #ffffff;
   border-color: var(--ui-accent);
-  background: rgba(palette.$gold-deep, 0.93);
+  background: palette.$gold-deep;
 }
 .char-mark-sample.no {
   color: palette.$red;
   border-color: palette.$red;
-  background: rgba(palette.$surface, 0.93);
+  background: palette.$surface;
 }
 .char-marks-editor {
   display: flex;
@@ -283,19 +283,19 @@ button.start-run.start-run-unlock:disabled {
     700 12px/1 Arial,
     sans-serif;
   font-style: normal;
-  background: rgba(palette.$ink, 0.8);
+  background: palette.$ink;
   border: 1px solid palette.$muted;
   color: palette.$muted;
-  box-shadow: 0 1px 4px #000b;
+  box-shadow: none;
 }
 .char-mark-tile .card-mark.yes {
-  background: rgba(palette.$gold-deep, 0.93);
+  background: palette.$gold-deep;
   border-color: var(--ui-accent);
   color: #ffffff;
-  box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .char-mark-tile .card-mark.no {
-  background: rgba(palette.$surface, 0.93);
+  background: palette.$surface;
   border-color: palette.$red;
   color: palette.$red;
 }
@@ -373,12 +373,12 @@ button.start-run.start-run-unlock:disabled {
   letter-spacing: 0;
   white-space: nowrap;
   color: #ffffff;
-  background: rgba(palette.$surface, 0.94);
+  background: palette.$surface;
   border: 1.5px solid palette.$blue;
-  box-shadow: 0 1px 5px #000c;
+  box-shadow: none;
 }
 .lpbar .final-countdown.enemy {
-  background: rgba(palette.$surface, 0.94);
+  background: palette.$surface;
 }
 .lpbar .final-countdown i {
   font-style: normal;
@@ -393,7 +393,7 @@ button.start-run.start-run-unlock:disabled {
   }
   to {
     transform: scale(1.12);
-    box-shadow: 0 0 10px palette.$red;
+    box-shadow: 0 0 0 2px palette.$red;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -413,11 +413,7 @@ button.start-run.start-run-unlock:disabled {
 /* Final Countdown finale, "Orbit of flames" (exodia-finale.js playCountdown). The stage is contained so its layers never
    repaint the page; flames use the duel's flame images (assets/effects), the burn the blue 5000+ ATK ones. */
 .final-countdown-finale {
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    palette.$raised,
-    palette.$ink 72%
-  );
+  background: palette.$ink;
   contain: strict;
 }
 .final-countdown-finale .fc-stage {
@@ -432,7 +428,7 @@ button.start-run.start-run-unlock:disabled {
   aspect-ratio: 59/86;
   translate: -50% -50%;
   border-radius: 6px;
-  box-shadow: 0 6px 24px #000c;
+  box-shadow: none;
   opacity: 0;
 }
 .final-countdown-finale .fc-ring {
@@ -498,12 +494,7 @@ button.start-run.start-run-unlock:disabled {
   background: #fff;
 }
 .final-countdown-finale .fc-glow {
-  background: radial-gradient(
-    120% 70% at 50% 110%,
-    rgba(palette.$blue, 0.75),
-    rgba(palette.$blue-deep, 0.3) 55%,
-    transparent 80%
-  );
+  background: none;
 }
 .final-countdown-finale .fc-burn {
   opacity: 1;
@@ -539,7 +530,7 @@ button.start-run.start-run-unlock:disabled {
   overflow: auto;
 }
 .duel .selection-dialog:has(.sort-cards) > .selection-actions {
-  background: rgba(palette.$raised, 0.96);
+  background: palette.$raised;
   border: 1px solid palette.$muted;
   border-radius: 8px;
   padding: 4px;
@@ -555,7 +546,7 @@ button.start-run.start-run-unlock:disabled {
   margin: 2px auto 6px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: rgba(palette.$surface, 0.95);
+  background: palette.$surface;
   border: 1px solid transparent;
   color: #ffffff;
   text-align: center;
@@ -593,9 +584,8 @@ button.start-run.start-run-unlock:disabled {
   padding: 6px;
   border-color: #fff;
   box-shadow:
-    0 0 10px rgba(palette.$red, 0.67),
-    0 0 4px palette.$blue,
-    inset 0 0 10px 2px #ffffff88;
+    0 0 0 2px palette.$red,
+    0 0 0 2px palette.$blue;
 }
 .shop-product.shop-deck::before {
   content: "";
@@ -605,24 +595,13 @@ button.start-run.start-run-unlock:disabled {
   width: 400%;
   z-index: -1;
   opacity: 0.9;
-  background: linear-gradient(
-      90deg,
-      palette.$red,
-      palette.$action,
-      palette.$gold,
-      palette.$green,
-      palette.$blue,
-      palette.$purple,
-      palette.$red,
-      palette.$red
-    )
-    0 0/50% 100% repeat-x;
+  background: palette.$red;
   will-change: transform;
   animation: roster-rainbow 6s steps(100) infinite;
 }
 .shop-product.shop-deck .product-art > img {
   padding: 4px;
-  filter: drop-shadow(0 0 3px #000c);
+  filter: none;
 }
 .shop-product.shop-deck.sold {
   box-shadow: none;
@@ -651,14 +630,7 @@ html.compatibility-mode .shop-product.shop-deck::before {
     content: none;
   }
   .shop-product.shop-deck:not(.sold) {
-    background: linear-gradient(
-      90deg,
-      palette.$red,
-      palette.$action,
-      palette.$gold,
-      palette.$green,
-      palette.$blue
-    );
+    background: palette.$red;
   }
   .shop-product.shop-deck .product-art > img {
     filter: none;
@@ -715,11 +687,11 @@ html.compatibility-mode .shop-product.shop-deck::before {
 }
 .pack-summary .pack-term-icon:hover,
 .pack-summary .pack-term-icon:focus-visible {
-  border-color: rgba(var(--ui-accent-rgb), 0.5);
+  border-color: var(--ui-accent);
 }
 .pack-summary .pack-term-icon.active {
   border-color: var(--ui-accent);
-  background: rgba(var(--ui-accent-rgb), 0.2);
+  background: palette.$blue-deep;
 }
 @media (pointer: coarse) {
   .pack-summary {
@@ -756,7 +728,7 @@ html.compatibility-mode .shop-product.shop-deck::before {
   padding: 4px 4px 4px 12px;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: rgba(palette.$raised, 0.85);
+  background: palette.$raised;
 }
 .pack-term-filter[hidden] {
   display: none;

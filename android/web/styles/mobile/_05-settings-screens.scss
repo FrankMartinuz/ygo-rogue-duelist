@@ -113,7 +113,7 @@ img.price-lp {
 .level-badge {
   background: palette.$red-deep;
   border: 2px solid transparent;
-  box-shadow: 0 2px 8px #000a;
+  box-shadow: none;
   padding: 3px 7px;
   line-height: 1;
   font-weight: 900;
@@ -137,14 +137,9 @@ img.price-lp {
   margin-top: 4px;
 }
 .character-select-page .portrait.golden-complete {
-  background: linear-gradient(
-    135deg,
-    palette.$gold,
-    palette.$gold,
-    palette.$gold
-  );
+  background: palette.$gold;
   border-color: palette.$gold;
-  box-shadow: 0 0 10px rgba(palette.$gold, 0.53);
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 
 /* Native pixel icons from the supplied atlas. */
@@ -212,7 +207,7 @@ img.price-lp {
   padding: 0 22px;
   border-radius: 8px;
   border: 1px solid transparent;
-  background: rgba(palette.$surface, 0.8);
+  background: palette.$surface;
   color: palette.$text;
   font-size: 15px;
 }
@@ -220,8 +215,8 @@ img.price-lp {
   background: palette.$raised;
 }
 .gallery-tabs button.active {
-  background: linear-gradient(palette.$line, palette.$raised);
-  border-color: rgba(var(--ui-accent-rgb), 0.6);
+  background: palette.$raised;
+  border-color: var(--ui-accent);
   color: var(--ui-accent);
   box-shadow: inset 0 -3px 0 var(--ui-accent);
 }
@@ -249,7 +244,7 @@ img.price-lp {
   margin: 0 0 10px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: rgba(palette.$gold-deep, 0.8);
+  background: palette.$gold-deep;
   border: 1px solid transparent;
   color: #ffffff;
   font-size: 14px;
@@ -274,7 +269,7 @@ img.price-lp {
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid palette.$line;
-  background: rgba(palette.$surface, 0.87);
+  background: palette.$surface;
   color: palette.$text;
   text-align: left;
   justify-content: flex-start;
@@ -290,7 +285,7 @@ img.price-lp {
 .gallery-track[aria-current="true"],
 .gallery-voice[aria-pressed="true"] {
   border-color: var(--ui-accent);
-  background: linear-gradient(90deg, palette.$line, palette.$raised);
+  background: palette.$raised;
   color: var(--ui-accent);
 }
 .gallery-track-text {
@@ -420,8 +415,8 @@ img.price-lp {
   aspect-ratio: 214/307;
   overflow: hidden;
   border-radius: 6px;
-  background: rgba(palette.$ink, 0.6);
-  box-shadow: 0 3px 10px #0008;
+  background: palette.$ink;
+  box-shadow: none;
 }
 .gallery-sleeve-art img {
   display: block;
@@ -469,7 +464,7 @@ img.price-lp {
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid palette.$line;
-  background: radial-gradient(circle at 50% 35%, palette.$line, palette.$ink);
+  background: palette.$ink;
 }
 .gallery-portrait-art {
   aspect-ratio: 1;
@@ -576,7 +571,7 @@ button.gallery-backdrop:focus-visible {
   padding: 12px 14px;
   border-radius: 8px;
   border: 1px solid palette.$line;
-  background: rgba(palette.$surface, 0.87);
+  background: palette.$surface;
   color: palette.$text;
   font-size: 14px;
   line-height: 1.45;
@@ -705,7 +700,7 @@ button.gallery-backdrop:focus-visible {
   right: 0;
   font-size: 10px;
   text-shadow: 0 2px 2px #000;
-  background: #0008;
+  background: palette.$ink;
 }
 /* Tag connect screen: labels and inputs, and the status line. */
 .tag-connect {
@@ -743,7 +738,7 @@ button.gallery-backdrop:focus-visible {
 .tag-stock {
   position: relative;
   min-width: 0;
-  background: rgba(palette.$surface, 0.73);
+  background: palette.$surface;
   border: 1px solid palette.$muted;
   border-radius: 6px;
   text-align: center;
@@ -765,7 +760,7 @@ button.gallery-backdrop:focus-visible {
   top: 3px;
   left: 3px;
   pointer-events: none;
-  background: rgba(palette.$ink, 0.87);
+  background: palette.$ink;
   color: palette.$gold;
   padding: 3px;
   border-radius: 4px;
@@ -821,7 +816,7 @@ button.gallery-backdrop:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(palette.$surface, 0.79);
+  background: palette.$surface;
   padding: 3px 8px;
   font-size: 12px;
 }
@@ -832,7 +827,7 @@ button.gallery-backdrop:focus-visible {
   position: absolute;
   inset: 55px 0 0 22%;
   z-index: 300;
-  background: rgba(palette.$ink, 0.73);
+  background: palette.$ink;
   display: grid;
   place-content: center;
   text-align: center;
@@ -934,13 +929,13 @@ button.gallery-backdrop:focus-visible {
   text-transform: uppercase;
   color: white;
   text-shadow: 2px 2px 3px black;
-  background: rgba(palette.$surface, 0.47);
+  background: palette.$surface;
 }
 .tag-player-portrait small {
   position: absolute;
   top: 6px;
   left: 8px;
-  background: rgba(palette.$raised, 0.87);
+  background: palette.$raised;
   padding: 4px 8px;
   border-radius: 8px;
 }
@@ -996,7 +991,7 @@ button.gallery-backdrop:focus-visible {
   flex: none;
 }
 .tag-empty {
-  background: rgba(palette.$raised, 0.73);
+  background: palette.$raised;
   border-style: dashed;
 }
 .tag-room > p {
@@ -1248,7 +1243,7 @@ button.gallery-backdrop:focus-visible {
 }
 .tag-routes .tag-opponent.selected {
   border-color: var(--ui-accent);
-  box-shadow: 0 0 10px rgba(var(--ui-accent-rgb), 0.31);
+  box-shadow: 0 0 0 2px var(--ui-accent);
 }
 .tag-opponent .encounter-hero {
   height: auto;

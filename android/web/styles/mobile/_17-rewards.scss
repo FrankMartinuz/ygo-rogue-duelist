@@ -5,7 +5,7 @@
   position: relative;
   isolation: isolate;
   border-color: palette.$gold;
-  box-shadow: inset 0 0 12px rgba(palette.$gold, 0.13);
+  box-shadow: none;
 }
 .reward-slot::before {
   content: "";
@@ -14,22 +14,13 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(
-      circle at 8px 8px,
-      palette.$gold 0 2px,
-      transparent 3px
-    )
-    0 0/19px 19px;
+  background: none;
   opacity: 0.16;
 }
 .reward-slot.spinning {
   border-color: palette.$gold;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    palette.$purple-deep,
-    palette.$surface 70%
-  );
-  box-shadow: inset 0 0 20px rgba(palette.$purple, 0.33);
+  background: palette.$purple-deep;
+  box-shadow: none;
 }
 .reward-slot.spinning::before {
   opacity: 0.65;
@@ -49,12 +40,7 @@
   position: absolute;
   inset: -30%;
   pointer-events: none;
-  background: linear-gradient(
-    110deg,
-    transparent 35%,
-    rgba(palette.$gold, 0.73) 48%,
-    transparent 61%
-  );
+  background: none;
   opacity: 0;
   transform: translateX(-100%);
 }
@@ -75,12 +61,12 @@
   z-index: 2;
   padding: 3px 6px;
   border-radius: 20px;
-  background: linear-gradient(110deg, #794b15, #ffe399, #916321);
+  background: #ffe399;
   color: #241003;
   font-size: clamp(7px, var(--reward-font, 12px), 12px);
   font-weight: 900;
   letter-spacing: 0.05em;
-  box-shadow: 0 0 12px #ffcf64;
+  box-shadow: 0 0 0 2px #ffcf64;
   pointer-events: none;
 }
 .reward-slot.ultra-reward {
@@ -117,11 +103,11 @@
 /* Slot lights, bulbs, shine and landing animations. */
 @keyframes reward-lights {
   from {
-    box-shadow: inset 0 0 13px rgba(palette.$gold, 0.27);
+    box-shadow: none;
     border-color: palette.$gold;
   }
   to {
-    box-shadow: inset 0 0 24px rgba(palette.$purple, 0.47);
+    box-shadow: none;
     border-color: palette.$text;
   }
 }
@@ -143,10 +129,10 @@
 }
 @keyframes reward-land {
   0% {
-    box-shadow: inset 0 0 35px rgba(palette.$gold, 0.73);
+    box-shadow: none;
   }
   100% {
-    box-shadow: inset 0 0 12px rgba(palette.$gold, 0.13);
+    box-shadow: none;
   }
 }
 @keyframes reward-ultra-land {
@@ -188,9 +174,7 @@
   font-size: 18cqw;
   font-weight: bold;
   pointer-events: none;
-  text-shadow:
-    0 2px 4px #000,
-    0 0 9px palette.$gold;
+  text-shadow: 0 2px 4px #000;
   animation: reward-tap-pulse 2s ease-in-out infinite;
 }
 @keyframes reward-tap-pulse {
@@ -536,9 +520,9 @@
   border-color: #a6d7ff;
 }
 .reward-slot.rare-reward .reward-rarity {
-  background: linear-gradient(110deg, #355c8b, #b8e9ff, #5384b0);
+  background: #b8e9ff;
   color: #071e36;
-  box-shadow: 0 0 8px #73bdff66;
+  box-shadow: 0 0 0 2px #73bdff;
 }
 
 /* Compact single rewards; confirmation follows the reroll row. */
@@ -634,23 +618,13 @@ dialog:has(> .reward-tally) {
 /* Coins and cards are one reward sequence; hide the shop until confirmation. */
 dialog:has(> .reward-tally),
 dialog:has(> .reward-screen) {
-  background: radial-gradient(
-    ellipse at 50% 100%,
-    palette.$line,
-    palette.$surface 60%,
-    palette.$ink
-  );
+  background: palette.$ink;
   border-color: transparent;
 }
 /* Card reward and coin payout: an opaque gradient so nothing behind them shows through (Discord 2026-10-29). */
 dialog:has(.reward-tally)::backdrop,
 dialog:has(.reward-screen)::backdrop {
-  background: radial-gradient(
-    ellipse at 50% 100%,
-    palette.$action-deep,
-    palette.$surface 55%,
-    palette.$ink
-  );
+  background: palette.$action-deep;
 }
 
 .field-character.own[data-do="duel-emotes"] {
@@ -673,7 +647,7 @@ dialog:has(.reward-screen)::backdrop {
   border: 2px solid transparent;
   border-radius: 12px;
   background: rgba(palette.$raised, 0.96);
-  box-shadow: 0 4px 20px #0008;
+  box-shadow: none;
 }
 .duel-emote-picker button {
   font-size: clamp(20px, 5vw, 30px);
@@ -689,7 +663,7 @@ dialog:has(.reward-screen)::backdrop {
   line-height: 1.1;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 3px 5px #0009);
+  filter: none;
   animation: duel-emote-pop 1.1s ease-out both;
 }
 @keyframes duel-emote-pop {
@@ -719,11 +693,7 @@ dialog:has(.reward-screen)::backdrop {
 
 /* Chain control "sometimes" state; golden-complete portrait glow animation. */
 .chain-control.chain-sometimes {
-  background: linear-gradient(
-    90deg,
-    palette.$raised 50%,
-    rgba(palette.$edge, 0.53) 50%
-  );
+  background: palette.$raised;
 }
 .chain-control.chain-sometimes img {
   filter: grayscale(0.5);
@@ -740,16 +710,14 @@ dialog:has(.reward-screen)::backdrop {
   inset: 0 0 0 50%;
   border-radius: 0 100% 100% 0;
   background: rgba(palette.$edge, 0.47);
-  backdrop-filter: grayscale(1);
+  backdrop-filter: none;
   pointer-events: none;
 }
 
 /* Completed LVL 5: a persistent gold aura and a slow sheen over the portrait. */
 .character-select-page .portrait.golden-complete {
   border-color: palette.$gold;
-  box-shadow:
-    0 0 9px rgba(palette.$gold, 0.6),
-    inset 0 0 8px rgba(palette.$gold, 0.53);
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 .character-select-page .portrait.golden-complete::before,
 .character-select-page .portrait.golden-complete::after {
@@ -761,25 +729,13 @@ dialog:has(.reward-screen)::backdrop {
 .character-select-page .portrait.golden-complete::before {
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 12px 3px rgba(palette.$gold, 0.73);
-  background: linear-gradient(
-    135deg,
-    rgba(palette.$gold, 0.17),
-    transparent 45%,
-    rgba(palette.$gold, 0.13)
-  );
+  box-shadow: none;
+  background: none;
   animation: roster-complete-glow 3.6s ease-in-out infinite;
 }
 .character-select-page .portrait.golden-complete::after {
   inset: -40% -80%;
-  background: linear-gradient(
-    110deg,
-    transparent 42%,
-    rgba(palette.$gold, 0.18) 47%,
-    rgba(palette.$text, 0.7) 50%,
-    rgba(palette.$gold, 0.18) 53%,
-    transparent 58%
-  );
+  background: none;
   transform: translateX(-70%);
   animation: roster-complete-shine 5.4s ease-in-out infinite;
 }
@@ -789,7 +745,7 @@ dialog:has(.reward-screen)::backdrop {
 .character-select-page .portrait.golden-complete.selected {
   border-color: palette.$red;
   box-shadow:
-    0 0 10px rgba(palette.$gold, 0.6),
+    0 0 0 2px palette.$gold,
     0 0 0 1px palette.$red;
 }
 @keyframes roster-complete-glow {
@@ -888,11 +844,7 @@ $banner-ink: palette.$gold-deep;
 .shadow-victory-scrim {
   inset: 0;
   z-index: 0;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    rgba(palette.$ink, 0.45),
-    rgba(palette.$ink, 0.7)
-  );
+  background: palette.$ink;
   animation: conquered-fade 4.4s ease-out both;
 }
 @keyframes conquered-fade {
@@ -924,30 +876,12 @@ $banner-ink: palette.$gold-deep;
   overflow: hidden;
   border-radius: 10px;
   text-align: center;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(255, 255, 255, 0.15) 46%,
-      rgba(palette.$surface, 0.18) 52%,
-      rgba(255, 255, 255, 0.25) 100%
-    ),
-    linear-gradient(
-      100deg,
-      palette.$red,
-      palette.$gold 22%,
-      palette.$gold 38%,
-      palette.$green 54%,
-      palette.$blue 72%,
-      palette.$purple 88%,
-      palette.$red
-    );
+  background: palette.$red;
   border: 1px solid #ffffff;
   box-shadow:
-    inset 0 -3px 0 rgba(palette.$purple-deep, 0.3),
-    inset 0 2px 0 rgba(255, 255, 255, 0.55),
-    0 0 0 1px rgba(palette.$gold-deep, 0.6),
-    0 8px 24px rgba(0, 0, 0, 0.45);
+    inset 0 -3px 0 palette.$purple-deep,
+    inset 0 2px 0 palette.$edge,
+    0 0 0 1px palette.$gold-deep;
 }
 .shadow-conquered .shadow-victory-panel {
   width: min(680px, 100%);
@@ -983,10 +917,7 @@ $banner-ink: palette.$gold-deep;
     sans-serif;
   letter-spacing: 0.02em;
   color: palette.$gold;
-  text-shadow:
-    0 2px 0 palette.$gold-deep,
-    0 0 1px palette.$gold-deep,
-    0 0 16px rgba(palette.$gold, 0.55);
+  text-shadow: none;
   animation: conquered-line-in 0.5s 0.25s ease-out backwards;
 }
 .shadow-victory-seal span {
@@ -1010,7 +941,7 @@ $banner-ink: palette.$gold-deep;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: $banner-ink;
-  text-shadow: 0 1px 0 rgba(palette.$gold, 0.7);
+  text-shadow: none;
 }
 /* The ending screen's smaller banner and line, which stay after the celebration. */
 .shadow-conquered-card {
@@ -1045,15 +976,11 @@ $banner-ink: palette.$gold-deep;
 /* The "Challenge level unlocked" card's sweeping stripes and rising sparkles (_04-character-select.scss), brighter
    so they show on the light rainbow. */
 .shadow-victory-panel .unlock-lights {
-  background: repeating-linear-gradient(
-    115deg,
-    transparent 0 40px,
-    rgba(255, 255, 255, 0.2) 40px 80px
-  );
+  background: none;
 }
 .shadow-victory-panel .unlock-motes i {
   background: palette.$text;
-  box-shadow: 0 0 8px palette.$gold;
+  box-shadow: 0 0 0 2px palette.$gold;
 }
 @media (orientation: portrait) {
   .run-end .shadow-conquered-card {
@@ -1107,12 +1034,7 @@ $banner-ink: palette.$gold-deep;
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(
-      circle at 8px 8px,
-      palette.$gold 0 2px,
-      transparent 3px
-    )
-    0 0/19px 19px;
+  background: none;
   opacity: 0.18;
   pointer-events: none;
 }

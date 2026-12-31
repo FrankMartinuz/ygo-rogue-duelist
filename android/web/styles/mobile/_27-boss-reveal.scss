@@ -32,7 +32,7 @@
   right: 0;
   bottom: 0;
   height: 36%;
-  background: linear-gradient(transparent, rgba(palette.$ink, 0.88) 70%);
+  background: palette.$ink;
 }
 .final-figure img {
   display: block;
@@ -184,7 +184,7 @@
   padding: 8px 6px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(160deg, palette.$surface, palette.$surface);
+  background: palette.$surface;
   text-align: center;
   min-width: 0;
 }
@@ -250,7 +250,7 @@
 }
 .relic-stats-name:hover,
 .relic-stats-name:focus-visible {
-  background: rgba(palette.$raised, 0.6);
+  background: palette.$raised;
   color: var(--ui-accent);
 }
 /* Fused relic pieces, once discovered (2026-11-05). */
@@ -342,11 +342,7 @@
   z-index: 1200;
   display: grid;
   place-items: center;
-  background: radial-gradient(
-    circle,
-    rgba(palette.$surface, 0.96),
-    rgba(palette.$ink, 0.98) 70%
-  );
+  background: palette.$ink;
   color: palette.$text;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -363,19 +359,14 @@
   height: min(22vmin, 130px);
   object-fit: contain;
   opacity: 0;
-  filter: drop-shadow(0 0 10px rgba(palette.$gold, 0.67));
+  filter: none;
 }
 .relic-fusion-flash {
   grid-area: 1/1;
   width: min(60vmin, 340px);
   height: min(60vmin, 340px);
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #fff 0,
-    palette.$gold 35%,
-    rgba(palette.$gold, 0) 70%
-  );
+  background: none;
   opacity: 0;
   pointer-events: none;
 }
@@ -406,7 +397,7 @@
   height: min(40vmin, 220px);
   object-fit: contain;
   margin: 10px auto;
-  filter: drop-shadow(0 0 18px palette.$gold);
+  filter: none;
 }
 .relic-fusion-result h2 {
   margin: 4px 0 8px;
@@ -437,7 +428,7 @@
   flex: none;
   min-width: 0;
   padding: 6px 16px;
-  background: rgba(palette.$ink, 0.85);
+  background: palette.$ink;
   border-bottom: 1px solid palette.$edge;
 }
 .run-strip-label {
@@ -470,7 +461,7 @@
 }
 .run-strip-track::before {
   right: calc(50% / var(--n));
-  background: rgba(palette.$edge, 0.47);
+  background: palette.$line;
 }
 .run-strip-track::after {
   width: calc(100% / var(--n) * var(--done));
@@ -495,12 +486,12 @@
 .run-strip i.won {
   background: var(--won);
   border-color: var(--won);
-  box-shadow: 0 0 6px rgba(palette.$green, 0.53);
+  box-shadow: 0 0 0 2px palette.$green;
 }
 .run-strip i.lost {
   background: var(--lost);
   border-color: var(--lost);
-  box-shadow: 0 0 6px rgba(palette.$red, 0.53);
+  box-shadow: 0 0 0 2px palette.$red;
 }
 .run-strip i.next {
   border-color: var(--next);
@@ -598,7 +589,7 @@ h3.with-run-strip {
     padding: 4px 10px;
     border: 1px solid transparent;
     border-radius: 12px;
-    background: rgba(palette.$ink, 0.77);
+    background: palette.$ink;
   }
   .shop-compact > header > .run-strip .run-strip-label {
     display: none;
@@ -729,10 +720,7 @@ h3.with-run-strip {
   height: 21px;
   transform: rotate(-35deg);
   transform-origin: 50% 0;
-  filter: drop-shadow(1px 0 0 palette.$ink) drop-shadow(-1px 0 0 palette.$ink)
-    drop-shadow(0 1px 0 palette.$ink) drop-shadow(0 -1px 0 palette.$ink)
-    drop-shadow(0 0 3px palette.$gold) drop-shadow(0 0 8px palette.$gold)
-    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+  filter: none;
 }
 /* The small triangle of before Dec 10 (user, Dec 14: "reduce the size ... back to as it was ... just keep the glow and color"):
    a very pastel bright yellow fill, a dark outline and a yellow glow (user, Dec 14: "yellow glow and bright yellow color inside
@@ -742,7 +730,7 @@ h3.with-run-strip {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(palette.$gold, palette.$gold 55%, palette.$gold);
+  background: palette.$gold;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 .pad-active,

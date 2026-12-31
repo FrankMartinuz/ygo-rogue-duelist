@@ -101,7 +101,7 @@
 /* Lifetime collection progress: static frame, no animation or extra layout. */
 .cardbtn.card-registered {
   border-color: palette.$blue;
-  box-shadow: inset 0 0 0 2px rgba(palette.$blue, 0.53);
+  box-shadow: inset 0 0 0 2px palette.$blue;
 }
 .registration-progress {
   color: palette.$muted;
@@ -169,22 +169,14 @@
 .duel-defeat-transition {
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(
-    ellipse at 50% 48%,
-    rgba(palette.$red-deep, 0.85),
-    rgba(palette.$ink, 0.93) 78%
-  );
+  background: palette.$red-deep;
   color: palette.$text;
 }
 .defeat-rays {
   position: absolute;
   inset: -60%;
   z-index: -1;
-  background: repeating-conic-gradient(
-    from 8deg,
-    rgba(palette.$red-deep, 0.08) 0deg 10deg,
-    transparent 10deg 36deg
-  );
+  background: none;
   animation: defeat-rays 14s linear infinite;
   pointer-events: none;
 }
@@ -196,12 +188,7 @@
   width: min(82%, 720px);
   padding: clamp(20px, 5vh, 46px) 0;
   text-align: center;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(palette.$ink, 0.53),
-    transparent
-  );
+  background: none;
   animation: defeat-title-arrive 0.5s ease-out both;
 }
 .defeat-title > span {
@@ -217,16 +204,14 @@
   font-weight: 900;
   letter-spacing: 0.08em;
   color: palette.$red;
-  text-shadow:
-    0 3px 6px #000,
-    0 0 28px palette.$red-deep;
+  text-shadow: 0 3px 6px #000;
   max-width: 100%;
 }
 .defeat-rule {
   position: relative;
   width: 82%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, palette.$red, transparent);
+  background: none;
 }
 .defeat-rule:after {
   content: "";
@@ -237,7 +222,7 @@
   height: 7px;
   background: palette.$red;
   transform: translateX(-50%) rotate(45deg);
-  box-shadow: 0 0 10px palette.$red;
+  box-shadow: 0 0 0 2px palette.$red;
 }
 @keyframes defeat-title-arrive {
   from {
@@ -448,7 +433,7 @@ button.navigation-icon-button > .navigation-icon {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(var(--ui-accent-rgb), 0.16);
+  background: palette.$raised;
   font-size: 13px;
   font-weight: 700;
   line-height: 26px;
@@ -463,7 +448,7 @@ button.navigation-icon-button > .navigation-icon {
   min-height: 0;
   padding: 20px 24px;
   overflow: auto;
-  background: rgba(palette.$ink, 0.9);
+  background: palette.$ink;
 }
 .tutorial-page article > h2 {
   margin-bottom: 14px;
@@ -616,7 +601,7 @@ button.navigation-icon-button > .navigation-icon {
   border-radius: 10px;
   background: rgba(palette.$surface, 0.96);
   color: palette.$text;
-  box-shadow: 0 6px 20px #0008;
+  box-shadow: none;
   font-size: 13px;
   line-height: 1.4;
 }

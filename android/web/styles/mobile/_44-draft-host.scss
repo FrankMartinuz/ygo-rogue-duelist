@@ -44,7 +44,7 @@
   border-color: palette.$blue;
   background: palette.$blue;
   color: palette.$surface;
-  box-shadow: 0 0 6px rgba(palette.$blue, 0.5);
+  box-shadow: 0 0 0 2px palette.$blue;
 }
 .draft-host-choices .room-listing {
   flex-wrap: nowrap;
@@ -187,7 +187,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  border-top: 1px solid rgba(palette.$blue, 0.35);
+  border-top: 1px solid palette.$blue-deep;
   padding-top: 6px;
 }
 #modal .draft-host-fold-head {
@@ -244,9 +244,9 @@
 }
 .spectate-draft .draft-offer {
   height: auto;
-  border: 1px solid rgba(palette.$blue, 0.35);
+  border: 1px solid palette.$blue-deep;
   border-radius: 8px;
-  background: #ffffff10;
+  background: palette.$raised;
 }
 .spectate-draft .draft-offer img {
   flex: none;
@@ -461,7 +461,7 @@ dialog.card-lookup {
   color: palette.$text;
   border: 0;
   border-left: 1px solid palette.$muted;
-  box-shadow: -8px 0 24px #0009;
+  box-shadow: none;
   overflow: hidden;
 }
 dialog.card-lookup:not([open]) {
@@ -548,7 +548,7 @@ dialog.card-lookup::backdrop {
   min-height: 0;
   padding: 5px;
   text-align: center;
-  background: rgba(palette.$line, 0.49);
+  background: palette.$line;
   border: 1px solid transparent;
   border-radius: 8px;
   color: inherit;
@@ -611,7 +611,7 @@ dialog.card-lookup::backdrop {
   gap: 3px;
   padding: 3px 2px;
   border-radius: 0 0 3px 3px;
-  background: rgba(palette.$surface, 0.85);
+  background: palette.$surface;
 }
 .card-lookup .lookup-pack {
   width: 17px;
@@ -653,7 +653,7 @@ dialog.card-lookup::backdrop {
     border-left: 0;
     border-top: 1px solid palette.$muted;
     border-radius: 16px 16px 0 0;
-    box-shadow: 0 -8px 24px #0009;
+    box-shadow: none;
   }
   .card-lookup .lookup-head::before {
     content: "";
@@ -664,7 +664,7 @@ dialog.card-lookup::backdrop {
     height: 4px;
     margin-left: -22px;
     border-radius: 2px;
-    background: rgba(palette.$muted, 0.53);
+    background: palette.$line;
   }
   .card-lookup .lookup-head {
     position: relative;
@@ -691,7 +691,7 @@ dialog.card-lookup::backdrop {
     border-radius: 12px;
     background: palette.$raised;
     border: 1px solid palette.$edge;
-    box-shadow: 0 3px 8px #0008;
+    box-shadow: none;
   }
   .shop-counter .shop-lookup svg {
     width: 28px;

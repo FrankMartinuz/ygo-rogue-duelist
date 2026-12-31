@@ -5,7 +5,7 @@
 
 /* Summon cut-in with an official cut-out (legendary-summon.js). */
 .legendary-summon.cut-in {
-  background: rgba(palette.$ink, 0.55);
+  background: palette.$ink;
 }
 .legendary-summon-band {
   position: absolute;
@@ -13,11 +13,7 @@
   right: -20%;
   top: 28%;
   height: 44%;
-  background: linear-gradient(
-    var(--summon-color),
-    palette.$ink 14% 86%,
-    var(--summon-color)
-  );
+  background: palette.$ink;
   border-block: 3px solid #fff;
   opacity: 0.92;
 }
@@ -36,13 +32,7 @@
 
 /* Attack cuts (battle-slash.js). */
 .attack-slash {
-  background: linear-gradient(
-    transparent,
-    var(--fx-color) 30%,
-    #fff 50%,
-    var(--fx-color) 70%,
-    transparent
-  );
+  background: none;
   clip-path: polygon(0 50%, 45% 0, 100% 50%, 45% 100%);
 }
 
@@ -75,12 +65,7 @@
 /* Route screen: a revealed opponent's burst (encounter-reveal.js) and the start button's swords. */
 .reveal-burst {
   z-index: 1001;
-  background: radial-gradient(
-    circle,
-    #fff,
-    rgba(palette.$blue, 0.6) 35%,
-    transparent 70%
-  );
+  background: none;
 }
 .start-swords {
   transition: scale 0.15s;
@@ -118,42 +103,27 @@ press-light::after {
   height: var(--light-size);
   margin: calc(var(--light-size) / -2);
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #ffffff8c,
-    rgba(palette.$blue, 0.3) 45%,
-    transparent 70%
-  );
+  background: none;
 }
 
 /* A card picture that is still loading (card-loading.js); a list shows many, so nothing here moves. */
 img.card-loading {
   color: transparent;
-  background: linear-gradient(
-    160deg,
-    palette.$line,
-    palette.$surface 60%,
-    palette.$raised
-  );
+  background: palette.$surface;
   border-radius: 4px;
 }
 
 /* The shop's Next Duel button: a brighter blue, and the glint next-duel-shine.js sends across it (parked outside the
    button's own clipping otherwise). */
 .shop-next {
-  background: linear-gradient(
-    120deg,
-    palette.$blue-deep,
-    palette.$blue 55%,
-    palette.$blue-deep
-  );
+  background: palette.$blue-deep;
 }
 .shop-next::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: 32%;
-  background: linear-gradient(90deg, transparent, palette.$text, transparent);
+  background: none;
   transform: translateX(-130%) skewX(-20deg);
   pointer-events: none;
 }

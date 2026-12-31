@@ -41,3 +41,8 @@ Arabic language (Dec 2026): contributed by yahyaayman111 (https://github.com/yah
 Easy run card flowers (`ui/flower-cherry-blossom.svg`, `ui/flower-blossom.svg`, Dec 2026): "Cherry blossom" and "Blossom" Color SVGs from Microsoft Fluent Emoji (https://github.com/microsoft/fluentui-emoji), MIT License, Copyright (c) Microsoft Corporation. Copied unchanged; the licence is kept as `ui/FLUENT-EMOJI-LICENSE.txt`.
 
 Summon cut-in monsters (`cutins/monsters/*.webp`, Dec 2026): 65 transparent monster pictures from Konami video games, mostly Yu-Gi-Oh! Duel Links and Master Duel, as labelled on Yugipedia (https://yugipedia.com/wiki/Category:Yu-Gi-Oh!_Duel_Links_monster_images , https://yugipedia.com/wiki/Category:Yu-Gi-Oh!_Master_Duel_monster_images ). Resized only.
+
+## Interface icons
+
+The icons in `assets/img/icons/pixel`, `assets/img/icons/yugipedia` and `assets/img/icons/attribute-orbs` are drawn on
+pastel tiles with glyphs from [Lucide](https://lucide.dev) (ISC License, Copyright (c) Lucide Icons and Contributors).
