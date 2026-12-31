@@ -2938,12 +2938,10 @@ def install(g) -> None:
         # 50K survey, Dec 10: Polymerization x3 in every single slot for a fusion-heavy Deck (shop_rewards.polymerization_boost).
         poly = shop_rewards.polymerization_boost(run)
         # User, Dec 20: each shop reroll in this visit (free ones too) raises the weight of singles that remove Spells/Traps
-        # (shop_rewards.removes_backrow) by one step: x2 after the first reroll, x3 after the second, and so on.
+        # (shop_rewards.removes_backrow), doubling it each time (shop_rewards.removal_reroll_weight).
         # shop_visit_rerolls counts the rerolls and resets after every duel (finish).
-        backrow_boost = (
-            1
-            + max(0, int(run.get("shop_visit_rerolls", 0) or 0))
-            + (1 if reroll else 0)
+        backrow_boost = shop_rewards.removal_reroll_weight(
+            int(run.get("shop_visit_rerolls", 0) or 0) + (1 if reroll else 0)
         )
         backrow_ids = (
             {c["id"] for c in removal_pool if shop_rewards.removes_backrow(c)}
