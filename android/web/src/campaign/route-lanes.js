@@ -1,5 +1,5 @@
 // The opponent screen as a night road seen from the player's own bike (mockup approved 2026-12-31): one lane and one sign
-// per opponent, and the picked opponent's name, rewards and buttons below. Works for any number of lanes; mobile.js calls
+// per opponent (or event, crossroads-event.js), and the picked opponent's name, rewards and buttons below. Works for any number of lanes; mobile.js calls
 // mountRouteLanes after it draws the screen. The .opponent sections stay as encounter-reveal.js wrote them, and only the
 // picked one shows.
 import { pageRect } from "../ui/ui-zoom.js";
@@ -86,7 +86,9 @@ export function mountRouteLanes(page) {
   // The signs are the buttons; the rivals on the road are another way to tap the same lanes.
   scene.innerHTML = `<svg class="road-picture" aria-hidden="true"></svg><div class="road-rivals" aria-hidden="true"></div>${OWN_BIKE(page.querySelector(".route-lp b")?.textContent || "")}<div class="road-signs">${lanes
     .map((lane, index) => {
-      const icon = lane.querySelector(".boost-icon")?.getAttribute("src");
+      const icon = lane
+        .querySelector(".boost-icon, .event-icon img")
+        ?.getAttribute("src");
       return `<button type="button" class="road-sign" data-lane="${index}"><span>${icon ? `<img src="${icon}" alt="">` : ""}<b></b></span></button>`;
     })
     .join("")}</div>`;
@@ -120,12 +122,13 @@ export function mountRouteLanes(page) {
     scene.querySelector(".road-rivals").innerHTML = lanes
       .map((lane, index) => {
         const portrait = lane.querySelector(".encounter-hero > img"),
+          event = lane.querySelector(".event-icon img"),
           size = Math.min(
             most * (index === picked ? 1 : 0.8),
             room * (portrait ? 1.1 : 0.8),
           ),
           x = (edge(index, rivalsY) + edge(index + 1, rivalsY)) / 2;
-        return `<div class="road-rival${index === picked ? " picked" : ""}${portrait ? "" : " hidden-rival"}" data-lane="${index}" style="left:${round(x)}px;bottom:${round(height - rivalsY)}px;width:${round(portrait ? size : size * 0.72)}px">${portrait ? `<img src="${portrait.getAttribute("src")}" alt="">${RIVAL_BIKE}` : '<img src="assets/card-back.jpg" alt="">'}</div>`;
+        return `<div class="road-rival${index === picked ? " picked" : ""}${portrait ? "" : event ? " event-stop" : " hidden-rival"}" data-lane="${index}" style="left:${round(x)}px;bottom:${round(height - rivalsY)}px;width:${round(portrait ? size : size * 0.72)}px">${portrait ? `<img src="${portrait.getAttribute("src")}" alt="">${RIVAL_BIKE}` : `<img src="${event?.getAttribute("src") || "assets/card-back.jpg"}" alt="">`}</div>`;
       })
       .join("");
     lanes.forEach((lane, index) => {

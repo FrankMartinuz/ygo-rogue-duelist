@@ -93,7 +93,7 @@ export function relicOfferMarkup(
     })
     .join(
       "",
-    )}</div><footer>${btn("Reroll · Rerolls: " + offer.rerolls_left, "relic-pick-reroll", offer.rerolls_left ? "" : "disabled")}</footer></div>`;
+    )}</div>${offer.crossroads ? "" : `<footer>${btn("Reroll · Rerolls: " + offer.rerolls_left, "relic-pick-reroll", offer.rerolls_left ? "" : "disabled")}</footer>`}</div>`;
 }
 
 // The run's relics as a strip above the Relic Picker's offers (user, 2026-12-25; first asked for by Kenny, Discord

@@ -18,8 +18,11 @@ SEEDS = 600
 
 
 def offered(run, seed):
+    """Lanes on a fresh screen: the opponents, and the event that may take one's place (crossroads_events.py)."""
+    run.pop("crossroads", None)
+    run.pop("crossroads_log", None)
     g.routes(run, random.Random(seed))
-    return len(run["routes"])
+    return len(run["routes"]) + bool(run.get("crossroads"))
 
 
 def run_at(rd):

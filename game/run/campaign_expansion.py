@@ -925,6 +925,7 @@ def install(g) -> None:
         tutorial = deck_round(run) == 0 and not run.get("loop")
         # Next boss preview (2026-11-15): the stretch's boss is rolled when it starts and used when its round arrives.
         import boss_preview
+        import crossroads_events
         import route_count
 
         plan = (
@@ -939,6 +940,12 @@ def install(g) -> None:
         screen = mod_hooks.route_screen(run, boss)
         want = screen.get("count") or offered or route_count.draw(run, rng, boss)
         forced = [] if exclude else _forced_opponents(run)
+        # An event (crossroads_events.py) takes one opponent's lane, never where a mod or Tag sets the opponents.
+        free = not (
+            offered or forced or screen.get("count") or route_count.modded(run, boss)
+        )
+        if crossroads_events.roll(run, rng, want, free):
+            want -= 1
         if boss and plan and not exclude and not forced:
             run["routes"] = [plan["opponent"]]
         else:
@@ -1045,6 +1052,7 @@ def install(g) -> None:
             boss_preview.record(run)
         else:
             boss_preview.ensure_curses(run, rng, boss_curse_block)
+        crossroads_events.settle(run, rng, boss_curse_block)
         run["reward_rules"] = 5
         run["revealed_opponents"] = list(run["routes"]) if screen.get("reveal") else []
         # A trusted mod's code/python/hooks.py on_routes(run, rng): change the screen's opponents, rewards and reveals.
@@ -1542,6 +1550,9 @@ def install(g) -> None:
         ].get("pending"):
             raise ValueError("Choose your reward deck before starting the duel.")
         cursed_relics.require_choice(run)
+        import crossroads_events
+
+        crossroads_events.require_choice(run)
         reload_tuning()
         if run["stage"] == "shop":
             run["gold_leaving_shop"] = run["gold"]
@@ -1674,6 +1685,7 @@ def install(g) -> None:
                 run["curses"].remove(curse)
         else:
             run.pop("guarded_curses", None)
+        run["curses"] = crossroads_events.duel_curses(run, run["curses"])
         run["duel_curses"] = list(run["curses"])
         # Withering Soul is applied last (Discord, 2026-11-27): Wounded Merchant's 1000 LP used to come off after the curse's
         # floor, so stacked copies plus the Merchant started the duel at 1 LP. Under the curse the other starting-LP losses are
@@ -2436,6 +2448,12 @@ def install(g) -> None:
             run["last_rewards"], gold = rewards(
                 run, result.get("events", []), int(result.get("reason", 0) or 0)
             )
+            import crossroads_events
+
+            prize = crossroads_events.contract_prize(run)
+            if prize:
+                run["last_rewards"][crossroads_events.CONTRACT_LABEL] = prize
+                gold += prize
             run["last_gold"] = gold
             run["gold"] += gold
             run["shop_reward"] = run.get("route_rewards", {}).get(
@@ -4111,6 +4129,7 @@ def install(g) -> None:
         "boss_curse_block",
         "amount",
         "fixed_start_lp",
+        "drop_relic",
         "fusion_cards",
     ]:
         setattr(g, name, locals()[name])

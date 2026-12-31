@@ -787,6 +787,14 @@ def dispatch(raw):
         import boss_selection
 
         result = boss_selection.reveal(run, value)
+    elif action == "crossroads-options":
+        import crossroads_events
+
+        return partial(crossroads_events.options(run))
+    elif action == "crossroads-accept":
+        import crossroads_events
+
+        result = crossroads_events.accept(run, value)
     elif action == "boss-reroll":
         import boss_selection
 

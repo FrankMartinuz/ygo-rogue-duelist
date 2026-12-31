@@ -46564,5 +46564,245 @@
   "en": "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck",
   "kind": "exact",
   "ctx": "challenge loadout: name, reward or challenge"
+ },
+ {
+  "group": "ui",
+  "en": "The Peddler",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "The Pact",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "The Wager",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "The Contract",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "The Trade",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "The Rest",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Name 5 cards of your Main Deck: 2 of them, drawn by lot, are gone",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Choose 1 of 3 relics worth up to 90 coins",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Choose 5 cards of your Main Deck. The Peddler takes 2 of them, drawn by lot.",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Hand over",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "A quarter of your current LP",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "1 more copy of a card in your Deck, up to 3 copies",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Choose the card you get another copy of.",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Seal the pact",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "40 coins",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "A coin toss: heads pays 90 coins, tails nothing",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "This curse in your next duel",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "100 coins if you win that duel",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "1 of your relics",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Choose 1 of 3 relics of a similar price",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Choose the relic to give up. Your starting relic, shadow relics and fused relics stay with you.",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Give up",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "50 coins",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Recover 2,000 LP, up to your limit",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "You give",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "You get",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Not enough coins",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Now choose your opponent.",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Crossroads contract",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "This event is over.",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Choose your relic first.",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "This event has nothing for you right now.",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "That choice is not available.",
+  "kind": "exact",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "The Peddler took {0} and {1}.",
+  "kind": "pattern",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "You paid {0} LP for a copy of {1}.",
+  "kind": "pattern",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Heads: you win {0} coins.",
+  "kind": "pattern",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "Tails: you lose {0} coins.",
+  "kind": "pattern",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "The curse is active in your next duel. Win it for {0} coins.",
+  "kind": "pattern",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "You gave up {0}.",
+  "kind": "pattern",
+  "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "You recovered {0} LP.",
+  "kind": "pattern",
+  "ctx": "opponent screen event"
  }
 ]

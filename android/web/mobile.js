@@ -748,6 +748,14 @@ import {
   parsePackFilter,
 } from "./src/packs/pack-summary.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
+import {
+  crossroadsEvent,
+  eventLane,
+  eventPickMarkup,
+  eventPicks,
+  EVENTS as CROSSROADS_EVENTS,
+  toggleEventPick,
+} from "./src/campaign/crossroads-event.js";
 import { mountShopTabs, refreshShopTabs } from "./src/shop/shop-tabs.js";
 import { mountHeaderMenu } from "./src/ui/header-menu.js";
 import { packPicture, setPackSources } from "./src/packs/pack-wrapper.js";
@@ -1938,6 +1946,7 @@ const SLOT_COMMANDS = new Set([
   "cursed-reroll",
   "cursed-skip",
   "boss-reroll",
+  "crossroads-accept",
 ]);
 const SLOT_ACTIONS = new Set([
   "buy",
@@ -1954,6 +1963,8 @@ const SLOT_ACTIONS = new Set([
   "cursed-reroll",
   "cursed-skip",
   "boss-reroll",
+  "crossroads-accept",
+  "crossroads-confirm",
 ]);
 // Counts shop-slot commands in flight; taps on SLOT_ACTIONS wait until it is 0 so an index never points at stale stock.
 let slotCommands = 0;
@@ -3701,6 +3712,14 @@ async function offerRelicChoices() {
 }
 let pickSearchTimer = 0;
 
+// Takes the event with these picks, shows what it did, then the relics it offers, if any.
+async function acceptCrossroadsEvent(picks) {
+  await command("crossroads-accept", picks);
+  modal.close();
+  render();
+  if (pendingRelicChoice(state.run)) void offerGoldenCards();
+}
+
 // Opens whichever pending choice the run has (type choice, relic, card pick, golden card ...) one at a time.
 // The Set It Up / Lucky Loot choice the backend last refused (cardChoiceKey), so it is not offered again and again.
 let refusedCardChoice = null;
@@ -4610,6 +4629,9 @@ function go(name) {
   syncBackgroundAnimations();
   render();
   if (name === "shop") settleViewport();
+  // An event's relic still to be chosen when the run was left.
+  if (name === "routes" && pendingRelicChoice(state.run) && !modal.open)
+    void offerGoldenCards();
   if (
     ["draft", "shop"].includes(name) &&
     ((state.run?.artifacts.includes("dna_rewrite") &&
@@ -6863,7 +6885,7 @@ function renderRoutes() {
   ]);
   shell(
     `Loop ${(run.loop || 0) + 1} · Duel ${run.round + 1} / ${runLength(run)}${duelName(run) ? ` · ${esc(duelName(run))}` : ""}${boss ? '<span class="header-extra"> — BOSS ENCOUNTER</span>' : ""}`,
-    `${boss ? bossBanner(run) : ""}<div class="routes" style="--route-rows:${run.routes.length}">${run.routes.map((i) => encounterCard(content, run, i, { button: btn, curseIcons })).join("")}</div>${boss ? bossControls(run) : ""}`,
+    `${boss ? bossBanner(run) : ""}<div class="routes" style="--route-rows:${run.routes.length + (crossroadsEvent(run) ? 1 : 0)}">${run.routes.map((i) => encounterCard(content, run, i, { button: btn, curseIcons })).join("")}${eventLane(content, run, { button: btn, cardName: (id) => card(id)?.name || "" })}</div>${boss ? bossControls(run) : ""}`,
     `<span class="route-stats"><span class="route-lp"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span>${!boss ? `<span class="route-coins"><img src="assets/ui/coins.png" alt="Coins"><b>${coinLabel(run.gold)}</b></span>` : ""}</span>${run.stage === "shop" && shopOpen(run) ? btn("Back to shop", "shop", "", "route-shop-back") : ""}${deckIconButton(run)}`,
     `route-page${boss ? " boss" : ""}`,
   );
@@ -18336,6 +18358,32 @@ async function action(a, el = { dataset: {} }, silent = false) {
     } finally {
       busy = false;
     }
+    return;
+  }
+
+  // An event of the opponent screen (crossroads-event.js): it asks for its cards or relic first, if it takes any.
+  if (a === "crossroads-accept") {
+    const { kind } = crossroadsEvent(state.run),
+      asked = await command("crossroads-options");
+    if (!asked?.count) await acceptCrossroadsEvent();
+    else
+      dialog(
+        CROSSROADS_EVENTS[kind].name,
+        eventPickMarkup(content, state.run, asked, {
+          button: btn,
+          cardButton: pickCardButton,
+          relicArtwork,
+          relicImage,
+        }),
+      );
+    return;
+  }
+  if (a === "crossroads-pick") {
+    toggleEventPick(el);
+    return;
+  }
+  if (a === "crossroads-confirm") {
+    await acceptCrossroadsEvent(eventPicks(modal));
     return;
   }
 

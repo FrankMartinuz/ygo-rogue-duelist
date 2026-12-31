@@ -12,13 +12,18 @@ WEIGHTS = {2: 10, 3: 55, 4: 25, 5: 10}
 MOST = max(WEIGHTS)
 
 
-def draw(run: Run, rng: Rng, boss=False) -> int:
+def modded(run: Run, boss=False) -> bool:
+    """Whether a mod names, adds or removes this duel's opponents."""
     import content
     import mod_hooks
 
+    listed = list(content.GAME_DECKS)
+    return mod_hooks.route_override(run, list(listed), boss) != listed
+
+
+def draw(run: Run, rng: Rng, boss=False) -> int:
     if boss:
         return 1
-    listed = list(content.GAME_DECKS)
-    if mod_hooks.route_override(run, list(listed), boss) != listed:
+    if modded(run, boss):
         return MOST
     return rng.choices(list(WEIGHTS), weights=list(WEIGHTS.values()))[0]
