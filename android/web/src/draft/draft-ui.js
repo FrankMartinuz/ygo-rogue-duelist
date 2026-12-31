@@ -6,6 +6,13 @@ import { packPicture } from "../packs/pack-wrapper.js";
 import { clearDuelEmotes } from "../duel/duel-emotes.js";
 import { roomCodeControl } from "../multiplayer/room-code.js";
 import {
+  lobbyDuelist,
+  gamesList,
+  matchScreen,
+  roomFacts,
+  roomScreen,
+} from "../multiplayer/lobby-view.js";
+import {
   draftCharacterSelect,
   draftBlocked,
   draftCharacterOpen,
@@ -372,7 +379,7 @@ export class DraftUI extends CollectorUI {
     const until = r.left?.[i];
     if (until != null)
       return `<small class="draft-away" data-away-until="${+until}">${this.awayText(until)}</small>`;
-    return `<small>${r.ready?.[i] ? "Ready" : drafting ? "Building deck" : "Not ready"}</small>`;
+    return `<small class="${r.ready?.[i] ? "seat-ready" : ""}">${r.ready?.[i] ? "Ready" : drafting ? "Building deck" : "Not ready"}</small>`;
   }
   awayText(until) {
     return `Away · ${clockText(until - (Date.now() + (this.serverOffset || 0)))}`;
@@ -478,7 +485,11 @@ export class DraftUI extends CollectorUI {
   showHostWindow() {
     const box = document.querySelector("#modal[open] .draft-host-window");
     if (box) box.outerHTML = this.hostMarkup();
-    else this.dialog("Host a room", this.hostMarkup());
+    else
+      this.dialog(
+        "Host a room",
+        `<div class="window-body host-body">${this.hostMarkup()}</div>`,
+      );
   }
   // Random Packs draw their pictures first (hat), so the pack screen's closer arrives as a promise.
   // openPacks() may return a function that closes the pack screen, or a promise of one; this keeps this.closePacks usable meanwhile.
@@ -589,6 +600,20 @@ export class DraftUI extends CollectorUI {
     const team = (label, slotIndexes) =>
       `<div class="draft-team-column"><h3>${label}</h3><div class="tag-room-players">${slotIndexes.map(card).join("")}</div></div>`;
     return `<div class="draft-team-slots">${team("Team A", [0, 1])}${team("Team B", [2, 3])}</div>${room.phase !== "waiting" ? "" : `<p class="draft-team-hint">${host ? "Drag a player to another slot to change teams." : "The host arranges the teams."}</p>`}`;
+  }
+  joinDuelist() {
+    const character = this.selectedCharacter ?? this.content.playable[0],
+      base = this.content.characters[character],
+      shown =
+        this.variantFor(character) && base.alternate
+          ? { ...base, ...base.alternate, name: base.name }
+          : base;
+    return lobbyDuelist({
+      sprite: esc(shown.sprite),
+      name: esc(shown.name),
+      note: this.variantFor(character) ? esc(base.alternate?.name) : "",
+      back: button("Change", "home"),
+    });
   }
   // Dragging a slot card: a copy follows the pointer and the slot under it lights up. Dropping on another slot moves
   // the player there; a press without movement is a tap (action 'slot'). One listener set on the root, like installHold.
@@ -1363,7 +1388,8 @@ export class DraftUI extends CollectorUI {
               : "Opponent is picking…",
       // No relics in this room, or a Draft Screen past the room's relic rounds (advanced setting relicRounds).
       noRelics = !!room.noRelics || !offer.relics?.length;
-    return `<section class="draft-pick-screen"><div class="draft-pick-head"><h2>Draft ${room.round}</h2>${this.standing()}<span class="draft-min"><span>First to ${room.target} wins</span> · <span>Deck ${Math.min(FULL_DECK_MIN, 20 + 10 * room.round)}+</span>${noRelics ? " · <span>No relics</span>" : ""}${room.turnLimit ? ` · <span>Turn limit ${room.turnLimit}</span>` : ""}</span>${room.games?.at(-1)?.reason === "Turn limit" ? `<p class="draft-no-relics-note">Duel ${room.games.at(-1).game} reached the turn limit and ended on LP.</p>` : ""}${this.hasDeck() ? button("View cards", "view-deck", 'class="draft-view-deck"') : ""}</div><div class="draft-offers">${noRelics ? "" : `<div class="draft-offer-group"><h3>Relics</h3><div class="draft-offer-row" style="--cols:${offerColumns(offer.relics.length)}">${offer.relics.map(relic).join("")}</div></div>`}<div class="draft-offer-group"><h3>Character packs</h3><div class="draft-offer-row" style="--cols:${offerColumns(offer.packs.length)}">${offer.packs.map(pack).join("")}</div></div></div>${button(label, "confirm-pick", `class="draft-confirm start-run" ${!mine || (!noRelics && choice.relic === undefined) || choice.pack === undefined || !this.paired() ? "disabled" : ""}`)}</section>`;
+    const lastDuel = room.games?.at(-1);
+    return `<section class="draft-pick-screen"><div class="draft-pick-head"><h2>Draft ${room.round}</h2><span class="draft-min"><span>First to ${room.target} wins</span> · <span>Deck ${Math.min(FULL_DECK_MIN, 20 + 10 * room.round)}+</span>${noRelics ? " · <span>No relics</span>" : ""}${room.turnLimit ? ` · <span>Turn limit ${room.turnLimit}</span>` : ""}</span>${this.standing()}${lastDuel?.reason === "Turn limit" ? `<p class="draft-no-relics-note">Duel ${lastDuel.game} reached the turn limit and ended on LP.</p>` : ""}</div><div class="draft-offers">${noRelics ? "" : `<div class="draft-offer-group"><h3>Relics</h3><div class="draft-offer-row" style="--cols:${offerColumns(offer.relics.length)}">${offer.relics.map(relic).join("")}</div></div>`}<div class="draft-offer-group"><h3>Character packs</h3><div class="draft-offer-row" style="--cols:${offerColumns(offer.packs.length)}">${offer.packs.map(pack).join("")}</div></div></div><div class="lobby-foot"><div class="draft-room-actions">${this.hasDeck() ? button("View cards", "view-deck", 'class="draft-view-deck"') : ""}${button(label, "confirm-pick", `class="draft-confirm start-run" ${!mine || (!noRelics && choice.relic === undefined) || choice.pack === undefined || !this.paired() ? "disabled" : ""}`)}</div></div></section>`;
   }
   // The match is decided: shows who won and the continue vote (room.continueVotes).
   decidedMarkup() {
@@ -1371,13 +1397,57 @@ export class DraftUI extends CollectorUI {
       won = room.winner === this.myTeam(room),
       votes = room.continueVotes || [],
       voted = votes[this.seat] === true;
-    if (room.size === 4) {
-      const waiting = room.players
-        .map((_, i) => i)
-        .filter((i) => i !== this.seat && votes[i] !== true).length;
-      return `<section class="collector-result draft-decided ${won ? "triumph" : ""}"><h2>${won ? "Match won!" : "Match lost"}</h2>${this.standing()}<p>${won ? "Your team" : "The other team"} reached ${room.target} wins first.</p><p>Keep playing? If all four agree, the goal becomes ${room.target + GOAL_STEP} wins and the drafts go on.</p><p role="status">${voted ? (waiting ? `You want to continue. Waiting for ${waiting} more…` : "") : votes.some((vote) => vote === true) ? "Someone wants to continue!" : ""}</p>${button(voted ? "Waiting…" : `Continue to ${room.target + GOAL_STEP} wins`, "continue-match", `class="start-run" ${voted || !this.paired() ? "disabled" : ""}`)}${button("End match", "end-match")}</section>`;
-    }
-    return `<section class="collector-result draft-decided ${won ? "triumph" : ""}"><h2>${won ? "Match won!" : "Match lost"}</h2>${this.standing()}<p>${won ? "You" : "Your opponent"} reached ${room.target} wins first.</p><p>Keep playing? If you both agree, the goal becomes ${room.target + GOAL_STEP} wins and the drafts go on.</p><p role="status">${voted ? "You want to continue. Waiting for your opponent…" : votes[1 - this.seat] ? "Your opponent wants to continue!" : ""}</p>${button(voted ? "Waiting…" : `Continue to ${room.target + GOAL_STEP} wins`, "continue-match", `class="start-run" ${voted || !this.paired() ? "disabled" : ""}`)}${button("End match", "end-match")}</section>`;
+    const team = room.size === 4,
+      waiting = room.players.filter(
+        (_, i) => i !== this.seat && votes[i] !== true,
+      ).length,
+      goal = room.target + GOAL_STEP;
+    const status = voted
+      ? team
+        ? waiting
+          ? `You want to continue. Waiting for ${waiting} more…`
+          : ""
+        : "You want to continue. Waiting for your opponent…"
+      : votes.some((vote, i) => vote === true && i !== this.seat)
+        ? team
+          ? "Someone wants to continue!"
+          : "Your opponent wants to continue!"
+        : "";
+    return matchScreen({
+      ...this.matchSides(),
+      title: won ? "Match won!" : "Match lost",
+      cls: `draft-decided ${won ? "won" : "lost"}`,
+      text: `<p>${won ? (team ? "Your team" : "You") : team ? "The other team" : "Your opponent"} reached ${room.target} wins first.</p><p>Keep playing? If ${team ? "all four" : "you both"} agree, the goal becomes ${goal} wins and the drafts go on.</p>`,
+      status,
+      buttons: `${button("End match", "end-match")}${button(voted ? "Waiting…" : `Continue to ${goal} wins`, "continue-match", `class="start-run" ${voted || !this.paired() ? "disabled" : ""}`)}`,
+    });
+  }
+  // Both sides, the goal and the duels played, as matchScreen (lobby-view.js) takes them.
+  matchSides() {
+    const room = this.room,
+      team = room.size === 4,
+      mine = team ? this.myTeam(room) : this.seat,
+      side = (index, note) => ({
+        members: (team ? teamSeats(room, index) : [index]).map((seat) => ({
+          sprite: esc(
+            this.content.characters[room.players[seat]?.character]?.sprite,
+          ),
+          name: esc(room.players[seat]?.name || ""),
+          relics: this.relicIcons(seat),
+        })),
+        won: room.score[index] || 0,
+        note,
+      });
+    return {
+      sides: [side(mine), side(1 - mine)],
+      target: room.target || room.wins || QUICK_SETTINGS.wins,
+      games: (room.games || []).map((game) => ({
+        game: game.game,
+        turns: game.turns,
+        result:
+          game.winner === 2 ? "Tied" : game.winner === mine ? "Won" : "Lost",
+      })),
+    };
   }
   // Draws the screen for this.mode. Modes not handled here (characters aside) fall through to CollectorUI.render().
   render() {
@@ -1428,20 +1498,74 @@ export class DraftUI extends CollectorUI {
         size = roomSize(room);
       // A 2v2 room shows its four slots instead (teamSlots).
       const seats = this.seat === 1 ? [1, 0] : [0, 1];
+      const score = this.matchSides();
+      const facts = [
+        ["Players", size === 4 ? "2v2" : "1v1"],
+        ["Wins to take the match", room.target || room.wins || 3],
+        ["Starting LP", room.lp || QUICK_SETTINGS.lp],
+        ["Relics", room.noRelics ? "No" : "Yes"],
+      ];
+      if (!room.noRelics)
+        facts.push(["Starter relics", room.starterRelics ? "Yes" : "No"]);
+      const note = (title, text) =>
+        `<p class="lobby-note"><strong>${title}</strong> · ${esc(text)}</p>`;
+      const missing = (code, text) =>
+        code === room.code
+          ? `<p class="lobby-note">${text} This room plays without them.</p>`
+          : "";
+      const advanced = this.advancedLine({ ...room, wins: 0, lp: 0 });
       this.page(
-        `<section class="tag-room collector-room${size === 4 ? " draft-team-room" : ""}"><div class="tag-room-heading"><div><small>ROOM CODE</small>${roomCodeControl(room.code, !!room.phase && room.phase !== "waiting")}</div><h2>${room.players.length} / ${size} players</h2></div>${room.loop && room.game > 0 ? this.standing() : ""}${
-          size === 4
-            ? this.teamSlots(room, drafting)
-            : `<div class="tag-room-players">${seats
-                .map((i) => {
-                  const player = room.players[i],
-                    characterInfo = player
-                      ? this.content.characters[player.character]
-                      : null;
-                  return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong>${player ? this.seatState(room, i, drafting) : "<small></small>"}${this.starterSet(room, i)}</div>`;
-                })
-                .join("")}</div>`
-        }${room.noRelics ? '<p class="draft-no-relics-note"><strong>No relics</strong> · Every duel in this room is played without relics.</p>' : ""}${room.starterRelics ? '<p class="draft-no-relics-note"><strong>Starter relics</strong> · Each player also plays their duelist’s starter relic.</p>' : this.starterMissing === room.code ? '<p class="draft-no-relics-note">Starter relics are not available yet. This room plays without them.</p>' : ""}${hasTournamentRules(room) ? `<p class="draft-no-relics-note"><strong>Tournament rules</strong> · ${esc(this.rulesLine(room))}</p>` : this.rulesMissing === room.code ? '<p class="draft-no-relics-note">Tournament rules are not available yet. This room plays without them.</p>' : ""}${hasAdvancedRules(room) ? `<p class="draft-no-relics-note"><strong>Advanced settings</strong> · ${esc(this.advancedLine(room))}</p>` : this.advancedMissing === room.code ? '<p class="draft-no-relics-note">Advanced settings are not available yet. This room plays without them.</p>' : ""}<p>${drafting ? `Open your boosters and build your deck (at least ${this.minDeck()} cards).` : size === 4 ? "All four players must be ready to open boosters." : "Both players must be ready to open boosters."}</p><div class="draft-room-actions">${drafting ? button("Open boosters", "packs", ready ? "disabled" : "") + button("Edit deck", "edit", ready ? "disabled" : "") : ""}${(ready || !drafting) && this.hasDeck() ? button("View cards", "view-deck") : ""}${button(ready ? "Ready — waiting…" : drafting ? "Ready for Duel" : "Ready", drafting ? "ready-draft" : "open-ready", ready || !this.paired() ? "disabled" : "")}${button(room.loop && room.game > 0 ? "Leave match" : this.seat === 0 ? "Cancel room" : "Leave room", "leave")}</div></section>`,
+        roomScreen({
+          cls: `collector-room${size === 4 ? " draft-team-room" : ""}`,
+          code: roomCodeControl(
+            room.code,
+            !!room.phase && room.phase !== "waiting",
+          ),
+          count: [room.players.length, size],
+          top:
+            room.loop && room.game > 0
+              ? `<p class="match-score" data-no-i18n><b>${score.sides[0].won}</b><span>–</span><b>${score.sides[1].won}</b></p>`
+              : "",
+          players:
+            size === 4
+              ? this.teamSlots(room, drafting)
+              : `<div class="tag-room-players">${seats
+                  .map((i) => {
+                    const player = room.players[i],
+                      characterInfo = player
+                        ? this.content.characters[player.character]
+                        : null;
+                    return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong>${player ? this.seatState(room, i, drafting) : "<small></small>"}${room.loop && room.game > 0 ? `<span class="draft-relic-set">${this.relicIcons(i)}</span>` : this.starterSet(room, i)}</div>`;
+                  })
+                  .join("")}</div>`,
+          side:
+            (score.games.length ? gamesList(score.games) : "") +
+            roomFacts(facts) +
+            (room.starterRelics
+              ? ""
+              : missing(
+                  this.starterMissing,
+                  "Starter relics are not available yet.",
+                )) +
+            (hasTournamentRules(room)
+              ? note("Tournament rules", this.rulesLine(room))
+              : missing(
+                  this.rulesMissing,
+                  "Tournament rules are not available yet.",
+                )) +
+            (hasAdvancedRules(room)
+              ? advanced && note("Advanced settings", advanced)
+              : missing(
+                  this.advancedMissing,
+                  "Advanced settings are not available yet.",
+                )),
+          status: drafting
+            ? `Open your boosters and build your deck (at least ${this.minDeck()} cards).`
+            : size === 4
+              ? "All four players must be ready to open boosters."
+              : "Both players must be ready to open boosters.",
+          buttons: `${button(room.loop && room.game > 0 ? "Leave match" : this.seat === 0 ? "Cancel room" : "Leave room", "leave")}${drafting ? button("Open boosters", "packs", ready ? "disabled" : "") + button("Edit deck", "edit", ready ? "disabled" : "") : ""}${(ready || !drafting) && this.hasDeck() ? button("View cards", "view-deck") : ""}${button(ready ? "Ready — waiting…" : drafting ? "Ready for Duel" : "Ready", drafting ? "ready-draft" : "open-ready", `class="start-run" ${ready || !this.paired() ? "disabled" : ""}`)}`,
+        }),
       );
       return;
     }
@@ -1450,13 +1574,33 @@ export class DraftUI extends CollectorUI {
         loop = room.loop,
         won = room.winner === this.myTeam(room);
       this.page(
-        `<section class="collector-result ${won ? "triumph" : ""}"><h2>${room.winner == null ? "Match ended" : won ? "Match won!" : "Match lost"}</h2><p>${room.score.join(" – ")}${loop ? ` · First to ${room.target} wins` : ""}</p><p>${esc(loop && room.ended && room.ended !== "Match ended" ? room.ended : room.reason)}</p>${button("New draft", "new-draft")}${button("Return to menu", "exit-now")}</section>`,
+        matchScreen({
+          ...this.matchSides(),
+          title:
+            room.winner == null
+              ? "Match ended"
+              : won
+                ? "Match won!"
+                : "Match lost",
+          cls: room.winner == null ? "" : won ? "won" : "lost",
+          text: `<p>${esc(loop && room.ended && room.ended !== "Match ended" ? room.ended : room.reason)}</p>`,
+          buttons: `${button("Return to menu", "exit-now")}${button("New draft", "new-draft", 'class="start-run"')}`,
+        }),
       );
       return;
     }
     if (this.mode === "siding") {
       this.page(
-        `<section class="tag-join-screen"><h2>Game complete</h2><p>Match score: ${this.room.score.join(" – ")}</p><p>Your deck stays unchanged. ${this.room.chooser === this.seat ? "You" : "Your opponent"} will go first.</p>${button(this.room.ready[this.seat] ? "Waiting for opponent…" : "Next duel", "next", this.room.ready[this.seat] ? "disabled" : "")}</section>`,
+        matchScreen({
+          ...this.matchSides(),
+          title: "Game complete",
+          text: `<p>Your deck stays unchanged. ${this.room.chooser === this.seat ? "You" : "Your opponent"} will go first.</p>`,
+          buttons: button(
+            this.room.ready[this.seat] ? "Waiting for opponent…" : "Next duel",
+            "next",
+            `class="start-run" ${this.room.ready[this.seat] ? "disabled" : ""}`,
+          ),
+        }),
       );
       return;
     }

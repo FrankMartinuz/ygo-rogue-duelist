@@ -317,7 +317,9 @@ $wide: "(min-width: 700px) and (orientation: landscape)";
       background: palette.$action;
     }
     > button:disabled {
+      filter: none;
       color: palette.$edge;
+      background: palette.$raised;
     }
     > small {
       grid-column: 1 / -1;

@@ -57,6 +57,13 @@ import { bossNameVoice } from "../duel/juice.js";
 
 import { roomCodeControl } from "./room-code.js";
 import {
+  connectButtons,
+  joinScreen,
+  lobbyDuelist,
+  roomFacts,
+  roomScreen,
+} from "./lobby-view.js";
+import {
   CODE_JOIN,
   CODE_WATCH,
   CODE_LENGTH,
@@ -69,6 +76,7 @@ import {
   choiceToLevel,
   firstHostSlot,
   levelChoiceOf,
+  levelName,
   tagHostMarkup,
   tagLevelRow,
 } from "./tag-host.js";
@@ -90,7 +98,7 @@ import {
   rememberedLevel,
   alternateUnlocked,
 } from "../campaign/difficulty-preference.js";
-import { canSkipShadow } from "../mods/mod-modes-ui.js";
+import { canSkipShadow, modModes } from "../mods/mod-modes-ui.js";
 
 import {
   encounterPortrait,
@@ -532,7 +540,7 @@ export class TagUI {
   }
   // The page frame (title with room code, tools, exit button) around `body`.
   header(body, tools = "", classes = "") {
-    return `<div class="page tag-page ${classes}"><header><h2>Tag duels${this.session?.code && this.started() ? " · " + this.session.code : ""}</h2><div class="tools">${chatSlot("landscape")}${tools} ${button(exitIcon, "exit", 'class="navigation-icon-button" aria-label="Exit" title="Exit"')}</div></header>${this.status && !this.correctingCode() ? `<div class="tag-status" role="status">${esc(this.status)}</div>` : ""}${body}${this.session && (this.session.seat ?? this.session.peer.seat) === 0 && (!this.view || this.view.phase === "lobby") ? `<footer class="settings-footer">${button("Back", "back")}</footer>` : ""}</div>`;
+    return `<div class="page tag-page ${classes}"><header><h2>Tag duels${this.session?.code && this.started() ? " · " + this.session.code : ""}</h2><div class="tools">${chatSlot("landscape")}${tools} ${button(exitIcon, "exit", 'class="navigation-icon-button" aria-label="Exit" title="Exit"')}</div></header>${this.status && !this.correctingCode() ? `<div class="tag-status" role="status">${esc(this.status)}</div>` : ""}${body}${this.session && (this.session.seat ?? this.session.peer.seat) === 0 && (!this.view || this.view.phase === "lobby") && !classes.includes("online-page") ? `<footer class="settings-footer">${button("Back", "back")}</footer>` : ""}</div>`;
   }
 
   // Wide screens: the deck tab splits into Deck and Collection panes, like solo (mobile.js checkDraftSplit).
@@ -1113,7 +1121,10 @@ export class TagUI {
       open = document.querySelector("#modal[open] .tag-host-window"),
       focused = document.activeElement?.dataset?.choice;
     if (!open) {
-      this.dialog("Host a room", markup);
+      this.dialog(
+        "Host a room",
+        `<div class="window-body host-body">${markup}</div>`,
+      );
       return;
     }
     open.outerHTML = markup;
@@ -1123,6 +1134,15 @@ export class TagUI {
           `.tag-host-window [data-choice="${CSS.escape(focused)}"]`,
         )
         ?.focus({ preventScroll: true });
+  }
+  // The Challenge level a new room plays at, as the Host window names it.
+  levelName() {
+    const mode =
+      this.mode &&
+      modModes(this.content).find((entry) => entry.id === this.mode);
+    return mode
+      ? esc(mode.name)
+      : levelName({ easy: this.easy, challenge_level: this.level });
   }
   chosenLevel() {
     return { easy: this.easy, mode: this.mode, level: this.level };
@@ -1402,31 +1422,85 @@ export class TagUI {
       const slots = [0, 1]
         .map((i) =>
           characters[i] != null && (i === seat || joined)
-            ? this.portrait(characters[i], i === 0 ? "Host" : "Player 2")
+            ? this.portrait(characters[i], `Player ${i + 1}`)
             : `<div class="tag-player-portrait tag-empty"><span>Waiting for player ${i + 1}…</span></div>`,
         )
         .join("");
 
       this.root.innerHTML = this.header(
-        `<section class="tag-room"><div class="tag-room-heading"><div><small>ROOM CODE</small>${roomCodeControl(this.session.code || this.session.peer?.code, this.started())}</div><h2>${joined ? 2 : 1} / 2 players</h2></div><div class="tag-room-players">${slots}</div>${resuming && !this.view ? `<p>Resuming the run in save slot ${this.session.resumeSlot}. Whoever joins plays Player 2${resuming.characters?.[1] != null ? ` (${esc(this.content.characters[resuming.characters[1]]?.name || "")})` : ""}.</p>` : seat === 0 ? button("Start run", "start", joined && !this.working ? "" : "disabled") : "<p>Waiting for the host to start…</p>"}</section>`,
+        roomScreen({
+          code: roomCodeControl(
+            this.session.code || this.session.peer?.code,
+            this.started(),
+          ),
+          count: [joined ? 2 : 1, 2],
+          players: `<div class="tag-room-players">${slots}</div>`,
+          side: `${roomFacts(seat === 0 ? [["Challenge level", resuming ? levelName(resuming) : this.levelName()]] : [])}<p class="lobby-note">You take turns in the duels and share the shop.</p>`,
+          status:
+            resuming && !this.view
+              ? `Resuming the run in save slot ${this.session.resumeSlot}. Whoever joins plays Player 2${resuming.characters?.[1] != null ? ` (${esc(this.content.characters[resuming.characters[1]]?.name || "")})` : ""}.`
+              : seat === 0
+                ? ""
+                : "Waiting for the host to start…",
+          buttons:
+            seat === 0
+              ? button("Back", "back") +
+                (resuming && !this.view
+                  ? ""
+                  : button(
+                      "Start run",
+                      "start",
+                      `class="start-run" ${joined && !this.working ? "" : "disabled"}`,
+                    ))
+              : "",
+        }),
+        "",
+        "online-page",
       );
       return;
     }
 
     if (this.screen === "join") {
+      const duelist = loadoutCharacter(
+        this.content.characters[this.character],
+        this.chosenVariant(),
+      );
       const keyboard = this.desktop
         ? `<div class="tag-code-keyboard" role="group" aria-label="Room code keyboard">${["23456789", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"].map((row) => `<div class="tag-key-row">${[...row].map((key) => button(key, "code-key", `data-key="${key}" aria-label="Type ${key}" ${this.working ? "disabled" : ""}`)).join("")}</div>`).join("")}<div class="tag-key-row">${button("Backspace", "code-delete", this.working ? "disabled" : "")}${button("Clear", "code-clear", this.working ? "disabled" : "")}</div></div>`
         : "";
 
       this.root.innerHTML = this.header(
-        `<section class="tag-join-screen ${this.desktop ? "tag-join-desktop" : ""}"><h2>Join a room</h2>${(this.roomBrowser ??= new RoomBrowser()).markup(this.content, "data-tag")}<label for="tag-code">Enter room code</label>${codeField(
-          {
+        joinScreen({
+          cls: this.desktop ? "tag-join-desktop" : "",
+          duelist: lobbyDuelist({
+            sprite: esc(duelist.sprite),
+            name: esc(duelist.name),
+            back: button("Change", "back"),
+          }),
+          code: `<label for="tag-code">Enter room code</label>${codeField({
             id: "tag-code",
             value: this.joinCode,
             attrs: this.desktop ? 'readonly inputmode="none"' : "",
             note: this.correctingCode() ? esc(this.status) : "",
-          },
-        )}${keyboard}<div>${button("Back", "back")}${button(this.working ? "Joining…" : "Join", "join-room", `${CODE_JOIN} ${this.working ? "disabled" : ""}`)}${button("Spectate", "watch-room", `${CODE_WATCH} ${this.working ? "disabled" : ""}`)}</div></section>`,
+          })}${keyboard}`,
+          buttons:
+            button(
+              this.working ? "Joining…" : "Join",
+              "join-room",
+              `class="primary" ${CODE_JOIN} ${this.working ? "disabled" : ""}`,
+            ) +
+            button(
+              "Spectate",
+              "watch-room",
+              `${CODE_WATCH} ${this.working ? "disabled" : ""}`,
+            ),
+          rooms: (this.roomBrowser ??= new RoomBrowser()).markup(
+            this.content,
+            "data-tag",
+          ),
+        }),
+        "",
+        "online-page",
       );
       const input = this.root.querySelector("#tag-code");
       input.addEventListener("input", () => {
@@ -1499,7 +1573,7 @@ export class TagUI {
         })
         .join(
           "",
-        )}</div></div><div class="starting-relic"><div class="starting-relic-art">${info ? relicArtwork(relicImage(info.art)) : relic === "none" ? "" : '<img class="random-relic" src="assets/card-back.jpg">'}</div><div><h3>${esc(relicName)}</h3><p>${esc(relicText)}</p></div></div></aside><div class="tag-connect-buttons">${button(this.working ? "Creating…" : "Host", "host-pick", `class="start-run" ${this.working ? "disabled" : ""}`)}${button("Join", "join", `class="start-run" ${this.working ? "disabled" : ""}`)}${button("Quick Match", "quick", `class="start-run quick-match-button" ${this.working ? "disabled" : ""}`)}</div></div></div>`,
+        )}</div></div><div class="starting-relic"><div class="starting-relic-art">${info ? relicArtwork(relicImage(info.art)) : relic === "none" ? "" : '<img class="random-relic" src="assets/card-back.jpg">'}</div><div><h3>${esc(relicName)}</h3><p>${esc(relicText)}</p></div></div></aside><div class="tag-connect-buttons connect-buttons">${connectButtons("data-tag", { quick: "quick", host: "host-pick", join: "join" }, { off: this.working, host: this.working ? "Creating…" : "" })}</div></div></div>`,
       this.session ? "" : randomCharacterButton('data-tag="random-character"'),
       "character-select-page tag-offline-select",
     );

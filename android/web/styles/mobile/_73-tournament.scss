@@ -1,0 +1,986 @@
+/* ==== Tournaments of Watch CPU duel and Free Duels (mockup 65 of 2026-12-31) ====
+   Markup in src/replays/tournament-setup.js (before the start) and cpu-tournament.js (bracket, duelist picker, VS intro,
+   champion); their animations are in _41-tournaments.scss. The :not(#_#_) outweigh the older rules. */
+@use "cut";
+@use "palette";
+@use "parts" as *;
+
+@mixin button {
+  @include control;
+  @include centred;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  &:disabled {
+    color: palette.$muted;
+    opacity: 1;
+  }
+}
+@mixin main-button {
+  @include control(13px);
+  @include centred;
+  @include chosen;
+  min-height: 54px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.cpu-tournament:not(#_#_) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: palette.$text;
+  text-shadow: none;
+  background: palette.$surface !important;
+
+  > .game-vector-background {
+    display: none;
+  }
+  > header {
+    @include page-head;
+
+    button {
+      @include glyph(20px);
+      flex: none;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+  > footer {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px calc(14px + var(--safe-bottom, 0px));
+    margin: 0;
+    background: palette.$ink;
+    border: 0;
+  }
+
+  /* ---- A duelist as a row: portrait and name ---- */
+  .t-face {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 0 12px 0 0;
+    margin: 0;
+    overflow: hidden;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: palette.$text;
+    text-align: left;
+    filter: none;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+
+    > img,
+    > .t-team {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      background: palette.$blue-deep;
+      border-radius: 0;
+    }
+    img {
+      object-fit: cover;
+      object-position: 50% 0;
+    }
+    > .t-team {
+      display: flex;
+      gap: 2px;
+      width: 90px;
+
+      span {
+        position: relative;
+        display: block;
+        width: 44px;
+        height: 44px;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+      }
+    }
+    > b {
+      @include centred;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      font-size: 18px;
+      color: palette.$muted;
+      background: palette.$line;
+    }
+    &.later {
+      color: palette.$muted;
+    }
+    &.lost {
+      color: palette.$muted;
+      opacity: 1;
+
+      img {
+        filter: grayscale(1) brightness(0.6);
+      }
+    }
+    &.won::after {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-left: auto;
+      content: "";
+      background: palette.$green;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+    + .t-face {
+      border-top: 1px solid palette.$line;
+    }
+  }
+  .t-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .t-uc-tag,
+  .t-you-tag {
+    position: absolute;
+    inset: auto auto 0 0;
+    z-index: 1;
+    display: block;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 1px 4px;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$ink;
+    text-shadow: none;
+    background: palette.$purple;
+    border: 0;
+    border-radius: 0;
+  }
+  .t-face > .t-you-tag {
+    display: none;
+  }
+  .t-you .t-name {
+    color: palette.$action;
+  }
+  .t-match,
+  .t-pair {
+    @include cut.corners(9px);
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+  }
+  .t-match.current::before {
+    @include cut.corners(9px);
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    content: "";
+    border: 2px solid palette.$action;
+  }
+  .t-match:has(.t-score) .t-face {
+    padding-right: 54px;
+  }
+  .t-score {
+    position: absolute;
+    @include centred;
+    inset: 0 0 0 auto;
+    z-index: 2;
+    width: 44px;
+    padding: 0;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+    color: palette.$ink;
+    background: palette.$gold;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* ---- Before the start ---- */
+  .t-setup {
+    display: grid;
+    flex: 1 1 0;
+    grid-template: auto / minmax(0, 440px) minmax(0, 1fr);
+    gap: 24px;
+    align-content: start;
+    align-items: start;
+    width: 100%;
+    max-width: 1300px;
+    min-height: 0;
+    padding: 18px 16px;
+    margin: 0 auto;
+    overflow: hidden auto;
+  }
+  .t-setup-rows {
+    display: flex;
+    grid-area: auto;
+    align-self: start;
+    flex-direction: column;
+    gap: 16px;
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+  .t-setup-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+    padding: 0;
+    margin: 0;
+    border: 0;
+
+    > b {
+      font-size: 14px;
+      font-weight: 600;
+      color: palette.$muted;
+      text-align: left;
+    }
+    > span {
+      display: grid;
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+      gap: 8px;
+      width: 100%;
+    }
+    button {
+      @include button;
+      width: 100%;
+      padding: 0 4px;
+
+      &.active {
+        @include chosen;
+      }
+    }
+  }
+  .t-lineup {
+    display: flex;
+    grid-area: auto;
+    align-self: start;
+    flex-direction: column;
+    gap: 12px;
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    > header {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0;
+      margin: 0;
+      background: none;
+      border: 0;
+
+      > p {
+        flex: 1;
+        padding: 0;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.35;
+        color: palette.$muted;
+        text-align: left;
+      }
+      > button {
+        @include button;
+        flex: none;
+      }
+    }
+  }
+  .t-pairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+  .t-setup-start {
+    @include main-button;
+    position: static;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ---- The bracket ---- */
+  .t-rounds {
+    display: none;
+  }
+  .t-bracket {
+    display: block;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 16px 16px;
+    margin: 0;
+    overflow: auto;
+    background: none;
+    border: 0;
+  }
+  .t-rules {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: palette.$muted;
+    text-align: left;
+
+    i {
+      font-style: normal;
+    }
+  }
+  .t-tree {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    gap: 44px;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100% - 32px);
+    padding: 0;
+    margin: 0;
+  }
+  .t-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    path {
+      fill: none;
+      stroke: palette.$edge;
+      stroke-width: 2px;
+      filter: none;
+    }
+    path.lit {
+      stroke: palette.$blue;
+    }
+  }
+  .t-col {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 200px;
+    max-width: 600px;
+
+    h3 {
+      padding: 0;
+      margin: 0 0 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: palette.$muted;
+      text-align: center;
+      letter-spacing: 0;
+      text-shadow: none;
+      text-transform: none;
+    }
+    .t-matches {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-around;
+      width: 100%;
+      padding: 0;
+    }
+  }
+  .t-losers {
+    padding: 20px 0 0;
+    margin: 20px 0 0;
+    border: 0;
+    border-top: 1px solid palette.$line;
+
+    > h3 {
+      margin: 0 0 12px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: palette.$text;
+      text-align: left;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+  }
+  .t-lcols {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .t-status {
+    padding: 0;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: palette.$text;
+    text-align: center;
+  }
+  .t-winner-text {
+    color: palette.$gold;
+  }
+  .t-out {
+    color: palette.$red;
+  }
+  .t-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    max-width: 760px;
+    padding: 0;
+    margin: 0 auto;
+
+    button {
+      @include button;
+      flex: 1 1 0;
+      min-height: 50px;
+      padding: 4px 12px;
+    }
+    .primary {
+      @include main-button;
+      flex-grow: 1.3;
+      min-height: 50px;
+      padding: 4px 12px;
+      font-size: 16px;
+
+      &:disabled {
+        color: palette.$muted;
+        background: palette.$raised;
+      }
+    }
+  }
+
+  /* ---- Choosing a duelist for a slot ---- */
+  .t-picker {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: palette.$ink;
+  }
+  .t-picker-box {
+    @include cut.corners(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(1100px, 100%);
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 16px;
+    overflow: hidden;
+    background: palette.$surface;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    > header {
+      display: flex;
+      flex: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      background: none;
+      border: 0;
+
+      h3 {
+        flex: 1;
+        min-width: 90px;
+        margin: 0;
+        font-family: inherit;
+        font-size: 19px;
+        font-weight: 700;
+        color: palette.$text;
+        text-align: left;
+      }
+      button {
+        @include button;
+        font-size: 14px;
+      }
+    }
+  }
+  .t-seat-switch {
+    display: flex;
+    gap: 6px;
+
+    .active {
+      @include chosen;
+    }
+  }
+  .t-tabs {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: auto hidden;
+    scrollbar-width: none;
+
+    button {
+      @include button;
+      flex: 1 0 auto;
+      font-size: 14px;
+      white-space: nowrap;
+
+      &.active {
+        @include chosen;
+      }
+    }
+  }
+  .t-picker-grid {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-auto-rows: max-content;
+    gap: 10px;
+    align-content: start;
+    min-height: 0;
+    padding: 0 0 8px;
+    overflow: hidden auto;
+  }
+  .t-pick {
+    @include control;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: 50% 0;
+      border: 0;
+      border-radius: 0;
+    }
+    span {
+      display: block;
+      width: 100%;
+      padding: 6px 4px;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      background: palette.$ink;
+    }
+    small {
+      padding: 0 4px 6px;
+      width: 100%;
+      font-size: 11px;
+      color: palette.$muted;
+      background: palette.$ink;
+    }
+    &.selected {
+      background: palette.$blue-deep;
+
+      &::before {
+        @include cut.corners(9px);
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        content: "";
+        border: 3px solid palette.$action;
+      }
+    }
+  }
+  .t-picker-empty {
+    grid-column: 1 / -1;
+    color: palette.$muted;
+  }
+
+  /* ---- Before a duel: both duelists, each on their ground ---- */
+  .t-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    place-items: center;
+    padding: 0;
+    background: palette.$red-deep;
+
+    &::before {
+      position: absolute;
+      inset: 0 44% 0 0;
+      content: "";
+      background: palette.$blue-deep;
+      clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+    }
+  }
+  .t-intro-flash {
+    display: none;
+  }
+  .t-intro-side {
+    position: relative;
+    gap: 14px;
+    max-width: 100%;
+    padding: 0 8px;
+
+    img {
+      width: min(40vw, 48vh);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: contain;
+      object-position: 50% 100%;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    strong {
+      font-family: inherit;
+      font-size: clamp(17px, 2.4vw, 26px);
+      font-weight: 700;
+      color: palette.$text;
+      text-align: center;
+      text-shadow: none;
+    }
+    .t-uc-tag {
+      inset: auto auto 48px 12px;
+      font-size: 13px;
+    }
+    .t-team {
+      display: flex;
+      flex-direction: row;
+
+      img {
+        width: min(23vw, 40vh);
+      }
+    }
+  }
+  .t-intro-vs {
+    position: absolute;
+    inset: calc(50% - 0.7em) 0 auto;
+    font-family: inherit;
+    font-size: clamp(38px, 6vw, 72px);
+    font-style: normal;
+    font-weight: 800;
+    line-height: 1.2;
+    color: palette.$text;
+    text-align: center;
+    text-shadow: none;
+  }
+  .t-intro-round {
+    position: absolute;
+    inset: auto 0 10%;
+    font-size: 17px;
+    font-weight: 600;
+    color: palette.$text;
+    text-align: center;
+    letter-spacing: 0;
+    text-shadow: none;
+    text-transform: none;
+  }
+
+  /* ---- The champion ---- */
+  .t-champion-screen {
+    background: palette.$surface;
+  }
+  .t-rays {
+    display: none;
+  }
+  .t-sparks i {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .t-champ-card {
+    gap: 10px;
+    padding: 16px;
+
+    > small {
+      font-size: 18px;
+      font-weight: 600;
+      color: palette.$gold;
+      letter-spacing: 0;
+      text-shadow: none;
+      text-transform: none;
+    }
+    h2 {
+      margin: 0;
+      font-family: inherit;
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: palette.$text;
+      text-shadow: none;
+    }
+    p {
+      margin: 0;
+      font-size: 15px;
+      color: palette.$muted;
+    }
+  }
+  .t-champ-portrait {
+    @include cut.corners(18px);
+    width: min(72vw, 46vh);
+    background: palette.$gold-deep;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .t-champ-buttons {
+    gap: 10px;
+    margin-top: 10px;
+
+    button {
+      @include button;
+      min-height: 50px;
+    }
+    .primary {
+      @include main-button;
+      min-height: 50px;
+      font-size: 15px;
+    }
+  }
+
+  @media not all and #{$wide} {
+    > header .t-quit > span {
+      @include unseen;
+    }
+    .t-picker-box > header {
+      flex-wrap: nowrap;
+
+      h3 {
+        min-width: 0;
+      }
+      button {
+        padding: 0 10px;
+        font-size: 13px;
+      }
+    }
+    .t-picker-box > header:has(.t-seat-switch) {
+      flex-wrap: wrap;
+    }
+    .t-setup {
+      grid-template: auto / minmax(0, 1fr);
+      padding: 14px 16px;
+    }
+    .t-pairs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .t-pair .t-face,
+    .before .t-face {
+      gap: 8px;
+      padding-right: 6px;
+      font-size: 13px;
+    }
+    .t-pairs .t-face > .t-team {
+      width: 66px;
+
+      span {
+        width: 32px;
+      }
+    }
+    .t-rounds {
+      display: flex;
+      flex: none;
+      gap: 8px;
+      padding: 12px 16px 0;
+      margin: 0;
+      overflow: auto hidden;
+      scrollbar-width: none;
+
+      button {
+        @include button;
+        flex: 1 0 auto;
+        padding: 0 12px;
+        font-size: 14px;
+
+        &.active {
+          @include chosen;
+        }
+      }
+    }
+    .t-tree {
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+    .t-lines {
+      display: none;
+    }
+    .t-tree > .t-col {
+      display: none;
+      flex: none;
+      order: 1;
+      max-width: none;
+
+      &.shown,
+      &.before {
+        display: flex;
+      }
+      &.before {
+        order: 2;
+
+        .t-matches {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+      }
+      &.shown > h3 {
+        display: none;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: palette.$text;
+        text-align: left;
+      }
+    }
+    .t-tree:has(~ .t-losers.shown) {
+      display: none;
+    }
+    .t-losers {
+      display: none;
+      padding: 0;
+      margin: 0;
+      border: 0;
+
+      &.shown {
+        display: block;
+      }
+      > h3 {
+        display: none;
+      }
+    }
+    .t-lcols {
+      flex-direction: column;
+    }
+    .t-actions {
+      flex-flow: row wrap;
+
+      .primary {
+        flex: 1 0 100%;
+        order: 2;
+      }
+    }
+    .t-picker {
+      padding: 0;
+    }
+    .t-picker-box {
+      padding: 14px 16px 0;
+      clip-path: none;
+    }
+    .t-picker-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+  }
+}
+
+/* ---- The settings of a tournament ---- */
+#modal:not(#_) > .t-settings {
+  display: block;
+  width: 100%;
+  max-width: none;
+
+  .t-settings-note {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: palette.$muted;
+  }
+  .set-row {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 10px 0;
+    border: 0;
+    border-top: 1px solid palette.$line;
+  }
+  .set-text {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+
+    b {
+      font-size: 15px;
+    }
+    small {
+      margin-top: 3px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: palette.$muted;
+    }
+  }
+  .t-set-lp {
+    display: flex;
+    gap: 8px;
+  }
+  :is(select, input[type="number"]) {
+    @include control;
+    flex: none;
+    width: auto;
+    max-width: 180px;
+    padding: 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  input[type="number"] {
+    width: 96px;
+    background: palette.$ink;
+  }
+}

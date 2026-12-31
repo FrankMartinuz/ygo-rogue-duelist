@@ -13,6 +13,12 @@ import { playUISound } from "../audio/ui-sounds.js";
 import { play3DToss } from "../duel/toss-3d.js";
 import { roomCodeControl } from "../multiplayer/room-code.js";
 import {
+  collectorStakes,
+  joinScreen,
+  lobbyDuelist,
+  roomScreen,
+} from "../multiplayer/lobby-view.js";
+import {
   CODE_JOIN,
   CODE_WATCH,
   codeField,
@@ -1511,37 +1517,44 @@ export class CollectorUI {
           duelist.pool,
           this.content.cards,
         ).length === 0;
-      body =
-        `<h2>${esc(duelist.name)} · ${rankFor(duelist.wins)}</h2><div class="collector-home">${button("Edit deck", "edit")}${button("Duelist history", "history", legal ? "" : "disabled")}${button("Host", "host", legal ? "" : "disabled")}${button("Join", "join", legal ? "" : "disabled")}${button("Quick Match", "quick", `class="quick-match-button" ${legal ? "" : "disabled"}`)}</div>${legal ? `<p class="collector-listing">${listingFields()}</p>` : ""}` +
-        (legal
-          ? ""
-          : "<p>Build a legal Main Deck to unlock the other options.</p>");
+      body = `<section class="collector-desk">${lobbyDuelist({
+        sprite: esc(this.content.characters[duelist.character]?.sprite || ""),
+        name: esc(duelist.name),
+        note: `${rankFor(duelist.wins)} · ${duelist.wins} match wins`,
+        back: button("Edit deck", "edit"),
+      })}<div class="collector-home">${button("Quick Match", "quick", `class="start-run quick-match-button" ${legal ? "" : "disabled"}`)}${button("Host", "host", legal ? "" : "disabled")}${button("Join", "join", legal ? "" : "disabled")}${button("Duelist history", "history", legal ? "" : "disabled")}</div>${legal ? `<p class="collector-listing">${listingFields()}</p>` : "<p>Build a legal Main Deck to unlock the other options.</p>"}${collectorStakes()}</section>`;
     } else if (this.mode === "join") {
-      body =
-        '<section class="tag-join-screen"><h2>Join a room</h2>' +
-        (this.roomBrowser ??= new RoomBrowser()).markup(
+      body = joinScreen({
+        duelist: this.joinDuelist(),
+        code: `<label for="collector-code">Enter room code</label>${codeField({ id: "collector-code" })}`,
+        buttons:
+          button("Join", "join-room", `class="primary" ${CODE_JOIN}`) +
+          button("Spectate", "watch-room", CODE_WATCH),
+        rooms: (this.roomBrowser ??= new RoomBrowser()).markup(
           this.content,
           "data-collector",
-        ) +
-        `<label for="collector-code">Enter room code</label>${codeField({ id: "collector-code" })}<div>` +
-        button("Back", "home") +
-        button("Join", "join-room", CODE_JOIN) +
-        button("Spectate", "watch-room", CODE_WATCH) +
-        "</div></section>";
+        ),
+      });
     } else if (this.mode === "waiting") {
-      body = `<section class="tag-room collector-room"><div class="tag-room-heading"><div><small>ROOM CODE</small><div class="room-code-chat-row">${roomCodeControl(room.code, !!room.phase && room.phase !== "waiting")}${chatSlot("portrait")}</div></div><h2>${room.players.length} / 2 players</h2></div><div class="tag-room-players">${[
-        0, 1,
-      ]
-        .map((seat) => {
-          const player = room.players[seat],
-            characterInfo = player
-              ? this.content.characters[player.character]
-              : null;
-          return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong></div>`;
-        })
-        .join(
-          "",
-        )}</div><p>${room.players.length === 2 ? "Opponent joined. Preparing the duel…" : "Waiting for an opponent…"}</p>${button("Cancel room", "leave")}</section>`;
+      body = roomScreen({
+        cls: "collector-room",
+        code: `<div class="room-code-chat-row">${roomCodeControl(room.code, !!room.phase && room.phase !== "waiting")}${chatSlot("portrait")}</div>`,
+        count: [room.players.length, 2],
+        players: `<div class="tag-room-players">${[0, 1]
+          .map((seat) => {
+            const player = room.players[seat],
+              characterInfo = player
+                ? this.content.characters[player.character]
+                : null;
+            return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong></div>`;
+          })
+          .join("")}</div>`,
+        status:
+          room.players.length === 2
+            ? "Opponent joined. Preparing the duel…"
+            : "Waiting for an opponent…",
+        buttons: button("Cancel room", "leave"),
+      });
     } else if (this.mode === "history") {
       body =
         `<h2>${rankFor(duelist.wins)} · ${duelist.wins} match wins</h2>` +
@@ -1608,11 +1621,24 @@ export class CollectorUI {
       if (grid) grid.scrollTop = oldCards;
     }
   }
+  // Who joins, on the Join screen; Draft Duels shows the character just picked instead.
+  joinDuelist() {
+    const duelist = this.duelist,
+      characterInfo = this.content.characters[duelist?.character];
+    return characterInfo
+      ? lobbyDuelist({
+          sprite: esc(characterInfo.sprite),
+          name: esc(duelist.name),
+          note: rankFor(duelist.wins),
+          back: button("Back", "home"),
+        })
+      : button("Back", "home");
+  }
   // Victory or defeat panel
   resultMarkup(won) {
     const duelist = this.duelist,
       characterInfo = this.content.characters[duelist.character];
-    return `<section class="collector-result ${won ? "triumph" : "shadow-realm"}">${won ? '<div class="collector-result-aura" aria-hidden="true"></div>' : `<div class="collector-defeat-particles" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 100}%;--size:${2 + (i % 4)}px;--drift:${(i % 2 ? 1 : -1) * (12 + (i % 23))}px;--duration:${8 + (i % 7)}s;--delay:-${i * 0.73}s"></i>`).join("")}</div>`}<img class="collector-result-portrait" src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}"><p class="collector-result-kicker">${won ? "The Gods favored you" : "THE SHADOWS HAVE CLAIMED YOU"}</p><h2>${won ? "VICTORY" : "YOUR DUELIST WAS SENT TO THE SHADOW REALM"}</h2><p class="collector-result-name">${esc(duelist.name)}</p><p>${won ? `${rankFor(duelist.wins)} · Your collection lives on.` : "This duelist and their collection are lost forever."}</p>${button(won ? "Claim your five prize cards" : "Return to Ultimate Collector", won ? "open-prizes" : "roster")}</section>`;
+    return `<section class="collector-result ${won ? "triumph" : "shadow-realm"}">${won ? '<div class="collector-result-aura" aria-hidden="true"></div>' : `<div class="collector-defeat-particles" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 100}%;--size:${2 + (i % 4)}px;--drift:${(i % 2 ? 1 : -1) * (12 + (i % 23))}px;--duration:${8 + (i % 7)}s;--delay:-${i * 0.73}s"></i>`).join("")}</div>`}<img class="collector-result-portrait" src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}"><p class="collector-result-kicker">${won ? "The Gods favored you" : "THE SHADOWS HAVE CLAIMED YOU"}</p><h2>${won ? "VICTORY" : "YOUR DUELIST WAS SENT TO THE SHADOW REALM"}</h2><p class="collector-result-name">${esc(duelist.name)}</p><p>${won ? `${rankFor(duelist.wins)} · <span>Your collection lives on.</span>` : "This duelist and their collection are lost forever."}</p>${button(won ? "Claim your five prize cards" : "Return to Ultimate Collector", won ? "open-prizes" : "roster")}</section>`;
   }
   // One card button (data-collector=<action>, data-index, data-id)
   cardTile(id, action, index = id, selected = false) {

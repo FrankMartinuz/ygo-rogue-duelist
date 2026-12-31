@@ -36,6 +36,8 @@ import { hasSlur } from "./chat-filter.js";
 // ICON, CLOSE: fixed SVG icons (the only markup set through innerHTML here).
 const ICON =
   '<svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-7.5L6.5 21.5v-4H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5Z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>';
+// One tap sends one of these (approved mockup 69).
+const QUICK_PHRASES = ["Nice move", "Ready?", "Wait", "Thanks"];
 const CLOSE =
   '<svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 // Longest message the input accepts (the limit lives in chat-core.js).
@@ -456,6 +458,8 @@ function install() {
         else openChat();
       } else if (action === "close") closeChat();
       else if (action === "send") send();
+      // A quick phrase goes out as the button reads, in the sender's language.
+      else if (action === "quick") send(control.textContent);
       else if (action === "report") {
         confirmReport = true;
         note = null;
@@ -538,7 +542,16 @@ export function openChat() {
       "Who sees your message: everyone (All) or only your partner (Team)",
     );
     form.append(switcher, input, sendButton);
-    panel.append(head, people, list, status, form);
+    const quick = makeElement("div", "online-chat-quick");
+    quick.append(
+      ...QUICK_PHRASES.map((text) => {
+        const phrase = makeElement("button", null, text);
+        phrase.type = "button";
+        phrase.dataset.onlineChat = "quick";
+        return phrase;
+      }),
+    );
+    panel.append(head, people, list, status, quick, form);
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       send();
@@ -674,6 +687,8 @@ function drawState() {
   const ready = !!link?.ready;
   if (input) input.disabled = !ready;
   if (sendButton) sendButton.disabled = !ready;
+  for (const phrase of panel.querySelectorAll(".online-chat-quick button"))
+    phrase.disabled = !ready;
   if (report)
     report.disabled =
       !log.items.some((message) => !message.mine) || !config.report;
@@ -731,10 +746,10 @@ function flash(text) {
 }
 
 // Sends the typed line: cleaned, rate-limited, then handed to the link. Team lines only in a 2v2 room with Team selected.
-function send() {
+function send(phrase = "") {
   const input = panel?.querySelector(".online-chat-form input");
   if (!input || !link?.ready) return;
-  const text = cleanChat(input.value);
+  const text = cleanChat(phrase || input.value);
   if (!text) {
     input.value = "";
     return;
@@ -767,7 +782,7 @@ function send() {
     pending: link.via === "hub" || !!link.spectator,
     team,
   });
-  input.value = "";
+  if (!phrase) input.value = "";
   drawMessages();
   drawState();
 }

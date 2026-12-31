@@ -68,7 +68,7 @@ export function tagLevelRow({ profile, character, content, chosen }) {
   )}</div>`;
 }
 
-const levelName = (run) =>
+export const levelName = (run) =>
   run.easy ? "Easy" : "Level " + (run.challenge_level ?? 0);
 const duelistsOf = (run, content) =>
   run.characters.map((id) => content.characters[id]).filter(Boolean);

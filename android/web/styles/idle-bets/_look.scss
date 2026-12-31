@@ -1,0 +1,583 @@
+/* Shadow Betting as the rest of the game: flat surfaces, plain type, cut corners. The live duel on each board stays.
+   Colours go through --db-* so that the Duel Looks keep their own; only fixed meanings (yours, theirs) use the palette. */
+@use "../mobile/palette";
+@use "../mobile/cut";
+
+/* Top bar: name and state of the mode, coins, icon buttons */
+.db-top {
+  background: var(--db-bg);
+  border-bottom: 0;
+  padding: 10px;
+}
+.db-title {
+  flex: 1;
+  min-width: 0;
+  > b {
+    display: block;
+    font-size: 18px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+.db-top .db-sub {
+  font-size: 12px;
+  line-height: 1.3;
+}
+.db-total {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.db-round {
+  @include cut.corners(8px);
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border: 0;
+  background: var(--db-raised);
+  &:hover {
+    background: var(--db-line);
+  }
+}
+.db-round.db-star {
+  padding: 6px;
+}
+@media (orientation: portrait) {
+  .db-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .db-top > .db-money {
+    flex: none;
+  }
+  .db-top > .db-money .db-total {
+    font-size: 24px;
+  }
+  .db-top-buttons {
+    flex: 1 0 100%;
+    gap: 6px;
+    > .db-round {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+    svg,
+    img {
+      max-width: 24px;
+      margin: auto;
+    }
+  }
+}
+
+/* Boards */
+.db-stage {
+  background: var(--db-panel);
+  padding: 10px;
+  gap: 10px;
+}
+.db-grid,
+.db-brackets {
+  gap: 10px;
+}
+.db-board {
+  @include cut.corners(12px);
+  border: 0;
+  border-radius: 0;
+  background: var(--db-raised);
+}
+.db-head {
+  align-items: center;
+  padding: 7px 12px;
+  background: none;
+  font-size: 12px;
+}
+.db-league {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.db-field {
+  background: var(--db-bg);
+  margin: 0 4px 4px;
+}
+.db-overlay {
+  inset: 32px 4px 4px;
+}
+.db-art,
+.db-art.a0,
+.db-art.a1 {
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.db-art.a0 {
+  background: palette.$blue-deep;
+}
+.db-art.a1 {
+  background: palette.$red-deep;
+}
+/* While the duel runs the field needs the room: the portraits stand beside it when there is a margin, else they leave. */
+.db-board:not(.betting) .db-art {
+  display: none;
+}
+@container (min-aspect-ratio: 5/4) and (min-width: 320px) {
+  .db-board:not(.betting) .db-gauge {
+    translate: none;
+    i {
+      height: 12cqh;
+    }
+    &.p0 {
+      top: auto;
+      bottom: 36cqh;
+    }
+    &.p1 {
+      top: 36cqh;
+      bottom: auto;
+    }
+  }
+  .db-board:not(.betting) .db-art {
+    display: block;
+    width: 17cqw;
+    height: 34cqh;
+    &.a0 {
+      top: auto;
+      left: 0;
+      bottom: 0;
+    }
+    &.a1 {
+      right: 0;
+      bottom: auto;
+    }
+  }
+}
+.db-pick {
+  align-items: flex-end;
+  padding: 0;
+  background: none;
+  position: relative;
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    background: none;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 3px solid var(--db-gold);
+    }
+  }
+  span {
+    width: 100%;
+    max-width: none;
+    padding: 7px 6px;
+    background: var(--db-bg);
+  }
+  b {
+    font-size: clamp(11px, 7.5cqw, 18px);
+    font-weight: 700;
+    text-shadow: none;
+  }
+}
+.db-vs {
+  @include cut.corners(6px);
+  padding: 4px 8px;
+  background: var(--db-bg);
+  font-weight: 700;
+  font-size: clamp(12px, 7cqh, 22px);
+  text-shadow: none;
+}
+.db-place {
+  top: 0;
+  width: 100%;
+  padding: 6px;
+  background: var(--db-bg);
+  color: var(--db-gold);
+  border: 0;
+  border-radius: 0;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-size: clamp(11px, 4cqw, 16px) !important;
+}
+.z {
+  background: var(--db-slot);
+  border: 1px solid palette.$blue-deep;
+  &.p1 {
+    border-color: palette.$red-deep;
+  }
+}
+.db-who,
+.db-hand b,
+.db-gauge b {
+  text-shadow: none;
+}
+.db-gauge {
+  b {
+    border: 0;
+    border-radius: 0;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0;
+    background: var(--db-raised);
+  }
+  i {
+    border: 0;
+    border-radius: 0;
+    background: var(--db-line);
+  }
+  s,
+  &.low s {
+    background: var(--db-p0);
+  }
+  &.p1 s {
+    background: var(--db-p1);
+  }
+}
+.db-turn {
+  color: palette.$action-text;
+}
+.db-tier {
+  border-radius: 0;
+  font-weight: 700;
+}
+.db-result,
+.db-wait,
+.db-banner,
+.db-tip {
+  @include cut.corners(10px);
+  border: 0;
+  background: var(--db-raised);
+}
+.db-result b {
+  font-weight: 700;
+  letter-spacing: 0;
+  font-size: clamp(14px, 8cqh, 22px);
+}
+
+/* Shop */
+.db-shop {
+  background: var(--db-bg);
+  border: 0;
+}
+.db-shop > .db-money {
+  border: 0;
+  padding: 12px 14px 4px;
+  small {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+}
+.db-shop-tabs {
+  background: none;
+  border: 0;
+  padding: 10px;
+  gap: 6px;
+  button {
+    @include cut.corners(8px);
+    min-height: 40px;
+    padding: 4px 8px;
+    border: 0;
+    background: var(--db-panel);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.15;
+    white-space: normal;
+    &.on {
+      background: var(--db-accent);
+      color: palette.$action-text;
+      box-shadow: none;
+    }
+    i {
+      top: 5px;
+      right: 10px;
+      background: palette.$green;
+    }
+  }
+}
+.db-tabrow {
+  gap: 6px;
+}
+.db-tabrow + .db-tabrow {
+  border: 0;
+}
+.duel-bets .db-shop-list {
+  gap: 8px;
+  padding: 0 10px 80px;
+}
+.duel-bets .db-shop-list .db-item {
+  @include cut.corners(10px);
+  border: 0;
+  border-radius: 0;
+  background: var(--db-panel);
+  padding: 10px;
+  gap: 6px 10px;
+}
+.db-item-text b,
+.db-count {
+  font-family: inherit;
+  font-weight: 700;
+}
+.db-buy {
+  @include cut.corners(8px);
+  min-width: 78px;
+  min-height: 40px;
+  border: 0;
+  background: palette.$gold-deep;
+  color: palette.$gold !important;
+  font-size: 14px !important;
+  font-weight: 700;
+  letter-spacing: 0;
+  &.poor,
+  &:disabled {
+    background: var(--db-raised);
+    color: var(--db-dim) !important;
+  }
+  &.db-toggle.on {
+    background: palette.$green-deep;
+    color: palette.$green !important;
+  }
+}
+.db-shop-toggle {
+  @include cut.corners(12px);
+  border: 0;
+  border-radius: 0;
+  background: var(--db-accent);
+  &:hover,
+  &.on {
+    background: var(--db-accent);
+    box-shadow: none;
+  }
+}
+
+/* Brackets */
+.db-bracket,
+.db-bk-side {
+  @include cut.corners(12px);
+  border: 0;
+  border-radius: 0;
+  background: var(--db-raised);
+}
+.db-bk-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--db-text);
+}
+.db-champ-btn,
+.db-bk-head button,
+.db-burger {
+  @include cut.corners(10px);
+  border: 0;
+  border-radius: 0;
+}
+.db-champ-host:not(:empty) {
+  background: none;
+}
+.db-champ-btn {
+  background: var(--db-accent);
+  color: palette.$action-text;
+  small,
+  b,
+  em {
+    font-weight: 700;
+    letter-spacing: 0;
+    color: inherit;
+  }
+}
+
+/* Windows */
+.db-modal {
+  @include cut.corners(16px);
+  border: 0;
+  border-radius: 0;
+  background: var(--db-panel);
+  &::backdrop {
+    background: palette.$ink;
+  }
+  header {
+    padding: 14px 16px;
+    border: 0;
+    background: var(--db-bg);
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--db-text);
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--db-text);
+  }
+  header button {
+    @include cut.corners(8px);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: var(--db-raised);
+  }
+}
+.db-set-sec {
+  @include cut.corners(10px);
+  background: var(--db-raised);
+}
+.db-reset {
+  @include cut.corners(8px);
+  min-height: 44px;
+  border: 0;
+}
+/* Phones: a window fills the screen; names of boards and tournaments get a line of their own */
+@media (orientation: portrait) {
+  .db-modal:not(#_) {
+    clip-path: none;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .db-modal-body {
+    max-height: calc(100vh - 72px);
+  }
+  .db-head {
+    display: block;
+    padding: 6px 10px;
+    > span {
+      display: block;
+    }
+  }
+  .db-overlay {
+    inset: 42px 4px 4px;
+  }
+  .db-bk-top,
+  .db-bk-status {
+    display: block;
+  }
+}
+
+/* The strip that asks for a Destiny Duel, and its page */
+.db-ready-q {
+  font-weight: 700;
+  font-size: clamp(20px, 3vw, 32px);
+}
+.db-ready {
+  border: 0;
+}
+.db-ready button,
+.db-tip button,
+.db-dd-ok,
+.db-dd-picks button {
+  @include cut.corners(8px);
+  min-height: 44px;
+  border: 0;
+  font: 700 15px/1.2 var(--db-font);
+}
+.db-ready .no {
+  background: var(--db-raised);
+  color: var(--db-text);
+}
+.db-tip button,
+.db-dd-ok {
+  background: var(--db-accent);
+  color: palette.$action-text;
+}
+.db-dd-title b,
+.db-stars b,
+.db-dd-side b,
+.db-dd-vs {
+  font-weight: 700;
+}
+.db-dd-title b {
+  font-size: clamp(24px, 4vw, 40px);
+}
+
+/* Low life: a red band at that player's edge, not a wash over the field */
+.db-danger.p0,
+.db-danger.p1 {
+  left: 0;
+  right: auto;
+  width: 6px;
+}
+.db-danger.p1 {
+  left: auto;
+  right: 0;
+}
+.db-dmg,
+.db-pop,
+.db-stamp {
+  font-weight: 700;
+}
+
+/* Small parts */
+.db-star b {
+  right: 3px;
+  bottom: 3px;
+}
+.db-dd-btn .db-dot,
+.db-bell .db-dot {
+  top: 6px;
+  right: 6px;
+  box-shadow: none;
+}
+.db-dd-d {
+  font-size: 18px;
+  font-weight: 700;
+}
+.db-cheer {
+  height: 10px;
+  margin: 10px 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--db-raised);
+}
+.db-cheer i {
+  background: palette.$purple;
+}
+.db-roster-tiers button,
+.db-stats-tabs button,
+.db-buy-amt button {
+  @include cut.corners(8px);
+  border: 0;
+  background: var(--db-panel);
+  font-weight: 700;
+  font-size: 13px;
+  &.on {
+    background: var(--db-accent);
+    color: palette.$action-text;
+    small {
+      color: inherit;
+    }
+  }
+}
+.db-slot,
+.db-char,
+.db-regress,
+.db-up {
+  @include cut.corners(10px);
+  border: 0;
+  background: var(--db-panel);
+}
+.db-modal :is(.db-regress, .db-up, .db-char),
+.db-destiny .db-char {
+  background: var(--db-raised);
+}
+.db-skill {
+  border-radius: 0;
+}
+.duel-bets input,
+.db-modal input {
+  accent-color: var(--db-accent);
+}
+.db-bk-head .db-bk-info b {
+  font-size: 16px;
+  font-weight: 700;
+}
+.db-char span,
+.db-dd-choose p {
+  color: var(--db-dim);
+}
+.db-dd-choose .db-dd-hint {
+  color: var(--db-text);
+  font-weight: 700;
+}

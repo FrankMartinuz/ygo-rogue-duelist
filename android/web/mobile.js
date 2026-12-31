@@ -907,6 +907,7 @@ import {
   stepTitleFocus,
   titleButtonsMarkup,
   titleSettingsMarkup,
+  onlinePageMarkup,
   titleStageMarkup,
 } from "./src/ui/title-menu.js";
 import { mountMenuFeel } from "./src/ui/menu-feel.js";
@@ -1141,6 +1142,12 @@ import {
   freeTagTeams,
   freeTagActive,
 } from "./src/modes/free-tag-duel.js";
+import {
+  tagTable,
+  waitingName,
+  waitingPortrait,
+  turnOrderMarkup,
+} from "./src/duel/tag-table.js";
 import { howToPlayMarkup } from "./src/modes/how-to-play.js";
 import { hotseatEngine } from "./src/modes/hotseat-duel.js";
 import { setTestDuelStarter } from "./src/mods/mod-test.js";
@@ -4815,6 +4822,10 @@ function renderTitle() {
       0,
       menu.findIndex((item) => item[4] === "characters"),
     );
+  if (menuPage === "online") {
+    app.innerHTML = `<div class="title title-online">${onlinePageMarkup(menu, { text: (label) => esc(tr(label)), characters: content.characters })}</div>`;
+    return;
+  }
   app.innerHTML = `<div class="title"><div class="title-top"><a class="discord-link" href="https://discord.gg/QD36Q3VG7F" target="_blank" rel="noopener noreferrer" aria-label="Join YGO Rogue Duelist on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a20 20 0 0 0-4.9 1.5C.6 9 .1 13.5.4 18a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4c3.8 1.8 7.9 1.8 11.6 0l.5.4-1.9.9 1.2 2a20 20 0 0 0 6-3c.4-5.2-.7-9.6-3.3-13.6ZM8.3 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>${modsReleased() ? `<button class="mods-button" data-do="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>${modsActive() ? `<b class="mods-count">${modsInfo().mods.length}</b>` : ""}</button>` : ""}<button class="patch-notes-button" data-do="patch-notes" aria-label="Patch notes" title="Patch notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}</button><button class="close-game-button" data-do="close-game" aria-label="Close the game" title="Close the game">×</button>${titleSettingsMarkup(menu)}</div>${titleStageMarkup("assets/" + titleDuelist().sprite)}<div class="title-side">${titleButtonsMarkup(menu, { text: (label) => esc(tr(label)), progress: titleProgress() })}<div class="title-meta"><small class="title-version">v${esc(replayVersion)}</small>${titleCompletion()}</div>${cloudSaveNotice()}${launcherNotice()}<small class="title-credit">Fan Experiment · EDOPro core · Progress saved on this device</small></div></div>`;
   initSurvey150k(dialog, content, { unmodded: resultsAllowed });
   void maybeShowNewPatchNotes(dialog, () => screen === "title" && !modal.open);
@@ -12619,7 +12630,8 @@ function renderDuel() {
   const [own, opponent] = board.tag
     ? activeTagCharacters(content, tagUI.view, board.tag)
     : [character(), angryGrandpa(run) || content.characters[run.opponent]];
-  const rows = [];
+  const rows = [],
+    table = tagTable(board, content.characters);
   // The backdrop belongs to the first opponent shown, and stays for the whole duel even as Tag seats alternate.
   if (
     duelSceneOwner !== engine ||
@@ -12673,7 +12685,7 @@ function renderDuel() {
   app.querySelectorAll(".hand-temp").forEach((node) => node.remove());
   renderDuelDOM(
     app,
-    `<div class="duel"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.name)}</span>${handCountMarkup(handCount)}</div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.name)}</span><strong>${lpText(board.lp[1])}</strong>${handCountMarkup(board.players[1].hand.length)}</div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}"><div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}${boardAnswers(pending)}<div class="hand"${handStyle}>${board.players[0].hand
+    `<div class="duel${table ? ` tag-table own-${table.active[0]} enemy-${table.active[1]}` : ""}"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.name)}${waitingName(table, 0)}</span>${handCountMarkup(handCount)}</div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.name)}${waitingName(table, 1)}</span><strong>${lpText(board.lp[1])}</strong>${handCountMarkup(board.players[1].hand.length)}</div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}">${waitingPortrait(table, 1)}${waitingPortrait(table, 0)}${turnOrderMarkup(table)}<div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}${boardAnswers(pending)}<div class="hand"${handStyle}>${board.players[0].hand
       .map((entry, i) => {
         if (!entry) return "";
         if (!entry.code)
@@ -21660,7 +21672,7 @@ const watchPresenter = (() => {
     if (viewer.done?.()) return "End of recording";
     return `Turn ${duelState.turn} · ${who[duelState.player] ?? ""}`;
   }
-  // Creates the playback bar (#watch-bar) once, docks it and redraws its controls.
+  // Creates the playback bar (#watch-bar) once and redraws its controls.
   function drawBar(viewer) {
     if (!owner || owner.viewer !== viewer) return;
     if (!bar) {
@@ -21668,6 +21680,13 @@ const watchPresenter = (() => {
       bar.id = "watch-bar";
       bar.className = "watch-bar";
       bar.addEventListener("click", (e) => {
+        const gap = e.target.closest("[data-watch-gap]");
+        if (gap && owner) {
+          owner.viewer.speed = Number(gap.dataset.watchGap);
+          owner.viewer.schedule();
+          drawBar(owner.viewer);
+          return;
+        }
         const b = e.target.closest("[data-cpu]");
         if (!b || !owner) return;
         e.preventDefault();
@@ -21690,13 +21709,6 @@ const watchPresenter = (() => {
       });
       document.body.append(bar);
     }
-    // Wide screens: in the side panel's free lower part, clear of the LP bars; phones: over the board's top.
-    const side = document.querySelector(".duel .inspection"),
-      rect = side?.offsetParent ? side.getBoundingClientRect() : null,
-      docked = !!rect && rect.width >= 150 && rect.height >= 300;
-    bar.classList.toggle("docked", docked);
-    bar.style.setProperty("--watch-left", docked ? rect.left + "px" : "");
-    bar.style.setProperty("--watch-width", docked ? rect.width + "px" : "");
     const duelState = viewer.state,
       replay = typeof viewer.done === "function",
       finished = !!duelState.finished || !!viewer.done?.() || !!viewer.error;
@@ -21709,6 +21721,9 @@ const watchPresenter = (() => {
       canBack: !!viewer.decisions?.length,
       canFlag: replay ? !!viewer.onFlag : !!viewer.options.flag,
       replay,
+      moves: replay
+        ? [viewer.decisions?.length || 0, viewer.responses?.length || 0]
+        : null,
       extra: viewer.modifiersMarkup?.() || "",
       bracket: !!viewer.match,
       skip: viewer.match ? viewer.skipLabel?.() : "",

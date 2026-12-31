@@ -16,6 +16,7 @@
 // player's team is the player's deck and a CPU partner; in Watch CPU duel both are CPUs.
 // Since Dec 26 everything before the start is one page (tournament-setup.js): size, Tag Duel, line-up and deck tier are
 // settings too, and this file draws the bracket of a started tournament.
+import { setupIcon } from "./cpu-setup-view.js";
 export const TOURNAMENT_SIZES = [4, 8, 16, 32];
 // Deck labels of the normal CPU tiers, in tab order; decks with no label use these by tier index.
 export const DECK_TIERS = ["Tier 1", "Tier 2", "Tier 3", "Endless"];
@@ -696,7 +697,7 @@ export function faceMarkup(
   tournament,
   content,
   entry,
-  { slot = null, fx = "" } = {},
+  { slot = null, fx = "", names = false } = {},
 ) {
   const character = entry && content.characters[entry.id],
     label = entry ? deckName(content, entry) : "";
@@ -705,21 +706,26 @@ export function faceMarkup(
         ? `${entry.you ? "You" : character?.name || "CPU"} · ${label} & ${content.characters[entry.mate.id]?.name || "CPU"} · ${deckName(content, entry.mate)}`
         : `${entry.you ? "You" : character?.name || "CPU"} · ${label}`
       : "",
-    portrait = entry ? portraits(content, entry) : "";
+    portrait = entry ? portraits(content, entry) : "",
+    // The bracket's rows show the name beside the portrait (approved mockup 65, user, 2026-12-31).
+    row = names
+      ? `<span class="t-name">${entry ? esc(entryName(content, entry)) : "To be decided"}</span>`
+      : "";
   if (entry?.you)
     return slot != null && !tournament.started
-      ? `<button type="button" class="t-face t-you${entry.mate ? " t-face-team" : ""}" data-cpu="t-slot" data-slot="${slot}" title="${esc(name)}" aria-label="Choose your deck">${portrait}<i class="t-you-tag">You</i></button>`
-      : `<div class="t-face t-you${entry.mate ? " t-face-team" : ""} ${fx}" title="${esc(name)}" role="img" aria-label="${esc(name)}">${portrait}<i class="t-you-tag">You</i></div>`;
+      ? `<button type="button" class="t-face t-you${entry.mate ? " t-face-team" : ""}" data-cpu="t-slot" data-slot="${slot}" title="${esc(name)}" aria-label="Choose your deck">${portrait}<i class="t-you-tag">You</i>${row}</button>`
+      : `<div class="t-face t-you${entry.mate ? " t-face-team" : ""} ${fx}" title="${esc(name)}" role="img" aria-label="${esc(name)}">${portrait}<i class="t-you-tag">You</i>${row}</div>`;
   if (slot != null && !tournament.started)
-    return `<button type="button" class="t-face${entry ? "" : " empty"}" data-cpu="t-slot" data-slot="${slot}" ${entry ? `title="${esc(name)}" ` : ""}aria-label="${esc(entry ? name : "Choose a duelist")}">${portrait || '<b aria-hidden="true">+</b>'}</button>`.replace(
+    return `<button type="button" class="t-face${entry ? "" : " empty"}" data-cpu="t-slot" data-slot="${slot}" ${entry ? `title="${esc(name)}" ` : ""}aria-label="${esc(entry ? name : "Choose a duelist")}">${portrait || '<b aria-hidden="true">+</b>'}${names ? (entry ? row : '<span class="t-name">Choose a duelist</span>') : ""}</button>`.replace(
       'class="t-face',
       'class="t-face' + (entry?.mate ? " t-face-team" : ""),
     );
-  return `<div class="t-face${entry ? "" : " later"}${entry?.mate ? " t-face-team" : ""} ${fx}" ${entry ? `title="${esc(name)}" role="img" aria-label="${esc(name)}"` : 'aria-label="To be decided"'}>${portrait || '<b aria-hidden="true">?</b>'}</div>`;
+  return `<div class="t-face${entry ? "" : " later"}${entry?.mate ? " t-face-team" : ""} ${fx}" ${entry ? `title="${esc(name)}" role="img" aria-label="${esc(name)}"` : 'aria-label="To be decided"'}>${portrait || '<b aria-hidden="true">?</b>'}${row}</div>`;
 }
 // The gear (mobile.js navigationIcons.settings, copied so this file keeps its imports) opens the settings window.
 const GEAR =
   '<path d="m9 3 .6-2h4.8l.6 2 1.6.9 2-.5 2.4 4.2-1.4 1.5v1.8l1.4 1.5-2.4 4.2-2-.5-1.6.9-.6 2H9l-.6-2-1.6-.9-2 .5-2.4-4.2 1.4-1.5V9.1L2.4 7.6l2.4-4.2 2 .5Z" transform="translate(0 2)"/><circle cx="12" cy="12" r="3.3"/>';
+export const closeButton = `<button type="button" class="t-close" data-cpu="t-close" aria-label="Back" title="Back">${setupIcon("exit")}</button>`;
 export const gearButton = `<button type="button" class="navigation-icon-button t-gear" data-cpu="t-settings" aria-label="Tournament settings" title="Tournament settings"><svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${GEAR}</svg></button>`;
 // The rules line under the header; each part is its own element so the screen translation finds it.
 // Player mode adds "No relics" (user, Dec 13: "relics shouldn't be a thing at all in this mode").
@@ -748,7 +754,7 @@ export function settingsMarkup(settings, locked = false, player = false) {
   const toggle = (name, label, on) =>
     `<input type="checkbox" class="switch" data-tset="${name}" aria-label="${label}"${on ? " checked" : ""}${disabledAttribute}>`;
   return (
-    `<div class="t-settings${locked ? " locked" : ""}"><p class="t-settings-note">${locked ? "This tournament has started, so its settings can't change. Start a new tournament to change them." : "Settings apply to the next tournament and are remembered on this device."}</p>` +
+    `<div class="window-body t-settings${locked ? " locked" : ""}"><p class="t-settings-note">${locked ? "This tournament has started, so its settings can't change. Start a new tournament to change them." : "Settings apply to the next tournament and are remembered on this device."}</p>` +
     row(
       "Format",
       select(
@@ -822,10 +828,9 @@ export function settingsMarkup(settings, locked = false, player = false) {
     "</div>"
   );
 }
-// Two-sided bracket (user, Dec 10: "use a two sided bracket image rather than all on one side (center if finals)"):
-// the first half of every round on the left, the second half mirrored on the right, the Final and the champion in the
-// middle. drawBracketLines joins them. Double elimination adds the grand final above the winners' final and the losers'
-// bracket as a row of plain columns under the tree (no lines: cheap, and it reads left to right).
+// The bracket (approved mockup 65, user, 2026-12-31): one column per round from left to right, every duelist a row with
+// portrait and name; drawBracketLines joins the columns. Double elimination adds the grand final as a last column and the
+// losers' bracket under the tree. Phones show one round at a time (roundTabs, tournament.view) over the round before it.
 // player: player mode (Free Duels): the player's matches are played with "Play my duel", the CPU matches are watched or
 // played out at once ("Skip to my duel" plays every CPU match before the player's next one; "Finish the tournament"
 // all of them once the player is out).
@@ -868,13 +873,13 @@ export function tournamentMarkup(
       ? `<i class="t-score">${duelScore[0]}–${duelScore[1]}</i>`
       : "";
   };
-  // One match box of round r; place 'l' or 'r' is the bracket half, 'c' the Final in the middle.
-  const match = (round, matchIndex, place) => {
+  const match = (round, matchIndex) => {
     const entries = roundEntries(tournament, round),
       key = round + ":" + matchIndex,
       current = next?.key === key;
     const faces = [0, 1].map((side) =>
       faceMarkup(tournament, content, entries[2 * matchIndex + side], {
+        names: true,
         fx: faceEffects(
           round,
           matchIndex,
@@ -883,13 +888,14 @@ export function tournamentMarkup(
         ),
       }),
     );
-    return `<div class="t-match${current ? " current" : ""}${place === "c" ? " t-final" : ""}" data-r="${round}" data-m="${matchIndex}">${place === "c" ? faces.join('<b class="t-vs" aria-hidden="true">VS</b>') : faces.join("")}${score(key)}</div>`;
+    return `<div class="t-match${current ? " current" : ""}" data-r="${round}" data-m="${matchIndex}">${faces.join("")}${score(key)}</div>`;
   };
   // A losers' bracket or grand final match.
-  const plain = (key, first, second, cls = "") => {
+  const plain = (key, first, second) => {
     const side = tournament.won[key],
       face = (entry, faceSide) =>
         faceMarkup(tournament, content, entry, {
+          names: true,
           fx:
             entry && side != null
               ? (side === faceSide ? "won" : "lost") +
@@ -900,33 +906,60 @@ export function tournamentMarkup(
                   : "")
               : "",
         });
-    return `<div class="t-match${next?.key === key ? " current" : ""}${cls}" data-key="${key}">${cls ? face(first, 0) + '<b class="t-vs" aria-hidden="true">VS</b>' + face(second, 1) : face(first, 0) + face(second, 1)}${score(key)}</div>`;
+    return `<div class="t-match${next?.key === key ? " current" : ""}" data-key="${key}">${face(first, 0)}${face(second, 1)}${score(key)}</div>`;
   };
-  // One round's column on one half: the left holds the round's first half of matches, the right the second half.
-  const column = (round, place) => {
-    const matchCount = tournament.size >> (round + 1),
-      half = matchCount / 2,
-      matchIndexes =
-        place === "l"
-          ? [...Array(half).keys()]
-          : [...Array(half).keys()].map((index) => index + half);
-    return `<div class="t-col" data-place="${place}"><h3>${roundName(tournament, round)}</h3><div class="t-matches">${matchIndexes.map((matchIndex) => match(round, matchIndex, place)).join("")}</div></div>`;
-  };
-  const left = Array.from({ length: rounds - 1 }, (_, round) =>
-      column(round, "l"),
-    ).join(""),
-    right = Array.from({ length: rounds - 1 }, (_, round) =>
-      column(rounds - 2 - round, "r"),
-    ).join("");
-  const crown = `<div class="t-crown${winner ? " has-champion" : ""}"><small>Champion</small>${faceMarkup(tournament, content, winner, { fx: winner ? "won" + (fresh ? " arrive" : "") : "" })}</div>`;
-  let grand = "";
+  // The columns: every round, then the grand final of a double elimination.
+  const columns = Array.from({ length: rounds }, (_, round) => ({
+    key: String(round),
+    name:
+      round === rounds - 1
+        ? losersRoundCount
+          ? "Winners' final"
+          : "Final"
+        : roundName(tournament, round),
+    matches: Array.from(
+      { length: tournament.size >> (round + 1) },
+      (_, index) => match(round, index),
+    ),
+  }));
   if (losersRoundCount) {
     const finalists = grandFinalEntries(tournament);
-    grand = `${tournament.won["G0:0"] === 1 ? `<h3>Bracket reset</h3>${plain("G1:0", finalists[0], finalists[1], " t-final t-gf t-reset")}` : ""}<h3>Grand final</h3>${plain("G0:0", finalists[0], finalists[1], " t-final t-gf")}`;
+    columns.push({
+      key: "G",
+      name: "Grand final",
+      matches: [
+        plain("G0:0", finalists[0], finalists[1]),
+        ...(tournament.won["G0:0"] === 1
+          ? [
+              `<h3>Bracket reset</h3>${plain("G1:0", finalists[0], finalists[1])}`,
+            ]
+          : []),
+      ],
+    });
   }
-  const center = `<div class="t-col t-center"><div class="t-matches">${crown}${grand}<h3>${losersRoundCount ? "Winners' final" : "Final"}</h3>${match(rounds - 1, 0, "c")}</div></div>`;
+  const tabs = [
+    ...columns,
+    ...(losersRoundCount ? [{ key: "L", name: "Losers' bracket" }] : []),
+  ];
+  // The round a phone shows: the one tapped, else the next match's.
+  const upcoming = next?.key.startsWith("G")
+      ? "G"
+      : next?.key.startsWith("L")
+        ? "L"
+        : next?.key.split(":")[0],
+    view = tabs.some((tab) => tab.key === tournament.view)
+      ? tournament.view
+      : (upcoming ?? columns.at(-1).key),
+    shown = columns.findIndex((column) => column.key === view);
+  const tree = columns
+    .map(
+      ({ name, matches }, index) =>
+        `<div class="t-col${index === shown ? " shown" : ""}${index === shown - 1 ? " before" : ""}"><h3>${name}</h3><div class="t-matches">${matches.join("")}</div></div>`,
+    )
+    .join("");
+  const roundTabs = `<nav class="t-rounds" aria-label="Tournament">${tabs.map(({ key, name }) => `<button type="button" data-cpu="t-round" data-round="${key}" class="${key === view ? "active" : ""}" aria-pressed="${key === view}">${name}</button>`).join("")}</nav>`;
   const losers = losersRoundCount
-    ? `<div class="t-losers"><h3 class="t-losers-title">Losers' bracket</h3><div class="t-lcols">${Array.from(
+    ? `<div class="t-losers${view === "L" ? " shown" : ""}"><h3 class="t-losers-title">Losers' bracket</h3><div class="t-lcols">${Array.from(
         { length: losersRoundCount },
         (_, losersRound) => {
           const entries = losersEntries(tournament, losersRound);
@@ -959,7 +992,7 @@ export function tournamentMarkup(
     next && rules.bestOf > 1 && !busy && !tournament.note && !advancing
       ? ` <b class="t-status-score">${(tournament.score?.[next.key] || [0, 0]).join("–")}</b>`
       : "";
-  return `<section class="page cpu-tournament${player ? " t-player-mode" : ""}"><header><button data-cpu="t-close">Back</button><h2>${isTag(tournament) ? `Tournament · ${tournament.size} teams` : `Tournament · ${tournament.size} duelists`}</h2>${player && !winner ? '<button data-cpu="t-quit">Quit tournament</button>' : ""}${gearButton}</header>${rulesMarkup(rules, player)}<p class="t-status${winner ? " t-winner-text" : ""}" role="status">${out}${esc(status)}${nextScore}</p><div class="t-actions">${actions}</div><div class="t-bracket t-size-${tournament.size}${losersRoundCount ? " t-double" : ""}"><div class="t-tree"><svg class="t-lines" aria-hidden="true"></svg>${left}${center}${right}</div>${losers}</div>${intro ? introMarkup(tournament, content, intro) : ""}${winner && tournament.celebrate ? championMarkup(tournament, content, winner) : ""}</section>`;
+  return `<section class="page cpu-tournament${player ? " t-player-mode" : ""}"><header><h2>${isTag(tournament) ? `Tournament · ${tournament.size} teams` : `Tournament · ${tournament.size} duelists`}</h2>${player && !winner ? `<button class="t-quit" data-cpu="t-quit" aria-label="Quit tournament" title="Quit tournament">${setupIcon("flag")}<span>Quit tournament</span></button>` : ""}${gearButton}${closeButton}</header>${roundTabs}<div class="t-bracket t-size-${tournament.size}${losersRoundCount ? " t-double" : ""}">${rulesMarkup(rules, player)}<div class="t-tree"><svg class="t-lines" aria-hidden="true"></svg>${tree}</div>${losers}</div><footer><p class="t-status${winner ? " t-winner-text" : ""}" role="status">${out}${esc(status)}${nextScore}</p><div class="t-actions">${actions}</div></footer>${intro ? introMarkup(tournament, content, intro) : ""}${winner && tournament.celebrate ? championMarkup(tournament, content, winner) : ""}</section>`;
 }
 // Player mode's buttons once the tournament has started.
 function playerActions(t, next, wait) {
@@ -1052,34 +1085,6 @@ export function drawBracketLines(tree, tournament) {
         );
       }
     }
-  // Up the centre: the Final to the champion; in double elimination the winners' final to the grand final, then the
-  // grand final (or its bracket reset, drawn above it) to the champion.
-  const final = find(rounds - 1, 0),
-    crown = tree.querySelector(".t-crown .t-face"),
-    grandFinals = tree.querySelectorAll(".t-gf");
-  const up = (from, to, lit, key) => {
-    if (!from || !to) return;
-    const fromBox = box(from),
-      toBox = box(to);
-    paths.push(
-      `<path pathLength="1" class="${lit ? "lit" : ""}${fresh === key ? " fresh" : ""}" d="M${fromBox.x.toFixed(1)} ${fromBox.t.toFixed(1)}V${toBox.b.toFixed(1)}"/>`,
-    );
-  };
-  const key = rounds - 1 + ":0";
-  if (grandFinals.length) {
-    up(
-      final,
-      grandFinals[grandFinals.length - 1],
-      tournament.won[key] != null,
-      key,
-    );
-    up(
-      grandFinals[0],
-      crown,
-      !!champion(tournament),
-      grandFinals.length > 1 ? "G1:0" : "G0:0",
-    );
-  } else up(final, crown, tournament.won[key] != null, key);
   svg.setAttribute("width", tree.scrollWidth);
   svg.setAttribute("height", tree.scrollHeight);
   svg.innerHTML = paths.join("");
