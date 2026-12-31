@@ -47224,5 +47224,149 @@
   "en": "Turns",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Champions",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "registered",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "completed",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "discovered",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Card text and effects",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Card types",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "All achievements",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Runs won by duelist",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Mine",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Global",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Keys",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Devices",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Guide",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Saved replays",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Danger zone",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Shares unlocks, achievements, card sleeves and challenge levels.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Brings your cloud save to this device.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Latest update",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Choose a .zip file",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "or click to choose it",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Installed",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Topics",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Paste a mod's GitHub link: its repository (the .zip of its latest release) or a .zip on GitHub.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Watch the Yu-Gi-Oh! beginner video",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

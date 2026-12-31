@@ -1,13 +1,18 @@
 // Dragging a mod's .zip from the computer into the Mods window (user, 2026-12-25, UI ideas 6.2). Imported by
 // mod-manager.js. A phone has nothing to drag, so CSS shows the drop area only where there is a mouse.
 
+import { SETTINGS_ICONS } from "../ui/settings-desk.js";
+
 // Whether the drag carries files (a dragged link or text is left to the browser).
 const hasFiles = (event) =>
   [...(event.dataTransfer?.types || [])].includes("Files");
 
-// The empty mod list: the drop area on a computer, which also opens the file picker, and a plain line on a phone.
+// Opens the file picker; on a computer a file can also be dropped on it.
+export const dropAreaMarkup = () =>
+  `<button class="mod-drop" data-mod-do="import">${SETTINGS_ICONS.zip}<b class="mod-drop-pc">Drop a mod's .zip file here</b><span class="mod-drop-pc">or click to choose it</span><b class="mod-drop-phone">Choose a .zip file</b></button>`;
+// The empty mod list.
 export const emptyModsMarkup = () =>
-  `<button class="mod-drop" data-mod-do="import"><b>Drop a mod's .zip file here</b><span>No mods installed yet.</span></button><p class="muted mod-none">No mods installed yet.</p>`;
+  `<p class="muted mod-none">No mods installed yet.</p>`;
 // Covers the whole window while a file is dragged over it.
 export const dropCoverMarkup = () =>
   `<div class="mod-drop-cover" aria-hidden="true"><b>Drop a mod's .zip file here</b></div>`;

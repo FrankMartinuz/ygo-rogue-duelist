@@ -47,6 +47,7 @@ import {
 } from "./mod-save-backup.js";
 import { downloadFromLink, checkLink, linkRowMarkup } from "./mod-link.js";
 import {
+  dropAreaMarkup,
   dropCoverMarkup,
   emptyModsMarkup,
   installModDrop,
@@ -200,7 +201,15 @@ export async function openModManager(game) {
   await render();
 }
 // Opens one screen of the Mods window, with the status area of running mod work and its messages on top (mod-status.js).
-const show = (title, html) => ui.dialog(title, statusMarkup() + html);
+// The common window layout (mockup 51, user, 2026-12-31): the last row of buttons stays in place under the list.
+const show = (title, html) => {
+  ui.dialog(title, `<div class="window-body">${statusMarkup()}${html}</div>`);
+  const body = document.querySelector("#modal > .window-body"),
+    foot = body?.querySelector(".mod-manager > .actions:last-of-type");
+  if (!foot) return;
+  foot.className = "window-actions";
+  body.after(foot);
+};
 
 // Draws the Mods window: notes, install buttons and one row per installed mod, in load order.
 async function render() {
@@ -251,7 +260,7 @@ async function render() {
    ${mod.code.length ? `<p class="mod-code">Contains code (${mod.code.length} file${mod.code.length > 1 ? "s" : ""}).</p>` : ""}
    ${mod.looksOnly ? "" : `<p class="muted mod-save"><span>${usesOwnSave(mod) ? "Plays on a separate save for this mod." : "Plays on your normal save."}</span> ${button("Change save…", "save-choice", mod.id)}</p>`}
    <small class="mod-status">${esc(status)}</small>${updateRowMarkup(mod, button)}</div>
-   <div class="mod-actions">${blocked ? button("Trust…", "trust", mod.id) : button(off ? "Turn on" : "Turn off", "toggle", mod.id)}
+   <div class="mod-actions">${blocked ? button("Trust…", "trust", mod.id) : `<button type="button" class="mod-switch" role="switch" aria-checked="${!off}" aria-label="${off ? "Turn on" : "Turn off"}" title="${off ? "Turn on" : "Turn off"}" data-mod-do="toggle" data-mod="${esc(mod.id)}"></button>`}
    ${button("▲", "up", mod.id, i === 0 ? "hidden" : "")}${button("▼", "down", mod.id, i === mods.length - 1 ? "hidden" : "")}
    ${mod.manifest.options?.length ? button("Options…", "options", mod.id) : ""}${button("Export", "export", mod.id)}${button("Remove", "remove", mod.id, "danger")}</div></li>`;
     })
@@ -259,13 +268,14 @@ async function render() {
   show(
     "Mods",
     `<div class="mod-manager">${notes.join("")}
-  <p class="muted">Select a mod's .zip file to install it.</p>
-  <div class="actions">${button("Install a mod…", "import", "", "primary")}${button("Save copies…", "backups")}${canOpenModsFolder() ? button("Open mods folder", "folder") : ""}${canChooseModsFolder() ? button("Change mods folder…", "folder-choose") : ""}${folderInfo?.custom ? button("Default mods folder", "folder-reset") : ""}${mods.some((mod) => mod.manifest.updateUrl) ? button("Check for updates", "check-updates") : ""}${freeStorage ? button("Free mod storage…", "free-storage") : ""}${button("Make a mod", "maker")}${mods.length ? button("Remove all mods…", "remove-all") : ""}</div>
   ${linkRowMarkup(button)}
+  ${dropAreaMarkup()}
   <input id="mod-file" type="file" accept=".zip,.ygomod,application/zip" hidden>
+  <h3>Installed</h3>
   ${mods.length ? `<ol class="mod-list">${rows}</ol>` : unread ? "" : emptyModsMarkup()}
+  <div class="mod-tools">${canOpenModsFolder() ? button("Open mods folder", "folder") : ""}${canChooseModsFolder() ? button("Change mods folder…", "folder-choose") : ""}${folderInfo?.custom ? button("Default mods folder", "folder-reset") : ""}${mods.some((mod) => mod.manifest.updateUrl) ? button("Check for updates", "check-updates") : ""}${freeStorage ? button("Free mod storage…", "free-storage") : ""}${mods.length ? button("Remove all mods…", "remove-all") : ""}</div>
   ${!unread && restart.needed(mods, info.mods) ? `<div class="mod-restart"><span>Restart the game to apply your changes.</span>${button("Restart game", "restart")}</div>` : ""}
-  ${dropCoverMarkup()}</div>`,
+  ${dropCoverMarkup()}<div class="actions">${button("Save copies…", "backups")}${button("Make a mod", "maker")}</div></div>`,
   );
 }
 
@@ -647,7 +657,7 @@ document.addEventListener(
         freeIcons();
         show(
           `${mod.manifest.name}: options`,
-          `<div class="mod-manager">${optionsMarkup(mod, esc)}<div class="mod-actions">${button("Save", "options-save", id)}${button("Back", "back")}</div></div>`,
+          `<div class="mod-manager">${optionsMarkup(mod, esc)}<div class="actions">${button("Save", "options-save", id, "primary")}${button("Back", "back")}</div></div>`,
         );
         return;
       }
@@ -655,10 +665,7 @@ document.addEventListener(
         const mod = await getModInfo(id);
         if (!mod) return;
         await updateMod(id, {
-          options: readOptionInputs(
-            clicked.closest(".mod-manager") || document,
-            mod,
-          ),
+          options: readOptionInputs(clicked.closest("#modal") || document, mod),
         });
         notify("Options saved. Restart the game to use them.", {
           kind: "done",

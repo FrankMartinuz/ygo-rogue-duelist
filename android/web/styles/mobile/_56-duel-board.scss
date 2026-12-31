@@ -13,6 +13,8 @@ $ratio: 1.447;
   position: relative;
   padding: 0;
   container: duel-screen / size;
+  /* Nothing may scroll the board, not even a focus or a click that brings its target into view. */
+  overflow: clip;
   background: palette.$ink;
 
   --relics: 0px;

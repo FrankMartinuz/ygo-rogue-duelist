@@ -68,14 +68,19 @@ async function show(dialog, entries, title, onClosed = null) {
   // image"). It is translated, so Arabic gets it too. The 50K survey's results card (Higher or Lower) was removed on
   // 2026-12-25 (user: "remove the 50K players minigame and results thing from the popup").
   const top = surveyBanner150k();
+  // The window of mockup 52 (user, 2026-12-31): the newest version in a band, then the sheets. The poll keeps its place.
+  const band = parts.length
+    ? `<div class="patch-notes-band"><strong data-no-i18n>${entries[0].version}</strong><span>Latest update</span></div>`
+    : "";
   dialog(
     title,
-    parts.length
-      ? top +
+    `<div class="window-body">${top}${
+      parts.length
+        ? band +
           notes(parts[0]) +
           (parts.length > 1 ? notes(parts.slice(1).join("")) : "")
-      : top +
-          '<p class="muted patch-notes">No patch notes yet. They start with the next update.</p>',
+        : '<p class="muted patch-notes">No patch notes yet. They start with the next update.</p>'
+    }</div><div class="window-actions"><button type="button" class="primary" data-do="close">Got it</button></div>`,
   );
   const first = document.querySelector(
     "#modal .patch-notes, dialog[open] .patch-notes",

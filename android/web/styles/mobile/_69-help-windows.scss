@@ -1,0 +1,757 @@
+/* ==== The windows reached from Settings (mockups 47, 50-52) and How to Play (53, 54) ====
+   They take the common window of _61-windows.scss; the page of topics takes the Collection's frame. */
+@use "sass:math";
+@use "cut";
+@use "palette";
+@use "parts" as *;
+
+/* A coloured square with an icon (src/ui/settings-desk.js). */
+@mixin tile($size: 42px) {
+  @include cut.corners(8px);
+  @include glyph(math.div($size, 2));
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: $size;
+  height: $size;
+  color: palette.$ink;
+  background: palette.$blue;
+
+  @each $tone,
+    $color
+      in (
+        "purple": palette.$purple,
+        "red": palette.$red,
+        "gold": palette.$gold,
+        "green": palette.$green
+      )
+  {
+    &.#{$tone} {
+      background: $color;
+    }
+  }
+}
+@mixin text-button($background: palette.$raised) {
+  @include control;
+  @include centred;
+  padding: 4px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  background: $background;
+}
+@mixin field {
+  @include cut.corners(9px);
+  min-width: 0;
+  height: $touch;
+  min-height: 0;
+  padding: 0 14px;
+  margin: 0;
+  font-size: 16px;
+  color: palette.$text;
+  background: palette.$ink;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ---- Language ---- */
+#modal:not(#_):has(> .window-body > .language-list) {
+  @media (min-width: 651px) and (min-height: 481px) {
+    width: min(760px, 92vw);
+  }
+}
+.language-list:not(#_) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+
+  > button {
+    @include text-button;
+    justify-content: space-between;
+    min-height: 54px;
+
+    > span {
+      flex: 1;
+      text-align: start;
+    }
+    &.active {
+      @include chosen;
+    }
+  }
+}
+
+@media #{$wide} {
+  .language-list:not(#_) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- Link devices ---- */
+.link-devices:not(#_) {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+
+  .link-box {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    background: none;
+    border: 0;
+
+    &[hidden] {
+      display: none;
+    }
+    :is(h3, p) {
+      margin: 0;
+    }
+    > h3 {
+      font-size: 16px;
+      color: palette.$text;
+    }
+    > button,
+    > .link-actions > button {
+      @include text-button;
+      width: 100%;
+      min-height: 50px;
+
+      &.main-action {
+        @include chosen;
+      }
+    }
+    > input {
+      @include field;
+      width: 100%;
+      height: 52px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.15em;
+    }
+  }
+  .link-state {
+    @include cut.corners(9px);
+    padding: 14px;
+    background: palette.$raised;
+
+    > .link-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+
+      > button {
+        font-size: 14px;
+        background: palette.$line;
+      }
+    }
+  }
+  .device-link-code {
+    display: flex;
+    gap: 8px;
+    padding: 0;
+    background: none;
+    border: 0;
+    letter-spacing: 0;
+
+    > span {
+      @include cut.corners(8px);
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 56px;
+      text-align: center;
+      background: palette.$ink;
+    }
+  }
+  .link-code-foot {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+
+    > small {
+      font-size: 13px;
+      line-height: 1.35;
+      color: palette.$muted;
+    }
+    > button {
+      @include text-button;
+      @include glyph(18px);
+      flex: none;
+    }
+  }
+  .link-lists {
+    display: grid;
+    gap: 10px;
+  }
+  .link-list {
+    @include cut.corners(9px);
+    padding: 13px 14px;
+    background: palette.$raised;
+    border: 0;
+
+    > h3 {
+      @include glyph(18px);
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: palette.$text;
+    }
+    &.link-shared > h3 {
+      color: palette.$green;
+    }
+    li {
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: palette.$muted;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+}
+
+/* ---- Mods ---- */
+#modal:not(#_):has(> .window-body > .mod-manager) {
+  @media (min-width: 651px) and (min-height: 481px) {
+    width: min(800px, 94vw);
+  }
+}
+.mod-manager:not(#_) {
+  gap: 12px;
+  max-width: none;
+
+  > :is(p, h3) {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  > h3 {
+    margin-top: 4px;
+    font-size: 17px;
+    color: palette.$text;
+  }
+  .mod-link-row {
+    display: flex;
+    gap: 8px;
+
+    > input {
+      @include field;
+      flex: 1;
+    }
+    > button {
+      @include text-button;
+      @include chosen;
+      flex: none;
+    }
+  }
+  .mod-drop {
+    @include glyph(28px);
+    display: grid;
+    gap: 5px;
+    place-content: center;
+    place-items: center;
+    width: 100%;
+    min-height: 116px;
+    padding: 12px;
+    margin: 0;
+    font-weight: 400;
+    color: palette.$text;
+    background: none;
+    border: 2px dashed palette.$edge;
+    border-radius: 0;
+    box-shadow: none;
+
+    b {
+      font-size: 15px;
+    }
+    span {
+      font-size: 13px;
+    }
+  }
+  .mod-drop-phone {
+    display: none;
+  }
+  .mod-none {
+    display: block;
+  }
+  .mod-drop-cover {
+    border-radius: 0;
+  }
+  .mod-list {
+    gap: 10px;
+    max-height: none;
+    overflow: visible;
+  }
+  .mod-row {
+    @include cut.corners(9px);
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    align-items: flex-start;
+    padding: 12px;
+    background: palette.$raised;
+    border: 0;
+    border-radius: 0;
+    opacity: 1;
+
+    p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    button {
+      @include text-button(palette.$line);
+      font-size: 14px;
+    }
+    .mod-save {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+    }
+    &.off .mod-icon {
+      filter: grayscale(1);
+    }
+  }
+  .mod-icon {
+    border: 0;
+    border-radius: 0;
+    @include cut.corners(8px);
+
+    &.none {
+      color: palette.$ink;
+      background: palette.$purple;
+    }
+  }
+  .mod-actions {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+    max-width: none;
+
+    > .danger {
+      color: palette.$red;
+    }
+  }
+  .mod-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    &:empty {
+      display: none;
+    }
+    > button {
+      @include text-button;
+      font-size: 14px;
+    }
+  }
+  .mod-note {
+    @include cut.corners(9px);
+    padding: 11px 14px;
+    background: palette.$raised;
+    border-radius: 0;
+
+    &.warn {
+      background: palette.$gold-deep;
+    }
+  }
+  .mod-warning {
+    @include cut.corners(9px);
+    padding: 12px 14px;
+    background: palette.$gold-deep;
+    border: 0;
+    border-radius: 0;
+
+    > p {
+      margin: 3px 0 0;
+    }
+  }
+  .mod-restart {
+    @include cut.corners(9px);
+    border-radius: 0;
+    @include chosen;
+
+    > button {
+      @include text-button(palette.$ink);
+    }
+  }
+}
+/* On and off, as every switch of the game. */
+.mod-manager:not(#_) .mod-actions > button.mod-switch {
+  position: relative;
+  align-self: center;
+  width: 46px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  margin-inline-end: auto;
+  background: palette.$line;
+  clip-path: none;
+
+  &::after {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    content: "";
+    background: palette.$text;
+  }
+  &[aria-checked="true"] {
+    background: palette.$green-deep;
+
+    &::after {
+      left: 24px;
+      background: palette.$green;
+    }
+  }
+}
+@media (hover: none), (max-width: 640px) {
+  .mod-manager:not(#_) .mod-drop {
+    > .mod-drop-pc {
+      display: none;
+    }
+    > .mod-drop-phone {
+      display: block;
+    }
+  }
+}
+
+/* ---- Patch notes: the newest version in a band, then the sheets ---- */
+#modal.patch-notes-modal:not(#_):has(> .window-body) {
+  @media (min-width: 651px) and (min-height: 481px) {
+    width: min(1040px, 94vw);
+  }
+
+  .survey-banner {
+    @include cut.corners(12px);
+    margin: 0 0 12px;
+    background: palette.$blue-deep;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    > button {
+      @include text-button;
+      @include chosen;
+    }
+  }
+}
+.patch-notes-band:not(#_) {
+  @include cut.corners(12px);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  background: palette.$purple-deep;
+
+  > strong {
+    display: block;
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  > span {
+    font-size: 14px;
+  }
+}
+
+/* ---- How to Play ---- */
+.page.tutorial-page:not(#_) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: palette.$ink !important;
+
+  > .game-vector-background,
+  > .settings-footer {
+    display: none;
+  }
+  > header {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .tools > button {
+      @include cut.corners(9px);
+    }
+  }
+  > .tutorial-layout {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background: palette.$surface;
+
+    > :is(nav, article) {
+      box-sizing: border-box;
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: none;
+      min-height: 0;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      margin: 0;
+      overflow: hidden auto;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      scrollbar-width: thin;
+
+      > * {
+        flex: none;
+      }
+    }
+    /* Phones show the list of topics, then one topic in its place. */
+    @media (max-width: 899px), (max-height: 500px) {
+      &:not(.topic-open) > :is(article, .tutorial-steps),
+      &.topic-open > nav {
+        display: none;
+      }
+    }
+  }
+  nav {
+    > h3 {
+      margin: 6px 0 0;
+      font-size: 17px;
+      color: palette.$text;
+    }
+    > button {
+      @include control;
+      @include glyph(20px);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 52px;
+      padding: 6px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: start;
+
+      > span:not(.tutorial-number) {
+        flex: 1;
+      }
+      > svg {
+        color: palette.$muted;
+      }
+    }
+  }
+  .tutorial-number {
+    @include tile(32px);
+    font-size: 15px;
+    font-weight: 700;
+    border: 0;
+    border-radius: 0;
+  }
+  .tutorial-start {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+
+    > * {
+      @include text-button;
+      @include glyph(18px);
+      flex: 1 1 auto;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 50px;
+      text-decoration: none;
+
+      &.main-action {
+        @include chosen;
+      }
+    }
+  }
+  article {
+    > h2 {
+      margin: 0;
+      font: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: palette.$text;
+    }
+  }
+  .desk-tile {
+    @include tile;
+  }
+  .tutorial-section {
+    @include cut.corners(9px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 14px;
+    margin: 0;
+    background: palette.$raised;
+    border: 0;
+
+    h3 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 700;
+      color: palette.$text;
+    }
+    p {
+      max-width: none;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    > figure {
+      display: flex;
+      grid-column: 1 / -1;
+      gap: 10px;
+      justify-content: center;
+      margin: 0;
+    }
+  }
+  .tutorial-shot {
+    @include cut.corners(9px);
+    width: 100%;
+    max-width: 460px;
+    min-height: 0;
+    padding: 0;
+    background: palette.$ink;
+    border: 0;
+    border-radius: 0;
+  }
+  .tutorial-steps {
+    display: flex;
+    flex: none;
+    gap: 10px;
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    background: palette.$ink;
+    border: 0;
+
+    > span:empty {
+      display: none;
+    }
+    > button {
+      @include text-button;
+      @include glyph(18px);
+      flex: 1 1 0;
+      flex-direction: row;
+      min-height: 50px;
+      line-height: 1.2;
+
+      > small {
+        @include unseen;
+      }
+    }
+    > .tutorial-next > svg {
+      order: 2;
+    }
+  }
+
+  @media #{$wide} {
+    > header {
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 32px 16px;
+
+      h2 {
+        font-size: 26px;
+      }
+    }
+    > .tutorial-layout {
+      display: grid;
+      grid-template: minmax(0, 1fr) auto / 380px minmax(0, 1fr);
+
+      > nav,
+      &.topic-open > nav {
+        display: flex;
+        grid-row: 1 / 3;
+        padding: 8px 32px 24px;
+        background: palette.$ink;
+
+        > :is(.tutorial-start, h3) {
+          display: none;
+        }
+        > button {
+          background: palette.$surface;
+
+          > svg {
+            display: none;
+          }
+          &.primary {
+            @include chosen;
+
+            > .tutorial-number {
+              color: palette.$action;
+              background: palette.$ink;
+            }
+          }
+        }
+      }
+      > article,
+      &:not(.topic-open) > article {
+        display: flex;
+        gap: 14px;
+        padding: 26px max(40px, calc((100% - 380px - 980px) / 2)) 30px;
+      }
+      > .tutorial-steps,
+      &:not(.topic-open) > .tutorial-steps {
+        display: flex;
+        justify-content: flex-end;
+        padding: 14px max(40px, calc((100% - 380px - 980px) / 2)) 18px;
+        background: none;
+
+        > button {
+          flex: 0 1 auto;
+          padding-inline: 18px;
+        }
+        > .tutorial-previous {
+          margin-inline-end: auto;
+        }
+      }
+    }
+    article > h2 {
+      font-size: 24px;
+    }
+    .tutorial-start {
+      flex-flow: row wrap;
+
+      > * {
+        flex: none;
+        width: auto;
+      }
+    }
+    .tutorial-section {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      padding: 16px;
+
+      > figure {
+        grid-column: auto;
+        width: 300px;
+      }
+    }
+  }
+}

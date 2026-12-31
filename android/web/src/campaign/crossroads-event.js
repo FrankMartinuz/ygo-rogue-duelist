@@ -152,13 +152,15 @@ export function eventPickMarkup(
             return `<button type="button" class="event-relic" data-do="crossroads-pick" data-event-pick="${esc(key)}" aria-pressed="false">${relicArtwork(relicImage(content.artifactInfo[key].art))}<span class="event-relic-text"><b>${esc(name)}</b><span>${esc(text)}</span><small>Shop price ${price}</small></span></button>`;
           })
           .join("");
-  return `<div class="event-pick" data-count="${options.count}"><p>${ask}</p><div class="${options.cards ? "cardgrid relic-card-choices" : "event-relics"}">${choices}</div><div class="pick-confirm">${options.count > 1 ? `<output class="event-picked">0 / ${options.count}</output>` : ""}${button(confirm, "crossroads-confirm", "disabled", "primary")}</div></div>`;
+  return `<div class="window-body event-pick" data-count="${options.count}"><p>${ask}</p><div class="${options.cards ? "cardgrid relic-card-choices" : "event-relics"}">${choices}</div></div><div class="window-actions">${options.count > 1 ? `<output class="event-picked">0 / ${options.count}</output>` : ""}${button(confirm, "crossroads-confirm", "disabled", "primary")}</div>`;
 }
 
 // A tap on a choice: picks it or puts it back. With one to pick, a tap moves the pick; a full hand takes no more.
 export function toggleEventPick(choice) {
-  const window = choice.closest(".event-pick"),
-    count = Number(window.dataset.count),
+  const page = choice.closest(".event-pick"),
+    // The count and the button stand under the choices, in the window's own row.
+    window = page.parentElement || page,
+    count = Number(page.dataset.count),
     chosen = [...window.querySelectorAll('[aria-pressed="true"]')],
     on = choice.getAttribute("aria-pressed") !== "true";
   if (on && count === 1) for (const other of chosen) press(other, false);

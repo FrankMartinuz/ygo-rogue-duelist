@@ -73,7 +73,7 @@ export function cloudSettingsMarkup(
     enabled && code
       ? "On: backed up while you play and when you leave the game."
       : "Backs up while you play and when you leave the game; a code restores it on any device.";
-  return `<label class="set-row"><span class="set-text"><b>Cloud Save</b><small>${desc}</small></span><input type="checkbox" class="switch" id="cloud-saves-enabled" ${enabled ? "checked" : ""}></label>${on}<div class="settings-actions">${btn("Restore from code", "cloud-restore-open")}</div>${kept}<details><summary>How cloud save works</summary>${PRIVACY}</details>`;
+  return `<label class="set-row"><span class="set-text"><b>Cloud Save</b><small>${desc}</small></span><input type="checkbox" class="switch" id="cloud-saves-enabled" ${enabled ? "checked" : ""}></label>${on}${kept}<details><summary>How cloud save works</summary>${PRIVACY}</details>`;
 }
 
 // Shows the cloud code. Keeping it somewhere safe is what the window is for, so those two buttons stand out (user,
