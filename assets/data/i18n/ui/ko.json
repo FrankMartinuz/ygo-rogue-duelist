@@ -8148,5 +8148,12 @@
  "Pick a glowing card, or ✕ to activate this one.": "빛나는 카드를 선택하거나 ✕로 이 카드를 발동합니다.",
  "✓ to confirm, ✕ to go back.": "✓ 확인, ✕ 뒤로.",
  "Legacy Animations": "기존 애니메이션",
- "Removes the animations added in version 0.2.72.": "버전 0.2.72에서 추가된 애니메이션을 제거합니다."
+ "Removes the animations added in version 0.2.72.": "버전 0.2.72에서 추가된 애니메이션을 제거합니다.",
+ "Chaos Knight": "혼돈의 기사",
+ "Total Control": "완전 지배",
+ "Fortress of the Deep": "심해의 요새",
+ "Unlock loadout": "로드아웃 해금",
+ "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "어둠의 유희로 한 런에서 의식 몬스터를 소환한 듀얼에 3번 승리하기",
+ "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "카이바 세토로 메인 덱에 푸른 눈의 백룡 없이 보스 쓰러뜨리기",
+ "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "마해룡으로 메인 덱의 몬스터를 물 속성만으로 구성해 보스 쓰러뜨리기"
 }

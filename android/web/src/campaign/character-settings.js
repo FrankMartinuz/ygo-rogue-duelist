@@ -172,7 +172,8 @@ export const SHARED_MARKS_NOTE =
   "★ and ✕ you set during a run are saved, and every new run starts with them, whichever character you play.";
 // The pane shown in the character's settings window and in the duel's Character tab.
 // trackTitle (2026-11-27): the name of this duelist's chosen track (settings.characterMusic), shown on its music row.
-// loadouts: the names of the character's two loadouts, when it has a second one (the per-loadout switch shows then).
+// loadouts: the names of the character's loadouts by variant number (a number it lacks is an empty slot), when it has a
+// second one (the per-loadout switch shows then).
 export function characterPane(
   settings,
   index,

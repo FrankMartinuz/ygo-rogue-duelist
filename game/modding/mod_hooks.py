@@ -512,13 +512,17 @@ def _change_loadout(content, c, variant, row):
 
 def _hide_loadouts(c, variants):
     """Loadouts a mod takes away (X0dia on Discord, Dec 10: "make it so that characters have only one loadout"): 1 is the
-    alternate, 2 and 3 the extra loadouts; the main loadout (0) always stays. Variant numbers keep their meaning.
+    alternate, 2 and 3 the extra loadouts, 4 the challenge loadout; the main loadout (0) always stays. Variant numbers keep their meaning.
     """
+    import character_variants
+
     hide = {int(variant) for variant in variants}
     if 0 in hide:
         raise ValueError(f"{c['name']}: the main loadout cannot be hidden")
     if 1 in hide:
         c.pop("alternate", None)
+    if character_variants.CHALLENGE_VARIANT in hide:
+        c.pop("challenge_loadout", None)
     if c.get("extra_loadouts"):
         c["extra_loadouts"] = [
             row for i, row in enumerate(c["extra_loadouts"]) if i + 2 not in hide
@@ -573,6 +577,7 @@ def apply_characters(content) -> None:
                     for row in [
                         c,
                         c.get("alternate") or {},
+                        c.get("challenge_loadout") or {},
                         *(c.get("extra_loadouts") or []),
                     ]:
                         if row.get("starting_packs"):
@@ -628,9 +633,13 @@ def apply_characters(content) -> None:
                 attempt(check_background)
         roster = data.get("roster") or {}
         if roster.get("one_loadout"):
+            import character_variants
+
             # Every duelist plays its main loadout only (the game's and the mods' added before this one).
             for c in content.CHARACTERS:
-                attempt(_hide_loadouts, c, [1, 2, 3])
+                attempt(
+                    _hide_loadouts, c, [1, 2, 3, character_variants.CHALLENGE_VARIANT]
+                )
         for ref in roster.get("hide", []):
 
             def hide(ref=ref):
@@ -3013,6 +3022,11 @@ def cards_installed(game) -> None:
                 else []
             )
             + list(character.get("extra_loadouts") or [])
+            + (
+                [character["challenge_loadout"]]
+                if character.get("challenge_loadout")
+                else []
+            )
         )
         for row in rows:
             missing = [

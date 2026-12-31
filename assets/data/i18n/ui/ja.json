@@ -8152,5 +8152,12 @@
  "Pick a glowing card, or ✕ to activate this one.": "光っているカードを選択、✕でこのカードを発動。",
  "✓ to confirm, ✕ to go back.": "✓で決定、✕で戻る。",
  "Legacy Animations": "従来のアニメーション",
- "Removes the animations added in version 0.2.72.": "バージョン0.2.72で追加されたアニメーションを使いません。"
+ "Removes the animations added in version 0.2.72.": "バージョン0.2.72で追加されたアニメーションを使いません。",
+ "Chaos Knight": "混沌の騎士",
+ "Total Control": "完全支配",
+ "Fortress of the Deep": "深海の要塞",
+ "Unlock loadout": "ロードアウトを解放",
+ "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "闇遊戯で、儀式モンスターを召喚したデュエルに1回のランで3回勝利する",
+ "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "海馬瀬人で、メインデッキに「青眼の白龍」を入れずにボスを倒す",
+ "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "梶木漁太で、メインデッキのモンスターを水属性のみにしてボスを倒す"
 }

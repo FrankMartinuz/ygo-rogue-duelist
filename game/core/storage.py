@@ -151,6 +151,7 @@ def profile():
         "achievement_notices": [],
         "character_levels": {},
         "character_last_levels": {},
+        "loadout_challenges": {},
         "sleeve_stats": {},
     }.items():
         if key in player_profile and not isinstance(player_profile[key], type(default)):
@@ -977,14 +978,15 @@ def merge_room_profile(incoming, current=None):
     merged = dict(incoming)
     for key, value in current.items():
         merged.setdefault(key, value)
-    levels = dict(current.get("character_levels") or {})
-    for key, value in (incoming.get("character_levels") or {}).items():
-        try:
-            levels[key] = max(int(levels.get(key, -1)), int(value))
-        except (TypeError, ValueError):
-            pass
-    if levels:
-        merged["character_levels"] = levels
+    for field in ("character_levels", "loadout_challenges"):
+        best = dict(current.get(field) or {})
+        for key, value in (incoming.get(field) or {}).items():
+            try:
+                best[key] = max(int(best.get(key, -1)), int(value))
+            except (TypeError, ValueError):
+                pass
+        if best:
+            merged[field] = best
     for key in (
         "unlocked",
         "won_as",

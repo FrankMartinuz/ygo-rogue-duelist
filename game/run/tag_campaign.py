@@ -2211,7 +2211,13 @@ class TagCampaign:
                 curses=[],
                 boss_cursed=[],
             )
-            for key in ("encore_opponent", "variant_unlocked", "finished_at", "loss"):
+            for key in (
+                "encore_opponent",
+                "variant_unlocked",
+                "loadout_unlocked",
+                "finished_at",
+                "loss",
+            ):
                 run.pop(key, None)
             run.setdefault("previous_loop_opponents", []).append(
                 run.get("defeated_opponents", [])

@@ -1,0 +1,110 @@
+{
+ "ar": {
+  "Chaos Knight": "فارس الفوضى",
+  "Total Control": "سيطرة كاملة",
+  "Fortress of the Deep": "قلعة الأعماق",
+  "Unlock loadout": "فتح التشكيلة",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "مع يامي يوغي، اربح 3 مبارزات في جولة واحدة استدعيت في كل منها وحش طقوس",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "مع سيتو كايبا، اهزم زعيمًا دون وجود التنين الأبيض أزرق العينين في مجموعتك الرئيسية",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "مع ماكو تسونامي، اهزم زعيمًا وكل الوحوش في مجموعتك الرئيسية من سمة الماء"
+ },
+ "de": {
+  "Chaos Knight": "Chaosritter",
+  "Total Control": "Totale Kontrolle",
+  "Fortress of the Deep": "Festung der Tiefe",
+  "Unlock loadout": "Ausrüstung freischalten",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "Gewinne als Yami Yugi in einem Run 3 Duelle, in denen du ein Ritualmonster beschworen hast",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "Besiege als Seto Kaiba einen Boss ohne Blauäugiger w. Drache in deinem Main Deck",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "Besiege als Mako Tsunami einen Boss mit ausschließlich WASSER Monstern in deinem Main Deck"
+ },
+ "es": {
+  "Chaos Knight": "Caballero del Caos",
+  "Total Control": "Control Total",
+  "Fortress of the Deep": "Fortaleza Abisal",
+  "Unlock loadout": "Desbloquear equipamiento",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "Con Yami Yugi, gana 3 duelos de una misma run en los que hayas Invocado un Monstruo de Ritual",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "Con Seto Kaiba, derrota a un jefe sin Dragón Blanco de Ojos Azules en tu Deck Principal",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "Con Mako Tsunami, derrota a un jefe con solo monstruos de AGUA en tu Deck Principal"
+ },
+ "fr": {
+  "Chaos Knight": "Chevalier du Chaos",
+  "Total Control": "Contrôle Total",
+  "Fortress of the Deep": "Forteresse des Abysses",
+  "Unlock loadout": "Débloquer un équipement",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "Avec Yami Yugi, remporte 3 duels d’une même run en ayant Invoqué un monstre Rituel",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "Avec Seto Kaiba, bats un boss sans Dragon Blanc aux Yeux Bleus dans ton Main Deck",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "Avec Mako Tsunami, bats un boss avec uniquement des monstres EAU dans ton Main Deck"
+ },
+ "id": {
+  "Chaos Knight": "Ksatria Kekacauan",
+  "Total Control": "Kendali Penuh",
+  "Fortress of the Deep": "Benteng Laut Dalam",
+  "Unlock loadout": "Buka Varian",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "Sebagai Yami Yugi, menangkan 3 Duel dalam satu run saat kamu melakukan Summon Monster Ritual",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "Sebagai Seto Kaiba, kalahkan Bos tanpa Blue-Eyes White Dragon di Main Deck-mu",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "Sebagai Mako Tsunami, kalahkan Bos dengan hanya monster WATER di Main Deck-mu"
+ },
+ "it": {
+  "Chaos Knight": "Cavaliere del Caos",
+  "Total Control": "Controllo Totale",
+  "Fortress of the Deep": "Fortezza degli Abissi",
+  "Unlock loadout": "Sblocca un equipaggiamento",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "Con Yami Yugi, vinci 3 duelli della stessa run in cui hai Evocato un Mostro Rituale",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "Con Seto Kaiba, sconfiggi un boss senza Drago Bianco Occhi Blu nel tuo Main Deck",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "Con Mako Tsunami, sconfiggi un boss con soli mostri ACQUA nel tuo Main Deck"
+ },
+ "ja": {
+  "Chaos Knight": "混沌の騎士",
+  "Total Control": "完全支配",
+  "Fortress of the Deep": "深海の要塞",
+  "Unlock loadout": "ロードアウトを解放",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "闇遊戯で、儀式モンスターを召喚したデュエルに1回のランで3回勝利する",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "海馬瀬人で、メインデッキに「青眼の白龍」を入れずにボスを倒す",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "梶木漁太で、メインデッキのモンスターを水属性のみにしてボスを倒す"
+ },
+ "ko": {
+  "Chaos Knight": "혼돈의 기사",
+  "Total Control": "완전 지배",
+  "Fortress of the Deep": "심해의 요새",
+  "Unlock loadout": "로드아웃 해금",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "어둠의 유희로 한 런에서 의식 몬스터를 소환한 듀얼에 3번 승리하기",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "카이바 세토로 메인 덱에 푸른 눈의 백룡 없이 보스 쓰러뜨리기",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "마해룡으로 메인 덱의 몬스터를 물 속성만으로 구성해 보스 쓰러뜨리기"
+ },
+ "pt": {
+  "Chaos Knight": "Cavaleiro do Caos",
+  "Total Control": "Controle Total",
+  "Fortress of the Deep": "Fortaleza das Profundezas",
+  "Unlock loadout": "Desbloquear um equipamento",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "Com Yami Yugi, vença 3 duelos da mesma run em que tenha Invocado um Monstro de Ritual",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "Com Seto Kaiba, vença um chefe sem Dragão Branco de Olhos Azuis no seu Deck Principal",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "Com Mako Tsunami, vença um chefe apenas com monstros de ÁGUA no seu Deck Principal"
+ },
+ "tr": {
+  "Chaos Knight": "Kaos Şövalyesi",
+  "Total Control": "Tam Kontrol",
+  "Fortress of the Deep": "Derinlerin Kalesi",
+  "Unlock loadout": "Teçhizatın kilidini aç",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "Yami Yugi ile tek bir koşuda Ritüel Canavarı Çağırdığın 3 düello kazan",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "Seto Kaiba ile Ana Destende Mavi Gözlü Beyaz Ejderha olmadan bir baş düşmanı yen",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "Mako Tsunami ile Ana Destende yalnızca SU canavarları varken bir baş düşmanı yen"
+ },
+ "zh": {
+  "Chaos Knight": "混沌骑士",
+  "Total Control": "完全掌控",
+  "Fortress of the Deep": "深海要塞",
+  "Unlock loadout": "解锁流派",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "使用暗游戏，在一局中赢得3场召唤过仪式怪兽的决斗",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "使用海马濑人，在主卡组没有青眼白龙的情况下击败首领",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "使用梶木渔太，在主卡组只有水属性怪兽的情况下击败首领"
+ },
+ "zh-tw": {
+  "Chaos Knight": "混沌騎士",
+  "Total Control": "完全掌控",
+  "Fortress of the Deep": "深海要塞",
+  "Unlock loadout": "解鎖流派",
+  "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster": "使用暗遊戲，在一局中贏得3場召喚過儀式怪獸的決鬥",
+  "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck": "使用海馬瀨人，在主牌組沒有青眼白龍的情況下擊敗首領",
+  "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck": "使用梶木漁太，在主牌組只有水屬性怪獸的情況下擊敗首領"
+ }
+}

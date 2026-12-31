@@ -597,6 +597,7 @@ import {
   unlockedLevel,
 } from "./src/campaign/difficulty-preference.js";
 import {
+  CHALLENGE_VARIANT,
   loadoutCharacter,
   loadoutUnlocked,
   loadoutSelector,
@@ -4870,15 +4871,17 @@ function galleryBackgroundGroups(data, scenes) {
   const characters = (data.playable || []).flatMap((i) => {
     const x = data.characters[i];
     if (!x) return [];
-    const a = x.alternate;
     return [
       {
         src: "assets/" + (x.background || `character-backgrounds/${i}.jpg`),
         name: x.name,
       },
-      ...(a?.background
-        ? [{ src: "assets/" + a.background, name: `${x.name} · ${a.name}` }]
-        : []),
+      ...[x.alternate, x.challenge_loadout]
+        .filter((loadout) => loadout?.background)
+        .map((loadout) => ({
+          src: "assets/" + loadout.background,
+          name: `${x.name} · ${loadout.name}`,
+        })),
     ];
   });
   return { duel, characters };
@@ -9073,11 +9076,16 @@ function sendSavedTagMarks(view) {
   });
 }
 let charEditor = null;
+// The names of a duelist's loadouts by variant number, or null with only one.
 const paneLoadouts = (index) => {
   const c = content.characters[index];
-  return c?.alternate && !c.copycat
-    ? [c.loadout_name || "Loadout 1", c.alternate.name || "Loadout 2"]
-    : null;
+  if (!c?.alternate || c.copycat) return null;
+  const names = [
+    c.loadout_name || "Loadout 1",
+    c.alternate.name || "Loadout 2",
+  ];
+  if (c.challenge_loadout) names[CHALLENGE_VARIANT] = c.challenge_loadout.name;
+  return names;
 };
 // Opens a duelist's settings window (marks, favourite packs); `from` says where to return on close.
 function openCharacterSettings(index, from = "select") {
@@ -9193,7 +9201,7 @@ function openMarksEditor(index, owner = Number(String(index).split("@")[0])) {
   dialog(
     index === SHARED_MARKS
       ? "Every character · Card marks"
-      : `${c?.name || "Character"}${loadout && c?.alternate ? ` · ${c.alternate.name}` : ""} · Card marks`,
+      : `${c?.name || "Character"}${loadout ? ` · ${paneLoadouts(owner)?.[loadout] || ""}` : ""} · Card marks`,
     editorMarkup(index, charEditor, packSources(c, content.packs)),
   );
   fillMarksEditor();
@@ -9602,11 +9610,20 @@ function afterWinMarkup(run, next) {
 function sleeveUnlockMarkup(run) {
   return `<section class="sleeve-unlock" aria-label="Card sleeve unlocked"><img src="${sleeveImage(content, run.character)}" alt=""><div><p class="sleeve-unlock-eyebrow">Card sleeve unlocked</p><h2>${esc(content.characters[run.character]?.name || "")}</h2><p>Choose it in Settings › Display.</p></div></section>`;
 }
-// The run that unlocks a character's second variant shows it off: its art, name, signature cards and starting relic.
+// The run that unlocks a character's second variant or challenge loadout shows it off: its art, name, signature cards
+// and starting relic.
 function variantUnlockMarkup(run) {
-  const base = content.characters[run.character],
-    alt = base?.alternate;
-  if (!run.variant_unlocked || !alt) return "";
+  const base = content.characters[run.character];
+  return [
+    run.variant_unlocked && base?.alternate,
+    run.loadout_unlocked && base?.challenge_loadout,
+  ]
+    .filter(Boolean)
+    .map((loadout) => unlockedLoadoutMarkup(run, loadout))
+    .join("");
+}
+// One newly opened loadout on the end screen.
+function unlockedLoadoutMarkup(run, alt) {
   const cards = alt.cards
       .slice(0, 3)
       .map((name) => content.cards.find((row) => row.name === name)?.id)
@@ -9804,6 +9821,7 @@ function duelSignatureMonsters() {
         const names = [
           ...(duelist.cards || []),
           ...(duelist.alternate?.cards || []),
+          ...(duelist.challenge_loadout?.cards || []),
         ];
         return names
           .map((name) => content.cards.find((row) => row.name === name)?.id)

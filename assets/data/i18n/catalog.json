@@ -46504,5 +46504,47 @@
   "en": "Removes the animations added in version 0.2.72.",
   "kind": "exact",
   "ctx": "line under the switch Legacy Animations"
+ },
+ {
+  "group": "character",
+  "en": "Chaos Knight",
+  "kind": "exact",
+  "ctx": "challenge loadout: name, reward or challenge"
+ },
+ {
+  "group": "character",
+  "en": "Total Control",
+  "kind": "exact",
+  "ctx": "challenge loadout: name, reward or challenge"
+ },
+ {
+  "group": "character",
+  "en": "Fortress of the Deep",
+  "kind": "exact",
+  "ctx": "challenge loadout: name, reward or challenge"
+ },
+ {
+  "group": "character",
+  "en": "Unlock loadout",
+  "kind": "exact",
+  "ctx": "challenge loadout: name, reward or challenge"
+ },
+ {
+  "group": "character",
+  "en": "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster",
+  "kind": "exact",
+  "ctx": "challenge loadout: name, reward or challenge"
+ },
+ {
+  "group": "character",
+  "en": "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck",
+  "kind": "exact",
+  "ctx": "challenge loadout: name, reward or challenge"
+ },
+ {
+  "group": "character",
+  "en": "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck",
+  "kind": "exact",
+  "ctx": "challenge loadout: name, reward or challenge"
  }
 ]

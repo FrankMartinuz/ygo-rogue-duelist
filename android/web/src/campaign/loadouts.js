@@ -1,16 +1,21 @@
 // Used by mobile.js and tag-ui.js (and the mod schemas that describe extra_loadouts).
 // A character's loadouts (2026-12-07): 0 is the main loadout, 1 the alternate, 2 and 3 the extra loadouts mods add
-// (c.extra_loadouts, character_variants.py). Shared by the solo and Tag character screens.
+// (c.extra_loadouts, character_variants.py), 4 the challenge loadout (c.challenge_loadout), opened by the duelist's own
+// challenge (loadout_challenges.py). Shared by the solo and Tag character screens.
 import { alternateUnlocked, unlockedLevel } from "./difficulty-preference.js";
 
 // Default challenge level a mod loadout needs when it names no unlock_level.
 const UNLOCK_LEVEL = 2;
+// The challenge loadout's variant number (character_variants.CHALLENGE_VARIANT).
+export const CHALLENGE_VARIANT = 4;
 // The buttons for a character: variant number, name, and for mod loadouts the unlock level.
 export function loadoutList(c) {
   if (!c) return [];
   const list = [{ variant: 0, name: c.loadout_name || "Standard" }];
   if (c.alternate)
     list.push({ variant: 1, name: c.alternate.name, alternate: true });
+  if (c.challenge_loadout)
+    list.push({ variant: CHALLENGE_VARIANT, name: c.challenge_loadout.name });
   (c.extra_loadouts || []).forEach((row, i) =>
     list.push({
       variant: i + 2,
@@ -20,14 +25,15 @@ export function loadoutList(c) {
   );
   return list;
 }
+// The data of a loadout other than the main one; undefined when the character has none with that number.
+function loadoutRow(base, variant) {
+  if (variant === 1) return base?.alternate;
+  if (variant === CHALLENGE_VARIANT) return base?.challenge_loadout;
+  return base?.extra_loadouts?.[variant - 2];
+}
 // The character as that loadout plays it (its packs, relic, signature cards), keeping the character's name.
 export function loadoutCharacter(base, variant) {
-  const row =
-    variant === 1
-      ? base?.alternate
-      : variant >= 2
-        ? base?.extra_loadouts?.[variant - 2]
-        : null;
+  const row = loadoutRow(base, variant);
   return row ? { ...base, ...row, name: base.name } : base;
 }
 // `base` is the character's data; `profile` the player profile. variants_unlocked in the profile opens everything.
@@ -35,8 +41,13 @@ export function loadoutUnlocked(profile, character, variant, base) {
   if (!variant) return true;
   if (variant === 1)
     return !!base?.alternate && alternateUnlocked(profile, character);
-  const row = base?.extra_loadouts?.[variant - 2];
+  const row = loadoutRow(base, variant);
   if (!row) return false;
+  if (variant === CHALLENGE_VARIANT)
+    return (
+      !!profile?.variants_unlocked ||
+      (profile?.loadout_challenges?.[character] ?? 0) >= row.challenge.target
+    );
   // A mod loadout with "unlock" opens with an achievement (mod_unlocks.py fills profile.mod_locks).
   if (row.unlock) {
     const lock = profile?.mod_locks?.[`loadout:${character}:${row.name}`];
@@ -57,14 +68,15 @@ export function loadoutLockText(
   character = null,
 ) {
   if (variant === 1) return "Beat Challenge LVL 2 or LVL -1";
-  const row = base?.extra_loadouts?.[variant - 2];
+  const row = loadoutRow(base, variant);
+  if (variant === CHALLENGE_VARIANT) return row?.challenge.text || "Locked";
   if (row?.unlock)
     return (
       profile?.mod_locks?.[`loadout:${character}:${row.name}`]?.text ||
       row.unlock.description ||
       "Locked"
     );
-  return `Beat Challenge LVL ${base?.extra_loadouts?.[variant - 2]?.unlock_level ?? UNLOCK_LEVEL}`;
+  return `Beat Challenge LVL ${row?.unlock_level ?? UNLOCK_LEVEL}`;
 }
 // The loadout buttons. attr(variant) gives each button its action attributes (data-do / data-tag ...).
 export function loadoutSelector({
@@ -87,7 +99,14 @@ export function loadoutSelector({
       return `<button ${attr(l.variant)} class="${l.variant === variant ? "active" : ""}" ${open ? "" : `disabled title="${esc(loadoutLockText(base, l.variant, profile, character))}"`}>${esc(l.name)}</button>`;
     })
     .join("");
-  return `<div class="variant-selector${list.length > 2 ? " variant-selector-many" : ""}">${buttons}${locked.length ? `<small>${esc(loadoutLockText(base, locked[0].variant, profile, character))}</small>` : ""}</div>`;
+  // With several loadouts locked, each line starts with the name of the loadout it opens.
+  const lockLines = locked
+    .map(
+      (l) =>
+        `<small>${locked.length > 1 ? `<b>${esc(l.name)}</b> · ` : ""}<span>${esc(loadoutLockText(base, l.variant, profile, character))}</span></small>`,
+    )
+    .join("");
+  return `<div class="variant-selector${list.length > 2 ? " variant-selector-many" : ""}">${buttons}${lockLines}</div>`;
 }
 // The character screen's Random button (itch, thornwhip, Dec 12: "a button that picks a random duelist with a random deck,
 // on the highest challenge level unlocked"; user: "the random button exists, just make it work as described"): another

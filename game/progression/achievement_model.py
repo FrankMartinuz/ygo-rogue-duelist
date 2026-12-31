@@ -1,10 +1,14 @@
 """Builds the achievements list for the Achievements screen.
 
 entries() is sent to the client with every state (android/mobile_backend.py) and compared before and after a duel by
-campaign_expansion to find what a duel newly completed. Rows come from duelist unlocks, sleeve progress
-(sleeve_progress.py), the Shadow Betting unlock and mods (mod_hooks.achievements)."""
+campaign_expansion to find what a duel newly completed. Rows come from duelist unlocks, challenge
+loadouts, sleeve progress (sleeve_progress.py), the Shadow Betting unlock and mods (mod_hooks.achievements).
+"""
+
+from typing import Any
 
 import campaign as game
+import character_variants
 import storage
 import unlocks
 from content import CHARACTERS, PLAYABLE_IDS
@@ -28,6 +32,32 @@ def opening_duel_loss(run: Run, won):
         return False
     last = (run.get("timeline") or [{}])[-1]
     return last.get("duel") == 1 and not last.get("won")
+
+
+def _loadout_rows(p: Profile) -> list[dict]:
+    """One row per duelist with a challenge loadout (loadout_challenges.py)."""
+    rows = []
+    for index in PLAYABLE_IDS:
+        loadout: Any = CHARACTERS[index].get("challenge_loadout")
+        if not loadout:
+            continue
+        value = character_variants.challenge_progress(p, index)
+        target = loadout["challenge"]["target"]
+        rows.append(
+            dict(
+                id=f"loadout:{index}",
+                name=loadout["name"],
+                reward="Unlock loadout",
+                description=loadout["challenge"]["text"],
+                value=value,
+                target=target,
+                done=value >= target,
+                cumulative=False,
+                testing=bool(p.get("variants_unlocked")) and value < target,
+                image=loadout["background"],
+            )
+        )
+    return rows
 
 
 def entries(profile: Profile | None = None):
@@ -66,6 +96,7 @@ def entries(profile: Profile | None = None):
                 testing=i in p["unlocked"] and value < target,
             )
         )
+    rows += _loadout_rows(p)
     import sleeve_progress
 
     rows += sleeve_progress.achievements(p)
@@ -88,8 +119,8 @@ def entries(profile: Profile | None = None):
     )
     for row in rows:
         kind, key = row["id"].split(":", 1)
-        # Sleeve and feature rows bring their own image.
-        if kind in ("sleeve", "feature"):
+        # Sleeve, feature and loadout rows bring their own image.
+        if kind in ("sleeve", "feature", "loadout"):
             continue
         row["image"] = (
             CHARACTERS[int(key)]["sprite"]
