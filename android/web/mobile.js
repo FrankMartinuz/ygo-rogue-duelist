@@ -1313,7 +1313,7 @@ function levelMenu({ start = false } = {}) {
     `<button data-do="${start ? "choose-level-start" : "choose-level"}" data-level="${level}" ${locked ? "disabled" : ""}>${levelBadge(level)}<span class="challenge-level-copy"><b>${locked ? "Beat lvl " + (level - 1) + " to unlock" : text}</b>${locked ? "<small>??????????</small>" : level > 1 ? "<small>Includes all previous modifiers</small>" : ""}${level >= 0 && level <= beaten ? "<small>Completed</small>" : ""}</span></button>`;
   dialog(
     "Challenge level",
-    `<p>Modifiers accumulate. Clear a full run to unlock the next level for this character.</p>${sharedStart(state.profile) > beaten + 1 ? `<p class="muted" data-no-i18n>${translateWith("Three of your duelists have beaten Level {0}, so every duelist can start at Level {1}.", sharedBeaten(state.profile), sharedStart(state.profile))}</p>` : ""}<div class="level-list">${state.profile.relicless_unlocked ? row(-1, relicFreeText) : ""}${levelText.map((text, i) => row(i, text, i > open)).join("")}</div>`,
+    `<p>Modifiers accumulate. Clear a full run with any duelist to unlock the next level for all of them, up to Level 6.</p>${sharedStart(state.profile) > beaten + 1 ? `<p class="muted" data-no-i18n>${translateWith("One of your duelists has beaten Level {0}, so every duelist can start at Level {1}.", sharedBeaten(state.profile), sharedStart(state.profile))}</p>` : ""}<div class="level-list">${state.profile.relicless_unlocked ? row(-1, relicFreeText) : ""}${levelText.map((text, i) => row(i, text, i > open)).join("")}</div>`,
   );
 }
 
@@ -9588,7 +9588,7 @@ function renderEnding() {
       : null;
   shell(
     won ? "Run complete" : "Game over",
-    `<div class="scroll run-end" data-run-outcome="${won ? "victory" : "defeat"}"><div class="run-end-layout"><div class="run-end-left">${variantUnlockMarkup(run)}${won && run.sleeve_unlocked ? sleeveUnlockMarkup(run) : ""}${conquered ? shadowVictoryMarkup(esc(character().name)) : ""}${won && run.level_unlocked != null ? `<section class="level-unlock" aria-label="Challenge level unlocked">${unlockSparkles()}<h2>CHALLENGE LVL ${run.level_unlocked} UNLOCKED</h2><p>Clear a full run to unlock the next level for ${esc(character().name)}.</p></section>` : ""}<section class="run-end-unlocks"><h3>Unlocked during this run</h3><div class="run-end-unlock-list">${
+    `<div class="scroll run-end" data-run-outcome="${won ? "victory" : "defeat"}"><div class="run-end-layout"><div class="run-end-left">${variantUnlockMarkup(run)}${won && run.sleeve_unlocked ? sleeveUnlockMarkup(run) : ""}${conquered ? shadowVictoryMarkup(esc(character().name)) : ""}${won && run.level_unlocked != null ? `<section class="level-unlock" aria-label="Challenge level unlocked">${unlockSparkles()}<h2>CHALLENGE LVL ${run.level_unlocked} UNLOCKED</h2><p>Clear a full run to unlock the next level.</p></section>` : ""}<section class="run-end-unlocks"><h3>Unlocked during this run</h3><div class="run-end-unlock-list">${
       state.achievements
         .filter(
           (a) =>
