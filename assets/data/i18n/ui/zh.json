@@ -8326,5 +8326,13 @@
  "{0} owned · {1} in the Side Deck": "拥有{0}张 · 副卡组中{1}张",
  "{0} deck checks · {1} UC restrictions": "{0}项卡组提示 · {1}项UC限制",
  "Deck size and copies OK · {0} UC restrictions": "卡组张数无误 · {0}项UC限制",
- "Saved draft": "已保存的草稿"
+ "Saved draft": "已保存的草稿",
+ "{0} is locked in on a hidden opponent · pick another": "{0} 已锁定一名隐藏对手 · 请选择其他对手",
+ "Waiting for teammate…": "等待队友…",
+ "Your teammate is choosing a response.": "你的队友正在选择响应。",
+ "Your opponent is choosing a response.": "你的对手正在选择响应。",
+ "{0} ms · direct": "{0} ms · 直连",
+ "Room code {0}": "房间代码 {0}",
+ "Teammate lost connection. Waiting for them to return": "队友已断线。正在等待其返回",
+ "Opponent lost connection. Waiting for them to return": "对手已断线。正在等待其返回"
 }

@@ -8239,5 +8239,13 @@
  "{0} owned · {1} in the Side Deck": "{0} im Besitz · {1} im Side Deck",
  "{0} deck checks · {1} UC restrictions": "{0} Deck-Hinweise · {1} UC-Beschränkungen",
  "Deck size and copies OK · {0} UC restrictions": "Deckgröße und Kopien in Ordnung · {0} UC-Beschränkungen",
- "Saved draft": "Gespeicherter Entwurf"
+ "Saved draft": "Gespeicherter Entwurf",
+ "{0} is locked in on a hidden opponent · pick another": "{0} hat einen verdeckten Gegner bestätigt · wähle einen anderen",
+ "Waiting for teammate…": "Warte auf Teampartner…",
+ "Your teammate is choosing a response.": "Dein Teampartner wählt eine Antwort.",
+ "Your opponent is choosing a response.": "Dein Gegner wählt eine Antwort.",
+ "{0} ms · direct": "{0} ms · direkt",
+ "Room code {0}": "Raumcode {0}",
+ "Teammate lost connection. Waiting for them to return": "Verbindung zum Teampartner verloren. Warte auf Rückkehr",
+ "Opponent lost connection. Waiting for them to return": "Verbindung zum Gegner verloren. Warte auf Rückkehr"
 }

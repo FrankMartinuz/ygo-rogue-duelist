@@ -75,6 +75,16 @@ export const paintBossTone = async (element, src) => {
 export const BOSS_BEAMS =
   '<svg class="boss-beams" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="beams" d="M200 190L-60-40H20ZM200 190L110-40H160ZM200 190L240-40H290ZM200 190L380-40H460ZM200 190L460 120V190ZM200 190L-60 120V190ZM200 190L-60 300V380ZM200 190L460 300V380Z"/><path class="stone-lit" d="M200 60L330 290H70Z"/><path class="stone" d="M200 60L330 290H225Z"/><path class="tip" d="M200 60L231 115H169Z"/><path class="floor" d="M0 330L200 280L400 330V400H0Z"/></svg>';
 
+// Curses say their name.
+export function nameCurses(boss) {
+  for (const curse of boss.querySelectorAll(".curse-icon")) {
+    const name = document.createElement("span");
+    name.className = "curse-name";
+    name.textContent = curse.getAttribute("aria-label");
+    curse.append(name);
+  }
+}
+
 // page: the .route-page element of a boss duel. Returns false when it does not show exactly one boss.
 export function mountBossScene(page) {
   const routes = page?.querySelector(".routes"),
@@ -97,13 +107,8 @@ export function mountBossScene(page) {
   page.classList.add("boss-page");
   routes.classList.add("route-lanes");
   boss.classList.add("picked-lane");
-  // Curses say their name; the reroll stands beside the deck button.
-  for (const curse of boss.querySelectorAll(".curse-icon")) {
-    const name = document.createElement("span");
-    name.className = "curse-name";
-    name.textContent = curse.getAttribute("aria-label");
-    curse.append(name);
-  }
+  // The reroll stands beside the deck button.
+  nameCurses(boss);
   const economy = page.querySelector(":scope > .boss-economy");
   if (economy) boss.querySelector("button.primary").before(economy);
   paintBossTone(page, src);

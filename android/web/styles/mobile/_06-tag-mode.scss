@@ -14,44 +14,11 @@
 .tag-offline-draft .tag-deck-scroll {
   padding: 10px;
 }
-.tag-offline-draft .tag-opponent .reward {
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: 100%;
-  min-height: 32px;
-}
-.tag-offline-draft .tag-opponent .reward img {
-  width: 30px;
-  height: 42px;
-  object-fit: contain;
-}
-.tag-offline-draft .tag-opponent .reward span {
-  font-size: 12px;
-}
-.tag-offline-draft .tag-opponent .opponent-curses:empty {
-  display: none;
-}
 .tag-shop .shop-product img[data-tag],
 img[data-tag="pack"] {
   cursor: pointer;
 }
 @media (max-height: 500px) {
-  .tag-offline-draft .tag-opponent .encounter-hero {
-    aspect-ratio: 2.8/1;
-  }
-  .tag-offline-draft .tag-opponent .reward {
-    gap: 5px;
-    min-height: 24px;
-  }
-  .tag-offline-draft .tag-opponent .reward img {
-    height: 28px;
-    width: 23px;
-  }
-  .tag-offline-draft .tag-opponent .reward span {
-    font-size: 10px;
-  }
   .tag-offline-select .duelist-selection .char-details {
     gap: 3px;
   }

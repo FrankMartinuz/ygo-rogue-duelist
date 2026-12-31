@@ -4694,14 +4694,6 @@ button.gallery-backdrop:focus-visible {
 }
 
 /* Tag route status line (the pick, team coins), then the stock, pack and relic grids. */
-.tag-draft-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px;
-  flex: none;
-}
-
 .tag-stock-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -5255,78 +5247,6 @@ button.gallery-backdrop:focus-visible {
   }
 }
 /* Tag route screen: opponent cards. */
-.tag-page .tag-routes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: 10px;
-  align-content: start;
-  align-items: start;
-  flex: 1;
-  min-height: 0;
-}
-
-.tag-routes .tag-opponent {
-  min-height: 0;
-  height: auto;
-  max-width: 420px;
-  width: 100%;
-  box-sizing: border-box;
-  justify-self: center;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.tag-routes .tag-opponent.selected {
-  border-color: var(--ui-accent);
-  box-shadow: 0 0 0 2px var(--ui-accent);
-}
-
-.tag-opponent .encounter-hero {
-  height: auto;
-  aspect-ratio: 4/3;
-  min-height: 0;
-  width: 100%;
-}
-
-.tag-opponent-info small {
-  color: #ffffff;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.tag-opponent-info p {
-  margin: 3px 0;
-}
-
-.tag-opponent > button:not(.encounter-reveal) {
-  width: 100%;
-  min-height: 44px;
-  margin: 0;
-}
-
-@media (max-height: 500px) {
-  .tag-page .tag-routes {
-    gap: 8px;
-    padding: 6px;
-  }
-  .tag-routes .tag-opponent {
-    padding: 7px;
-    gap: 5px;
-  }
-  .tag-opponent .encounter-hero {
-    aspect-ratio: 2/1;
-  }
-  .tag-opponent .encounter-hero h2 {
-    font-size: 20px;
-  }
-  .tag-draft-controls {
-    font-size: 12px;
-    padding: 4px;
-  }
-}
 /* Tag mode uses the offline mobile components on both desktop and Android. */
 .tag-offline-select .tag-character-grid {
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -5345,49 +5265,12 @@ button.gallery-backdrop:focus-visible {
   padding: 10px;
 }
 
-.tag-offline-draft .tag-opponent .reward {
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: 100%;
-  min-height: 32px;
-}
-
-.tag-offline-draft .tag-opponent .reward img {
-  width: 30px;
-  height: 42px;
-  object-fit: contain;
-}
-
-.tag-offline-draft .tag-opponent .reward span {
-  font-size: 12px;
-}
-
-.tag-offline-draft .tag-opponent .opponent-curses:empty {
-  display: none;
-}
-
 .tag-shop .shop-product img[data-tag],
 img[data-tag=pack] {
   cursor: pointer;
 }
 
 @media (max-height: 500px) {
-  .tag-offline-draft .tag-opponent .encounter-hero {
-    aspect-ratio: 2.8/1;
-  }
-  .tag-offline-draft .tag-opponent .reward {
-    gap: 5px;
-    min-height: 24px;
-  }
-  .tag-offline-draft .tag-opponent .reward img {
-    height: 28px;
-    width: 23px;
-  }
-  .tag-offline-draft .tag-opponent .reward span {
-    font-size: 10px;
-  }
   .tag-offline-select .duelist-selection .char-details {
     gap: 3px;
   }
@@ -8103,16 +7986,6 @@ img[data-tag=pack] {
   }
 }
 /* Relic ledger dialog and grid. */
-.tag-lock-in > .tag-edit-deck {
-  background: var(--ui-accent);
-  border: 2px solid var(--ui-accent);
-  color: #353950;
-  font-weight: 800;
-  min-width: 200px;
-  min-height: 52px;
-  font-size: 20px;
-}
-
 /* Relic descriptions need readable columns, not narrow playing-card cells. */
 dialog:has(.relic-ledger) {
   width: min(920px, 94vw);
@@ -8160,11 +8033,6 @@ dialog:has(.relic-ledger) {
 }
 
 @media (max-height: 500px) {
-  .tag-lock-in > .tag-edit-deck {
-    min-height: 40px;
-    font-size: 16px;
-    min-width: 160px;
-  }
   .relic-ledger-grid .relic-artwork {
     width: 90px;
     height: 88px;
@@ -9461,8 +9329,7 @@ dialog:has(.inspect) .inspect {
 }
 /* Portrait opponent choices: three compact rows instead of tall posters. */
 @media (orientation: portrait) {
-  .routes,
-  .tag-page .tag-routes {
+  .routes {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 7px;
@@ -9472,8 +9339,7 @@ dialog:has(.inspect) .inspect {
     overflow: auto;
   }
   .routes .opponent,
-  .boss .opponent,
-  .tag-routes .tag-opponent {
+  .boss .opponent {
     display: grid;
     grid-template-columns: 90px minmax(0, 1fr);
     grid-template-rows: auto auto auto auto auto;
@@ -9553,7 +9419,6 @@ dialog:has(.inspect) .inspect {
     padding: 5px;
     gap: 5px;
   }
-  .tag-lock-in > .tag-edit-deck,
   .tag-lock-in > button {
     min-height: 36px;
     min-width: 0;
@@ -9643,8 +9508,7 @@ dialog:has(.inspect) .inspect {
 }
 
 .routes .opponent,
-.boss .routes .opponent,
-.tag-routes .tag-opponent {
+.boss .routes .opponent {
   height: max-content;
   min-height: 0;
   align-self: start;
@@ -13623,8 +13487,7 @@ button:is(.duel-confirm, .duel-cancel) {
 
 /* Five encounter choices: one row on landscape, compact scrollable rows on portrait. */
 @media (orientation: landscape) {
-  .routes,
-  .tag-page .tag-routes {
+  .routes {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
@@ -13632,8 +13495,7 @@ button:is(.duel-confirm, .duel-cancel) {
     align-content: start;
     overflow: auto;
   }
-  .routes .opponent,
-  .tag-page .tag-routes .opponent {
+  .routes .opponent {
     width: 100%;
     max-width: none;
     min-width: 0;
@@ -13651,12 +13513,6 @@ button:is(.duel-confirm, .duel-cancel) {
     overflow-wrap: anywhere;
   }
   /* Narrow Tag columns: the relic moves under the words instead of breaking them (UI Scale 200%, user 2026-12-25). */
-  .tag-routes .opponent .reward {
-    flex-wrap: wrap;
-  }
-  .tag-routes .opponent .reward > span {
-    flex: 1 1 7.5em;
-  }
   .routes .opponent .reward img {
     width: 24px;
     height: 30px;
@@ -13669,8 +13525,7 @@ button:is(.duel-confirm, .duel-cancel) {
 }
 /* Keep all five portrait encounters visible, including boss curse badges. */
 @media (orientation: portrait) {
-  .routes,
-  .tag-page .tag-routes {
+  .routes {
     grid-template-rows: repeat(5, minmax(0, 1fr));
     align-content: stretch;
     gap: 5px;
@@ -13678,8 +13533,7 @@ button:is(.duel-confirm, .duel-cancel) {
     overflow: hidden;
   }
   .routes .opponent,
-  .boss .routes .opponent,
-  .tag-routes .tag-opponent {
+  .boss .routes .opponent {
     height: 100%;
     min-height: 0;
     grid-template-columns: 90px minmax(0, 1fr);
@@ -14714,26 +14568,6 @@ button.encounter-reveal:disabled {
 }
 /* Tag Duels has smaller tiles on phones: the question takes the whole height of the row, and on a phone held sideways it
    lies over the lines below the tile, which stay where they are. */
-@media (orientation: portrait) {
-  .page:not(.boss) .tag-routes .opponent .encounter-mystery.reveal-question {
-    grid-row: 1/-1;
-    align-self: stretch;
-    height: auto;
-    max-height: none;
-  }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-  .page:not(.boss) .tag-routes .opponent .encounter-mystery.reveal-question {
-    position: relative;
-    z-index: 7;
-    height: 96px;
-    max-height: none;
-    margin-bottom: -45px;
-  }
-  .tag-routes .reveal-question > p {
-    font-size: 12px;
-  }
-}
 @media (orientation: portrait) {
   .routes .opponent .encounter-reveal .reveal-cost {
     flex-direction: column;
@@ -24851,8 +24685,7 @@ textarea,
   display: none;
 }
 
-.opponent .reward .boost-icon,
-.tag-opponent .reward .boost-icon {
+.opponent .reward .boost-icon {
   object-fit: contain;
   image-rendering: auto;
 }
@@ -29128,111 +28961,9 @@ button.start-run):not(.cardbtn):not(:has(> img)):not(.phases *):not(.hand *):act
 }
 
 /* Tag shared screens (2026-11-08): who picked what, and two-player lock-ins. Static styles only: no looping animation. */
-.tag-routes .tag-opponent {
-  position: relative;
-}
-
-.tag-routes .tag-opponent > .tag-pick-badges {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  justify-content: flex-end;
-  max-width: calc(100% - 12px);
-  pointer-events: none;
-}
-
 /* "Locked in" badges on a Tag route opponent: yours (.you) or your partner's with their portrait. */
-.tag-pick {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  max-width: 100%;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #353950;
-  border: 1px solid #bcc2da;
-  color: #f6f4fb;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tag-pick.you {
-  background: #6b5a3d;
-  border-color: var(--ui-accent);
-  color: #ffffff;
-}
-
-.tag-pick img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  flex: none;
-  margin-left: -4px;
-}
-
-.tag-routes .tag-opponent.teammate-pick {
-  border-color: #a9cff9;
-  box-shadow: 0 0 0 2px #a9cff9;
-}
-
 /* Tag lock-in swords on an opponent (.locked once picked) and the Tag boss reroll. */
-.tag-routes .tag-opponent > .tag-swords {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.tag-opponent .tag-swords .start-swords {
-  display: block;
-  width: 22px;
-  height: 22px;
-  flex: none;
-}
-
-.tag-opponent .tag-swords.locked {
-  background: #6b5a3d;
-  border-color: var(--ui-accent);
-  color: #ffffff;
-}
-
-.tag-routes .tag-opponent > .tag-boss-reroll {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: #7b4457;
-  border: 2px solid transparent;
-  color: #ffffff;
-  font-weight: 800;
-}
-
-.tag-boss-reroll .boss-reroll-price {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.tag-boss-reroll .boss-reroll-price img {
-  width: 18px;
-  height: 18px;
-}
-
 /* Tag shop lock-in: your lock, the partner's lock and the note under it. */
-.tag-lock-in .inline-swords {
-  width: 15px;
-  height: 15px;
-  vertical-align: -3px;
-}
-
 .tag-shop .tag-lock.tag-locked {
   filter: grayscale(0.7) brightness(0.85);
   outline: 2px dashed var(--ui-accent);
@@ -29320,303 +29051,19 @@ button.tag-trade-vote:disabled {
 
 /* Above Tag's opponents: the victories strip, the team's coins and who is locked in. Wide screens put the coins at the
    end of the strip, narrow ones beside the status line. The boss pick adds its title and shares one row with the coins. */
-.tag-pick-bar {
-  flex: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-}
-
-.tag-pick-bar > .run-strip {
-  grid-column: 1/-1;
-  grid-row: 1;
-  align-self: stretch;
-}
-
-.tag-coins {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 4px 10px;
-  padding: 4px 14px;
-  border-radius: 8px;
-  background: #272a3b;
-  white-space: nowrap;
-}
-
-.tag-coins > img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-
-.tag-coins > b {
-  font-size: 22px;
-  line-height: 1.1;
-  color: #ffffff;
-}
-
-.tag-pick-bar > .tag-draft-controls {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-@media (min-width: 900px) {
-  .page.tag-page:not(.boss) .tag-pick-bar > .tag-coins {
-    grid-column: 2;
-    grid-row: 1;
-    z-index: 1;
-  }
-  /* The coins lie over the right end of the strip, so its last marker and count stop before them. */
-  .page.tag-page:not(.boss) .tag-pick-bar > .run-strip {
-    padding-right: 150px;
-  }
-  .page.tag-page:not(.boss) .tag-pick-bar > .tag-draft-controls {
-    grid-column: 1/-1;
-  }
-}
-.page.tag-page.boss .tag-pick-bar {
-  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
-}
-
-.tag-pick-bar > h2 {
-  grid-column: 2;
-  margin: 0;
-  font: 28px Georgia;
-  color: var(--ui-accent);
-}
-
-.page.tag-page.boss .tag-coins {
-  grid-column: 3;
-}
-
-.page.tag-page.boss .tag-pick-bar > .tag-draft-controls {
-  grid-column: 1/-1;
-  grid-row: 3;
-}
-
-@media (orientation: portrait) {
-  .tag-pick-bar > .tag-draft-controls {
-    font-size: 13px;
-  }
-  /* Small phones: an opponent's row never gets lower than its text, the list scrolls instead. */
-  .page.tag-page:not(.boss) .routes.tag-routes {
-    grid-template-rows: repeat(5, minmax(min-content, 1fr));
-    overflow: auto;
-  }
-  .tag-boss-reroll > .boss-reroll-label {
-    font-size: 16px;
-  }
-  .tag-boss-reroll > .boss-reroll-price strong {
-    font-size: 20px;
-  }
-}
 /* Tag's boss screen holds both bosses, so it gets its own two-card layout over the solo one-boss page. */
-.page.tag-page.boss .routes.tag-routes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 560px));
-  grid-template-rows: none;
-  grid-auto-rows: max-content;
-  justify-content: center;
-  align-content: start;
-  align-items: stretch;
-  gap: 10px;
-  padding: 8px 10px;
-  overflow: auto;
-}
-
-.page.tag-page.boss .routes.tag-routes .opponent {
-  display: grid;
-  grid-template-columns: minmax(110px, 42%) minmax(0, 1fr);
-  align-content: center;
-  align-items: center;
-  gap: 6px 12px;
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 10px;
-}
-
-.page.tag-page.boss .routes.tag-routes .opponent .encounter-hero {
-  grid-column: 1;
-  grid-row: 1/span 6;
-  align-self: stretch;
-  width: 100%;
-  height: 100%;
-  min-height: 150px;
-  max-height: none;
-  aspect-ratio: auto;
-  margin: 0;
-}
-
-.page.tag-page.boss .routes.tag-routes .opponent .encounter-hero > img {
-  height: 100%;
-  max-height: 100%;
-}
-
-.page.tag-page.boss .routes.tag-routes .opponent .encounter-hero h2 {
-  font-size: clamp(14px, 1.8vw, 22px);
-  bottom: 0;
-}
-
-.page.tag-page.boss .routes.tag-routes .opponent > :not(.encounter-hero):not(.tag-pick-badges) {
-  grid-column: 2;
-  grid-row: auto;
-  min-width: 0;
-  margin: 0;
-}
-
-.page.tag-page.boss .routes.tag-routes .opponent > button:not(.encounter-reveal) {
-  width: 100%;
-  min-height: 36px;
-  padding: 5px;
-  font-size: 14px;
-}
-
-.page.tag-page.boss .routes.tag-routes .opponent .curse-icon {
-  width: 32px;
-  height: 32px;
-  padding: 4px;
-}
-
 /* Tag shop and short screens; non-English reward label font fallback. */
-@media (max-height: 500px) {
-  .tag-coins {
-    margin: 2px 8px;
-    padding: 2px 10px;
-  }
-  .tag-coins > b {
-    font-size: 16px;
-  }
-  .tag-pick-bar > h2 {
-    font-size: 18px;
-  }
-  .page.tag-page.boss .tag-pick-bar > .tag-draft-controls {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .page.tag-page.boss .routes.tag-routes {
-    gap: 6px;
-    padding: 4px 8px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent .encounter-hero {
-    min-height: 110px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent > .reward {
-    min-height: 0;
-    font-size: 10px;
-    gap: 5px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent > .reward img {
-    width: 20px;
-    height: 26px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent > button:not(.encounter-reveal) {
-    min-height: 38px;
-    padding: 2px 4px;
-    font-size: 12px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent .curse-icon {
-    width: 24px;
-    height: 24px;
-    padding: 2px;
-  }
-}
-@media (orientation: portrait) {
-  .page.tag-page.boss .routes.tag-routes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent .encounter-hero {
-    min-height: 130px;
-  }
-}
 /* Tablets held upright: the solo portrait rows put a second button under the picture; both bosses' buttons stay in the
    right column. */
-@media (orientation: portrait) and (min-width: 651px) {
-  .page.tag-page.boss .routes.tag-routes .opponent > button[data-tag]:not(.encounter-pack):not(.encounter-reveal) {
-    grid-column: 2;
-    grid-row: auto;
-    min-height: 40px;
-  }
-}
 /* On phones and low windows View deck and Reroll share a row, so both bosses fit on the screen (user, 2026-12-25, UI
    ideas 20). */
-@media (max-height: 700px), (orientation: portrait) and (max-width: 650px) {
-  .page.tag-page.boss .routes.tag-routes .opponent {
-    grid-template-columns: minmax(100px, 30%) minmax(0, 2fr) minmax(0, 3.4fr);
-    gap: 4px 6px;
-    padding: 6px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent > :not(.encounter-hero):not(.tag-pick-badges):not([data-tag=peek-deck]) {
-    grid-column: 2/-1;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent > button.tag-boss-reroll:not(.encounter-reveal):not(.primary) {
-    grid-column: 3;
-    gap: 7px;
-    padding: 2px 4px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent > button[data-tag=peek-deck]:not(.encounter-reveal) {
-    padding: 2px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-  .tag-boss-reroll > .boss-reroll-label {
-    gap: 4px;
-    font-size: 13px;
-    letter-spacing: 0;
-  }
-  .tag-boss-reroll > .boss-reroll-label > span {
-    font-size: 16px;
-  }
-  .tag-boss-reroll > .boss-reroll-price {
-    gap: 2px;
-    padding: 0;
-    border: 0;
-  }
-  .tag-boss-reroll > .boss-reroll-price strong {
-    font-size: 16px;
-  }
-}
 /* The lowest phones held sideways: the bar above says which duel it is. */
 @media (orientation: landscape) and (max-height: 390px) {
-  .page.tag-page.boss .routes.tag-routes .opponent > small {
-    display: none;
-  }
-  .page.tag-page.boss .routes.tag-routes {
-    padding-block: 2px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent {
-    row-gap: 2px;
-    padding-block: 3px;
-  }
   .page.tag-page.boss .tag-lock-in {
     padding-block: 2px;
   }
 }
 /* Shorter phones held upright. */
-@media (orientation: portrait) and (max-width: 650px) and (max-height: 800px) {
-  .tag-pick-bar > h2 {
-    font-size: 22px;
-  }
-  .page.tag-page.boss .routes.tag-routes {
-    gap: 6px;
-    padding: 4px 8px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent > .reward {
-    min-height: 0;
-    font-size: 11px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent > .reward img {
-    height: 26px;
-  }
-  .page.tag-page.boss .routes.tag-routes .opponent .curse-icon {
-    width: 28px;
-    height: 28px;
-  }
-}
 .tag-shop .tag-shop-turn {
   max-width: min(460px, 50vw);
 }
@@ -39730,10 +39177,6 @@ button.fusion-hint:focus-visible b {
   background: #a6e2f4;
 }
 
-:where(:root[data-duel-theme=kaiba-hologram]) .tag-lock-in > .tag-edit-deck {
-  background: #7bc7de;
-}
-
 :where(:root[data-duel-theme=kaiba-hologram]) .tag-choose-opponent > span {
   background: #60bedb;
   background: linear-gradient(120deg, rgba(52, 181, 233, 0.8), rgba(26, 172, 230, 0.8) 65%, rgba(78, 191, 235, 0.8));
@@ -46715,7 +46158,7 @@ button.main-action {
   height: 48px;
   border: 0;
 }
-.route-page .routes.route-lanes:not(#_) > .opponent > button[data-do=peek-deck] {
+.route-page .routes.route-lanes:not(#_) > .opponent > button[data-peek] {
   border-radius: 0;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   grid-area: 1/2 !important;
@@ -47021,7 +46464,7 @@ button.main-action {
     width: 64px !important;
     height: 64px !important;
   }
-  .route-page .routes.route-lanes:not(#_) > .opponent > button[data-do=peek-deck] {
+  .route-page .routes.route-lanes:not(#_) > .opponent > button[data-peek] {
     grid-area: 2/1 !important;
     justify-self: start !important;
   }
@@ -48345,6 +47788,8 @@ dialog:has(.reward-tally)::backdrop,
   --relics: 0px;
   --side: 0px; /* room of the column on the right */
   --row-gap: 6px;
+  /* Room above the lower bar for the order of the turns in a Tag duel (_75-tag-duel.scss). */
+  --order: 0px;
   --mat-width: calc(7 * var(--card-w) + 6 * var(--col-gap));
   --card-w: calc(var(--card-h) / 1.447);
 }
@@ -48935,7 +48380,7 @@ dialog:has(.reward-tally)::backdrop,
       (var(--bar-w) - 6 * var(--col-gap)) / 7 * 1.447,
       (
           100cqh - var(--below) - 2 * var(--bar) - var(--middle) - 4 *
-            var(--row-gap) - 2 * var(--gap)
+            var(--row-gap) - 2 * var(--gap) - var(--order)
         ) /
         4
     );
@@ -48947,8 +48392,11 @@ dialog:has(.reward-tally)::backdrop,
     position: absolute;
     inset: 0;
   }
+  .duel:not(.cpu-watch, #_) .field-wrap {
+    padding-bottom: var(--order);
+  }
   .duel:not(.cpu-watch, #_) .turn {
-    top: calc(50% - 0.5em);
+    top: calc(50% - 0.5em - var(--order) / 2);
     left: calc((100% - var(--mat-width)) / 2);
     font-size: 13px;
   }
@@ -48987,6 +48435,12 @@ dialog:has(.reward-tally)::backdrop,
     flex-direction: row;
     justify-content: flex-start;
     gap: 6px;
+  }
+  .duel:not(.cpu-watch, #_) {
+    /* The bar has no room for it; the code stands on every other screen of the room. */
+  }
+  .duel:not(.cpu-watch, #_) .duel-room-code {
+    display: none;
   }
   .duel:not(.cpu-watch, #_) #chain-toggle {
     flex: none;
@@ -49181,6 +48635,28 @@ dialog:has(.reward-tally)::backdrop,
     left: calc(100% + var(--pad));
     line-height: var(--square);
     font-size: clamp(14px, 2.4cqh, 22px);
+  }
+  .duel:not(.cpu-watch, #_) {
+    /* Three buttons beside it in an online room: the number goes under the word. */
+  }
+  .duel:not(.cpu-watch, #_):has(.online-chat-duel) .turn {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    height: var(--square);
+    justify-items: start;
+    font-size: clamp(10px, 1.4cqh, 13px);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .duel:not(.cpu-watch, #_):has(.online-chat-duel) .turn > b {
+    grid-row: 2;
+    margin: 0;
+    font-size: 1.7em;
+  }
+  .duel:not(.cpu-watch, #_):has(.online-chat-duel) .turn > small {
+    grid-row: 2;
+    align-self: end;
   }
   .duel:not(.cpu-watch, #_) .phases {
     position: absolute;
@@ -50980,7 +50456,7 @@ body.toss-animating .lesson-coach {
   grid-area: auto/1/auto/-1 !important;
   order: 2;
 }
-.boss-page .routes.route-lanes:not(#_#_) > .opponent > :is(button[data-do=peek-deck], .boss-economy) {
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > :is(button[data-peek], .boss-economy) {
   order: 3;
 }
 .boss-page .routes.route-lanes:not(#_#_) > .opponent > button.primary {
@@ -51011,7 +50487,7 @@ body.toss-animating .lesson-coach {
   width: 24px;
   height: 24px;
 }
-.boss-page .routes.route-lanes:not(#_#_) > .opponent > button[data-do=peek-deck] {
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > button[data-peek] {
   grid-area: auto/1 !important;
   width: 100% !important;
   height: 48px !important;
@@ -51095,7 +50571,7 @@ body.toss-animating .lesson-coach {
   .route-page.route-page.boss-page > :is(header, .run-strip) {
     grid-column: 1/-1;
   }
-  .route-page.route-page.boss-page > :is(.boss-scene, .routes) {
+  .route-page.route-page.boss-page > :is(.boss-scene, .road-scene, .routes) {
     grid-row: 3;
   }
   .boss-page .routes.route-lanes:not(#_#_) {
@@ -51123,7 +50599,7 @@ body.toss-animating .lesson-coach {
   .boss-page .routes.route-lanes:not(#_#_) > .opponent > .reward > span {
     font-size: 17px;
   }
-  .boss-page .routes.route-lanes:not(#_#_) > .opponent > button[data-do=peek-deck] {
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > button[data-peek] {
     grid-area: auto/1 !important;
   }
   .boss-page .routes.route-lanes:not(#_#_) > .opponent > button.primary {
@@ -51155,7 +50631,7 @@ body.toss-animating .lesson-coach {
   .boss-page .routes.route-lanes:not(#_#_) > .opponent > .encounter-pack {
     grid-row: 4 !important;
   }
-  .boss-page .routes.route-lanes:not(#_#_) > .opponent > :is(button[data-do=peek-deck], .boss-economy) {
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > :is(button[data-peek], .boss-economy) {
     grid-row: 5 !important;
     align-self: end !important;
   }
@@ -65446,6 +64922,11 @@ body:has(> #watch-bar) .duel:not(#_#_) .duel-tools-right > :is(#chain-toggle, .d
 }
 
 @media (orientation: portrait) {
+  @container duel-screen (min-height: 780.02px) {
+    .duel.tag-table:not(.cpu-watch, #_) {
+      --order: 40px;
+    }
+  }
   .duel.tag-table:not(.cpu-watch, #_) .tag-order {
     right: calc((100% - var(--bar-w)) / 2);
     bottom: calc(var(--bar) + 8px);
@@ -65886,5 +65367,143 @@ dialog:is(.cde-picker, .cde-name, .cde-export):not(#_) .cde-tier-picker {
   .page.shop.has-shop-tabs:not(#_) > header:has(> .tag-shop-turn) > .tools {
     order: 5;
     margin-left: 0;
+  }
+}
+/* ==== The next opponent in a Tag run (src/multiplayer/tag-ui.js) ====
+   The road of the solo run (_53-route-lanes.scss); two bosses take the boss screen's panel (_59-boss-scene.scss). Added
+   here: who is locked in on whom, and the bar that says what is left to do. */
+.route-page.tag-page:not(#_) > header .tools > * {
+  flex: none;
+}
+.route-page.tag-page:not(#_).boss-page > header h2 {
+  line-height: 1.15;
+  white-space: normal;
+}
+.route-page.tag-page:not(#_) {
+  /* ---- Who picked an opponent, on the sign ---- */
+}
+.route-page.tag-page:not(#_) .road-sign.road-sign {
+  position: relative;
+}
+.route-page.tag-page:not(#_) .road-sign > .sign-lock {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  color: #1c1e2b;
+  background: #b2e5c4;
+}
+.route-page.tag-page:not(#_) .road-sign > .sign-lock > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.route-page.tag-page:not(#_) .routes.route-lanes > .opponent > .tag-swords.locked:not(#_) {
+  color: #1c1e2b;
+  background: #b2e5c4 !important;
+}
+.route-page.tag-page:not(#_) .routes.route-lanes > .opponent > .tag-swords:disabled:not(#_) {
+  color: #bcc2da;
+  background: #353950 !important;
+  opacity: 1;
+}
+.route-page.tag-page:not(#_) .tag-swords .start-swords {
+  display: block;
+}
+.route-page.tag-page:not(#_) {
+  /* ---- The bar below ---- */
+}
+.route-page.tag-page:not(#_) > .tag-lock-in {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 16px calc(12px + var(--safe-bottom));
+  background: #1c1e2b;
+  border: 0;
+}
+.route-page.tag-page:not(#_) > .tag-lock-in > p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #bcc2da;
+  text-align: center;
+}
+.route-page.tag-page:not(#_) > .tag-lock-in > b {
+  flex: none;
+  font-size: 16px;
+}
+.route-page.tag-page:not(#_) > .tag-lock-in > .tag-edit-deck {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  flex: none;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6f4fb;
+  background: #4b5070;
+  border: 0;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .route-page.tag-page:not(#_) > .tag-lock-in {
+    flex-wrap: wrap;
+  }
+  .route-page.tag-page:not(#_) > .tag-lock-in > p {
+    flex: 1 0 100%;
+    order: -1;
+  }
+  .route-page.tag-page:not(#_) > .tag-lock-in > .tag-edit-deck {
+    flex: 1;
+  }
+}
+.route-page.tag-page:not(#_) .routes.route-lanes:not(#_) {
+  padding-bottom: 16px !important;
+}
+.route-page.tag-page:not(#_) {
+  /* Two bosses: their portraits stand on the road, so the panel starts with the name. */
+}
+.route-page.tag-page:not(#_).boss-page .road-signs {
+  width: min(100% - 28px, 560px);
+}
+@media (min-width: 1200px) and (min-height: 501px) {
+  .route-page.tag-page:not(#_) > .tag-lock-in {
+    gap: 20px;
+    padding: 12px 32px;
+  }
+  .route-page.tag-page:not(#_) > .tag-lock-in > p {
+    font-size: 16px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .route-page.tag-page:not(#_).boss-page .routes.route-lanes:not(#_) {
+    padding-bottom: 0 !important;
+  }
+  .route-page.tag-page:not(#_) > .tag-lock-in {
+    padding: 4px 16px;
+  }
+}
+@media (orientation: landscape) {
+  .route-page.tag-page:not(#_) > .tag-lock-in {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 380px) {
+  .route-page.tag-page:not(#_) .route-lp {
+    display: none;
   }
 }

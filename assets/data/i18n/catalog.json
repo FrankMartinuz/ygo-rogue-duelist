@@ -47572,5 +47572,53 @@
   "en": "Saved draft",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0} is locked in on a hidden opponent · pick another",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Waiting for teammate…",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Your teammate is choosing a response.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Your opponent is choosing a response.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0} ms · direct",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Room code {0}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Teammate lost connection. Waiting for them to return",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Opponent lost connection. Waiting for them to return",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

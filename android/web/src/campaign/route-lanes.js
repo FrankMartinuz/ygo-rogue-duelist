@@ -123,9 +123,10 @@ function changeLane(scene, panel, before, steps) {
   );
 }
 
-// page: the .route-page element. The lane picked before a redraw (a reveal, for one) stays picked.
+// page: the .route-page element. The lane picked before a redraw (a reveal, for one) stays picked; else `start`, the id
+// of an opponent. badges: markup for the corner of an opponent's sign, by id (who picked it, in a Tag run).
 let lastPicked = null;
-export function mountRouteLanes(page) {
+export function mountRouteLanes(page, { start = null, badges = {} } = {}) {
   const routes = page?.querySelector(".routes"),
     lanes = [...(routes?.querySelectorAll(":scope > .opponent") || [])];
   if (!lanes.length) return;
@@ -139,7 +140,7 @@ export function mountRouteLanes(page) {
       const icon = lane
         .querySelector(".boost-icon, .event-icon img")
         ?.getAttribute("src");
-      return `<button type="button" class="road-sign" data-lane="${index}"><span>${icon ? `<img src="${icon}" alt="">` : ""}<b></b></span></button>`;
+      return `<button type="button" class="road-sign" data-lane="${index}"><span>${icon ? `<img src="${icon}" alt="">` : ""}<b></b></span>${badges[lane.dataset.encounter] || ""}</button>`;
     })
     .join("")}</div>`;
   scene.querySelector(".own-bike").setAttribute("aria-hidden", "true");
@@ -153,10 +154,10 @@ export function mountRouteLanes(page) {
   });
   routes.before(scene);
 
-  let picked = Math.max(
-    0,
-    lanes.findIndex((lane) => lane.dataset.encounter === lastPicked),
-  );
+  const laneOf = (id) =>
+    lanes.findIndex((lane) => lane.dataset.encounter === String(id));
+  let picked = Math.max(0, laneOf(lastPicked));
+  if (laneOf(lastPicked) < 0) picked = Math.max(0, laneOf(start));
   const draw = () => {
     if (!scene.isConnected) return watcher.disconnect();
     const box = pageRect(scene),

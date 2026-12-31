@@ -448,7 +448,7 @@ $phone-on-side: "(orientation: landscape) and (max-height: 500px)";
       border: 0;
     }
   }
-  > .opponent > button[data-do="peek-deck"] {
+  > .opponent > button[data-peek] {
     @include cut.corners(10px);
     grid-area: 1 / 2 !important;
     width: auto !important;
@@ -762,7 +762,7 @@ $phone-on-side: "(orientation: landscape) and (max-height: 500px)";
       width: 64px !important;
       height: 64px !important;
     }
-    > .opponent > button[data-do="peek-deck"] {
+    > .opponent > button[data-peek] {
       grid-area: 2 / 1 !important;
       justify-self: start !important;
     }

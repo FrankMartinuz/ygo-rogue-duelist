@@ -129,7 +129,7 @@
     grid-area: auto / 1 / auto / -1 !important;
     order: 2;
   }
-  > .opponent > :is(button[data-do="peek-deck"], .boss-economy) {
+  > .opponent > :is(button[data-peek], .boss-economy) {
     order: 3;
   }
   > .opponent > button.primary {
@@ -161,7 +161,7 @@
       height: 24px;
     }
   }
-  > .opponent > button[data-do="peek-deck"] {
+  > .opponent > button[data-peek] {
     grid-area: auto / 1 !important;
     width: 100% !important;
     height: 48px !important;
@@ -252,7 +252,7 @@
     > :is(header, .run-strip) {
       grid-column: 1 / -1;
     }
-    > :is(.boss-scene, .routes) {
+    > :is(.boss-scene, .road-scene, .routes) {
       grid-row: 3;
     }
   }
@@ -281,7 +281,7 @@
     > .opponent > .reward > span {
       font-size: 17px;
     }
-    > .opponent > button[data-do="peek-deck"] {
+    > .opponent > button[data-peek] {
       grid-area: auto / 1 !important;
     }
     > .opponent > button.primary {
@@ -314,7 +314,7 @@
     > .encounter-pack {
       grid-row: 4 !important;
     }
-    > :is(button[data-do="peek-deck"], .boss-economy) {
+    > :is(button[data-peek], .boss-economy) {
       grid-row: 5 !important;
       align-self: end !important;
     }

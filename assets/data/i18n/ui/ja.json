@@ -8330,5 +8330,13 @@
  "{0} owned · {1} in the Side Deck": "所持{0}枚・サイドデッキに{1}枚",
  "{0} deck checks · {1} UC restrictions": "デッキの注意{0}件・UC制限{1}件",
  "Deck size and copies OK · {0} UC restrictions": "枚数はOK・UC制限{0}件",
- "Saved draft": "保存した下書き"
+ "Saved draft": "保存した下書き",
+ "{0} is locked in on a hidden opponent · pick another": "{0}は隠れた相手に決定しました · 別の相手を選んでください",
+ "Waiting for teammate…": "チームメイトを待っています…",
+ "Your teammate is choosing a response.": "チームメイトが対応を選んでいます。",
+ "Your opponent is choosing a response.": "相手が対応を選んでいます。",
+ "{0} ms · direct": "{0} ms · 直接接続",
+ "Room code {0}": "ルームコード {0}",
+ "Teammate lost connection. Waiting for them to return": "チームメイトの接続が切れました。復帰を待っています",
+ "Opponent lost connection. Waiting for them to return": "相手の接続が切れました。復帰を待っています"
 }

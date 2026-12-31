@@ -8326,5 +8326,13 @@
  "{0} owned · {1} in the Side Deck": "보유 {0}장 · 사이드 덱에 {1}장",
  "{0} deck checks · {1} UC restrictions": "덱 확인 {0}건 · UC 제한 {1}건",
  "Deck size and copies OK · {0} UC restrictions": "덱 장수 이상 없음 · UC 제한 {0}건",
- "Saved draft": "저장된 초안"
+ "Saved draft": "저장된 초안",
+ "{0} is locked in on a hidden opponent · pick another": "{0} 님이 숨겨진 상대를 확정했습니다 · 다른 상대를 고르세요",
+ "Waiting for teammate…": "팀원을 기다리는 중…",
+ "Your teammate is choosing a response.": "팀원이 대응을 고르는 중입니다.",
+ "Your opponent is choosing a response.": "상대가 대응을 고르는 중입니다.",
+ "{0} ms · direct": "{0} ms · 직접 연결",
+ "Room code {0}": "방 코드 {0}",
+ "Teammate lost connection. Waiting for them to return": "팀원의 연결이 끊겼습니다. 돌아오기를 기다리는 중",
+ "Opponent lost connection. Waiting for them to return": "상대의 연결이 끊겼습니다. 돌아오기를 기다리는 중"
 }

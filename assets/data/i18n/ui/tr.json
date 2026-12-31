@@ -8245,5 +8245,13 @@
  "{0} owned · {1} in the Side Deck": "{0} sende · {1} Yan Destede",
  "{0} deck checks · {1} UC restrictions": "{0} deste uyarısı · {1} UC kısıtlaması",
  "Deck size and copies OK · {0} UC restrictions": "Deste boyutu ve kopyalar uygun · {0} UC kısıtlaması",
- "Saved draft": "Kayıtlı taslak"
+ "Saved draft": "Kayıtlı taslak",
+ "{0} is locked in on a hidden opponent · pick another": "{0} gizli bir rakibi onayladı · başka birini seç",
+ "Waiting for teammate…": "Takım arkadaşı bekleniyor…",
+ "Your teammate is choosing a response.": "Takım arkadaşın bir yanıt seçiyor.",
+ "Your opponent is choosing a response.": "Rakibin bir yanıt seçiyor.",
+ "{0} ms · direct": "{0} ms · doğrudan",
+ "Room code {0}": "Oda kodu {0}",
+ "Teammate lost connection. Waiting for them to return": "Takım arkadaşının bağlantısı koptu. Dönmesi bekleniyor",
+ "Opponent lost connection. Waiting for them to return": "Rakibinin bağlantısı koptu. Dönmesi bekleniyor"
 }

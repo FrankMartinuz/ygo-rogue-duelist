@@ -8249,5 +8249,13 @@
  "{0} owned · {1} in the Side Deck": "Punya {0} · {1} di Side Deck",
  "{0} deck checks · {1} UC restrictions": "{0} peringatan Deck · {1} batasan UC",
  "Deck size and copies OK · {0} UC restrictions": "Ukuran dan salinan Deck sesuai · {0} batasan UC",
- "Saved draft": "Draf tersimpan"
+ "Saved draft": "Draf tersimpan",
+ "{0} is locked in on a hidden opponent · pick another": "{0} telah memilih lawan tersembunyi · pilih yang lain",
+ "Waiting for teammate…": "Menunggu rekan setim…",
+ "Your teammate is choosing a response.": "Rekan setimmu sedang memilih respons.",
+ "Your opponent is choosing a response.": "Lawanmu sedang memilih respons.",
+ "{0} ms · direct": "{0} ms · langsung",
+ "Room code {0}": "Kode ruang {0}",
+ "Teammate lost connection. Waiting for them to return": "Koneksi rekan setim terputus. Menunggu kembali",
+ "Opponent lost connection. Waiting for them to return": "Koneksi lawan terputus. Menunggu kembali"
 }

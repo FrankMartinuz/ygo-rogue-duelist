@@ -135,7 +135,15 @@
   "{0} owned · {1} in the Side Deck": "تملك {0} · {1} في المجموعة الجانبية",
   "{0} deck checks · {1} UC restrictions": "{0} من تنبيهات المجموعة · {1} من قيود UC",
   "Deck size and copies OK · {0} UC restrictions": "حجم المجموعة والنسخ صحيحان · {0} من قيود UC",
-  "Saved draft": "مسودة محفوظة"
+  "Saved draft": "مسودة محفوظة",
+  "{0} is locked in on a hidden opponent · pick another": "أكّد {0} خصمًا مخفيًا · اختر خصمًا آخر",
+  "Waiting for teammate…": "في انتظار زميلك…",
+  "Your teammate is choosing a response.": "زميلك يختار ردًا.",
+  "Your opponent is choosing a response.": "خصمك يختار ردًا.",
+  "{0} ms · direct": "{0} مللي ثانية · مباشر",
+  "Room code {0}": "رمز الغرفة {0}",
+  "Teammate lost connection. Waiting for them to return": "انقطع اتصال زميلك. في انتظار عودته",
+  "Opponent lost connection. Waiting for them to return": "انقطع اتصال خصمك. في انتظار عودته"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -273,7 +281,15 @@
   "{0} owned · {1} in the Side Deck": "{0} im Besitz · {1} im Side Deck",
   "{0} deck checks · {1} UC restrictions": "{0} Deck-Hinweise · {1} UC-Beschränkungen",
   "Deck size and copies OK · {0} UC restrictions": "Deckgröße und Kopien in Ordnung · {0} UC-Beschränkungen",
-  "Saved draft": "Gespeicherter Entwurf"
+  "Saved draft": "Gespeicherter Entwurf",
+  "{0} is locked in on a hidden opponent · pick another": "{0} hat einen verdeckten Gegner bestätigt · wähle einen anderen",
+  "Waiting for teammate…": "Warte auf Teampartner…",
+  "Your teammate is choosing a response.": "Dein Teampartner wählt eine Antwort.",
+  "Your opponent is choosing a response.": "Dein Gegner wählt eine Antwort.",
+  "{0} ms · direct": "{0} ms · direkt",
+  "Room code {0}": "Raumcode {0}",
+  "Teammate lost connection. Waiting for them to return": "Verbindung zum Teampartner verloren. Warte auf Rückkehr",
+  "Opponent lost connection. Waiting for them to return": "Verbindung zum Gegner verloren. Warte auf Rückkehr"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -411,7 +427,15 @@
   "{0} owned · {1} in the Side Deck": "{0} en propiedad · {1} en el Side Deck",
   "{0} deck checks · {1} UC restrictions": "{0} avisos del Deck · {1} restricciones de UC",
   "Deck size and copies OK · {0} UC restrictions": "Tamaño y copias correctos · {0} restricciones de UC",
-  "Saved draft": "Borrador guardado"
+  "Saved draft": "Borrador guardado",
+  "{0} is locked in on a hidden opponent · pick another": "{0} ha confirmado un oponente oculto · elige otro",
+  "Waiting for teammate…": "Esperando a tu compañero…",
+  "Your teammate is choosing a response.": "Tu compañero está eligiendo una respuesta.",
+  "Your opponent is choosing a response.": "Tu oponente está eligiendo una respuesta.",
+  "{0} ms · direct": "{0} ms · directa",
+  "Room code {0}": "Código de sala {0}",
+  "Teammate lost connection. Waiting for them to return": "Tu compañero perdió la conexión. Esperando a que vuelva",
+  "Opponent lost connection. Waiting for them to return": "Tu oponente perdió la conexión. Esperando a que vuelva"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -549,7 +573,15 @@
   "{0} owned · {1} in the Side Deck": "{0} possédée(s) · {1} dans le Side Deck",
   "{0} deck checks · {1} UC restrictions": "{0} alertes du Deck · {1} restrictions UC",
   "Deck size and copies OK · {0} UC restrictions": "Taille et copies correctes · {0} restrictions UC",
-  "Saved draft": "Brouillon enregistré"
+  "Saved draft": "Brouillon enregistré",
+  "{0} is locked in on a hidden opponent · pick another": "{0} a validé un adversaire caché · choisis-en un autre",
+  "Waiting for teammate…": "En attente du coéquipier…",
+  "Your teammate is choosing a response.": "Ton coéquipier choisit une réponse.",
+  "Your opponent is choosing a response.": "Ton adversaire choisit une réponse.",
+  "{0} ms · direct": "{0} ms · directe",
+  "Room code {0}": "Code de la salle {0}",
+  "Teammate lost connection. Waiting for them to return": "Ton coéquipier a perdu la connexion. En attente de son retour",
+  "Opponent lost connection. Waiting for them to return": "Ton adversaire a perdu la connexion. En attente de son retour"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -687,7 +719,15 @@
   "{0} owned · {1} in the Side Deck": "Punya {0} · {1} di Side Deck",
   "{0} deck checks · {1} UC restrictions": "{0} peringatan Deck · {1} batasan UC",
   "Deck size and copies OK · {0} UC restrictions": "Ukuran dan salinan Deck sesuai · {0} batasan UC",
-  "Saved draft": "Draf tersimpan"
+  "Saved draft": "Draf tersimpan",
+  "{0} is locked in on a hidden opponent · pick another": "{0} telah memilih lawan tersembunyi · pilih yang lain",
+  "Waiting for teammate…": "Menunggu rekan setim…",
+  "Your teammate is choosing a response.": "Rekan setimmu sedang memilih respons.",
+  "Your opponent is choosing a response.": "Lawanmu sedang memilih respons.",
+  "{0} ms · direct": "{0} ms · langsung",
+  "Room code {0}": "Kode ruang {0}",
+  "Teammate lost connection. Waiting for them to return": "Koneksi rekan setim terputus. Menunggu kembali",
+  "Opponent lost connection. Waiting for them to return": "Koneksi lawan terputus. Menunggu kembali"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -825,7 +865,15 @@
   "{0} owned · {1} in the Side Deck": "{0} posseduta/e · {1} nel Side Deck",
   "{0} deck checks · {1} UC restrictions": "{0} avvisi sul Deck · {1} restrizioni UC",
   "Deck size and copies OK · {0} UC restrictions": "Numero di carte e copie a posto · {0} restrizioni UC",
-  "Saved draft": "Bozza salvata"
+  "Saved draft": "Bozza salvata",
+  "{0} is locked in on a hidden opponent · pick another": "{0} ha confermato un avversario nascosto · scegline un altro",
+  "Waiting for teammate…": "In attesa del compagno di squadra…",
+  "Your teammate is choosing a response.": "Il tuo compagno di squadra sta scegliendo una risposta.",
+  "Your opponent is choosing a response.": "L'avversario sta scegliendo una risposta.",
+  "{0} ms · direct": "{0} ms · diretta",
+  "Room code {0}": "Codice della stanza {0}",
+  "Teammate lost connection. Waiting for them to return": "Il compagno di squadra ha perso la connessione. In attesa del suo ritorno",
+  "Opponent lost connection. Waiting for them to return": "L'avversario ha perso la connessione. In attesa del suo ritorno"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -963,7 +1011,15 @@
   "{0} owned · {1} in the Side Deck": "所持{0}枚・サイドデッキに{1}枚",
   "{0} deck checks · {1} UC restrictions": "デッキの注意{0}件・UC制限{1}件",
   "Deck size and copies OK · {0} UC restrictions": "枚数はOK・UC制限{0}件",
-  "Saved draft": "保存した下書き"
+  "Saved draft": "保存した下書き",
+  "{0} is locked in on a hidden opponent · pick another": "{0}は隠れた相手に決定しました · 別の相手を選んでください",
+  "Waiting for teammate…": "チームメイトを待っています…",
+  "Your teammate is choosing a response.": "チームメイトが対応を選んでいます。",
+  "Your opponent is choosing a response.": "相手が対応を選んでいます。",
+  "{0} ms · direct": "{0} ms · 直接接続",
+  "Room code {0}": "ルームコード {0}",
+  "Teammate lost connection. Waiting for them to return": "チームメイトの接続が切れました。復帰を待っています",
+  "Opponent lost connection. Waiting for them to return": "相手の接続が切れました。復帰を待っています"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -1101,7 +1157,15 @@
   "{0} owned · {1} in the Side Deck": "보유 {0}장 · 사이드 덱에 {1}장",
   "{0} deck checks · {1} UC restrictions": "덱 확인 {0}건 · UC 제한 {1}건",
   "Deck size and copies OK · {0} UC restrictions": "덱 장수 이상 없음 · UC 제한 {0}건",
-  "Saved draft": "저장된 초안"
+  "Saved draft": "저장된 초안",
+  "{0} is locked in on a hidden opponent · pick another": "{0} 님이 숨겨진 상대를 확정했습니다 · 다른 상대를 고르세요",
+  "Waiting for teammate…": "팀원을 기다리는 중…",
+  "Your teammate is choosing a response.": "팀원이 대응을 고르는 중입니다.",
+  "Your opponent is choosing a response.": "상대가 대응을 고르는 중입니다.",
+  "{0} ms · direct": "{0} ms · 직접 연결",
+  "Room code {0}": "방 코드 {0}",
+  "Teammate lost connection. Waiting for them to return": "팀원의 연결이 끊겼습니다. 돌아오기를 기다리는 중",
+  "Opponent lost connection. Waiting for them to return": "상대의 연결이 끊겼습니다. 돌아오기를 기다리는 중"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1239,7 +1303,15 @@
   "{0} owned · {1} in the Side Deck": "{0} possuída(s) · {1} no Side Deck",
   "{0} deck checks · {1} UC restrictions": "{0} avisos do Deck · {1} restrições UC",
   "Deck size and copies OK · {0} UC restrictions": "Tamanho e cópias corretos · {0} restrições UC",
-  "Saved draft": "Rascunho salvo"
+  "Saved draft": "Rascunho salvo",
+  "{0} is locked in on a hidden opponent · pick another": "{0} confirmou um oponente oculto · escolha outro",
+  "Waiting for teammate…": "Aguardando o parceiro…",
+  "Your teammate is choosing a response.": "Seu parceiro está escolhendo uma resposta.",
+  "Your opponent is choosing a response.": "Seu oponente está escolhendo uma resposta.",
+  "{0} ms · direct": "{0} ms · direta",
+  "Room code {0}": "Código da sala {0}",
+  "Teammate lost connection. Waiting for them to return": "Seu parceiro perdeu a conexão. Aguardando o retorno",
+  "Opponent lost connection. Waiting for them to return": "Seu oponente perdeu a conexão. Aguardando o retorno"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1377,7 +1449,15 @@
   "{0} owned · {1} in the Side Deck": "{0} sende · {1} Yan Destede",
   "{0} deck checks · {1} UC restrictions": "{0} deste uyarısı · {1} UC kısıtlaması",
   "Deck size and copies OK · {0} UC restrictions": "Deste boyutu ve kopyalar uygun · {0} UC kısıtlaması",
-  "Saved draft": "Kayıtlı taslak"
+  "Saved draft": "Kayıtlı taslak",
+  "{0} is locked in on a hidden opponent · pick another": "{0} gizli bir rakibi onayladı · başka birini seç",
+  "Waiting for teammate…": "Takım arkadaşı bekleniyor…",
+  "Your teammate is choosing a response.": "Takım arkadaşın bir yanıt seçiyor.",
+  "Your opponent is choosing a response.": "Rakibin bir yanıt seçiyor.",
+  "{0} ms · direct": "{0} ms · doğrudan",
+  "Room code {0}": "Oda kodu {0}",
+  "Teammate lost connection. Waiting for them to return": "Takım arkadaşının bağlantısı koptu. Dönmesi bekleniyor",
+  "Opponent lost connection. Waiting for them to return": "Rakibinin bağlantısı koptu. Dönmesi bekleniyor"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1515,7 +1595,15 @@
   "{0} owned · {1} in the Side Deck": "拥有{0}张 · 副卡组中{1}张",
   "{0} deck checks · {1} UC restrictions": "{0}项卡组提示 · {1}项UC限制",
   "Deck size and copies OK · {0} UC restrictions": "卡组张数无误 · {0}项UC限制",
-  "Saved draft": "已保存的草稿"
+  "Saved draft": "已保存的草稿",
+  "{0} is locked in on a hidden opponent · pick another": "{0} 已锁定一名隐藏对手 · 请选择其他对手",
+  "Waiting for teammate…": "等待队友…",
+  "Your teammate is choosing a response.": "你的队友正在选择响应。",
+  "Your opponent is choosing a response.": "你的对手正在选择响应。",
+  "{0} ms · direct": "{0} ms · 直连",
+  "Room code {0}": "房间代码 {0}",
+  "Teammate lost connection. Waiting for them to return": "队友已断线。正在等待其返回",
+  "Opponent lost connection. Waiting for them to return": "对手已断线。正在等待其返回"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1653,6 +1741,14 @@
   "{0} owned · {1} in the Side Deck": "擁有{0}張 · 備牌中{1}張",
   "{0} deck checks · {1} UC restrictions": "{0}項牌組提示 · {1}項UC限制",
   "Deck size and copies OK · {0} UC restrictions": "牌組張數無誤 · {0}項UC限制",
-  "Saved draft": "已儲存的草稿"
+  "Saved draft": "已儲存的草稿",
+  "{0} is locked in on a hidden opponent · pick another": "{0} 已鎖定一名隱藏對手 · 請選擇其他對手",
+  "Waiting for teammate…": "等待隊友…",
+  "Your teammate is choosing a response.": "你的隊友正在選擇回應。",
+  "Your opponent is choosing a response.": "你的對手正在選擇回應。",
+  "{0} ms · direct": "{0} ms · 直連",
+  "Room code {0}": "房間代碼 {0}",
+  "Teammate lost connection. Waiting for them to return": "隊友已斷線。正在等待其返回",
+  "Opponent lost connection. Waiting for them to return": "對手已斷線。正在等待其返回"
  }
 }
