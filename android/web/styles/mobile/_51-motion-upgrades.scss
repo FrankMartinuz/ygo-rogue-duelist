@@ -1,10 +1,11 @@
 /* Effects of the visual upgrades (user, 2026-12-29): Summon cut-in, attack cuts, draw, New Run hexagons, route tiles, deck
    flights, press light and card loading frame. Everything here is moved by
    script with transform and opacity only; the modules are named beside each block. */
+@use "palette";
 
 /* Summon cut-in with an official cut-out (legendary-summon.js). */
 .legendary-summon.cut-in {
-  background: #0208128c;
+  background: rgba(palette.$ink, 0.55);
 }
 .legendary-summon-band {
   position: absolute;
@@ -14,7 +15,7 @@
   height: 44%;
   background: linear-gradient(
     var(--summon-color),
-    #0b1322 14% 86%,
+    palette.$ink 14% 86%,
     var(--summon-color)
   );
   border-block: 3px solid #fff;
@@ -74,7 +75,12 @@
 /* Route screen: a revealed opponent's burst (encounter-reveal.js) and the start button's swords. */
 .reveal-burst {
   z-index: 1001;
-  background: radial-gradient(circle, #fff, #bcdff699 35%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    #fff,
+    rgba(palette.$blue, 0.6) 35%,
+    transparent 70%
+  );
 }
 .start-swords {
   transition: scale 0.15s;
@@ -88,7 +94,7 @@ html:not(.legacy-animations) .opponent > .primary:hover .start-swords {
   background: center / contain no-repeat;
 }
 .deck-snap {
-  border: 2px solid #bcdff6;
+  border: 2px solid palette.$blue;
   border-radius: 6px;
 }
 
@@ -115,7 +121,7 @@ press-light::after {
   background: radial-gradient(
     circle,
     #ffffff8c,
-    #bcdff64d 45%,
+    rgba(palette.$blue, 0.3) 45%,
     transparent 70%
   );
 }
@@ -123,21 +129,31 @@ press-light::after {
 /* A card picture that is still loading (card-loading.js); a list shows many, so nothing here moves. */
 img.card-loading {
   color: transparent;
-  background: linear-gradient(160deg, #2a3a52, #16202f 60%, #223047);
+  background: linear-gradient(
+    160deg,
+    palette.$line,
+    palette.$surface 60%,
+    palette.$raised
+  );
   border-radius: 4px;
 }
 
 /* The shop's Next Duel button: a brighter blue, and the glint next-duel-shine.js sends across it (parked outside the
    button's own clipping otherwise). */
 .shop-next {
-  background: linear-gradient(120deg, #377bac, #4db5f7 55%, #377bac);
+  background: linear-gradient(
+    120deg,
+    palette.$blue-deep,
+    palette.$blue 55%,
+    palette.$blue-deep
+  );
 }
 .shop-next::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: 32%;
-  background: linear-gradient(90deg, transparent, #c4ecff, transparent);
+  background: linear-gradient(90deg, transparent, palette.$text, transparent);
   transform: translateX(-130%) skewX(-20deg);
   pointer-events: none;
 }

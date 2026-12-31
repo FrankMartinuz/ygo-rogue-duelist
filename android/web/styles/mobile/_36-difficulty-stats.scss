@@ -1,4 +1,6 @@
 /* Difficulty before the save slot (user 2026-11-24): Normal is the main choice; Easy is small and quiet, on the left. */
+@use "palette";
+
 /* New-run dialog (user, 2026-12-07): small Easy mode button with its warning underneath, an "or" divider, then the
    challenge level beside a big "Start a normal run". */
 /* Discord 2026-12-08 (Thronior): on a phone the dialog's padding left less room than 86vw, so "Start a normal run"
@@ -32,7 +34,7 @@
 }
 .difficulty-easy {
   padding: 5px 16px;
-  background: #3f6d93;
+  background: palette.$blue-deep;
   color: #fff;
   border: 0;
   box-shadow: none;
@@ -41,7 +43,7 @@
 }
 .difficulty-easy:hover,
 .difficulty-easy:focus-visible {
-  background: #4c7ca4;
+  background: palette.$blue-deep;
 }
 .difficulty-warn {
   font-size: 0.66em;
@@ -90,14 +92,14 @@
   border: 0;
   border-radius: 12px;
   background: var(--ui-accent);
-  color: #10202e;
+  color: palette.$surface;
   font-size: 1.25em;
   font-weight: 800;
   white-space: normal;
 }
 .difficulty-choice .difficulty-normal:hover,
 .difficulty-choice .difficulty-normal:focus-visible {
-  background: #d3eafa;
+  background: palette.$text;
 }
 .difficulty-confirm {
   margin: 0 0 14px;
@@ -164,7 +166,7 @@ html.compatibility-mode .active-relic-strip button.used > .relic-artwork {
   top: 2.5px;
   border-style: solid;
   border-width: 3px 0 3px 5px;
-  border-color: transparent transparent transparent #0c1824;
+  border-color: transparent transparent transparent palette.$surface;
 }
 html.performance-mode .active-relic-strip button.usable::after,
 html.compatibility-mode .active-relic-strip button.usable::after {
@@ -227,8 +229,8 @@ html.compatibility-mode .active-relic-strip button.usable::after {
   width: 30px;
   height: 16px;
   border-radius: 8px;
-  background: #1b2b33;
-  border: 1px solid #7f98a3;
+  background: palette.$raised;
+  border: 1px solid palette.$edge;
 }
 .sandbox-switch::after {
   content: "";
@@ -238,20 +240,20 @@ html.compatibility-mode .active-relic-strip button.usable::after {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #dfe9ee;
+  background: palette.$text;
   transition: transform 0.15s;
 }
 .sandbox-tag-toggle[aria-checked="true"] {
-  border-color: var(--ui-accent, #bcdff6);
+  border-color: var(--ui-accent, palette.$blue);
   color: #fff;
 }
 .sandbox-tag-toggle[aria-checked="true"] .sandbox-switch {
-  background: var(--ui-accent, #bcdff6);
-  border-color: var(--ui-accent, #bcdff6);
+  background: var(--ui-accent, palette.$blue);
+  border-color: var(--ui-accent, palette.$blue);
 }
 .sandbox-tag-toggle[aria-checked="true"] .sandbox-switch::after {
   transform: translateX(14px);
-  background: #0b1820;
+  background: palette.$ink;
 }
 .sandbox-random svg {
   width: 16px;
@@ -300,15 +302,15 @@ html.compatibility-mode .active-relic-strip button.usable::after {
   height: 26px;
   border-radius: 4px;
   overflow: hidden;
-  background: #0b1a20;
-  border: 1px solid #52727c;
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
 }
 .sandbox-relic-icon .relic-artwork {
   object-fit: cover;
 }
 .sandbox-relic-icons em {
   font-style: normal;
-  color: #9fb4ba;
+  color: palette.$muted;
   font-size: 11px;
 }
 .sandbox-relic-icons b {
@@ -317,7 +319,7 @@ html.compatibility-mode .active-relic-strip button.usable::after {
 }
 .sandbox-relic-button small {
   font-size: 10px;
-  color: #b4c5cd;
+  color: palette.$muted;
 }
 /* Relic picker dialog: search and filter tools, a count, and the relic list (contain: content keeps the long list's
    layout work inside it); aria-pressed marks the chosen relics. */
@@ -341,12 +343,12 @@ dialog.sandbox-relic-picker {
 .sandbox-relic-count {
   margin: 6px 0;
   font-size: 12px;
-  color: #b4c5cd;
+  color: palette.$muted;
 }
 .sandbox-relic-hint {
   margin: -4px 0 6px;
   font-size: 11px;
-  color: #8fa5ad;
+  color: palette.$muted;
 }
 .sandbox-relic-list {
   display: grid;
@@ -363,8 +365,8 @@ dialog.sandbox-relic-picker {
   align-items: flex-start;
   text-align: left;
   padding: 6px;
-  background: #18343f;
-  border: 1px solid #2f4f59;
+  background: palette.$raised;
+  border: 1px solid palette.$line;
   /* 280 relics: only the ones on screen are laid out and painted, so the list scrolls smoothly on phones (itch, Dec 29). */
   content-visibility: auto;
   contain-intrinsic-size: auto 68px;
@@ -373,7 +375,7 @@ dialog.sandbox-relic-picker {
   display: none;
 }
 .sandbox-relic[aria-pressed="true"] {
-  background: #3a3418;
+  background: palette.$gold-deep;
   border-color: var(--ui-accent);
   box-shadow: inset 0 0 0 1px var(--ui-accent);
 }
@@ -394,7 +396,7 @@ dialog.sandbox-relic-picker {
 }
 .sandbox-relic small {
   font-size: 10.5px;
-  color: #b4c5cd;
+  color: palette.$muted;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -441,7 +443,7 @@ dialog.sandbox-relic-picker {
   margin-top: 10px;
 }
 .cpu-list {
-  background: #0b1c25e6;
+  background: rgba(palette.$surface, 0.9);
   border: 1px solid transparent;
   border-radius: 9px;
   overflow: hidden;
@@ -488,10 +490,10 @@ dialog.sandbox-relic-picker {
 }
 .cpu-item:hover,
 .cpu-item:focus-visible {
-  background: #173a4699;
+  background: rgba(palette.$raised, 0.6);
 }
 .cpu-item.on {
-  background: #225e89aa;
+  background: rgba(palette.$blue-deep, 0.67);
   box-shadow: inset 3px 0 var(--ui-accent);
 }
 .cpu-item img {
@@ -501,8 +503,8 @@ dialog.sandbox-relic-picker {
   object-fit: cover;
   object-position: top;
   border-radius: 50%;
-  background: #1d3d47;
-  border: 1px solid #628994;
+  background: palette.$line;
+  border: 1px solid palette.$edge;
 }
 .cpu-item b {
   flex: 1;
@@ -512,7 +514,7 @@ dialog.sandbox-relic-picker {
   white-space: nowrap;
 }
 .cpu-item small {
-  color: #b4c5cd;
+  color: palette.$muted;
   white-space: nowrap;
 }
 .cpu-pill {
@@ -520,7 +522,7 @@ dialog.sandbox-relic-picker {
   font-size: 12px;
   padding: 2px 8px;
   border-radius: 10px;
-  background: #061018;
+  background: palette.$ink;
   border: 1px solid;
   min-width: 46px;
   text-align: center;
@@ -531,7 +533,7 @@ dialog.sandbox-relic-picker {
 .cpu-detail {
   position: sticky;
   top: 0;
-  background: #122934e8;
+  background: rgba(palette.$raised, 0.91);
   border: 1px solid transparent;
   border-radius: 9px;
   padding: 12px 16px;
@@ -555,9 +557,9 @@ dialog.sandbox-relic-picker {
 .cpu-hero-pic {
   height: 190px;
   border-radius: 12px;
-  background: linear-gradient(#416b73, #071d28);
+  background: linear-gradient(palette.$edge, palette.$surface);
   overflow: hidden;
-  border: 2px solid #96a2a5;
+  border: 2px solid palette.$muted;
 }
 .cpu-hero-pic img {
   width: 100%;
@@ -580,7 +582,7 @@ dialog.sandbox-relic-picker {
 }
 .cpu-hero > small {
   display: block;
-  color: #b4c5cd;
+  color: palette.$muted;
 }
 .cpu-facts {
   display: grid;
@@ -589,7 +591,7 @@ dialog.sandbox-relic-picker {
   margin-top: 10px;
 }
 .cpu-facts div {
-  background: #0b1c25;
+  background: palette.$surface;
   border-radius: 7px;
   padding: 6px 2px;
 }
@@ -600,7 +602,7 @@ dialog.sandbox-relic-picker {
 }
 .cpu-facts span {
   font-size: 10px;
-  color: #b4c5cd;
+  color: palette.$muted;
 }
 .cpu-vs h3 {
   margin: 0 0 8px;
@@ -635,7 +637,7 @@ dialog.sandbox-relic-picker {
   border-radius: 50%;
   object-fit: cover;
   object-position: top;
-  background: #1d3d47;
+  background: palette.$line;
 }
 .cpu-vs-track {
   height: 12px;
@@ -652,7 +654,7 @@ dialog.sandbox-relic-picker {
   text-align: right;
 }
 .cpu-vs-row small {
-  color: #b4c5cd;
+  color: palette.$muted;
   text-align: right;
   white-space: nowrap;
 }
@@ -713,7 +715,7 @@ dialog.sandbox-relic-picker {
   gap: 8px;
   text-align: center;
   font-size: 11px;
-  color: #b4c5cd;
+  color: palette.$muted;
   margin: 4px 0 14px;
 }
 .char-level-labels > span {
@@ -723,7 +725,7 @@ dialog.sandbox-relic-picker {
 }
 .char-level-labels small {
   font-size: 10px;
-  color: #8aa6ae;
+  color: palette.$muted;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -749,7 +751,7 @@ dialog.sandbox-relic-picker {
 .char-level-note {
   margin: -4px 0 6px;
   font-size: 11px;
-  color: #8aa6ae;
+  color: palette.$muted;
 }
 /* Phones: name, % and count on one line, the bar full width under them (names were cut off beside a tiny bar). */
 @media (max-width: 759px) {

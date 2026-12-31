@@ -1,15 +1,17 @@
 /* ==== Refreshed look ====
    One calm surface colour, one warm colour for the main action, the device's own font, touch targets of 44px and
    room for the iPhone's notch and home bar. Duel Looks keep their own accent: they set it on :root[data-duel-theme]. */
+@use "palette";
+
 :root {
-  --look-ink: #0d1117;
-  --look-surface: #171d27;
-  --look-raised: #222b38;
+  --look-ink: #{palette.$ink};
+  --look-surface: #{palette.$surface};
+  --look-raised: #{palette.$raised};
   --look-line: #ffffff1f;
-  --look-text: #f2f4f7;
-  --look-muted: #a9b4c2;
-  --look-action: #ff9a5c;
-  --look-action-text: #26120a;
+  --look-text: #{palette.$text};
+  --look-muted: #{palette.$muted};
+  --look-action: #{palette.$action};
+  --look-action-text: #{palette.$action-text};
   --look-radius: 14px;
   --look-touch: 44px;
   --look-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -74,7 +76,7 @@ button.main-action {
 .title .language-button,
 .title .mods-button,
 .title .discord-link {
-  background: #171d27d9;
+  background: rgba(palette.$surface, 0.85);
   border: 0;
   border-radius: 12px;
 }
@@ -117,7 +119,7 @@ button.main-action {
   border-radius: 12px;
 }
 .variant-selector button:is(.active, .selected, [aria-pressed="true"]) {
-  background: #ff9a5c26;
+  background: rgba(palette.$action, 0.15);
   border-color: var(--look-action);
 }
 .duelist-hero {
@@ -136,7 +138,7 @@ button.main-action {
   text-transform: none;
   text-shadow: none;
   -webkit-text-stroke: 0;
-  background: linear-gradient(transparent, #0d1117e6);
+  background: linear-gradient(transparent, rgba(palette.$ink, 0.9));
 }
 .duelist-selection > .start-run {
   flex: none;
@@ -152,7 +154,7 @@ button.main-action {
   border-radius: 16px;
 }
 .duelist-selection > .start-run:active {
-  background: #ffb384;
+  background: palette.$action;
 }
 
 /* Starting packs stand side by side, so each name can be read. */

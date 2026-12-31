@@ -1,6 +1,8 @@
 /* Deck editor (Nori, Discord 2026-11-20): windowed grids keep released rows' height in .deck-gap (deck-paging.js); the
    the next boss's stat curses note. Randomized only is the ? icon in the search window now (user, 2026-11-20), so the
    split editor hides Deck status again. */
+@use "palette";
+
 .cardgrid > .deck-gap {
   grid-column: 1/-1;
   pointer-events: none;
@@ -15,7 +17,7 @@
   margin: 2px 0 0;
   font-size: 12px;
   font-weight: bold;
-  color: #f2a58f;
+  color: palette.$red;
 }
 .deck-boss-curse-icons {
   display: inline-flex;
@@ -37,7 +39,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
-  color: #e6f1ef;
+  color: palette.$text;
   font-size: 24px;
   white-space: nowrap;
   text-shadow: 0 2px 3px #000;
@@ -101,7 +103,7 @@
   padding: 0 6px;
   border-radius: 4px;
   background: var(--ui-accent);
-  color: #2a1600;
+  color: palette.$surface;
   font-weight: bold;
 }
 /* ★ Marked Yes and ? Randomized only in the search window (user, 2026-11-20), drawn like the effect icons. */
@@ -271,7 +273,7 @@
   width: 1px;
   height: 4px;
   transform-origin: left center;
-  background: #ff8a4c;
+  background: palette.$action;
   opacity: 0.55;
 }
 .attack-drag-arrow.on-target i {
@@ -305,7 +307,7 @@
   opacity: 0.3;
 }
 .duel .attack-drag-target {
-  outline: 3px solid #ff8a4c;
+  outline: 3px solid palette.$action;
   outline-offset: 2px;
 }
 .duel .attack-drag-direct {
@@ -330,12 +332,12 @@
   .randomized-title {
     background: linear-gradient(
       90deg,
-      #ff5c7a,
-      #ffb347,
-      #ffe45c,
-      #5ee08a,
-      #4fc3ff,
-      #b77bff
+      palette.$red,
+      palette.$gold,
+      palette.$gold,
+      palette.$green,
+      palette.$blue,
+      palette.$purple
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -368,7 +370,7 @@
 }
 .fusion-hint small {
   display: block;
-  color: #9fb6bd;
+  color: palette.$muted;
   font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -380,7 +382,7 @@
 .fusion-hint em {
   display: block;
   font-style: normal;
-  color: #bfe6c8;
+  color: palette.$green;
   font-size: 12px;
 }
 /* An undiscovered fusion: its icon as a black silhouette with a faint gold rim (user 2026-11-23). */
@@ -464,8 +466,8 @@
   min-height: 32px;
   padding: 0 10px;
   border-radius: 6px;
-  border: 1px solid #628994;
-  background: #173845;
+  border: 1px solid palette.$edge;
+  background: palette.$raised;
   color: #ffffff;
   font-weight: 700;
   white-space: nowrap;
@@ -483,7 +485,7 @@
   min-width: 220px;
   max-height: min(70vh, 320px);
   overflow: auto;
-  background: #0f2630;
+  background: palette.$surface;
   border: 1px solid transparent;
   border-radius: 8px;
   box-shadow: 0 8px 20px #000a;
@@ -493,7 +495,7 @@
   gap: 4px;
 }
 .mark-all-menu small {
-  color: #9fb6bd;
+  color: palette.$muted;
   padding: 4px 6px 2px;
   font-size: 11px;
   text-transform: uppercase;
@@ -508,8 +510,8 @@
   padding: 8px 10px;
   border-radius: 6px;
   border: 0;
-  background: #173845;
-  color: #e8f3f1;
+  background: palette.$raised;
+  color: palette.$text;
   font-size: 13px;
   white-space: nowrap;
   cursor: pointer;
@@ -519,11 +521,11 @@
   margin-right: 6px;
 }
 .mark-all-menu button.no b {
-  color: #ff8d8d;
+  color: palette.$red;
 }
 .mark-all-menu button:hover,
 .mark-all-menu button:focus-visible {
-  background: #21495a;
+  background: palette.$line;
 }
 .mark-all-confirm {
   display: flex;
@@ -552,15 +554,15 @@
     linear-gradient(
       to top right,
       transparent calc(50% - 1.5px),
-      #e05a5a calc(50% - 1.5px),
-      #e05a5a calc(50% + 1.5px),
+      palette.$red calc(50% - 1.5px),
+      palette.$red calc(50% + 1.5px),
       transparent calc(50% + 1.5px)
     ),
     linear-gradient(
       to bottom right,
       transparent calc(50% - 1.5px),
-      #e05a5a calc(50% - 1.5px),
-      #e05a5a calc(50% + 1.5px),
+      palette.$red calc(50% - 1.5px),
+      palette.$red calc(50% + 1.5px),
       transparent calc(50% + 1.5px)
     );
 }
@@ -595,7 +597,7 @@
 .duel .zone.hand-drag-over {
   outline: 3px solid var(--ui-accent);
   outline-offset: 2px;
-  background-color: #ffe27a24;
+  background-color: rgba(palette.$gold, 0.14);
 }
 .duel .zone.hand-drag-dest {
   outline: 3px solid var(--ui-accent);
@@ -678,9 +680,9 @@
   padding: 9px;
   font-size: 16px;
   border-radius: 5px;
-  border: 1px solid #6d93a0;
-  background: #071b24;
-  color: #eef9f4;
+  border: 1px solid palette.$edge;
+  background: palette.$surface;
+  color: palette.$text;
 }
 .cde-name form > div {
   display: flex;
@@ -743,7 +745,7 @@
 /* Payout card: the multiplier beside Glass Shard, Glass Treasury and the Challenge level penalty (2026-11-23). */
 .reward-note {
   font-size: 0.8em;
-  color: #bcd6dc;
+  color: palette.$muted;
   font-weight: normal;
   white-space: nowrap;
 }
@@ -771,7 +773,7 @@
 }
 /* Over the full width of the pane and right at its top edge while the list scrolls under it. */
 .settings-pane .jump-bar {
-  --jump-bar-background: #143441;
+  --jump-bar-background: #{palette.$raised};
   top: -4px;
   margin: 6px -18px 8px;
   padding: 8px 18px;
@@ -794,10 +796,10 @@
   min-height: 34px;
   padding: 0 10px;
   border-radius: 7px;
-  border: 1px solid #537984;
+  border: 1px solid palette.$edge;
   border-bottom-width: 3px;
-  background: #0c222d;
-  color: #f2f6f3;
+  background: palette.$surface;
+  color: palette.$text;
   font:
     600 13px ui-monospace,
     Consolas,
@@ -806,10 +808,10 @@
 }
 .settings-pane .hotkey-key:hover:not(:disabled) {
   border-color: var(--ui-accent);
-  background: #173a46;
+  background: palette.$raised;
 }
 .settings-pane .hotkey-key.empty {
-  color: #6d8d97;
+  color: palette.$edge;
 }
 .hotkey-key [data-no-i18n] {
   font-size: 15px;
@@ -822,7 +824,7 @@
 .settings-pane .hotkey-key.listening {
   border-color: transparent;
   color: #ffffff;
-  background: #2b4b57;
+  background: palette.$line;
   animation: hotkey-listen 1s steps(20) infinite alternate;
 }
 @keyframes hotkey-listen {
@@ -854,7 +856,7 @@
 }
 .hotkey-clash .set-text b,
 .hotkey-clash-note {
-  color: #ffb4a8 !important;
+  color: palette.$red !important;
 }
 @media (max-width: 700px) {
   .settings-pane .jump-bar {
@@ -903,7 +905,7 @@
   text-transform: none;
   letter-spacing: 0;
   color: #ffffff;
-  background: #183f50;
+  background: palette.$line;
   border: 1px solid rgba(var(--ui-accent-rgb), 0.53);
   border-radius: 5px;
 }
@@ -941,10 +943,10 @@
   left: 4px;
   min-width: 24px;
   padding: 2px 6px;
-  border: 1px solid #8fd3e8;
+  border: 1px solid palette.$muted;
   border-radius: 10px;
-  background: #062a36e6;
-  color: #e9fbff;
+  background: rgba(palette.$raised, 0.9);
+  color: palette.$text;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.25;
@@ -955,8 +957,8 @@
 /* Ultimate Collector clock (CITYDRIVER, user 2026-11-24; collector-clock.js): red and larger from a minute left, a
    gentle opacity pulse while it runs; the pause bar under the reconnect notice; your deck on the prize screen. */
 .duel-portrait-timer.low {
-  background: #5a0a0ef2;
-  border-color: #ff5a5a;
+  background: rgba(palette.$red-deep, 0.95);
+  border-color: palette.$red;
   color: #fff;
   font-weight: 800;
   font-size: clamp(12px, 2vmin, 17px);
@@ -988,10 +990,10 @@
   justify-content: center;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid #8dc4cf;
+  border: 1px solid palette.$muted;
   border-radius: 10px;
-  background: #0b2430f2;
-  color: #e5f0f4;
+  background: rgba(palette.$surface, 0.95);
+  color: palette.$text;
   font-size: clamp(12px, 1.9vw, 16px);
   text-align: center;
   box-shadow: 0 4px 14px #0008;
@@ -1010,10 +1012,10 @@
 .collector-timeout-notice {
   margin: 6px 0;
   padding: 6px 10px;
-  border: 1px solid #ff8a7a;
+  border: 1px solid palette.$red;
   border-radius: 8px;
-  background: #3a0f0fcc;
-  color: #ffd9d2;
+  background: rgba(palette.$surface, 0.8);
+  color: palette.$red;
 }
 .collector-own-toggle {
   margin: 4px 0 8px;
@@ -1023,7 +1025,7 @@
   padding: 8px 10px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #071b27b3;
+  background: rgba(palette.$surface, 0.7);
 }
 .collector-own-deck h3 {
   margin: 6px 0;
@@ -1094,7 +1096,7 @@ dialog.survey-modal {
   font-size: 16px;
 }
 .survey-count {
-  color: #b4c5cd;
+  color: palette.$muted;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -1117,8 +1119,8 @@ dialog.survey-modal {
   align-items: center;
   gap: 4px;
   padding: 5px;
-  background: #0a1a20;
-  border: 2px solid #4d6b74;
+  background: palette.$surface;
+  border: 2px solid palette.$edge;
   border-radius: 9px;
   min-height: 0;
 }
@@ -1127,7 +1129,7 @@ dialog.survey-modal {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 6px;
-  background: #06121a;
+  background: palette.$ink;
 }
 .survey-tile.face img {
   object-fit: contain;
@@ -1147,7 +1149,7 @@ dialog.survey-modal {
 }
 .survey-tile.picked {
   border-color: var(--ui-accent);
-  background: #3a3016;
+  background: palette.$gold-deep;
 }
 .survey-tile[hidden] {
   display: none;
@@ -1158,8 +1160,8 @@ dialog.survey-modal {
   width: 100%;
   padding: 9px;
   border-radius: 6px;
-  border: 1px solid #537e8b;
-  background: #07171a;
+  border: 1px solid palette.$edge;
+  background: palette.$ink;
   color: inherit;
 }
 .survey-wish {
@@ -1185,7 +1187,7 @@ dialog.survey-modal {
   padding: 12px 14px;
   border: 2px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(120deg, #153b56, #14303a);
+  background: linear-gradient(120deg, palette.$line, palette.$raised);
 }
 .survey-banner h3 {
   margin: 0 0 4px;

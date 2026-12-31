@@ -1,10 +1,12 @@
 /* desktop-style roster portraits: full-bleed art, overlaid outlined names */
+@use "palette";
+
 .portrait {
   display: block;
   position: relative;
   padding: 0;
   min-height: 0;
-  background: #0a1a20;
+  background: palette.$surface;
   overflow: hidden;
 }
 .portrait img {
@@ -32,14 +34,14 @@
   text-transform: uppercase;
   text-align: center;
   color: #fff;
-  -webkit-text-stroke: 0.4px #071015;
+  -webkit-text-stroke: 0.4px palette.$ink;
   paint-order: stroke fill;
   text-shadow:
     1px 1px 0 #000,
     -1px 1px 0 #000,
     1px -1px 0 #000,
     -1px -1px 0 #000;
-  background: linear-gradient(transparent, #07161bd9);
+  background: linear-gradient(transparent, rgba(palette.$ink, 0.85));
   overflow-wrap: anywhere;
 }
 
@@ -63,9 +65,9 @@
   margin-left: auto;
   padding: 6px;
   font-size: 12px;
-  background: #183f50;
+  background: palette.$line;
   color: inherit;
-  border: 1px solid #537e8b;
+  border: 1px solid palette.$edge;
   border-radius: 5px;
 }
 .page:has(.draft-scroll) > .draft-scroll {
@@ -89,14 +91,14 @@
   overflow: auto;
   margin: 6px 0;
   padding: 6px 10px;
-  border: 1px solid #537e8b;
+  border: 1px solid palette.$edge;
   border-radius: 6px;
-  background: rgba(12, 32, 44, 0.6);
+  background: rgba(palette.$surface, 0.6);
 }
 .mod-deck-section > h3 {
   margin: 0 0 4px;
   font-size: 13px;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .mod-deck-section-body {
   font-size: 12px;
@@ -106,14 +108,14 @@
   flex: none;
   margin: 6px 0;
   padding: 6px 10px;
-  border: 1px solid #537e8b;
+  border: 1px solid palette.$edge;
   border-radius: 6px;
-  background: rgba(12, 32, 44, 0.6);
+  background: rgba(palette.$surface, 0.6);
 }
 .mod-route-section > h3 {
   margin: 0 0 4px;
   font-size: 13px;
-  color: #bcdff6;
+  color: palette.$blue;
 }
 .mod-route-section-body {
   font-size: 12px;
@@ -148,7 +150,12 @@
   padding: 7px 10px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: linear-gradient(100deg, #412c13ed, #183644f5 60%, #102630f5);
+  background: linear-gradient(
+    100deg,
+    rgba(palette.$gold-deep, 0.93),
+    rgba(palette.$raised, 0.96) 60%,
+    rgba(palette.$surface, 0.96)
+  );
   box-shadow: none;
 }
 .bounty-banner > strong {
@@ -164,12 +171,12 @@
 .bounty-banner > p {
   margin: 0;
   font-size: 12px;
-  color: #e1e9e4;
+  color: palette.$text;
 }
 .bounty-banner > small {
   grid-column: 3;
   grid-row: 1 / span 2;
-  color: #ffdb81;
+  color: palette.$gold;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -206,7 +213,7 @@
   position: absolute;
   top: 4px;
   right: 4px;
-  background: #a11f2e;
+  background: palette.$red-deep;
   color: #fff;
   font-size: 10px;
   padding: 2px 6px;
@@ -214,8 +221,8 @@
   z-index: 2;
 }
 .misprints {
-  background: #3a1418;
-  border: 1px solid #a11f2e;
+  background: palette.$surface;
+  border: 1px solid palette.$red-deep;
   border-radius: 6px;
   padding: 8px 12px;
   margin-bottom: 10px;
@@ -310,7 +317,7 @@
   grid-auto-rows: max-content;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #75a3ad #0b2028;
+  scrollbar-color: palette.$muted palette.$surface;
   touch-action: pan-y;
 }
 .character-select-page .portrait {
@@ -323,8 +330,8 @@
   isolation: isolate;
 }
 .character-select-page .portrait.selected {
-  border-color: #ef5992;
-  box-shadow: 0 0 9px #ef599266;
+  border-color: palette.$red;
+  box-shadow: 0 0 9px rgba(palette.$red, 0.4);
 }
 .character-select-page .portrait img {
   position: absolute;
@@ -344,16 +351,16 @@
   font-size: clamp(10px, 1.25vw, 16px);
   line-height: 0.95;
   letter-spacing: -0.4px;
-  -webkit-text-stroke: 1px #061014;
+  -webkit-text-stroke: 1px palette.$ink;
   paint-order: stroke fill;
   text-shadow:
     1px 2px 0 #000,
     -1px -1px 0 #000;
-  background: linear-gradient(transparent, #04101699);
+  background: linear-gradient(transparent, rgba(palette.$ink, 0.6));
   overflow-wrap: normal;
 }
 .character-select-page .portrait.locked span {
-  color: #b9bfc2;
+  color: palette.$muted;
 }
 .character-select-page .duelist-selection {
   padding-top: 42px;
@@ -406,7 +413,7 @@
     padding: 8px 1px 1px;
     letter-spacing: -0.3px;
     overflow-wrap: anywhere;
-    -webkit-text-stroke: 0.65px #061014;
+    -webkit-text-stroke: 0.65px palette.$ink;
   }
 }
 
@@ -446,7 +453,7 @@
 .character-select-page .roster-filters > button[aria-pressed="true"] {
   background: var(--ui-accent);
   border-color: transparent;
-  color: #0b2230;
+  color: palette.$surface;
 }
 .roster-filters > button[aria-pressed="true"] small {
   color: inherit;
@@ -646,8 +653,8 @@ body.fusion-animating .prompt,
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #ffe4a3;
-  box-shadow: 0 0 5px #ffd477;
+  background: palette.$gold;
+  box-shadow: 0 0 5px palette.$gold;
   opacity: 0;
   animation: duel-mote var(--duration) steps(var(--mote-steps, 20)) var(--delay)
     infinite;
@@ -716,7 +723,7 @@ body.fusion-animating .prompt,
   z-index: 1;
 }
 .chain-disabled span {
-  color: #ffaaaa;
+  color: palette.$red;
 }
 @media (prefers-reduced-motion: reduce) {
   .duel-particles {
@@ -731,20 +738,25 @@ body.fusion-animating .prompt,
   padding: 14px 12px;
   margin: 12px 0;
   text-align: center;
-  background: linear-gradient(135deg, #3a2a08, #6b4d0f 40%, #3a2a08);
+  background: linear-gradient(
+    135deg,
+    palette.$gold-deep,
+    palette.$gold-deep 40%,
+    palette.$gold-deep
+  );
   border: 2px solid transparent;
 }
 .level-unlock h2 {
   margin: 0;
   font-size: clamp(20px, 3vw, 30px);
-  color: #ffe9a8;
+  color: palette.$gold;
   text-shadow:
-    0 0 12px #ffb700,
+    0 0 12px palette.$gold,
     0 2px 3px #000;
 }
 .level-unlock p {
   margin: 6px 0 0;
-  color: #fff4ce;
+  color: palette.$gold;
 }
 .level-unlock .unlock-lights,
 .shadow-victory-panel .unlock-lights {
@@ -754,7 +766,7 @@ body.fusion-animating .prompt,
   background: repeating-linear-gradient(
     115deg,
     transparent 0 40px,
-    rgba(255, 215, 106, 0.14) 40px 80px
+    rgba(palette.$gold, 0.14) 40px 80px
   );
   animation: unlock-sweep 3.2s linear infinite;
 }
@@ -773,8 +785,8 @@ body.fusion-animating .prompt,
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #ffe9a8;
-  box-shadow: 0 0 8px #ffcf4d;
+  background: palette.$gold;
+  box-shadow: 0 0 8px palette.$gold;
   opacity: 0;
   animation: unlock-rise var(--duration) linear var(--delay) infinite;
 }
@@ -871,9 +883,9 @@ body.fusion-animating .prompt,
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #ffe185;
+  color: palette.$gold;
   text-shadow: 0 2px 3px #000;
-  background: #10232cbf;
+  background: rgba(palette.$surface, 0.75);
   padding: 4px 7px;
   border-radius: 7px;
 }
@@ -886,7 +898,7 @@ body.fusion-animating .prompt,
 }
 .shop-balance small {
   font-size: 10px;
-  color: #e1ece8;
+  color: palette.$text;
 }
 .shop-buy {
   position: absolute;
@@ -923,7 +935,7 @@ body.fusion-animating .prompt,
   width: clamp(65px, 8vw, 96px);
   height: clamp(65px, 8vw, 96px);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
-  background: #377bac;
+  background: palette.$blue-deep;
   border: 0;
   border-radius: 0;
   padding: 0 24% 0 5px;

@@ -1,4 +1,6 @@
 /* Collector uses the shared save-slot and tag connection layouts. */
+@use "palette";
+
 .collector-content:has(> .tag-join-screen),
 .collector-content:has(> .collector-room) {
   display: flex;
@@ -45,7 +47,7 @@
   box-sizing: border-box;
   border: 2px solid transparent;
   border-radius: 12px;
-  background: #122d38;
+  background: palette.$raised;
   padding: 20px;
 }
 .collector-first-overlay button {
@@ -241,14 +243,14 @@
   justify-content: center;
   padding: 24px;
   text-align: center;
-  background: rgba(15, 0, 7, 0.92);
+  background: rgba(palette.$ink, 0.92);
   color: #fff;
   animation: defeat-arrival 0.65s ease-out;
 }
 .duel-defeat-notice strong {
   font-size: clamp(48px, 12vw, 110px);
-  color: #dd3344;
-  text-shadow: 0 0 24px #a00026;
+  color: palette.$red;
+  text-shadow: 0 0 24px palette.$red-deep;
 }
 .duel-defeat-notice p {
   max-width: 600px;
@@ -302,7 +304,7 @@
   height: 25px;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: #b81822;
+  background: palette.$red-deep;
   color: #fff;
   font-size: 17px;
   font-weight: 900;
@@ -312,7 +314,7 @@
   pointer-events: none;
 }
 :is(.collector-deck-editor, .collector-prizes) .collector-limit-icon.limit-2 {
-  background: #c08016;
+  background: palette.$gold;
 }
 /* Mods' Forbidden/Limited/Semi-Limited cards in the run and Tag deck editors (deck-rules.json, deck-minimum.js banMark). */
 .cardbtn .deck-rules-mark {
@@ -326,7 +328,7 @@
   height: 25px;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: #b81822;
+  background: palette.$red-deep;
   color: #fff;
   font-size: 17px;
   font-weight: 900;
@@ -336,10 +338,10 @@
   pointer-events: none;
 }
 .cardbtn .deck-rules-mark.limit-0 {
-  background: #3b0a10;
+  background: palette.$surface;
 }
 .cardbtn .deck-rules-mark.limit-2 {
-  background: #c08016;
+  background: palette.$gold;
 }
 .cardbtn .deck-rules-mark ~ .card-mark {
   top: 36px;
@@ -352,13 +354,13 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #06121abd;
+  background: rgba(palette.$ink, 0.74);
 }
 .golden-sleeve-stage img {
   width: 180px;
   height: 220px;
   object-fit: contain;
-  filter: drop-shadow(0 0 24px #ffd766);
+  filter: drop-shadow(0 0 24px palette.$gold);
   animation: goldenCenter 1.4s ease both;
 }
 @keyframes goldenCenter {

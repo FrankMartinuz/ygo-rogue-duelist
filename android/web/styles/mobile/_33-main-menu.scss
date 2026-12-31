@@ -1,4 +1,6 @@
 /* Main menu: bell (patch notes) beside Discord, close button at the top right with the language flag beside it (2026-11-16). */
+@use "palette";
+
 .title .patch-notes-button {
   position: absolute;
   top: max(12px, var(--safe-top));
@@ -11,7 +13,7 @@
   place-items: center;
   padding: 7px;
   color: #ffffff;
-  background: #111b2ecc;
+  background: rgba(palette.$surface, 0.8);
   border: 0;
   border-radius: 10px;
 }
@@ -29,7 +31,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #d8343a;
+  background: palette.$red;
   box-shadow: 0 0 0 1.5px #fff;
   pointer-events: none;
 }
@@ -47,14 +49,14 @@
   font:
     400 28px/1 Arial,
     sans-serif;
-  color: #e8f3f1;
-  background: #111b2ecc;
-  border: 1px solid #53798488;
+  color: palette.$text;
+  background: rgba(palette.$surface, 0.8);
+  border: 1px solid rgba(palette.$edge, 0.53);
   border-radius: 10px;
 }
 .title .close-game-button:hover,
 .title .patch-notes-button:hover {
-  background: #1d3b47;
+  background: palette.$raised;
 }
 .title .language-button {
   right: calc(max(12px, var(--safe-right)) + 46px);
@@ -86,13 +88,13 @@ dialog.patch-notes-modal {
   text-transform: none;
   padding: 6px 10px;
   white-space: normal;
-  color: #ffe3ee;
+  color: palette.$text;
 }
 button.start-run.start-run-unlock:disabled {
   opacity: 1 !important;
   filter: none !important;
-  color: #ffe3ee !important;
-  background: #5a2a44 !important;
+  color: palette.$text !important;
+  background: palette.$red-deep !important;
   cursor: default;
 }
 /* Room tool centre text (room-admin.js). Above every screen, never takes taps. */
@@ -105,7 +107,7 @@ button.start-run.start-run-unlock:disabled {
   max-width: min(90vw, 720px);
   padding: 14px 22px;
   border-radius: 12px;
-  background: rgba(10, 8, 20, 0.86);
+  background: rgba(palette.$ink, 0.86);
   border: 2px solid transparent;
   color: var(--ui-accent);
   font-size: clamp(20px, 4.5vw, 40px);
@@ -142,7 +144,7 @@ button.start-run.start-run-unlock:disabled {
 .boot-details summary {
   cursor: pointer;
   text-align: center;
-  color: #cfe3e8;
+  color: palette.$text;
 }
 .boot-details pre {
   margin: 8px 0 0;
@@ -153,8 +155,8 @@ button.start-run.start-run-unlock:disabled {
   overflow-wrap: anywhere;
   font-size: 11px;
   line-height: 1.35;
-  background: #0b1a22cc;
-  border: 1px solid #9cb6bd55;
+  background: rgba(palette.$surface, 0.8);
+  border: 1px solid rgba(palette.$muted, 0.33);
   border-radius: 6px;
   user-select: text;
   -webkit-user-select: text;
@@ -175,7 +177,7 @@ button.start-run.start-run-unlock:disabled {
   min-height: 0;
   padding: 6px;
   border-radius: 8px;
-  background: #0d2028d9;
+  background: rgba(palette.$surface, 0.85);
   border: 2px solid transparent;
   box-shadow: 0 2px 8px #000a;
 }
@@ -216,12 +218,12 @@ button.start-run.start-run-unlock:disabled {
 .char-mark-sample.yes {
   color: #ffffff;
   border-color: var(--ui-accent);
-  background: #3a2a07ee;
+  background: rgba(palette.$gold-deep, 0.93);
 }
 .char-mark-sample.no {
-  color: #ff8a8a;
-  border-color: #ff6b6b;
-  background: #3a0b0bee;
+  color: palette.$red;
+  border-color: palette.$red;
+  background: rgba(palette.$surface, 0.93);
 }
 .char-marks-editor {
   display: flex;
@@ -281,21 +283,21 @@ button.start-run.start-run-unlock:disabled {
     700 12px/1 Arial,
     sans-serif;
   font-style: normal;
-  background: #07171acc;
-  border: 1px solid #9fb4ba;
-  color: #9fb4ba;
+  background: rgba(palette.$ink, 0.8);
+  border: 1px solid palette.$muted;
+  color: palette.$muted;
   box-shadow: 0 1px 4px #000b;
 }
 .char-mark-tile .card-mark.yes {
-  background: #3a2a07ee;
+  background: rgba(palette.$gold-deep, 0.93);
   border-color: var(--ui-accent);
   color: #ffffff;
   box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
 }
 .char-mark-tile .card-mark.no {
-  background: #3a0b0bee;
-  border-color: #ff6b6b;
-  color: #ff8a8a;
+  background: rgba(palette.$surface, 0.93);
+  border-color: palette.$red;
+  color: palette.$red;
 }
 .char-mark-tile.marked-no img {
   filter: grayscale(0.85) brightness(0.6);
@@ -371,12 +373,12 @@ button.start-run.start-run-unlock:disabled {
   letter-spacing: 0;
   white-space: nowrap;
   color: #ffffff;
-  background: #0b1a2bf0;
-  border: 1.5px solid #bcdff6;
+  background: rgba(palette.$surface, 0.94);
+  border: 1.5px solid palette.$blue;
   box-shadow: 0 1px 5px #000c;
 }
 .lpbar .final-countdown.enemy {
-  background: #3a0b0bf0;
+  background: rgba(palette.$surface, 0.94);
 }
 .lpbar .final-countdown i {
   font-style: normal;
@@ -391,7 +393,7 @@ button.start-run.start-run-unlock:disabled {
   }
   to {
     transform: scale(1.12);
-    box-shadow: 0 0 10px #ff6b6b;
+    box-shadow: 0 0 10px palette.$red;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -411,7 +413,11 @@ button.start-run.start-run-unlock:disabled {
 /* Final Countdown finale, "Orbit of flames" (exodia-finale.js playCountdown). The stage is contained so its layers never
    repaint the page; flames use the duel's flame images (assets/effects), the burn the blue 5000+ ATK ones. */
 .final-countdown-finale {
-  background: radial-gradient(ellipse at 50% 45%, #16263a, #03060c 72%);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    palette.$raised,
+    palette.$ink 72%
+  );
   contain: strict;
 }
 .final-countdown-finale .fc-stage {
@@ -471,10 +477,10 @@ button.start-run.start-run-unlock:disabled {
   font:
     800 clamp(9px, 1.8vmin, 14px)/1 Georgia,
     serif;
-  color: #8a7a55;
+  color: palette.$gold-deep;
 }
 .final-countdown-finale .fc-flame.lit b {
-  color: #ffe291;
+  color: palette.$gold;
 }
 .final-countdown-finale .fc-veil,
 .final-countdown-finale .fc-flash,
@@ -494,8 +500,8 @@ button.start-run.start-run-unlock:disabled {
 .final-countdown-finale .fc-glow {
   background: radial-gradient(
     120% 70% at 50% 110%,
-    rgba(110, 190, 255, 0.75),
-    rgba(60, 80, 255, 0.3) 55%,
+    rgba(palette.$blue, 0.75),
+    rgba(palette.$blue-deep, 0.3) 55%,
     transparent 80%
   );
 }
@@ -533,8 +539,8 @@ button.start-run.start-run-unlock:disabled {
   overflow: auto;
 }
 .duel .selection-dialog:has(.sort-cards) > .selection-actions {
-  background: #102c36f5;
-  border: 1px solid #8eaeb5;
+  background: rgba(palette.$raised, 0.96);
+  border: 1px solid palette.$muted;
   border-radius: 8px;
   padding: 4px;
   align-self: center;
@@ -549,7 +555,7 @@ button.start-run.start-run-unlock:disabled {
   margin: 2px auto 6px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: #0c1824f2;
+  background: rgba(palette.$surface, 0.95);
   border: 1px solid transparent;
   color: #ffffff;
   text-align: center;
@@ -561,9 +567,9 @@ button.start-run.start-run-unlock:disabled {
   width: 100%;
   font-size: 12px;
   padding: 4px 6px;
-  background: #06121a;
-  color: #cfe3e8;
-  border: 1px solid #4b6b75;
+  background: palette.$ink;
+  color: palette.$text;
+  border: 1px solid palette.$edge;
   border-radius: 5px;
   text-align: center;
 }
@@ -587,8 +593,8 @@ button.start-run.start-run-unlock:disabled {
   padding: 6px;
   border-color: #fff;
   box-shadow:
-    0 0 10px #ff8fd6aa,
-    0 0 4px #9fe8ff,
+    0 0 10px rgba(palette.$red, 0.67),
+    0 0 4px palette.$blue,
     inset 0 0 10px 2px #ffffff88;
 }
 .shop-product.shop-deck::before {
@@ -601,14 +607,14 @@ button.start-run.start-run-unlock:disabled {
   opacity: 0.9;
   background: linear-gradient(
       90deg,
-      #ff4f8b,
-      #ff9f43,
-      #ffe45c,
-      #5cf08f,
-      #45c8ff,
-      #8f6bff,
-      #ff5fd2,
-      #ff4f8b
+      palette.$red,
+      palette.$action,
+      palette.$gold,
+      palette.$green,
+      palette.$blue,
+      palette.$purple,
+      palette.$red,
+      palette.$red
     )
     0 0/50% 100% repeat-x;
   will-change: transform;
@@ -647,11 +653,11 @@ html.compatibility-mode .shop-product.shop-deck::before {
   .shop-product.shop-deck:not(.sold) {
     background: linear-gradient(
       90deg,
-      #ff4f8b,
-      #ff9f43,
-      #ffe45c,
-      #5cf08f,
-      #45c8ff
+      palette.$red,
+      palette.$action,
+      palette.$gold,
+      palette.$green,
+      palette.$blue
     );
   }
   .shop-product.shop-deck .product-art > img {
@@ -750,7 +756,7 @@ html.compatibility-mode .shop-product.shop-deck::before {
   padding: 4px 4px 4px 12px;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: #2b2410d9;
+  background: rgba(palette.$raised, 0.85);
 }
 .pack-term-filter[hidden] {
   display: none;

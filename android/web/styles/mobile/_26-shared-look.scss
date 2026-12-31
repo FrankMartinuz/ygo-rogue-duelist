@@ -2,11 +2,13 @@
    One header, one bottom bar, one tab style, one form control, one panel.
    Close and Settings stay top right; Back stays in the bottom bar. No blur, filters or animation here.
    Everything below is scoped to .page and to named menu widgets, never to the duel board. */
+@use "palette";
+
 :root {
   --ui-bar-h: 56px;
-  --ui-bar: #0c222d;
-  --ui-line: #53798466;
-  --ui-active: #225e89;
+  --ui-bar: #{palette.$surface};
+  --ui-line: #{rgba(palette.$edge, 0.4)};
+  --ui-active: #{palette.$blue-deep};
   --ui-active-line: var(--ui-accent);
 }
 /* Short screens: page headers, footers and navigation bars shrink. */
@@ -23,8 +25,8 @@
   padding: 3px 12px;
   gap: 8px;
   flex-wrap: nowrap;
-  background: #061018d9;
-  border-bottom: 1px solid #668290;
+  background: rgba(palette.$ink, 0.85);
+  border-bottom: 1px solid palette.$edge;
 }
 .page > header h2 {
   flex: 0 1 auto;
@@ -121,8 +123,8 @@
     width: auto;
     min-height: var(--ui-bar-h);
     padding: 3px 12px;
-    background: #061018d9;
-    border-bottom: 1px solid #668290;
+    background: rgba(palette.$ink, 0.85);
+    border-bottom: 1px solid palette.$edge;
   }
   .character-select-page:not(.draft-character-select):not(.cpu-setup)
     .char-layout {
@@ -173,9 +175,9 @@
 }
 .settings-tabs button {
   min-height: 40px;
-  border: 1px solid #537e8b;
+  border: 1px solid palette.$edge;
   border-radius: 5px;
-  background: #183f50;
+  background: palette.$line;
   color: inherit;
   font-size: 14px;
 }
@@ -208,14 +210,14 @@
   min-height: 40px;
   padding: 0 8px;
   background: var(--ui-bar);
-  color: #e8f3f1;
-  border: 1px solid #537e8b;
+  color: palette.$text;
+  border: 1px solid palette.$edge;
   border-radius: 5px;
   font-size: 14px;
   color-scheme: dark;
 }
 .collection-tools input::placeholder {
-  color: #9fb8bf;
+  color: palette.$muted;
   opacity: 1;
 }
 
@@ -305,13 +307,13 @@
   border: 0;
   border-radius: 14px;
   background: none;
-  color: #d5e6ea;
+  color: palette.$text;
   font-size: clamp(10px, 1.7vh, 13px);
   line-height: 1;
 }
 .letter-bar button.active {
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
 }
 .letter-bubble {
   position: absolute;
@@ -326,7 +328,7 @@
   margin-top: -42px;
   border-radius: 14px;
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
   font-size: 44px;
   pointer-events: none;
 }
@@ -583,9 +585,9 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at 50% 100%,
-    #493725,
-    #142331 55%,
-    #06101c
+    palette.$action-deep,
+    palette.$surface 55%,
+    palette.$ink
   );
 }
 .reward-text {
@@ -599,18 +601,18 @@
   letter-spacing: 0.05em;
   line-height: 1.15;
   text-transform: uppercase;
-  color: #b9d2da;
+  color: palette.$muted;
   opacity: 0;
 }
 .reward-text.medium {
-  color: #f2f6f3;
+  color: palette.$text;
   text-shadow: 0 2px 5px #000;
 }
 .reward-text.big {
-  color: #ffe066;
+  color: palette.$gold;
   text-shadow:
     0 2px 6px #000,
-    0 0 14px #ffb84d66;
+    0 0 14px rgba(palette.$gold, 0.4);
 }
 
 /* Duel Look setting (Settings, Display). No attribute means the default look. Static colours and overlays only: no filters on the video. */
@@ -1000,7 +1002,7 @@ body.reward-text-stage-on .floating-chain-control {
     "Arial Black",
     sans-serif;
   letter-spacing: 0.05em;
-  color: #ffe066;
+  color: palette.$gold;
 }
 
 /* Duel Look picker in Settings: the checked look keeps a gold edge, so the choice doesn't rely on the thumbnail. */
@@ -1020,10 +1022,10 @@ body.reward-text-stage-on .floating-chain-control {
   min-width: 0;
   margin: 0;
   padding: 0;
-  border: 2px solid #53798466;
+  border: 2px solid rgba(palette.$edge, 0.4);
   border-radius: 8px;
   overflow: hidden;
-  background: #0c222d;
+  background: palette.$surface;
   cursor: pointer;
 }
 .duel-look input {
@@ -1043,7 +1045,7 @@ body.reward-text-stage-on .floating-chain-control {
   font-size: 12px;
   line-height: 1.2;
   text-align: center;
-  color: #cfe0e6;
+  color: palette.$text;
 }
 .duel-look.paused {
   cursor: default;
@@ -1085,7 +1087,7 @@ body.reward-text-stage-on .floating-chain-control {
   gap: 6px;
   margin-top: 4px;
   font-size: 13px;
-  color: #cfe0e6;
+  color: palette.$text;
   cursor: pointer;
 }
 .set-sleeves .sleeve-sort input {
@@ -1114,29 +1116,29 @@ body.reward-text-stage-on .floating-chain-control {
   padding: 0;
   background: none;
   font-size: 13px;
-  color: #cfe0e6;
+  color: palette.$text;
 }
 .set-sleeves .sleeve-sort-by select {
   min-height: 36px;
   max-width: 60vw;
   padding: 0 8px;
   background: var(--ui-bar);
-  color: #e8f3f1;
-  border: 1px solid #537e8b;
+  color: palette.$text;
+  border: 1px solid palette.$edge;
   border-radius: 5px;
   font-size: 14px;
   color-scheme: dark;
   cursor: pointer;
 }
 .set-sleeves .sleeve-sort-by select:focus-visible {
-  outline: 2px solid #bcdff6;
+  outline: 2px solid palette.$blue;
   outline-offset: 2px;
 }
 .set-sleeves .sleeve-credit {
   margin: 2px 0 8px;
   font-size: 12px;
   line-height: 1.3;
-  color: #cfe0e6;
+  color: palette.$text;
   font-style: italic;
 }
 .sleeve-picker {
@@ -1153,10 +1155,10 @@ body.reward-text-stage-on .floating-chain-control {
   min-width: 0;
   margin: 0;
   padding: 0;
-  border: 2px solid #53798466;
+  border: 2px solid rgba(palette.$edge, 0.4);
   border-radius: 7px;
   overflow: hidden;
-  background: #0c222d;
+  background: palette.$surface;
   cursor: pointer;
 }
 .sleeve-option input {
@@ -1176,7 +1178,7 @@ body.reward-text-stage-on .floating-chain-control {
   font-size: 10px;
   line-height: 1.2;
   text-align: center;
-  color: #cfe0e6;
+  color: palette.$text;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1200,7 +1202,7 @@ body.reward-text-stage-on .floating-chain-control {
   filter: grayscale(1) brightness(0.4);
 }
 .sleeve-option.locked span {
-  color: #7f939b;
+  color: palette.$edge;
 }
 /* The bronze, silver and gold card sleeves (20/30/36 duelists) shine in the picker only; one transform per tile. */
 .sleeve-option[data-tier]:not(.locked)::after {
@@ -1260,7 +1262,7 @@ body.reward-text-stage-on .floating-chain-control {
   margin: 2px 0 8px;
   font-size: 12px;
   line-height: 1.3;
-  color: #cfe0e6;
+  color: palette.$text;
   font-style: italic;
 }
 /* The Rainbow sleeve (every duelist beat Level 6) rolls like the Level 6 roster portraits: its picture is three sleeves
@@ -1308,10 +1310,10 @@ html.compatibility-mode img[src$="sleeves/cards/rainbow.jpg"] {
   padding: 12px 14px;
   border: 2px solid transparent;
   border-radius: 12px;
-  background: #140f2a;
+  background: palette.$ink;
   box-shadow:
-    0 0 14px #ff8fd6,
-    0 0 6px #9fe8ff;
+    0 0 14px palette.$red,
+    0 0 6px palette.$blue;
   text-align: left;
 }
 .sleeve-unlock img {
@@ -1332,7 +1334,7 @@ html.compatibility-mode img[src$="sleeves/cards/rainbow.jpg"] {
 }
 .sleeve-unlock p {
   margin: 0;
-  color: #d9d2ff;
+  color: palette.$purple;
 }
 .sleeve-unlock .sleeve-unlock-eyebrow {
   font-weight: 800;
@@ -1340,14 +1342,14 @@ html.compatibility-mode img[src$="sleeves/cards/rainbow.jpg"] {
   text-transform: uppercase;
   background: linear-gradient(
     100deg,
-    #ff4f8b,
-    #ff9f43,
-    #ffe45c,
-    #5cf08f,
-    #45c8ff,
-    #8f6bff,
-    #ff5fd2,
-    #ff4f8b
+    palette.$red,
+    palette.$action,
+    palette.$gold,
+    palette.$green,
+    palette.$blue,
+    palette.$purple,
+    palette.$red,
+    palette.$red
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -1359,7 +1361,7 @@ html.compatibility-mode img[src$="sleeves/cards/rainbow.jpg"] {
   min-height: 0;
   margin: 0;
   padding: 0;
-  background: #0c222d;
+  background: palette.$surface;
   border-radius: 8px;
   grid-template-columns: none;
 }
@@ -1391,7 +1393,7 @@ html.compatibility-mode img[src$="sleeves/cards/rainbow.jpg"] {
   min-height: 0;
   margin: 0;
   padding: 0;
-  background: #0c222d;
+  background: palette.$surface;
   border-radius: 7px;
   grid-template-columns: none;
 }

@@ -1,4 +1,6 @@
 /* Tag save slots (2026-11-29): both duelists of the saved run share the slot portrait. */
+@use "palette";
+
 .tag-save-slot .slot-portrait {
   display: flex;
 }
@@ -31,20 +33,20 @@
 .relic-drawback {
   text-align: left;
   padding: 8px 10px;
-  border-left: 3px solid #95dfb2;
-  background: #08271e40;
+  border-left: 3px solid palette.$green;
+  background: rgba(palette.$surface, 0.25);
   margin: 7px 0;
   font-size: clamp(12px, 1.1vw, 16px);
 }
 .relic-benefit > b {
-  color: #a9f3c4;
+  color: palette.$green;
 }
 .relic-drawback {
-  border-color: #ff929c;
-  background: #400b1640;
+  border-color: palette.$red;
+  background: rgba(palette.$surface, 0.25);
 }
 .relic-drawback > b {
-  color: #ffacb1;
+  color: palette.$red;
 }
 .relic-benefit p,
 .relic-drawback p {
@@ -54,7 +56,7 @@
 /* Basket summary, collection nav, active relic strip, run timeline. */
 .basket-summary {
   border: 1px solid transparent;
-  background: #102630cc;
+  background: rgba(palette.$surface, 0.8);
   border-radius: 8px;
   padding: 9px 12px;
   color: #ffffff;
@@ -81,12 +83,12 @@
 }
 .negated {
   filter: saturate(0.3);
-  border-color: #f88484 !important;
+  border-color: palette.$red !important;
 }
 .live-stats {
   padding: 10px;
   border-left: 3px solid var(--ui-accent);
-  background: #16353e;
+  background: palette.$raised;
 }
 .run-timeline {
   margin: 18px 0;
@@ -94,12 +96,12 @@
 .run-timeline span {
   display: block;
   padding: 7px 10px;
-  border-left: 3px solid #85ceaa;
+  border-left: 3px solid palette.$green;
   margin: 3px 0;
-  background: #19313d;
+  background: palette.$raised;
 }
 .run-timeline .lost {
-  border-color: #ff838a;
+  border-color: palette.$red;
 }
 /* Encounter information on route cards; opponent curse list. */
 .opponent .encounter-information {
@@ -109,7 +111,7 @@
 }
 .opponent .encounter-information > div {
   padding: 10px;
-  background: #091e28a0;
+  background: rgba(palette.$surface, 0.63);
   border-radius: 8px;
 }
 .opponent details {
@@ -118,7 +120,7 @@
 }
 .opponent details summary {
   cursor: pointer;
-  color: #ffd19e;
+  color: palette.$gold;
 }
 .opponent > button.primary {
   position: sticky;
@@ -153,8 +155,8 @@
   gap: 16px;
   flex-wrap: wrap;
   padding: 12px 18px calc(12px + var(--safe-bottom));
-  background: #081b24d9;
-  border-top: 1px solid #b8d2da44;
+  background: rgba(palette.$surface, 0.85);
+  border-top: 1px solid rgba(palette.$muted, 0.27);
   text-align: center;
 }
 .tag-lock-in > span {
@@ -169,7 +171,7 @@
 }
 .tag-lock-in > small {
   flex-basis: 100%;
-  color: #c0d7dc;
+  color: palette.$muted;
   font-size: 12px;
 }
 @media (max-height: 500px) {
@@ -248,7 +250,7 @@
 }
 .trade-heading p {
   margin: 4px;
-  color: #c9e0e2;
+  color: palette.$text;
 }
 .trade-cards {
   padding: 10px 18px;
@@ -307,19 +309,19 @@
   margin: 1px 0 0;
   font-size: 13px;
   line-height: 1.35;
-  color: #cfe2e6;
+  color: palette.$text;
 }
 .run-result {
   grid-area: result;
   padding: 7px 4px;
   border-radius: 8px;
   text-align: center;
-  background: #5b1f2e;
+  background: palette.$red-deep;
   color: #fff;
 }
 .run-won .run-result {
   background: var(--ui-accent);
-  color: #0b2230;
+  color: palette.$surface;
 }
 .run-history-card {
   grid-area: card;
@@ -345,7 +347,7 @@
   height: 20px;
   padding: 3px;
   border-radius: 6px;
-  background: #0c222dd9;
+  background: rgba(palette.$surface, 0.85);
   color: #fff;
 }
 .run-numbers {
@@ -356,7 +358,7 @@
 .run-numbers small {
   display: block;
   font-size: 12px;
-  color: #cfe2e6;
+  color: palette.$text;
 }
 .run-numbers b {
   font-size: 16px;
@@ -365,7 +367,7 @@
 .run-history-row > time {
   grid-area: date;
   font-size: 14px;
-  color: #cfe2e6;
+  color: palette.$text;
 }
 .run-details-button {
   grid-area: details;
@@ -404,7 +406,7 @@
   bottom: 1px;
   padding: 0 3px;
   border-radius: 4px;
-  background: #0c222de6;
+  background: rgba(palette.$surface, 0.9);
   font-size: 11px;
 }
 .run-details {
@@ -450,7 +452,7 @@
 .tag-lock-in > .tag-edit-deck {
   background: var(--ui-accent);
   border: 2px solid var(--ui-accent);
-  color: #142735;
+  color: palette.$raised;
   font-weight: 800;
   min-width: 200px;
   min-height: 52px;
@@ -532,7 +534,7 @@ dialog:has(.relic-ledger) {
   padding-right: 28px;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
   background: var(--ui-accent);
-  color: #172b34;
+  color: palette.$raised;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.25;
@@ -639,7 +641,7 @@ dialog .inspect img,
 .inspect-facts small {
   display: block;
   font-size: 11px;
-  color: #b4c5cd;
+  color: palette.$muted;
 }
 .inspect-facts b {
   display: block;
@@ -743,9 +745,9 @@ dialog:has(.inspect) {
 .tag-choose-opponent > span {
   background: linear-gradient(
     120deg,
-    rgba(75, 154, 210, 0.8),
-    rgba(52, 141, 204, 0.8) 65%,
-    rgba(181, 218, 245, 0.8)
+    rgba(palette.$blue, 0.8),
+    rgba(palette.$blue, 0.8) 65%,
+    rgba(palette.$text, 0.8)
   );
   isolation: isolate;
 }
@@ -772,8 +774,8 @@ dialog:has(.inspect) {
 .tag-choose-opponent:focus-visible > span {
   background: linear-gradient(
     120deg,
-    rgba(182, 219, 245, 0.8),
-    rgba(63, 147, 207, 0.8)
+    rgba(palette.$text, 0.8),
+    rgba(palette.$blue, 0.8)
   );
 }
 /* The arrow's shine sweeps on the ambient clock's half-ticks (2026-11-09): the same ease-in-out sampled every 2.5%, steps(5) = 30 ms, about 33 frames a second while it moves and none in between (it redrew the deck editor at the display rate). */

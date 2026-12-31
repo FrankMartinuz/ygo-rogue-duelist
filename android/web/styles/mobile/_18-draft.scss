@@ -1,4 +1,6 @@
 /* Keep draft names clear of the packs and the buttons clear of phone edges. */
+@use "palette";
+
 .draft-character-select {
   padding-bottom: calc(12px + var(--safe-bottom));
   box-sizing: border-box;
@@ -53,15 +55,15 @@ button:disabled {
 }
 .shop-product.sold {
   box-shadow: none;
-  border-color: #59616a;
+  border-color: palette.$edge;
 }
 .shop-product.sold .product-art > img {
   filter: grayscale(1);
   opacity: 0.35;
 }
 .shop-product.sold .price-badge {
-  color: #ccc;
-  background: #18222e;
+  color: palette.$muted;
+  background: palette.$surface;
 }
 .owned-badge {
   position: absolute;
@@ -72,8 +74,8 @@ button:disabled {
   gap: 3px;
   padding: 2px 5px;
   border-radius: 4px;
-  background: #071822cc;
-  color: #b9cdd6;
+  background: rgba(palette.$ink, 0.8);
+  color: palette.$muted;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
@@ -108,7 +110,7 @@ button:disabled {
 .life.enemy {
   position: relative;
   isolation: isolate;
-  background: #091324;
+  background: palette.$ink;
   overflow: hidden;
 }
 .life:before {
@@ -116,12 +118,12 @@ button:disabled {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(#568ee5, #1b3d7c);
+  background: palette.$blue-deep;
   transform: scaleX(var(--life-fill, 1));
   transform-origin: left;
 }
 .life.enemy:before {
-  background: linear-gradient(#bc4f65, #60112d);
+  background: palette.$red-deep;
   transform-origin: right;
 }
 .encounter-hero[data-tier] {
@@ -156,36 +158,36 @@ button:disabled {
   z-index: 2000;
   border: 0;
   border-radius: 0;
-  background: #030913b8;
+  background: rgba(palette.$ink, 0.72);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
   animation: finish-dim 0.3s ease-out;
-  color: #ecd287;
+  color: palette.$gold;
 }
 .duel-finish strong {
   font:
     900 clamp(38px, 9vw, 92px) Georgia,
     serif;
   letter-spacing: 0.08em;
-  text-shadow: 0 0 25px #dfb14888;
+  text-shadow: 0 0 25px rgba(palette.$gold, 0.53);
   animation: finish-title 0.45s ease-out;
 }
 .duel-finish.lost {
-  color: #e39aa8;
+  color: palette.$red;
 }
 .duel-finish small {
   font-size: 14px;
-  color: #e1e5ec;
+  color: palette.$text;
 }
 @keyframes finish-dim {
   from {
     background: transparent;
   }
   to {
-    background: #030913b8;
+    background: rgba(palette.$ink, 0.72);
   }
 }
 @keyframes finish-title {
@@ -213,7 +215,7 @@ button:disabled {
 }
 
 .hand button.reaction-available {
-  outline: 3px solid #e8fbff;
+  outline: 3px solid palette.$text;
   outline-offset: -3px;
   box-shadow:
     0 0 14px 2px var(--ui-accent),
@@ -244,7 +246,10 @@ button:disabled {
   font-size: clamp(8px, 1vw, 12px);
   font-weight: bold;
   text-shadow: 0 1px 3px #000;
-  background: linear-gradient(#342807dd 0 14px, transparent 14px);
+  background: linear-gradient(
+    rgba(palette.$gold-deep, 0.87) 0 14px,
+    transparent 14px
+  );
 }
 .hand button {
   position: relative;
@@ -264,15 +269,15 @@ button:disabled {
   max-height: none;
 }
 .zone.attack-source {
-  outline: 3px solid #7af3ff;
+  outline: 3px solid palette.$blue;
   outline-offset: 2px;
-  box-shadow: 0 0 18px #39dce8 !important;
+  box-shadow: 0 0 18px palette.$blue !important;
 }
 .zone.attack-target,
 .life.attack-target {
-  outline: 3px solid #ff695e;
+  outline: 3px solid palette.$red;
   outline-offset: 2px;
-  box-shadow: 0 0 18px #ff593b !important;
+  box-shadow: 0 0 18px palette.$red !important;
 }
 
 /* Keep the compact duel header above the opponent hand on every layout. */
@@ -346,7 +351,7 @@ button:disabled {
   padding: 2px 5px;
   border: 1px solid transparent;
   border-radius: 4px;
-  background: #352250;
+  background: palette.$purple-deep;
   color: #ffffff;
   font:
     bold 11px/1.2 Arial,
@@ -371,12 +376,15 @@ button:disabled {
   transform: translateY(-50%);
 }
 .effect-target-frame {
-  border-color: #58bdff;
+  border-color: palette.$blue;
   box-shadow:
-    inset 0 0 8px #48aaff77,
-    0 0 5px #9cd9ff;
-  color: #e4f6ff;
-  background: linear-gradient(#092a4add 0 14px, transparent 14px);
+    inset 0 0 8px rgba(palette.$blue, 0.47),
+    0 0 5px palette.$blue;
+  color: palette.$text;
+  background: linear-gradient(
+    rgba(palette.$raised, 0.87) 0 14px,
+    transparent 14px
+  );
 }
 :is(.draft-scroll, .tag-deck-scroll, .collector-deck-editor) .cardbtn {
   padding: 0;
@@ -415,18 +423,22 @@ button:disabled {
   inset: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(ellipse at 50% 28%, #ffd25c35, transparent 70%);
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    rgba(palette.$gold, 0.21),
+    transparent 70%
+  );
 }
 .duel-result.lost .victory-title {
-  color: #ffc0cb;
+  color: palette.$red;
   text-shadow:
     0 3px 6px #000,
-    0 0 24px #a62245;
+    0 0 24px palette.$red-deep;
 }
 .duel-result.lost .victory-rays {
   background: repeating-conic-gradient(
     from 0deg at 50% 50%,
-    #ff507512 0deg 12deg,
+    rgba(palette.$red, 0.07) 0deg 12deg,
     transparent 12deg 36deg
   );
 }

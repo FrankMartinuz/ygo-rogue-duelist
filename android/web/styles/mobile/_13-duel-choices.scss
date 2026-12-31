@@ -1,4 +1,6 @@
 /* Size choices to their content; keep the confirmation directly beneath. */
+@use "palette";
+
 /* The default window starts 12% down, so it may only grow to the rest: a long Deck list (Omni Banishment) pushed the
    ✓ / ✕ row off the bottom and the pick could not be skipped (flag 3e70dec7). Portrait and short landscape start at the top. */
 .duel .duel-main .selection-dialog {
@@ -202,7 +204,7 @@
   border: 2px solid transparent;
   border-radius: 14px;
   box-shadow: 0 3px 8px #0008;
-  background: linear-gradient(#a83d4d, #732436);
+  background: linear-gradient(palette.$red-deep, palette.$red-deep);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -237,8 +239,8 @@
 }
 
 .shop-reroll-landscape {
-  background: linear-gradient(#a83d4d, #732436);
-  border-color: #e69191;
+  background: linear-gradient(palette.$red-deep, palette.$red-deep);
+  border-color: palette.$red;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -317,9 +319,9 @@
 .reaction-buttons button,
 .reaction-orb {
   pointer-events: auto;
-  border: 2px solid #e8fbff;
-  background: #4596d0e8;
-  color: #111b16;
+  border: 2px solid palette.$text;
+  background: rgba(palette.$blue, 0.91);
+  color: palette.$surface;
   border-radius: 24px;
   padding: 8px 13px;
   font-size: clamp(11px, 1.3vw, 16px);
@@ -336,7 +338,7 @@
   line-height: 1.15;
   color: #ffffff;
   text-shadow: 0 1px 3px #000;
-  background: #071923ba;
+  background: rgba(palette.$surface, 0.73);
   border-radius: 5px;
   padding: 2px 5px;
   margin: 0 auto 3px;
@@ -361,7 +363,7 @@
 .zone.reaction-available,
 .zone.pile.reaction-available,
 .reaction-orb.reaction-available {
-  border: 2px solid #e8fbff;
+  border: 2px solid palette.$text;
   box-shadow:
     0 0 14px 2px var(--ui-accent),
     inset 0 0 12px rgba(var(--ui-accent-rgb), 0.67);
@@ -390,7 +392,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 5px;
-  background: #102b36f5;
+  background: rgba(palette.$raised, 0.96);
   border: 1px solid var(--ui-accent);
   border-radius: 8px;
 }
@@ -462,8 +464,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid #e8fbff;
-  background: rgba(48, 132, 192, 0.9);
+  border: 1px solid palette.$text;
+  background: rgba(palette.$blue-deep, 0.9);
   box-shadow:
     0 0 10px rgba(var(--ui-accent-rgb), 0.53),
     inset 0 0 7px rgba(var(--ui-accent-rgb), 0.33);
@@ -472,14 +474,14 @@
   line-height: 1;
 }
 .field-reaction .reaction-confirm {
-  color: #56ef72;
-  text-shadow: 0 0 5px #39e95699;
+  color: palette.$green;
+  text-shadow: 0 0 5px rgba(palette.$green, 0.6);
 }
 .field-reaction .reaction-buttons .reaction-decline {
-  color: #d93636;
+  color: palette.$red;
   font-size: 20px;
   -webkit-text-stroke: 0.6px currentColor;
-  text-shadow: 0 0 3px #d9363655;
+  text-shadow: 0 0 3px rgba(palette.$red, 0.33);
 }
 .field-reaction .reaction-buttons button:disabled {
   opacity: 0.55;
@@ -519,11 +521,11 @@ button:is(.duel-confirm, .duel-cancel) {
   place-items: center;
   border-radius: 50%;
   border: 1px solid #ffffff;
-  background: rgba(228, 242, 252, 0.96);
+  background: rgba(palette.$text, 0.96);
   box-shadow:
     0 0 10px rgba(var(--ui-accent-rgb), 0.53),
-    inset 0 0 6px rgba(110, 160, 200, 0.35);
-  color: #1f9a3c;
+    inset 0 0 6px rgba(palette.$blue, 0.35);
+  color: palette.$green-deep;
   font-size: 25px;
   font-weight: 900;
   line-height: 1;
@@ -534,7 +536,7 @@ button:is(.duel-confirm, .duel-cancel) {
 /* Confirm/cancel orbs (user, 2026-12-01): the red cross clashed with the blue orb, so the orb is near-white and both
    marks are thicker (the ✓ darker green to stay readable on it). Kaiba Hologram and Millennium Stone keep their own look below. */
 .duel-cancel .duel-decision-icon {
-  color: #d42a2a;
+  color: palette.$red;
   font-size: 20px;
   -webkit-text-stroke: 2px currentColor;
   text-shadow: none;
@@ -629,9 +631,9 @@ button:is(.duel-confirm, .duel-cancel) {
   min-width: 0;
   aspect-ratio: 1.2;
   overflow: hidden;
-  border: 2px solid #849da3;
+  border: 2px solid palette.$muted;
   border-radius: 10px;
-  background: #132b35;
+  background: palette.$raised;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -653,7 +655,7 @@ button:is(.duel-confirm, .duel-cancel) {
   display: block;
   max-width: 100%;
   overflow-wrap: anywhere;
-  background: #07171de6;
+  background: rgba(palette.$ink, 0.9);
   line-height: 1.2;
   padding: 3px;
 }
@@ -755,7 +757,7 @@ button:is(.duel-confirm, .duel-cancel) {
   left: 50%;
   transform: translateX(-50%);
   max-width: 85vw;
-  background: #291d09ed;
+  background: rgba(palette.$surface, 0.93);
   border: 1px solid transparent;
   border-radius: 9px;
   color: #ffffff;
@@ -771,7 +773,7 @@ button:is(.duel-confirm, .duel-cancel) {
   bottom: max(6px, var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
-  background: #102630eb;
+  background: rgba(palette.$surface, 0.92);
   border: 1px solid transparent;
   border-radius: 8px;
   padding: 5px 9px;
@@ -789,9 +791,9 @@ button:is(.duel-confirm, .duel-cancel) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #001019dd;
+  background: rgba(palette.$ink, 0.87);
   z-index: 10000;
-  color: #ffe59a;
+  color: palette.$gold;
 }
 .collector-coin {
   width: 120px;
@@ -799,8 +801,8 @@ button:is(.duel-confirm, .duel-cancel) {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #b57b22;
-  border: 5px solid #efd66f;
+  background: palette.$gold;
+  border: 5px solid palette.$gold;
   font-weight: bold;
   animation: collector-toss 0.8s ease-out;
 }
@@ -828,9 +830,9 @@ button:is(.duel-confirm, .duel-cancel) {
   padding: 24px 12px;
   background: radial-gradient(
     ellipse at center,
-    #341022 0%,
-    #09050f 65%,
-    #010308 100%
+    palette.$surface 0%,
+    palette.$ink 65%,
+    palette.$ink 100%
   );
   border-radius: 12px;
   gap: 10px;
@@ -840,10 +842,10 @@ button:is(.duel-confirm, .duel-cancel) {
   font-size: clamp(28px, 5vw, 64px);
   line-height: 1.05;
   max-width: 920px;
-  color: #e32c42;
+  color: palette.$red;
   text-shadow:
-    0 3px 0 #460912,
-    0 0 22px #98061a;
+    0 3px 0 palette.$raised,
+    0 0 22px palette.$red-deep;
   margin: 8px 0;
   animation: collector-verdict 1.3s ease-out both;
 }
@@ -854,12 +856,12 @@ button:is(.duel-confirm, .duel-cancel) {
 .collector-result-kicker {
   letter-spacing: 0.2em;
   font-size: 12px;
-  color: #b98799;
+  color: palette.$red;
 }
 .collector-result-name {
   font-size: clamp(20px, 3vw, 32px);
   font-weight: bold;
-  color: #eedce5;
+  color: palette.$text;
 }
 .collector-result-portrait {
   height: clamp(100px, 25dvh, 270px);
@@ -875,9 +877,9 @@ button:is(.duel-confirm, .duel-cancel) {
   z-index: 1;
   margin-top: 15px;
   padding: 12px 24px;
-  border-color: #963c50;
-  background: #25111c;
-  color: #f1d3dd;
+  border-color: palette.$red-deep;
+  background: palette.$surface;
+  color: palette.$red;
 }
 .collector-result-aura {
   position: absolute;
@@ -885,31 +887,35 @@ button:is(.duel-confirm, .duel-cancel) {
   background: repeating-conic-gradient(
     from 0deg,
     transparent 0deg 18deg,
-    #6d13302b 19deg 28deg,
+    rgba(palette.$red-deep, 0.17) 19deg 28deg,
     transparent 29deg 40deg
   );
   animation: collector-shadow-spin 40s linear infinite;
   pointer-events: none;
 }
 .collector-result.triumph {
-  background: radial-gradient(ellipse at center, #31412d, #081721 70%);
+  background: radial-gradient(
+    ellipse at center,
+    palette.$green-deep,
+    palette.$ink 70%
+  );
 }
 .triumph h2 {
-  color: #ffdb72;
-  text-shadow: 0 0 26px #aa722a;
+  color: palette.$gold;
+  text-shadow: 0 0 26px palette.$gold-deep;
 }
 .triumph .collector-result-kicker {
-  color: #ebcf8b;
+  color: palette.$gold;
 }
 .triumph button {
   border-color: transparent;
-  background: #43351c;
+  background: palette.$gold-deep;
   color: #ffffff;
 }
 .triumph .collector-result-aura {
   background: repeating-conic-gradient(
     transparent 0deg 18deg,
-    #d7ad3830 19deg 28deg,
+    rgba(palette.$gold, 0.19) 19deg 28deg,
     transparent 29deg 40deg
   );
 }
@@ -957,9 +963,9 @@ button:is(.duel-confirm, .duel-cancel) {
 .collector-deck-footer {
   position: sticky;
   bottom: 0;
-  background: #102a34f5;
+  background: rgba(palette.$raised, 0.96);
   padding: 10px;
-  border-top: 1px solid #647d83;
+  border-top: 1px solid palette.$edge;
   z-index: 3;
 }
 .collector-deck-footer p {
@@ -988,7 +994,7 @@ button:is(.duel-confirm, .duel-cancel) {
   border: 1px solid transparent;
   border-left: 3px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(125deg, #1a3540, #0b1e29);
+  background: linear-gradient(125deg, palette.$raised, palette.$surface);
   box-shadow: 0 4px 12px #0004;
   overflow: hidden;
 }
@@ -1019,7 +1025,7 @@ button:is(.duel-confirm, .duel-cancel) {
   border: 1px solid transparent;
   border-radius: 8px;
   color: #ffffff;
-  background: #07182180;
+  background: rgba(palette.$ink, 0.5);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1048,7 +1054,7 @@ button:is(.duel-confirm, .duel-cancel) {
 }
 .collector-guide-panel[open] summary {
   background: #ffffff04;
-  border-bottom: 1px solid #9fb8ba22;
+  border-bottom: 1px solid rgba(palette.$muted, 0.13);
 }
 .collector-guide-body {
   padding: 0 15px 4px;
@@ -1056,20 +1062,20 @@ button:is(.duel-confirm, .duel-cancel) {
 .collector-guide-body p {
   font-size: 14px;
   line-height: 1.55;
-  color: #cbdade;
+  color: palette.$text;
   margin: 12px 0;
 }
 .collector-guide-danger {
-  --guide-accent: #de7889;
-  background: linear-gradient(125deg, #35212c, #191524);
-  border-color: #69404d;
+  --guide-accent: #{palette.$red};
+  background: linear-gradient(125deg, palette.$red-deep, palette.$surface);
+  border-color: palette.$red-deep;
 }
 .collector-guide-danger .collector-guide-title {
-  color: #f4bac3;
+  color: palette.$red;
 }
 .collector-guide-reward {
   --guide-accent: var(--ui-accent);
-  background: linear-gradient(125deg, #353324, #14272a);
+  background: linear-gradient(125deg, palette.$raised, palette.$surface);
 }
 @media (prefers-reduced-motion: reduce) {
   .collector-guide-chevron {
@@ -1079,35 +1085,51 @@ button:is(.duel-confirm, .duel-cancel) {
 
 /* Collector rank badges (bronze, silver, ...). */
 .collector-slot[data-rank="bronze"] {
-  background: radial-gradient(ellipse at 50% 25%, #8d6440, #32221e);
-  border-color: #ad784a;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    palette.$action-deep,
+    palette.$raised
+  );
+  border-color: palette.$action-deep;
 }
 .collector-slot[data-rank="silver"] {
-  background: radial-gradient(ellipse at 50% 25%, #acbec9, #283d4b);
-  border-color: #bbcad4;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    palette.$muted,
+    palette.$line
+  );
+  border-color: palette.$muted;
 }
 .collector-slot[data-rank="gold"] {
-  background: radial-gradient(ellipse at 50% 25%, #d8b94b, #5b3c13);
-  border-color: #f0d376;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    palette.$gold,
+    palette.$gold-deep
+  );
+  border-color: palette.$gold;
 }
 .collector-slot[data-rank="legend"] {
-  background: radial-gradient(ellipse at 50% 25%, #aa7ad8, #362052);
-  border-color: #d3a5ff;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    palette.$purple,
+    palette.$purple-deep
+  );
+  border-color: palette.$purple;
   box-shadow:
-    0 0 7px 2px #bc78ee88,
-    0 0 15px #9552d344;
+    0 0 7px 2px rgba(palette.$purple, 0.53),
+    0 0 15px rgba(palette.$purple, 0.27);
 }
 .collector-slot[data-rank="god"] {
   background: radial-gradient(
     ellipse at 50% 25%,
-    #fff4be,
-    #62b9ce 48%,
-    #264b68
+    palette.$gold,
+    palette.$blue 48%,
+    palette.$line
   );
-  border-color: #fff0a4;
+  border-color: palette.$gold;
   box-shadow:
-    0 0 7px 2px #ffde8599,
-    0 0 17px #81e0ff88;
+    0 0 7px 2px rgba(palette.$gold, 0.6),
+    0 0 17px rgba(palette.$blue, 0.53);
 }
 .collector-rank-badge {
   position: absolute;
@@ -1115,7 +1137,7 @@ button:is(.duel-confirm, .duel-cancel) {
   right: 5px;
   z-index: 1;
   border: 1px solid currentColor;
-  background: #0b182ccc;
+  background: rgba(palette.$surface, 0.8);
   border-radius: 5px;
   font-size: clamp(8px, 1.3vw, 12px);
   padding: 3px 5px;
@@ -1123,16 +1145,16 @@ button:is(.duel-confirm, .duel-cancel) {
   line-height: 1;
 }
 [data-rank="silver"] .collector-rank-badge {
-  color: #dae6f2;
+  color: palette.$text;
 }
 [data-rank="gold"] .collector-rank-badge {
-  color: #ffe57d;
+  color: palette.$gold;
 }
 [data-rank="legend"] .collector-rank-badge {
-  color: #dfbaff;
+  color: palette.$purple;
 }
 [data-rank="god"] .collector-rank-badge {
-  color: #fff1b2;
+  color: palette.$gold;
 }
 
 .collector-defeat-particles {
@@ -1149,8 +1171,8 @@ button:is(.duel-confirm, .duel-cancel) {
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: #d83751;
-  box-shadow: 0 0 7px 2px #b6173680;
+  background: palette.$red;
+  box-shadow: 0 0 7px 2px rgba(palette.$red-deep, 0.5);
   opacity: 0.65;
   animation: collector-embers var(--duration) ease-in-out var(--delay) infinite
     alternate;
@@ -1209,7 +1231,7 @@ button:is(.duel-confirm, .duel-cancel) {
 /* Defeated collectors memorial, room lobby, prizes and confirm buttons. */
 #defeated-collectors {
   margin-top: 24px;
-  border-top: 1px solid #6b3c49;
+  border-top: 1px solid palette.$red-deep;
   padding-top: 12px;
 }
 .collector-memorial {
@@ -1220,7 +1242,7 @@ button:is(.duel-confirm, .duel-cancel) {
   margin: 12px 0;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(110deg, #271722, #0b202a);
+  background: linear-gradient(110deg, palette.$surface, palette.$surface);
 }
 .collector-memorial > img {
   width: clamp(60px, 20vw, 125px);
@@ -1230,10 +1252,10 @@ button:is(.duel-confirm, .duel-cancel) {
   filter: grayscale(0.8);
 }
 .collector-memorial h3 {
-  color: #efbbc7;
+  color: palette.$red;
   margin: 0;
 }
 .collector-memorial p {
   font-size: 13px;
-  color: #cbd2d8;
+  color: palette.$muted;
 }

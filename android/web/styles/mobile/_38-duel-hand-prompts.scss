@@ -1,6 +1,8 @@
 /* Discord Dec 11 (Prunk44, unfolded phone): on wide screens a full hand reached under these corner buttons, so the last
    card was partly covered. In landscape the hand row stops before the button column (phones in landscape keep their card
    size: there the cards are sized by the row's height). */
+@use "palette";
+
 @media (orientation: landscape) {
   .duel .hand {
     padding-inline-end: calc(clamp(34px, 6.4vmin, 46px) + 8px);
@@ -111,7 +113,7 @@
 .duel .prompt.number-prompt > .view-field-button {
   min-height: 36px;
   padding: 5px 14px;
-  border: 1px solid #bcdff6;
+  border: 1px solid palette.$blue;
   color: #fff;
   font-size: 14px;
   font-weight: bold;
@@ -182,13 +184,13 @@
   padding: 0 5px;
   box-sizing: border-box;
   border-radius: 9px;
-  background: #d8343a;
+  background: palette.$red-deep;
   color: #fff;
   font:
     700 11px/18px system-ui,
     sans-serif;
   text-align: center;
-  box-shadow: 0 0 0 2px #0b1d26;
+  box-shadow: 0 0 0 2px palette.$surface;
   pointer-events: none;
 }
 .online-chat-badge[hidden] {
@@ -205,11 +207,11 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  background: #0a1d27f5;
+  background: rgba(palette.$surface, 0.96);
   border: 1px solid transparent;
   border-radius: 12px;
   box-shadow: 0 8px 30px #000b;
-  color: #eef6f8;
+  color: palette.$text;
   overflow: hidden;
 }
 .online-chat-window[data-host="overlay"] {
@@ -229,7 +231,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 4px 4px 4px 14px;
-  border-bottom: 1px solid #8fb6c044;
+  border-bottom: 1px solid rgba(palette.$muted, 0.27);
   flex: none;
 }
 .online-chat-window > header h2 {
@@ -254,14 +256,14 @@
   align-self: flex-start;
   padding: 5px 10px;
   border-radius: 10px;
-  background: #17364c;
+  background: palette.$raised;
   font-size: 14px;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 .online-chat-messages li.mine {
   align-self: flex-end;
-  background: #57461b;
+  background: palette.$gold-deep;
 }
 .online-chat-messages li b {
   display: block;
@@ -271,21 +273,21 @@
 .online-chat-messages li.system {
   align-self: center;
   background: none;
-  color: #9fbac3;
+  color: palette.$muted;
   font-size: 12px;
 }
 .online-chat-note {
   margin: 0;
   padding: 2px 12px;
   font-size: 11px;
-  color: #9fbac3;
+  color: palette.$muted;
   flex: none;
 }
 .online-chat-form {
   display: flex;
   gap: 6px;
   padding: 8px;
-  border-top: 1px solid #8fb6c044;
+  border-top: 1px solid rgba(palette.$muted, 0.27);
   flex: none;
 }
 .online-chat-form input {

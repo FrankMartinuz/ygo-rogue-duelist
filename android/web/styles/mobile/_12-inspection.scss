@@ -1,4 +1,6 @@
 /* Safari: keep inspection intrinsically sized, independently of flex and :has. */
+@use "palette";
+
 #modal.card-inspect-modal[open] {
   position: fixed;
   inset: 12px 0 auto;
@@ -553,8 +555,8 @@
 /* Below the minimum the arrow looks disabled but opens the auto-fill preview (user, 2026-11-23). */
 .deck-count-arrow.needs-fill > span,
 .deck-count-arrow.needs-fill:hover > span {
-  background: #7c858ccc;
-  color: #202a30;
+  background: rgba(palette.$edge, 0.8);
+  color: palette.$raised;
 }
 .deck-count-arrow.needs-fill > span::before {
   display: none;
@@ -588,8 +590,8 @@
 }
 .deck-count-arrow:disabled > span,
 .deck-count-arrow:disabled:hover > span {
-  background: #7c858ccc;
-  color: #202a30;
+  background: rgba(palette.$edge, 0.8);
+  color: palette.$raised;
 }
 .deck-count-arrow:disabled > span::before {
   display: none;
@@ -662,7 +664,7 @@
   padding: 20px;
   border: 2px solid transparent;
   border-radius: 12px;
-  background: #102b37;
+  background: palette.$raised;
 }
 .finale-mode-roll span {
   animation: mode-flash 0.24s steps(1) 5;
@@ -673,7 +675,7 @@
 }
 .finale-mode-roll strong {
   animation: mode-winner 1.35s both;
-  color: #ffe399;
+  color: palette.$gold;
 }
 @keyframes mode-flash {
   0%,
@@ -717,7 +719,7 @@
   padding: 10px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #081c2eef;
+  background: rgba(palette.$surface, 0.94);
   text-align: center;
   pointer-events: none;
   box-shadow: 0 5px 22px #0009;
@@ -725,7 +727,7 @@
 .effect-feedback strong {
   display: block;
   font-size: clamp(12px, 2vw, 18px);
-  color: #ffe6a3;
+  color: palette.$gold;
 }
 .effect-feedback-cards {
   display: flex;
@@ -740,7 +742,7 @@
   object-fit: contain;
 }
 .random-selection {
-  border-color: #8ce6ff;
+  border-color: palette.$blue;
 }
 
 /* Use the safe content box, never add a 100vw duel to a padded viewport. */
@@ -813,7 +815,7 @@ body {
   z-index: 190;
   padding: 2px 5px;
   border-radius: 4px;
-  background: #071b24db;
+  background: rgba(palette.$surface, 0.86);
   color: #ffffff;
   font-size: 10px;
   line-height: 12px;
@@ -830,7 +832,7 @@ body.room-code-shown {
 .choices button.selected {
   border-color: var(--ui-accent);
   box-shadow: 0 0 0 2px rgba(var(--ui-accent-rgb), 0.4);
-  background: #345369;
+  background: palette.$line;
 }
 .selection-actions .inline-choice-confirm {
   padding: 7px 14px;
@@ -969,7 +971,7 @@ body.room-code-shown {
 .flag-kinds > button[aria-pressed="true"] {
   background: var(--ui-accent);
   border-color: transparent;
-  color: #0b2230;
+  color: palette.$surface;
 }
 .flag-actions > button {
   min-height: 42px;
@@ -985,9 +987,9 @@ body.room-code-shown {
   min-height: 110px;
   margin: 10px 0;
   padding: 10px;
-  background: #071b25;
-  color: #eef9f4;
-  border: 1px solid #628994;
+  background: palette.$surface;
+  color: palette.$text;
+  border: 1px solid palette.$edge;
   border-radius: 6px;
   font: inherit;
   resize: vertical;

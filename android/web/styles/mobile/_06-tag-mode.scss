@@ -1,4 +1,6 @@
 /* Tag mode uses the offline mobile components on both desktop and Android. */
+@use "palette";
+
 .tag-offline-select .tag-character-grid {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
@@ -134,7 +136,7 @@ img[data-tag="pack"] {
   flex-shrink: 0;
   display: grid;
   gap: 4px;
-  border-top: 1px solid #476673;
+  border-top: 1px solid palette.$edge;
   padding-top: 6px;
 }
 .cpu-playback > div {
@@ -151,7 +153,7 @@ img[data-tag="pack"] {
 .cpu-playback small {
   text-align: center;
   font-size: 10px;
-  color: #9ebec6;
+  color: palette.$muted;
 }
 /* Watch CPU duel shows both hands face up as buttons, a status line under the field and a SET tag on set cards. */
 .cpu-watch .enemy-hand {
@@ -204,7 +206,7 @@ img[data-tag="pack"] {
   position: absolute;
   top: 0;
   left: 0;
-  background: #091a24df;
+  background: rgba(palette.$surface, 0.87);
   color: #ffffff;
   font-size: 8px;
   padding: 1px 3px;
@@ -219,9 +221,9 @@ img[data-tag="pack"] {
   width: 1.6em;
   height: 1.6em;
   border-radius: 50%;
-  background: #091a24df;
-  border: 1px solid #bcdff6;
-  color: #bcdff6;
+  background: rgba(palette.$surface, 0.87);
+  border: 1px solid palette.$blue;
+  color: palette.$blue;
   font-weight: 700;
   font-size: 12px;
   line-height: 1.5em;
@@ -248,7 +250,7 @@ img[data-tag="pack"] {
 }
 .cpu-picker-title p {
   margin: 2px 0;
-  color: #abc5c8;
+  color: palette.$muted;
   font-size: 11px;
 }
 /* The tabs in the middle with the search field beside them; upright phones give the field its own row. */
@@ -269,22 +271,22 @@ img[data-tag="pack"] {
   min-width: 0;
   min-height: 34px;
   padding: 4px 10px;
-  border: 1px solid #537984;
+  border: 1px solid palette.$edge;
   border-radius: 6px;
-  background: #0d2229;
-  color: #e8f3f1;
+  background: palette.$surface;
+  color: palette.$text;
   font: inherit;
   font-size: 14px;
 }
 .roster-search::placeholder {
-  color: #8aa6ae;
+  color: palette.$muted;
 }
 .roster-empty {
   grid-column: 1 / -1;
   align-self: start;
   padding: 24px 8px;
   text-align: center;
-  color: #abc5c8;
+  color: palette.$muted;
 }
 .cpu-setup .char-layout {
   height: calc(100% - 48px);
@@ -317,7 +319,7 @@ img[data-tag="pack"] {
 .cpu-side-tabs small {
   display: block;
   font-size: 10px;
-  color: #a5c5ca;
+  color: palette.$muted;
 }
 .cpu-side-tabs strong {
   font-size: clamp(11px, 1.1vw, 16px);
@@ -327,8 +329,8 @@ img[data-tag="pack"] {
   text-overflow: ellipsis;
 }
 .cpu-side-tabs button.active {
-  border-color: #ef5992;
-  background: #543046;
+  border-color: palette.$red;
+  background: palette.$red-deep;
 }
 .cpu-setup .char-details {
   flex: 1;
@@ -367,23 +369,31 @@ img[data-tag="pack"] {
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: #10324a;
+  background: palette.$raised;
   clip-path: polygon(0 0, 100% 0, 69.5% 100%, 0 100%);
 }
 .cpu-poster-side + .cpu-poster-side {
   inset: 0 0 0 calc(41% + 3px);
-  background: #3d1826;
+  background: palette.$raised;
   clip-path: polygon(30.5% 0, 100% 0, 100% 100%, 0 100%);
 }
 /* The side the roster chooses for glows; the other one stands back until it is tapped. */
 .cpu-poster-side.active {
-  background: radial-gradient(circle at 42% 62%, #4aa3dc, #174a70 72%);
+  background: radial-gradient(
+    circle at 42% 62%,
+    palette.$blue,
+    palette.$blue-deep 72%
+  );
   > img {
-    filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 12px #bcdff6);
+    filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 12px palette.$blue);
   }
 }
 .cpu-poster-side + .cpu-poster-side.active {
-  background: radial-gradient(circle at 58% 62%, #d4567d, #5e2136 72%);
+  background: radial-gradient(
+    circle at 58% 62%,
+    palette.$red,
+    palette.$red-deep 72%
+  );
 }
 .cpu-poster-side:not(.active) > img {
   opacity: 0.55;
@@ -415,15 +425,15 @@ img[data-tag="pack"] {
   top: 8px;
   padding: 3px 8px;
   font-size: 12px;
-  background: #0b2230;
+  background: palette.$surface;
 }
 .cpu-poster-side + .cpu-poster-side > .cpu-seat {
   left: auto;
   right: 8px;
 }
 .cpu-poster-side.active > .cpu-seat {
-  background: #bcdff6;
-  color: #0b2230;
+  background: palette.$blue;
+  color: palette.$surface;
 }
 .cpu-poster-vs {
   position: absolute;
@@ -528,13 +538,13 @@ img[data-tag="pack"] {
   top: 3px;
   font-size: 9px;
   padding: 2px 4px;
-  background: #af3477;
+  background: palette.$red-deep;
   z-index: 2;
   border-radius: 3px;
 }
 .cpu-fair-match {
   text-align: center;
-  color: #abc5c8;
+  color: palette.$muted;
   font-size: 10px;
   margin: 0;
 }
@@ -544,7 +554,7 @@ img[data-tag="pack"] {
   letter-spacing: 1px;
   padding: 5px;
   min-height: 30px;
-  background: #b33677;
+  background: palette.$red-deep;
   font-size: 20px;
 }
 /* Watch CPU duel setup in portrait. */

@@ -1,0 +1,40 @@
+/* The palette: every colour of the interface. Partials load it with `@use "palette";` and write palette.$surface, or
+   rgba(palette.$surface, 0.8) for a see-through one. White and black stay plain, for highlights and shadows.
+   Only card colours, Duel Looks and special effects may use others; tests/js/palette.test.mjs counts them.
+   Each hue has a light tone (text, icons, borders) and a deep one (backgrounds under light text). */
+
+/* Backgrounds, from the page to what lies on top of it */
+$ink: #0d1117;
+$surface: #171d27;
+$raised: #222b38;
+
+/* Lines and text */
+$line: #3a4656;
+$edge: #6b7a8d;
+$muted: #a9b4c2;
+$text: #f2f4f7;
+
+/* The main action of a screen */
+$action: #ff9a5c;
+$action-deep: #8a4420;
+$action-text: #26120a;
+
+/* Selection, links, your side of the duel */
+$blue: #7cc0ff;
+$blue-deep: #1d4a73;
+
+/* Gains, done */
+$green: #62d394;
+$green-deep: #1c5a3c;
+
+/* Danger, losses, the opponent's side */
+$red: #ff7a75;
+$red-deep: #7a2529;
+
+/* Coins, rewards, rarity */
+$gold: #f2c865;
+$gold-deep: #5c4517;
+
+/* Shadow relics and curses */
+$purple: #bd93ff;
+$purple-deep: #4b2f7d;

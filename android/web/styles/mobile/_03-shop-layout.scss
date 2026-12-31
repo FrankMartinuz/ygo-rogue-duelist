@@ -1,4 +1,6 @@
 /* Explicit areas prevent hidden welcome text from shifting every shop row. */
+@use "palette";
+
 .shop-layout > aside {
   grid-template-rows: minmax(60px, 1fr) 20px minmax(130px, 1fr) 28px 32px;
   position: relative;
@@ -88,7 +90,7 @@
 }
 .chain-disabled {
   filter: grayscale(1);
-  border-color: #ff6666;
+  border-color: palette.$red;
 }
 .chain-disabled:after {
   content: "";
@@ -98,7 +100,7 @@
   width: 84%;
   height: 4px;
   transform: rotate(-45deg);
-  background: #ff6565;
+  background: palette.$red;
 } /* Coin tosses sit in the same framed window as dice throws instead of greying the whole field (2026-10-29). */
 .coin-toss {
   position: absolute;
@@ -112,7 +114,7 @@
   justify-content: center;
   gap: 12px;
   padding: 15px;
-  background: #102732f5;
+  background: rgba(palette.$raised, 0.96);
   border: 2px solid transparent;
   border-radius: 12px;
   min-width: 160px;
@@ -123,7 +125,7 @@
   place-items: center;
   gap: 8px;
   font-size: 22px;
-  color: #ffdf81;
+  color: palette.$gold;
 }
 .toss-result img {
   height: 90px;
@@ -287,7 +289,7 @@ footer {
 .opponent-curses > div {
   margin: 4px 0;
   padding: 4px;
-  border-top: 1px solid #b8857155;
+  border-top: 1px solid rgba(palette.$action, 0.33);
 }
 .opponent > .primary {
   margin-top: auto;
@@ -344,7 +346,7 @@ footer {
 }
 .duelist-selection .char-details {
   border-radius: 7px;
-  background: #152e34f5;
+  background: rgba(palette.$raised, 0.96);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -358,7 +360,7 @@ footer {
   min-height: 95px;
   background-size: cover;
   background-position: center;
-  border: 1px solid #899fa5;
+  border: 1px solid palette.$muted;
 }
 .duelist-hero > img {
   display: block;
@@ -378,7 +380,7 @@ footer {
   line-height: 1;
   text-transform: uppercase;
   color: white;
-  -webkit-text-stroke: 1px #071015;
+  -webkit-text-stroke: 1px palette.$ink;
   paint-order: stroke fill;
   text-shadow: 2px 2px #000;
   margin: 0;
@@ -418,7 +420,7 @@ footer {
   left: 0;
   right: 0;
   font-size: 10px;
-  background: #152e34dc;
+  background: rgba(palette.$raised, 0.86);
 }
 /* Signature (starting) cards of the loadout. */
 .signature-cards {
@@ -453,7 +455,7 @@ footer {
 }
 .starting-relic h3 {
   font-size: 14px;
-  color: #b4d2d5;
+  color: palette.$muted;
   margin: 0 0 10px;
 }
 .starting-relic p {
@@ -484,13 +486,13 @@ footer {
   object-fit: contain;
 }
 .duelist-unlock {
-  color: #edb8ca;
+  color: palette.$red;
   margin: 2px 0 0 !important;
   font-size: 11px !important;
 }
 .duelist-special {
   margin: 0 !important;
-  color: #bbd2d1;
+  color: palette.$muted;
   font-size: 10px !important;
 }
 /* Dec 23b (G, Discord: Copycat at text size 110 / UI 160): the relic box shrank below its text, which then ran over the
@@ -503,8 +505,8 @@ footer {
 /* The big pink Start button at the bottom of the duelist details. */
 .start-run {
   border-radius: 0;
-  background: #ba3778;
-  border: 1px solid #dd71a4;
+  background: palette.$red-deep;
+  border: 1px solid palette.$red;
   font-family: Impact, "Arial Black", sans-serif;
   font-size: 23px;
   padding: 4px;
@@ -513,7 +515,7 @@ footer {
   color: #fff;
 }
 .start-run:active {
-  background: #de579a;
+  background: palette.$red;
 }
 /* Duelist selection on short landscape screens. */
 @media (max-height: 550px) {
@@ -591,8 +593,8 @@ footer {
   bottom: -10px;
 }
 .opponent > .primary {
-  background: #ba3778;
-  border-color: #dd71a4;
+  background: palette.$red-deep;
+  border-color: palette.$red;
 }
 /* Roster and page header sizing for the character screens. */
 .roster,
@@ -727,5 +729,5 @@ footer {
 }
 .opponent > .primary {
   z-index: 2;
-  box-shadow: 0 -5px 8px #18212bcc;
+  box-shadow: 0 -5px 8px rgba(palette.$surface, 0.8);
 }
