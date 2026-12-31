@@ -47376,246 +47376,701 @@ button.main-action {
     z-index: 5;
   }
 }
-/* ==== The opponent screen as a night road (src/campaign/route-lanes.js) ==== */
-.route-page {
-  position: relative;
-  isolation: isolate;
+/* ==== The opponent screen as a night road (src/campaign/route-lanes.js) ====
+   The road with its signs on top, the picked opponent below. Older layouts of this screen set places and sizes with
+   !important and long selectors, so those properties use !important here too, and :not(#_) gives these rules the
+   weight of an id. */
+/* The shape of buttons, signs and panels: the top left and bottom right corners are cut (mockup of 2026-12-31). */
+/* ---- Header: title, LP, coins and square buttons; phones open the buttons from one of them ---- */
+.route-page.route-page > header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  height: auto;
+  padding: 12px 16px 8px;
+  border: 0;
+}
+.route-page.route-page > header h2 {
+  flex: 1;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+.route-page.route-page > header .tools {
+  position: static;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: auto;
+}
+.route-page.route-page > header .route-stats {
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  align-items: center;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-shadow: none;
+}
+.route-page.route-page > header .tools > button {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  min-width: 44px;
+  height: 44px;
+  background: #353950;
+  border: 0;
+}
+.route-page.route-page > header .header-menu-toggle.header-menu-toggle {
+  display: none !important;
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  .page > header.has-menu {
+    position: relative;
+    z-index: 5;
+  }
+  .page > header.has-menu .tools > button:not(.header-menu-toggle) {
+    display: none;
+  }
+  .page > header.has-menu .tools > .header-menu-toggle:not(#_) {
+    display: flex !important;
+  }
+  .page > header.has-menu {
+    /* Open: the buttons take the row. */
+  }
+  .page > header.has-menu.menu-open .tools > button:not(.header-menu-toggle) {
+    display: flex;
+  }
+  .page > header.has-menu.menu-open :is(h2, .route-stats) {
+    display: none;
+  }
+  .page > header.has-menu.menu-open .tools {
+    flex: 1;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+}
+.route-page.route-page .run-strip {
+  padding: 0 16px 8px;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.route-page.route-page .run-strip .run-strip-track i {
+  border-radius: 0;
+  transform: rotate(45deg) scale(0.8);
+  background: #4b5070;
+  border: 0;
+  box-shadow: none;
+}
+.route-page.route-page .run-strip .run-strip-track i.boss {
+  transform: rotate(45deg) scale(1.1);
+}
+.route-page.route-page .run-strip .run-strip-track i.done {
+  background: #b2e5c4;
+}
+.route-page.route-page .run-strip .run-strip-track i.next {
+  background: #ffbf9f;
+}
+.route-page.route-page .run-strip .run-strip-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.route-page.route-page > .boss-banner > h2 {
+  padding: 4px 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f7dfa0;
+  text-align: center;
+}
+
+/* ---- The road ---- */
+.route-page.route-page {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
   overflow: hidden;
   background: #1c1e2b;
 }
 
-.road {
+.road-scene {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #1c1e2b;
+}
+.road-scene .road-picture {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.road-scene .far,
+.road-scene .surface {
+  fill: #272a3b;
+}
+.road-scene .near,
+.road-scene .raised {
+  fill: #353950;
+}
+.road-scene .spire-lit {
+  fill: #5a4d88;
+}
+.road-scene .spire-dark,
+.road-scene .line {
+  fill: #4b5070;
+}
+.road-scene .gold,
+.road-scene .tip-lit {
+  fill: #f7dfa0;
+}
+.road-scene .tip-dark {
+  fill: #6b5a3d;
+}
+.road-scene .windows {
+  fill: #cfbff7;
+}
+.road-scene .black {
+  fill: #000;
+}
+.road-scene .ink {
+  fill: #1c1e2b;
+}
+.road-scene .lit {
+  fill: #3f5684;
+}
+.road-scene .blue {
+  fill: #a9cff9;
+}
+.road-scene .mirror {
+  fill: #bcc2da;
+}
+.road-scene .red {
+  fill: #f9b0b8;
+}
+.road-scene .red-deep {
+  fill: #7b4457;
+}
+.road-scene .action {
+  fill: #ffbf9f;
+}
+.road-scene .action-deep {
+  fill: #7a4c46;
+}
+
+.road-signs {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(var(--lane-count), minmax(0, 1fr));
+  gap: 8px;
+  width: min(100% - 28px, 920px);
+  transform: translateX(-50%);
+}
+
+.road-signs > .road-sign.road-sign {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  min-width: 0;
+  height: 76px;
+  min-height: 0;
+  padding: 2px;
+  color: #f6f4fb;
+  background: #868db0;
+  border: 0;
+}
+.road-signs > .road-sign.road-sign > span {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 6px;
+  background: #272a3b;
+}
+.road-signs > .road-sign.road-sign img {
+  width: 26px;
+  height: 26px;
+}
+.road-signs > .road-sign.road-sign b {
+  display: -webkit-box;
+  max-width: 100%;
   overflow: hidden;
-  pointer-events: none;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
-
-/* A skyline of lit towers on the horizon. */
-.road::before {
-  content: "";
-  position: absolute;
-  inset: 24% 0 58%;
-  background: linear-gradient(#5a4d88, #5a4d88) 4% 100%/13% 62% no-repeat, linear-gradient(#4b5070, #4b5070) 19% 100%/9% 88% no-repeat, linear-gradient(#5a4d88, #5a4d88) 32% 100%/15% 48% no-repeat, linear-gradient(#4b5070, #4b5070) 66% 100%/12% 72% no-repeat, linear-gradient(#5a4d88, #5a4d88) 82% 100%/8% 96% no-repeat, linear-gradient(#5a4d88, #5a4d88) 98% 100%/14% 56% no-repeat;
-}
-
-.road-glow {
-  position: absolute;
-  top: 42%;
-  left: 0;
-  right: 0;
-  height: 4px;
+.road-signs > .road-sign.road-sign[aria-pressed=true], .road-signs > .road-sign.road-sign[aria-pressed=true] > span {
+  color: #33201c;
   background: #ffbf9f;
 }
 
-.road-plane {
+.road-rival {
   position: absolute;
-  inset: 42% -60% 0;
-  perspective: 260px;
-  perspective-origin: 50% 0;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+.road-rival > img {
+  display: block;
+  width: 78%;
+  margin: 0 auto;
+}
+.road-rival > .rival-bike {
+  position: absolute;
+  bottom: -14%;
+  left: 0;
+  width: 100%;
+}
+.road-rival.hidden-rival {
+  padding: 3px;
+  background: #868db0;
+}
+.road-rival.hidden-rival > img {
+  width: 100%;
+}
+.road-rival.hidden-rival.picked {
+  background: #ffbf9f;
 }
 
-.road-plane > i {
+.own-bike {
   position: absolute;
-  inset: 0 0 -120%;
-  transform: rotateX(62deg);
-  transform-origin: 50% 0;
-  background: repeating-linear-gradient(#868db0 0 46px, transparent 46px 110px) 50% 0/6px 110px repeat-y, linear-gradient(90deg, transparent 30%, #a9cff9 30% 30.5%, #272a3b 30.5% 69.5%, #f9b0b8 69.5% 70%, transparent 70%);
-  animation: road-rush 0.5s linear infinite;
-}
-
-.road-rider {
-  position: absolute;
-  bottom: max(4px, var(--safe-bottom));
+  bottom: 0;
   left: 50%;
-  width: 116px;
-  margin-left: -58px;
-  animation: rider-sway 3.4s ease-in-out infinite alternate;
+  width: min(68.7%, 440px);
+  max-height: 34%;
+  pointer-events: none;
+  transform: translateX(-50%);
 }
 
-.rider-body {
-  fill: #868db0;
+/* ---- The picked opponent ---- */
+.mystery-name {
+  display: none;
 }
 
-.rider-machine {
-  fill: #1c1e2b;
-  stroke: #a9cff9;
-  stroke-width: 2;
+.route-page .routes.route-lanes:not(#_) {
+  position: static !important;
+  display: block !important;
+  flex: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 16px 16px calc(20px + var(--safe-bottom)) !important;
+  margin: 0;
+  overflow: visible;
+  background: #272a3b;
 }
-
-.rider-light {
-  fill: #f9b0b8;
+.route-page .routes.route-lanes:not(#_) > .opponent:not(.picked-lane) {
+  display: none !important;
 }
-
-.rider-trail {
-  fill: #ffbf9f;
-}
-
-@keyframes road-rush {
-  to {
-    background-position: 50% 110px, 0 0;
-  }
-}
-@keyframes rider-sway {
-  from {
-    transform: translateX(-14px) rotate(-5deg);
-  }
-  to {
-    transform: translateX(14px) rotate(5deg);
-  }
-}
-.performance-mode .road *,
-.compatibility-mode .road * {
+.route-page .routes.route-lanes:not(#_) > .opponent {
+  position: static !important;
+  display: grid !important;
+  grid-template: auto/minmax(0, 1fr) auto !important;
+  gap: 12px !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
   animation: none;
 }
+.route-page .routes.route-lanes:not(#_) > .opponent > * {
+  position: static !important;
+  grid-area: auto/1/auto/-1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  text-shadow: none;
+  box-shadow: none;
+  transform: none;
+}
+.route-page .routes.route-lanes:not(#_) {
+  /* Portrait, name, and the button that reveals the opponent or shows the deck. */
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero {
+  display: flex !important;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 48px !important;
+  padding: 0 !important;
+  overflow: visible;
+  font-family: inherit;
+  text-align: left;
+  background: none !important;
+  border: 0;
+  border-radius: 0;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero::before, .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero::after {
+  display: none;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > img,
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > span:first-child {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  position: static !important;
+  flex: none;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0;
+  margin: 0;
+  object-fit: cover;
+  object-position: top;
+  background: #7b4457;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > span:first-child {
+  font-size: 0 !important;
+  background: url("assets/card-back.jpg") center/cover;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > h2,
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > .mystery-name {
+  position: static !important;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-align: left;
+  background: none;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > .reveal-cost {
+  flex: none;
+  flex-direction: row !important;
+  white-space: nowrap;
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  position: static !important;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: auto;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6f4fb;
+  letter-spacing: 0;
+  text-shadow: none;
+  text-transform: none;
+  background: #6b5a3d;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > .reveal-cost .reveal-sep {
+  display: none;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > .reveal-cost > span {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.route-page .routes.route-lanes:not(#_) > .can-peek > .encounter-hero {
+  grid-area: 1/1 !important;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reveal-question > p {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reveal-question > .reveal-answers {
+  display: flex;
+  flex: none;
+  width: auto;
+  gap: 8px;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reveal-question > .reveal-answers > button {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  width: 56px;
+  height: 48px;
+  border: 0;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > button[data-do=peek-deck] {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  grid-area: 1/2 !important;
+  width: auto !important;
+  height: 44px !important;
+  min-height: 0 !important;
+  padding: 0 16px !important;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6f4fb;
+  background: #4b5070;
+  border: 0;
+}
+.route-page .routes.route-lanes:not(#_) {
+  /* What it brings to the shop, and its pack. */
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reward {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  display: flex !important;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  min-height: 58px !important;
+  padding: 8px 14px 8px 8px !important;
+  text-align: left;
+  background: #353950;
+  border: 0;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reward > img {
+  flex: none;
+  width: 40px !important;
+  height: 42px !important;
+  margin: 0;
+  object-fit: contain;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reward > span {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reward .boost-caption {
+  font-size: 13px;
+  font-weight: 400;
+  color: #bcc2da;
+  text-transform: none;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reward small {
+  display: none;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > .reward .route-relic-chip {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > button.primary {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px !important;
+  padding: 0 20px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #33201c;
+  text-transform: none;
+  background: #ffbf9f !important;
+  border: 0 !important;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > button.primary .start-label {
+  display: inline !important;
+}
+.route-page .routes.route-lanes:not(#_) > .opponent > button.primary svg {
+  width: 22px !important;
+  height: 22px !important;
+}
 
-@media (prefers-reduced-motion: reduce) {
-  .road * {
-    animation: none;
+/* PC: the same four parts side by side. */
+@media (min-width: 1200px) and (min-height: 501px) {
+  .route-page.route-page > header {
+    padding: 16px 32px 8px;
+  }
+  .route-page.route-page > header h2 {
+    font-size: 24px;
+  }
+  .route-page.route-page .run-strip {
+    padding: 0 32px 12px;
+  }
+  .road-signs {
+    top: 18px;
+    gap: 20px;
+  }
+  .road-signs > .road-sign.road-sign {
+    height: 100px;
+  }
+  .road-signs > .road-sign.road-sign img {
+    width: 32px;
+    height: 32px;
+  }
+  .road-signs > .road-sign.road-sign b {
+    font-size: 18px;
+  }
+  .route-page .routes.route-lanes:not(#_) {
+    padding: 24px 32px !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent {
+    grid-template: 64px 64px/1fr 1.1fr 1.1fr 1fr !important;
+    gap: 12px 20px !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero {
+    grid-area: 1/1/3/2 !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-reveal {
+    display: grid !important;
+    grid-template: 1fr auto/88px 1fr;
+    gap: 8px 18px;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-reveal > span:first-child {
+    grid-row: 1/3;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-reveal > .mystery-name {
+    align-self: end;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-reveal > .reveal-cost {
+    justify-self: start;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > img,
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > span:first-child {
+    width: 88px !important;
+    height: 88px !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero > :is(h2, .mystery-name) {
+    font-size: 20px;
+  }
+  .route-page .routes.route-lanes:not(#_) > .can-peek > .encounter-hero {
+    grid-area: 1/1/2/2 !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .can-peek > .encounter-hero > img {
+    width: 64px !important;
+    height: 64px !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > button[data-do=peek-deck] {
+    grid-area: 2/1 !important;
+    justify-self: start !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .reward {
+    grid-row: 1/3 !important;
+    align-self: stretch;
+    gap: 18px;
+    padding: 12px 20px !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .shop-category {
+    grid-column: 2/3 !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-pack {
+    grid-column: 3/4 !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .shop-category > img {
+    width: 64px !important;
+    height: 64px !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-pack > img {
+    width: 68px !important;
+    height: 112px !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .reward > span {
+    font-size: 19px;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .reward .boost-caption {
+    font-size: 15px;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > button.primary {
+    grid-area: 1/4/3/5 !important;
+    align-self: center !important;
+    height: 88px !important;
+    font-size: 20px;
   }
 }
-/* Upright phones: lanes lie across the road, one above the other. The class is repeated to win over the older
-   layouts of this screen; places and sizes need !important because those layouts set them so. */
-@media (max-width: 650px) and (orientation: portrait) {
-  .route-page .routes.route-lanes.route-lanes.route-lanes {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 9px;
-    padding: 14px 14px calc(140px + var(--safe-bottom));
+/* Tablets and small windows: two rows of two. */
+@media (min-width: 700px) and (max-width: 1199px) and (min-height: 501px) {
+  .route-page .routes.route-lanes:not(#_) > .opponent {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-hero {
+    grid-area: 1/1/2/3 !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .can-peek > .encounter-hero {
+    grid-area: 1/1/2/2 !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .shop-category {
+    grid-area: 1/3 !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > .encounter-pack {
+    grid-area: 2/1/3/3 !important;
+  }
+  .route-page .routes.route-lanes:not(#_) > .opponent > button.primary {
+    grid-area: 2/3 !important;
+  }
+}
+/* Phones on their side: the road on the left, the opponent on the right. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .route-page.route-page {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr)/minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .route-page.route-page > :is(header, .run-strip, .boss-banner, .boss-economy) {
+    grid-column: 1/-1;
+  }
+  .route-page.route-page > header {
+    padding: 6px 16px 2px;
+  }
+  .road-signs > .road-sign.road-sign {
+    height: 52px;
+  }
+  .road-signs > .road-sign.road-sign > span {
+    gap: 2px;
+  }
+  .road-signs > .road-sign.road-sign img {
+    width: 20px;
+    height: 20px;
+  }
+  .road-signs > .road-sign.road-sign b {
+    font-size: 11px;
+    -webkit-line-clamp: 1;
+  }
+  .route-page .routes.route-lanes:not(#_) {
+    padding: 8px 16px !important;
     overflow: hidden auto;
   }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent {
-    position: relative;
-    display: grid !important;
-    grid-template: auto/104px minmax(0, 1fr) !important;
-    flex: none;
-    gap: 0 12px;
-    align-items: center;
-    align-self: stretch;
-    width: 100% !important;
-    max-width: none !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 12px 0 0 !important;
-    overflow: hidden;
-    background: #272a3b;
-    border: 0;
-    border-left: 5px solid #a9cff9;
-    border-radius: 6px 20px;
-    animation: lane-in 0.35s calc(var(--lane) * 60ms) ease-out backwards;
+  .route-page .routes.route-lanes:not(#_) > .opponent {
+    gap: 8px !important;
   }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-hero {
-    position: relative !important;
-    grid-area: 1/1 !important;
-    align-self: stretch !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 76px !important;
-    margin: 0 !important;
-    border: 0;
-    border-radius: 0;
-    clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-hero > img {
-    position: absolute !important;
-    inset: 0;
-    height: 100% !important;
-    object-fit: cover;
-    object-position: center 15%;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-hero h2 {
-    padding: 18px 24px 6px 8px;
-    font-size: 12px;
-    line-height: 1.1;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .reward.shop-category {
-    grid-area: 1/2 !important;
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 6px 0;
-    background: none;
-    border: 0;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent:not(.picked-lane) > :not(.encounter-hero, .shop-category),
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent:not(.picked-lane) .reveal-cost {
-    display: none;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes {
-    /* The boost's icon and name say enough on a closed lane. */
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent:not(.picked-lane) .boost-caption {
-    display: none;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane {
-    padding-bottom: 12px !important;
-    background: #353950;
-    border-left-color: var(--look-action);
-    box-shadow: inset 0 0 0 2px var(--look-action);
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane > .encounter-hero {
-    min-height: 112px !important;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane > .encounter-pack > img {
-    width: 34px;
-    height: auto;
-    max-height: 56px;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane > :not(.encounter-hero, .shop-category) {
-    position: static !important;
-    grid-area: auto/1/auto/-1 !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: var(--look-touch) !important;
-    max-height: none !important;
-    margin: 10px 0 0 12px !important;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane > .encounter-pack {
-    min-height: 68px !important;
-    background: #4b5070;
-    border: 0;
-    border-radius: 12px;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent.can-peek.picked-lane > button[data-do=peek-deck] {
-    left: auto !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: var(--look-touch) !important;
-    margin: 10px 0 0 12px !important;
-    font-size: 14px;
-    background: #4b5070;
-    border: 0;
-    border-radius: 12px;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane > button.primary {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    justify-content: center;
-    min-height: 52px !important;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--look-action-text);
-    background: var(--look-action);
-    border: 0;
-    border-radius: 6px 16px;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane > button.primary .start-label {
-    display: inline;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .picked-lane > button.primary svg {
-    width: 24px !important;
-    height: 24px !important;
+  .route-page .routes.route-lanes:not(#_) > .opponent > button.primary {
+    min-height: 48px !important;
   }
 }
-@keyframes lane-in {
-  from {
-    opacity: 0;
-    transform: translateX(60px) skewX(-8deg);
+/* Four or five signs on a narrow road keep their icon; the name stands below the road. */
+@media (max-width: 650px), (orientation: landscape) and (max-height: 500px) {
+  .road-scene:has(.road-sign:nth-child(4)) .road-sign b {
+    display: none;
   }
 }
 /* ==== Flat look ====
@@ -47839,102 +48294,6 @@ img:is([src*="/icons/pixel/"], [src*="/icons/yugipedia/"]) {
     z-index: 2;
   }
 }
-/* ---- Next opponent ---- */
-.route-page > header h2 {
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.route-page .opponent > .shop-category > span {
-  text-align: left;
-}
-
-.route-page .reveal-cost {
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.route-page .opponent .boost-icon {
-  border-radius: 12px;
-}
-
-@media (max-width: 650px) and (orientation: portrait) {
-  .route-page.route-page > header {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    height: auto;
-    padding: 12px;
-  }
-  .route-page.route-page > header .tools {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    width: 100%;
-  }
-  .route-page.route-page > header .route-stats {
-    flex: 1;
-    align-items: flex-start;
-    margin: 0;
-  }
-  .route-page.route-page > header h2 {
-    width: auto;
-    max-width: none;
-  }
-}
-/* The road and its rider are off until their new drawing is approved. */
-.route-page > .road {
-  display: none;
-}
-
-@media (max-width: 650px) and (orientation: portrait) {
-  .route-page > .routes.route-lanes.route-lanes.route-lanes {
-    padding-bottom: calc(14px + var(--safe-bottom));
-  }
-}
-@media not all and (max-width: 650px) and (orientation: portrait) {
-  .route-page .routes.route-lanes.route-lanes > .opponent {
-    background: #272a3b;
-    border: 0;
-    border-left: 6px solid #a9cff9;
-    border-radius: 16px;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent.picked-lane {
-    background: #353950;
-    border-left-color: #ffbf9f;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent > .encounter-hero {
-    border: 0;
-    border-radius: 12px;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent > .encounter-pack {
-    background: #353950;
-    border: 0;
-    border-radius: 12px;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent.picked-lane > .encounter-pack {
-    background: #272a3b;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent > button.primary {
-    color: #33201c;
-    background: #ffbf9f !important;
-    border: 0 !important;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    align-self: center;
-    justify-self: center;
-    min-width: 96px;
-    padding: 0;
-    height: 64px !important;
-    min-height: 0;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent > button.primary svg {
-    width: 28px !important;
-    height: 28px !important;
-  }
-}
 /* ---- Duel ---- */
 .duel .phases > button {
   position: relative;
@@ -48044,89 +48403,8 @@ dialog:has(.reward-tally)::backdrop,
   border-radius: 8px;
 }
 
-/* Phones on their side: opponents are rows that scroll, and the shop buttons keep to the space beside the shelves. */
+/* Phones on their side: the shop buttons keep to the space beside the shelves. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .route-page .routes.route-lanes.route-lanes.route-lanes {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    justify-content: flex-start;
-    padding: 8px 12px;
-    overflow: hidden auto;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent {
-    position: relative;
-    display: grid !important;
-    flex: none;
-    grid-template: 76px/104px minmax(0, 1fr) minmax(0, 1fr) 88px !important;
-    gap: 0 12px;
-    align-items: center;
-    align-self: stretch;
-    width: 100% !important;
-    max-width: none !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    padding: 0 12px 0 0 !important;
-    margin: 0 !important;
-    overflow: hidden;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > * {
-    position: relative !important;
-    inset: auto !important;
-    grid-row: 1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 64px !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-hero {
-    grid-column: 1 !important;
-    height: 76px !important;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-hero > img {
-    position: absolute !important;
-    inset: 0;
-    height: 100% !important;
-    object-fit: cover;
-    object-position: center 15%;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-hero h2 {
-    font-size: 12px;
-    line-height: 1.1;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-reveal > span {
-    padding-bottom: 22px;
-    font-size: 28px !important;
-    line-height: 1;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-pack {
-    align-self: center !important;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .reward.shop-category {
-    grid-column: 2 !important;
-    padding: 0;
-    background: none;
-    border: 0;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-pack {
-    grid-column: 3 !important;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > .encounter-pack > img {
-    width: auto;
-    height: 52px;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > button.primary {
-    grid-column: 4 !important;
-    height: 52px !important;
-  }
-  .route-page .routes.route-lanes.route-lanes.route-lanes > .opponent > button[data-do=peek-deck] {
-    grid-row: 2 !important;
-    grid-column: 1/-1 !important;
-    height: 44px !important;
-    margin: 0 0 8px 12px !important;
-  }
   .shop-layout .shop-counter.shop-counter {
     grid-template-columns: 1.3fr 1.2fr 0.8fr;
     grid-template-areas: ". balance balance" ". . ." "deck buy next";
@@ -48143,12 +48421,5 @@ dialog:has(.reward-tally)::backdrop,
   .shop-layout .shop-counter.shop-counter > button,
   .shop-layout .shop-counter.shop-counter > button * {
     font-size: 11px !important;
-  }
-}
-/* The price to reveal an opponent sits below the question mark, not over it. */
-@media (max-width: 650px) and (orientation: portrait) {
-  .route-page .route-lanes > .picked-lane > .encounter-reveal > span {
-    padding-bottom: 44px;
-    line-height: 1;
   }
 }

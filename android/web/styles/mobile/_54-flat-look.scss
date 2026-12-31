@@ -215,101 +215,6 @@ img:is([src*="/icons/pixel/"], [src*="/icons/yugipedia/"]) {
   }
 }
 
-/* ---- Next opponent ---- */
-.route-page > header h2 {
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.route-page .opponent > .shop-category > span {
-  text-align: left;
-}
-.route-page .reveal-cost {
-  letter-spacing: 0;
-  text-transform: none;
-}
-.route-page .opponent .boost-icon {
-  border-radius: 12px;
-}
-@media #{$phone} {
-  .route-page.route-page > header {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    height: auto;
-    padding: 12px;
-  }
-  .route-page.route-page > header .tools {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    width: 100%;
-  }
-  .route-page.route-page > header .route-stats {
-    flex: 1;
-    align-items: flex-start;
-    margin: 0;
-  }
-  .route-page.route-page > header h2 {
-    width: auto;
-    max-width: none;
-  }
-}
-/* The road and its rider are off until their new drawing is approved. */
-.route-page > .road {
-  display: none;
-}
-@media #{$phone} {
-  .route-page > .routes.route-lanes.route-lanes.route-lanes {
-    padding-bottom: calc(14px + var(--safe-bottom));
-  }
-}
-@media not all and #{$phone} {
-  .route-page .routes.route-lanes.route-lanes > .opponent {
-    background: palette.$surface;
-    border: 0;
-    border-left: 6px solid palette.$blue;
-    border-radius: 16px;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent.picked-lane {
-    background: palette.$raised;
-    border-left-color: palette.$action;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent > .encounter-hero {
-    border: 0;
-    border-radius: 12px;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent > .encounter-pack {
-    background: palette.$raised;
-    border: 0;
-    border-radius: 12px;
-  }
-  .route-page
-    .routes.route-lanes.route-lanes
-    > .opponent.picked-lane
-    > .encounter-pack {
-    background: palette.$surface;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent > button.primary {
-    color: palette.$action-text;
-    background: palette.$action !important;
-    border: 0 !important;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    align-self: center;
-    justify-self: center;
-    min-width: 96px;
-    padding: 0;
-    height: 64px !important;
-    min-height: 0;
-  }
-  .route-page .routes.route-lanes.route-lanes > .opponent > button.primary svg {
-    width: 28px !important;
-    height: 28px !important;
-  }
-}
-
 /* ---- Duel ---- */
 .duel .phases > button {
   position: relative;
@@ -402,90 +307,8 @@ dialog:has(.reward-tally)::backdrop,
   border-radius: 8px;
 }
 
-/* Phones on their side: opponents are rows that scroll, and the shop buttons keep to the space beside the shelves. */
+/* Phones on their side: the shop buttons keep to the space beside the shelves. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .route-page .routes.route-lanes.route-lanes.route-lanes {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    justify-content: flex-start;
-    padding: 8px 12px;
-    overflow: hidden auto;
-
-    > .opponent {
-      position: relative;
-      display: grid !important;
-      flex: none;
-      grid-template: 76px / 104px minmax(0, 1fr) minmax(0, 1fr) 88px !important;
-      gap: 0 12px;
-      align-items: center;
-      align-self: stretch;
-      width: 100% !important;
-      max-width: none !important;
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      padding: 0 12px 0 0 !important;
-      margin: 0 !important;
-      overflow: hidden;
-    }
-    > .opponent > * {
-      position: relative !important;
-      inset: auto !important;
-      grid-row: 1 !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 64px !important;
-      min-height: 0 !important;
-      margin: 0 !important;
-    }
-    > .opponent > .encounter-hero {
-      grid-column: 1 !important;
-      height: 76px !important;
-    }
-    > .opponent > .encounter-hero > img {
-      position: absolute !important;
-      inset: 0;
-      height: 100% !important;
-      object-fit: cover;
-      object-position: center 15%;
-    }
-    > .opponent > .encounter-hero h2 {
-      font-size: 12px;
-      line-height: 1.1;
-    }
-    > .opponent > .encounter-reveal > span {
-      padding-bottom: 22px;
-      font-size: 28px !important;
-      line-height: 1;
-    }
-    > .opponent > .encounter-pack {
-      align-self: center !important;
-    }
-    > .opponent > .reward.shop-category {
-      grid-column: 2 !important;
-      padding: 0;
-      background: none;
-      border: 0;
-    }
-    > .opponent > .encounter-pack {
-      grid-column: 3 !important;
-    }
-    > .opponent > .encounter-pack > img {
-      width: auto;
-      height: 52px;
-    }
-    > .opponent > button.primary {
-      grid-column: 4 !important;
-      height: 52px !important;
-    }
-    > .opponent > button[data-do="peek-deck"] {
-      grid-row: 2 !important;
-      grid-column: 1 / -1 !important;
-      height: $touch !important;
-      margin: 0 0 8px 12px !important;
-    }
-  }
   .shop-layout .shop-counter.shop-counter {
     grid-template-columns: 1.3fr 1.2fr 0.8fr;
     grid-template-areas: ". balance balance" ". . ." "deck buy next";
@@ -504,13 +327,5 @@ dialog:has(.reward-tally)::backdrop,
         font-size: 11px !important;
       }
     }
-  }
-}
-
-/* The price to reveal an opponent sits below the question mark, not over it. */
-@media #{$phone} {
-  .route-page .route-lanes > .picked-lane > .encounter-reveal > span {
-    padding-bottom: 44px;
-    line-height: 1;
   }
 }

@@ -33,7 +33,8 @@ test("a mod's own picture replaces the drawn pack", () => {
     (path) => (path === "assets/packs/MOD-1.png" ? "blob:mod" : undefined),
   );
   expect(packPicture("MOD-1")).toBe("blob:mod");
-  expect(packPicture("A-1")).toBe(packWrapper("A-1", "Ember Road", 3));
+  expect(packPicture("A-1")).toBe("assets/packs/A-1.jpg");
+  expect(packPicture("A-1", true)).toBe(packWrapper("A-1", "Ember Road", 3));
 });
 
 test("packs are flat", () => {

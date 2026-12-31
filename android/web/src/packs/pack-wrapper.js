@@ -76,6 +76,11 @@ export function packWrapper(id, name, size = 0) {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
+// The approved mockups show the game's own pack pictures. True shows the drawn wrappers on every screen instead.
+const DRAWN_PACKS = false;
+// Its picture changed under the same name, so the version keeps an old copy out.
+const VERSIONS = { "DRAFT-DARTZ": "?v=dartz-cover-20261020" };
+
 let findPack = () => undefined,
   modPicture = () => undefined;
 // mobile.js says how to find a pack by id and a mod's own picture by its path.
@@ -84,12 +89,13 @@ export function setPackSources(find, picture) {
   modPicture = picture;
 }
 
-// The picture of the pack with this id: a mod's own file when there is one, else the drawn wrapper.
-export function packPicture(id) {
+// The picture of the pack with this id: a mod's own file when there is one, else the game's.
+export function packPicture(id, drawn = DRAWN_PACKS) {
   for (const type of ["jpg", "png", "webp"]) {
     const own = modPicture(`assets/packs/${id}.${type}`);
     if (own) return own;
   }
+  if (!drawn) return `assets/packs/${encodeURI(id)}.jpg${VERSIONS[id] || ""}`;
   const pack = findPack(id);
   return packWrapper(
     id,

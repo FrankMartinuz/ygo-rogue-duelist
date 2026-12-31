@@ -738,6 +738,7 @@ import {
   parsePackFilter,
 } from "./src/packs/pack-summary.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
+import { mountHeaderMenu } from "./src/ui/header-menu.js";
 import { packPicture, setPackSources } from "./src/packs/pack-wrapper.js";
 import { pagedGrid, redrawKeepingImages } from "./src/deck/deck-paging.js";
 import { autoMore } from "./src/ui/auto-more.js";
@@ -6920,6 +6921,7 @@ function renderRoutes() {
   if (hasRouteAddons()) drawRouteAddons(app.querySelector(".route-page"));
   mountRunStrip();
   mountRouteLanes(app.querySelector(".route-page"));
+  mountHeaderMenu(app.querySelector(".route-page"));
   if (boss && !seenBossReveals.has(key)) {
     seenBossReveals.add(key);
     if (seenBossReveals.size > 64)

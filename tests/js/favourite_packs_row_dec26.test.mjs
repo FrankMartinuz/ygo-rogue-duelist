@@ -19,7 +19,7 @@ describe("favourite packs row", () => {
   it("shows every favourite as a picture that removes it", () => {
     const row = favouritePacksRow(4, ["LOB", "MRD"], packName);
     expect(row.match(/data-do="char-pack-toggle"/g)).toHaveLength(2);
-    expect(row).toContain("data:image/svg+xml");
+    expect(row).toContain("assets/packs/LOB.jpg");
     expect(row).toContain(
       "Remove from favourites: Legend of &lt;Blue Eyes&gt;",
     );
