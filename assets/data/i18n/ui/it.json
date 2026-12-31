@@ -8260,5 +8260,7 @@
  "Skip to the end": "Vai alla fine",
  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Ogni pronostico giusto al Tavolo {0} paga {1} monete in più; ogni livello aggiunge il 15% in più del precedente.",
  "Regress for {0} ★": "Regredisci per {0} ★",
- "Next ★ at {0} coins earned.": "Prossima ★ a {0} monete guadagnate."
+ "Next ★ at {0} coins earned.": "Prossima ★ a {0} monete guadagnate.",
+ "Turn order": "Ordine dei turni",
+ "with {0}": "con {0}"
 }

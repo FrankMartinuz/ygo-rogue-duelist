@@ -1,0 +1,156 @@
+/* A duel of two against two (src/duel/tag-table.js), as mockup 63: both portraits of a team on its bar, the one who acts
+   framed, and the order of the next turns. Upright it is a strip above your bar, on tall screens only; wide it stands in
+   the column on the right, under the phases. */
+@use "palette";
+@use "cut";
+
+.duel.tag-table:not(.cpu-watch, #_) {
+  --face: calc(var(--bar) - 12px);
+  --edge-left: calc((100% - var(--bar-w)) / 2 + 6px);
+
+  .life {
+    padding-left: calc(2 * var(--bar) - 2px);
+  }
+  .life::before,
+  .life > .life-meter,
+  .life > .life-meter-over {
+    left: calc(2 * var(--bar) - 2px);
+  }
+  .life > span:not(.life-meter, .life-meter-over) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tag-with {
+    margin-left: 0.4em;
+    font-size: 0.9em;
+    font-weight: 400;
+    color: palette.$muted;
+  }
+  .field-character,
+  .tag-waiting {
+    position: absolute;
+    top: 6px;
+    bottom: auto;
+    left: var(--edge-left);
+    width: var(--face);
+    height: var(--face);
+    border-radius: 0;
+    background: palette.$red-deep;
+    object-fit: cover;
+    object-position: top;
+    z-index: 5;
+
+    &.own {
+      top: auto;
+      bottom: 6px;
+      background: palette.$blue-deep;
+    }
+  }
+  .field-character {
+    outline: 2px solid palette.$action;
+  }
+  &.own-1 .field-character.own,
+  &.own-0 .tag-waiting.own,
+  &.enemy-1 .field-character:not(.own),
+  &.enemy-0 .tag-waiting:not(.own) {
+    left: calc(var(--edge-left) + var(--face) + 8px);
+  }
+
+  .tag-order {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    ol {
+      display: flex;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      @include cut.corners(8px);
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      background: palette.$raised;
+      color: palette.$text;
+    }
+    li.now {
+      background: palette.$action-deep;
+    }
+    img,
+    i {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      background: palette.$blue-deep;
+      object-fit: cover;
+      object-position: top;
+    }
+    .enemy :is(img, i) {
+      background: palette.$red-deep;
+    }
+    span {
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (orientation: portrait) {
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order {
+    right: calc((100% - var(--bar-w)) / 2);
+    bottom: calc(var(--bar) + 8px);
+    left: calc((100% - var(--bar-w)) / 2);
+
+    h3 {
+      display: none;
+    }
+    @container duel-screen (max-height: 780px) {
+      display: none;
+    }
+  }
+}
+@media (orientation: landscape) {
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order {
+    top: calc(
+      2 * var(--pad) + var(--square) + 6 * var(--line) + 5 *
+        clamp(3px, 0.9cqh, 8px) + 20px
+    );
+    left: calc(100% + var(--pad));
+    width: calc(var(--right) - 2 * var(--pad));
+
+    ol {
+      flex-direction: column;
+    }
+    li {
+      flex: none;
+      gap: 10px;
+    }
+    img,
+    i {
+      width: 36px;
+      height: 36px;
+    }
+    span {
+      font-size: 14px;
+    }
+    @container duel-screen (max-height: 780px) {
+      display: none;
+    }
+  }
+}

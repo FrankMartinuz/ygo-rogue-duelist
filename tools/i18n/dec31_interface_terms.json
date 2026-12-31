@@ -125,7 +125,9 @@
   "Skip to the end": "الانتقال إلى النهاية",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "كل توقع صحيح على الطاولة {0} يدفع {1} عملات إضافية؛ وكل مستوى يضيف 15% أكثر من السابق.",
   "Regress for {0} ★": "تراجع مقابل {0} ★",
-  "Next ★ at {0} coins earned.": "★ التالية عند كسب {0} عملة."
+  "Next ★ at {0} coins earned.": "★ التالية عند كسب {0} عملة.",
+  "Turn order": "ترتيب الأدوار",
+  "with {0}": "مع {0}"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -253,7 +255,9 @@
   "Skip to the end": "Zum Ende springen",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Jeder richtige Tipp an Tisch {0} zahlt {1} Münzen mehr; jede Stufe bringt 15 % mehr als die vorige.",
   "Regress for {0} ★": "Zurücksetzen für {0} ★",
-  "Next ★ at {0} coins earned.": "Nächster ★ bei {0} verdienten Münzen."
+  "Next ★ at {0} coins earned.": "Nächster ★ bei {0} verdienten Münzen.",
+  "Turn order": "Zugreihenfolge",
+  "with {0}": "mit {0}"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -381,7 +385,9 @@
   "Skip to the end": "Saltar al final",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Cada acierto en la mesa {0} paga {1} monedas más; cada nivel suma un 15 % más que el anterior.",
   "Regress for {0} ★": "Retroceder por {0} ★",
-  "Next ★ at {0} coins earned.": "Próxima ★ al ganar {0} monedas."
+  "Next ★ at {0} coins earned.": "Próxima ★ al ganar {0} monedas.",
+  "Turn order": "Orden de turnos",
+  "with {0}": "con {0}"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -509,7 +515,9 @@
   "Skip to the end": "Aller à la fin",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Chaque bon pronostic à la table {0} rapporte {1} pièces de plus ; chaque niveau ajoute 15 % de plus que le précédent.",
   "Regress for {0} ★": "Régresser pour {0} ★",
-  "Next ★ at {0} coins earned.": "Prochaine ★ à {0} pièces gagnées."
+  "Next ★ at {0} coins earned.": "Prochaine ★ à {0} pièces gagnées.",
+  "Turn order": "Ordre des tours",
+  "with {0}": "avec {0}"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -637,7 +645,9 @@
   "Skip to the end": "Lompat ke akhir",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Setiap tebakan benar di Meja {0} memberi {1} koin lebih banyak; tiap level menambah 15% dari level sebelumnya.",
   "Regress for {0} ★": "Mundur untuk {0} ★",
-  "Next ★ at {0} coins earned.": "★ berikutnya saat {0} koin diperoleh."
+  "Next ★ at {0} coins earned.": "★ berikutnya saat {0} koin diperoleh.",
+  "Turn order": "Urutan giliran",
+  "with {0}": "bersama {0}"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -765,7 +775,9 @@
   "Skip to the end": "Vai alla fine",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Ogni pronostico giusto al Tavolo {0} paga {1} monete in più; ogni livello aggiunge il 15% in più del precedente.",
   "Regress for {0} ★": "Regredisci per {0} ★",
-  "Next ★ at {0} coins earned.": "Prossima ★ a {0} monete guadagnate."
+  "Next ★ at {0} coins earned.": "Prossima ★ a {0} monete guadagnate.",
+  "Turn order": "Ordine dei turni",
+  "with {0}": "con {0}"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -893,7 +905,9 @@
   "Skip to the end": "最後まで進む",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "テーブル{0}で予想が当たるたびにコインが{1}枚多くもらえます。レベルごとに前より15%増えます。",
   "Regress for {0} ★": "{0} ★でやり直す",
-  "Next ★ at {0} coins earned.": "次の★は獲得コイン{0}枚で。"
+  "Next ★ at {0} coins earned.": "次の★は獲得コイン{0}枚で。",
+  "Turn order": "ターン順",
+  "with {0}": "パートナー：{0}"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -1021,7 +1035,9 @@
   "Skip to the end": "끝으로 이동",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "테이블 {0}에서 예상이 맞을 때마다 코인을 {1}개 더 받습니다. 레벨마다 이전보다 15% 늘어납니다.",
   "Regress for {0} ★": "{0} ★ 받고 되돌리기",
-  "Next ★ at {0} coins earned.": "다음 ★: 코인 {0}개 획득 시."
+  "Next ★ at {0} coins earned.": "다음 ★: 코인 {0}개 획득 시.",
+  "Turn order": "턴 순서",
+  "with {0}": "파트너: {0}"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1149,7 +1165,9 @@
   "Skip to the end": "Ir para o fim",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Cada palpite certo na Mesa {0} paga {1} moedas a mais; cada nível acrescenta 15% a mais que o anterior.",
   "Regress for {0} ★": "Regredir por {0} ★",
-  "Next ★ at {0} coins earned.": "Próxima ★ com {0} moedas ganhas."
+  "Next ★ at {0} coins earned.": "Próxima ★ com {0} moedas ganhas.",
+  "Turn order": "Ordem dos turnos",
+  "with {0}": "com {0}"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1277,7 +1295,9 @@
   "Skip to the end": "Sona atla",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "{0}. Masadaki her doğru tahmin {1} jeton fazla öder; her seviye bir öncekinden %15 fazla ekler.",
   "Regress for {0} ★": "{0} ★ için geri dön",
-  "Next ★ at {0} coins earned.": "Sonraki ★: {0} jeton kazanınca."
+  "Next ★ at {0} coins earned.": "Sonraki ★: {0} jeton kazanınca.",
+  "Turn order": "Tur sırası",
+  "with {0}": "{0} ile"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1405,7 +1425,9 @@
   "Skip to the end": "跳到结尾",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "{0}号桌每次猜中多得{1}枚硬币；每级比上一级多15%。",
   "Regress for {0} ★": "回溯换取{0} ★",
-  "Next ★ at {0} coins earned.": "获得{0}枚硬币后得到下一颗★。"
+  "Next ★ at {0} coins earned.": "获得{0}枚硬币后得到下一颗★。",
+  "Turn order": "回合顺序",
+  "with {0}": "搭档：{0}"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1533,6 +1555,8 @@
   "Skip to the end": "跳到結尾",
   "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "{0}號桌每次猜中多得{1}枚硬幣；每級比上一級多15%。",
   "Regress for {0} ★": "回溯換取{0} ★",
-  "Next ★ at {0} coins earned.": "獲得{0}枚硬幣後得到下一顆★。"
+  "Next ★ at {0} coins earned.": "獲得{0}枚硬幣後得到下一顆★。",
+  "Turn order": "回合順序",
+  "with {0}": "搭檔：{0}"
  }
 }

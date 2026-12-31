@@ -47512,5 +47512,17 @@
   "en": "Next ★ at {0} coins earned.",
   "kind": "pattern",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Turn order",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "with {0}",
+  "kind": "pattern",
+  "ctx": "interface"
  }
 ]

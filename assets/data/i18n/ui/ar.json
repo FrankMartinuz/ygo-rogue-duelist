@@ -8250,5 +8250,7 @@
  "Skip to the end": "الانتقال إلى النهاية",
  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "كل توقع صحيح على الطاولة {0} يدفع {1} عملات إضافية؛ وكل مستوى يضيف 15% أكثر من السابق.",
  "Regress for {0} ★": "تراجع مقابل {0} ★",
- "Next ★ at {0} coins earned.": "★ التالية عند كسب {0} عملة."
+ "Next ★ at {0} coins earned.": "★ التالية عند كسب {0} عملة.",
+ "Turn order": "ترتيب الأدوار",
+ "with {0}": "مع {0}"
 }

@@ -66295,3 +66295,150 @@ body:has(> #watch-bar) .duel:not(#_#_) .duel-tools-right > :is(#chain-toggle, .d
     font-size: 11px;
   }
 }
+/* A duel of two against two (src/duel/tag-table.js), as mockup 63: both portraits of a team on its bar, the one who acts
+   framed, and the order of the next turns. Upright it is a strip above your bar, on tall screens only; wide it stands in
+   the column on the right, under the phases. */
+.duel.tag-table:not(.cpu-watch, #_) {
+  --face: calc(var(--bar) - 12px);
+  --edge-left: calc((100% - var(--bar-w)) / 2 + 6px);
+}
+.duel.tag-table:not(.cpu-watch, #_) .life {
+  padding-left: calc(2 * var(--bar) - 2px);
+}
+.duel.tag-table:not(.cpu-watch, #_) .life::before,
+.duel.tag-table:not(.cpu-watch, #_) .life > .life-meter,
+.duel.tag-table:not(.cpu-watch, #_) .life > .life-meter-over {
+  left: calc(2 * var(--bar) - 2px);
+}
+.duel.tag-table:not(.cpu-watch, #_) .life > span:not(.life-meter, .life-meter-over) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-with {
+  margin-left: 0.4em;
+  font-size: 0.9em;
+  font-weight: 400;
+  color: #bcc2da;
+}
+.duel.tag-table:not(.cpu-watch, #_) .field-character,
+.duel.tag-table:not(.cpu-watch, #_) .tag-waiting {
+  position: absolute;
+  top: 6px;
+  bottom: auto;
+  left: var(--edge-left);
+  width: var(--face);
+  height: var(--face);
+  border-radius: 0;
+  background: #7b4457;
+  object-fit: cover;
+  object-position: top;
+  z-index: 5;
+}
+.duel.tag-table:not(.cpu-watch, #_) .field-character.own,
+.duel.tag-table:not(.cpu-watch, #_) .tag-waiting.own {
+  top: auto;
+  bottom: 6px;
+  background: #3f5684;
+}
+.duel.tag-table:not(.cpu-watch, #_) .field-character {
+  outline: 2px solid #ffbf9f;
+}
+.duel.tag-table:not(.cpu-watch, #_).own-1 .field-character.own, .duel.tag-table:not(.cpu-watch, #_).own-0 .tag-waiting.own, .duel.tag-table:not(.cpu-watch, #_).enemy-1 .field-character:not(.own), .duel.tag-table:not(.cpu-watch, #_).enemy-0 .tag-waiting:not(.own) {
+  left: calc(var(--edge-left) + var(--face) + 8px);
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-order {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-order h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-order ol {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-order li {
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  background: #353950;
+  color: #f6f4fb;
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-order li.now {
+  background: #7a4c46;
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-order img,
+.duel.tag-table:not(.cpu-watch, #_) .tag-order i {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: #3f5684;
+  object-fit: cover;
+  object-position: top;
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-order .enemy :is(img, i) {
+  background: #7b4457;
+}
+.duel.tag-table:not(.cpu-watch, #_) .tag-order span {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (orientation: portrait) {
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order {
+    right: calc((100% - var(--bar-w)) / 2);
+    bottom: calc(var(--bar) + 8px);
+    left: calc((100% - var(--bar-w)) / 2);
+  }
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order h3 {
+    display: none;
+  }
+  @container duel-screen (max-height: 780px) {
+    .duel.tag-table:not(.cpu-watch, #_) .tag-order {
+      display: none;
+    }
+  }
+}
+@media (orientation: landscape) {
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order {
+    top: calc(2 * var(--pad) + var(--square) + 6 * var(--line) + 5 * clamp(3px, 0.9cqh, 8px) + 20px);
+    left: calc(100% + var(--pad));
+    width: calc(var(--right) - 2 * var(--pad));
+  }
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order ol {
+    flex-direction: column;
+  }
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order li {
+    flex: none;
+    gap: 10px;
+  }
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order img,
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order i {
+    width: 36px;
+    height: 36px;
+  }
+  .duel.tag-table:not(.cpu-watch, #_) .tag-order span {
+    font-size: 14px;
+  }
+  @container duel-screen (max-height: 780px) {
+    .duel.tag-table:not(.cpu-watch, #_) .tag-order {
+      display: none;
+    }
+  }
+}
