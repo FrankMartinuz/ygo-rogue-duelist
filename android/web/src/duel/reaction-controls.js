@@ -1,4 +1,4 @@
-// Places the confirm and cancel buttons of a chain or activation offer (mobile.js reactionMarkup) on the phase strip, over
+// Places the confirm and cancel buttons of a chain or activation offer (mobile.js reactionMarkup) between the two fields, over
 // the middle card zone, and keeps them there while the board changes size: a phone that is turned, a resized window, or
 // Settings docked beside the board. Imported by mobile.js.
 import { pageRect } from "../ui/ui-zoom.js";
@@ -7,13 +7,13 @@ import { pageRect } from "../ui/ui-zoom.js";
 const ZONE_GAP = 5;
 
 function place(controls, field) {
-  const strip = document.querySelector(".phases");
-  if (!strip) return;
-  const stripBox = pageRect(strip),
+  const mat = document.querySelector(".duel .mat");
+  if (!mat) return;
+  const matBox = pageRect(mat),
     fieldBox = pageRect(field),
     zone = document.querySelector(".mat [data-zone]");
-  controls.style.left = `${stripBox.left + stripBox.width / 2 - fieldBox.left}px`;
-  controls.style.top = `${stripBox.top + stripBox.height / 2 - fieldBox.top}px`;
+  controls.style.left = `${matBox.left + matBox.width / 2 - fieldBox.left}px`;
+  controls.style.top = `${matBox.top + matBox.height / 2 - fieldBox.top}px`;
   if (zone)
     controls.style.setProperty(
       "--reaction-spacing",
@@ -33,7 +33,7 @@ function follow(field) {
   if (field) watcher.observe(field);
 }
 
-/** Puts the buttons of the open offer on the phase strip. Runs after every redraw of the board. */
+/** Puts the buttons of the open offer on the phase mat. Runs after every redraw of the board. */
 export function placeReactionControls() {
   const controls = document.querySelector(".field-reaction"),
     field = controls?.offsetParent || null;

@@ -49265,3 +49265,1459 @@ dialog:has(.reward-tally)::backdrop,
     display: none;
   }
 }
+/* The duel board as the mockup of 2026-12-31. Upright: the opponent's bar, their field, the phases, your field, your bar,
+   the chosen card with its actions, the hand and the row of buttons. Wide: the card panel on the left, the field in the
+   middle, turn, phases and buttons on the right.
+   Every place comes from the sizes below, so the cards take all the room that is left. `:not(#_)` outweighs the older
+   duel rules; colours stay light in weight, for the Duel Looks and mods to replace. */
+.duel:not(.cpu-watch, #_) {
+  position: relative;
+  padding: 0;
+  container: duel-screen/size;
+  background: #1c1e2b;
+  --relics: 0px;
+  --side: 0px; /* room of the column on the right */
+  --row-gap: 6px;
+  --mat-width: calc(7 * var(--card-w) + 6 * var(--col-gap));
+  --card-w: calc(var(--card-h) / 1.447);
+}
+.duel:not(.cpu-watch, #_) > .duel-main {
+  display: block;
+  padding: 0;
+  background: none;
+}
+.duel:not(.cpu-watch, #_) .duel-tools-left {
+  display: none;
+}
+.duel:not(.cpu-watch, #_) {
+  /* ---- Life Points bars ---- */
+}
+.duel:not(.cpu-watch, #_) .field-wrap,
+.duel:not(.cpu-watch, #_) .lpbar {
+  position: absolute;
+  inset: 0 0 var(--below) 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.duel:not(.cpu-watch, #_) .field-wrap {
+  perspective: none;
+}
+.duel:not(.cpu-watch, #_) .lpbar {
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+.duel:not(.cpu-watch, #_) .life {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  position: absolute;
+  bottom: 0;
+  left: calc((100% - var(--bar-w)) / 2);
+  width: var(--bar-w);
+  height: var(--bar);
+  padding: 0 12px 8px var(--bar);
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+.duel:not(.cpu-watch, #_) .life > span:not(.life-meter, .life-meter-over) {
+  order: 1;
+  flex: 1;
+  text-align: left;
+  font-size: var(--bar-name);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.duel:not(.cpu-watch, #_) .life > strong {
+  order: 2;
+  font-size: calc(var(--bar-name) * 1.35);
+  line-height: 1;
+}
+.duel:not(.cpu-watch, #_) .life > .hand-count {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: -8px;
+  font-style: normal;
+  font-size: calc(var(--bar-name) * 1.12);
+  line-height: 1;
+  color: #bcc2da;
+}
+.duel:not(.cpu-watch, #_) .life .hand-count b {
+  min-width: 1.2em;
+  text-align: center;
+  color: #f6f4fb;
+}
+.duel:not(.cpu-watch, #_) .life.enemy {
+  top: 0;
+  bottom: auto;
+}
+.duel:not(.cpu-watch, #_) .life::before,
+.duel:not(.cpu-watch, #_) .life > .life-meter,
+.duel:not(.cpu-watch, #_) .life > .life-meter-over {
+  content: "";
+  position: absolute;
+  inset: auto calc(24px + var(--bar-name) * 3.2) 8px var(--bar);
+  height: 7px;
+  border-radius: 4px;
+  z-index: 0;
+  display: block;
+  transform-origin: left center;
+}
+.duel:not(.cpu-watch, #_) .field-character {
+  top: 6px;
+  right: auto;
+  bottom: auto;
+  left: calc((100% - var(--bar-w)) / 2 + 6px);
+  width: calc(var(--bar) - 12px);
+  height: calc(var(--bar) - 12px);
+  max-width: none;
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  outline: 0;
+  box-shadow: none;
+  object-fit: cover;
+  object-position: top;
+  z-index: 5;
+}
+.duel:not(.cpu-watch, #_) .field-character.own {
+  top: auto;
+  bottom: 6px;
+}
+.duel:not(.cpu-watch, #_) {
+  /* The opponent's cards are the number on their bar; cards they have to show come out below it. */
+}
+.duel:not(.cpu-watch, #_) .enemy-hand {
+  top: 4px;
+  left: calc((100% + var(--bar-w)) / 2 - 52px);
+  width: 44px;
+  height: calc(var(--bar) - 8px);
+  opacity: 0;
+}
+.duel:not(.cpu-watch, #_) .enemy-hand:has(button) {
+  top: calc(var(--bar) + 4px);
+  left: calc((100% - var(--bar-w)) / 2);
+  width: var(--bar-w);
+  height: calc(var(--card-h) * 0.8);
+  max-height: none;
+  opacity: 1;
+  z-index: 6;
+}
+.duel:not(.cpu-watch, #_) {
+  /* ---- Field ---- */
+}
+.duel:not(.cpu-watch, #_) .mat {
+  flex: none;
+  width: var(--mat-width);
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  transform: none;
+  grid-template-columns: repeat(7, var(--card-w));
+  grid-template-rows: repeat(2, var(--card-h)) var(--middle) repeat(2, var(--card-h));
+  gap: var(--row-gap) var(--col-gap);
+}
+.duel:not(.cpu-watch, #_) .zone {
+  border-radius: 0;
+  /* The markup counts nine columns; the piles of banished cards that used the outer two share the Graveyard's place. */
+  translate: none;
+}
+.duel:not(.cpu-watch, #_) .zone.pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.duel:not(.cpu-watch, #_) .duel-glyph {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.duel:not(.cpu-watch, #_) .zone.pile .duel-glyph {
+  width: calc(var(--card-w) * 0.4);
+  height: calc(var(--card-w) * 0.4);
+  color: #bcc2da;
+}
+.duel:not(.cpu-watch, #_) .zone .count {
+  position: static;
+  inset: auto;
+  z-index: 1;
+  font-size: calc(var(--card-w) * 0.31);
+  line-height: 1;
+  text-shadow: none;
+}
+.duel:not(.cpu-watch, #_) .zone.pile > img ~ .count {
+  padding: 4px 6px;
+  background: #1c1e2b;
+}
+.duel:not(.cpu-watch, #_) .zone .zone-name {
+  display: none;
+}
+.duel:not(.cpu-watch, #_) .zone.pile[data-pile$=grave] {
+  align-self: start;
+  height: calc(var(--card-h) * 0.56);
+}
+.duel:not(.cpu-watch, #_) .zone.pile[data-pile$=banished] {
+  align-self: end;
+  height: calc(var(--card-h) * 0.4);
+  flex-direction: row;
+}
+.duel:not(.cpu-watch, #_) .zone.pile[data-pile$=banished] .duel-glyph {
+  width: calc(var(--card-w) * 0.3);
+  height: calc(var(--card-w) * 0.3);
+}
+.duel:not(.cpu-watch, #_) .zone.pile:is([data-pile$=grave], [data-pile$=banished]) > img {
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.duel:not(.cpu-watch, #_) .field-spell-zone.empty .duel-glyph {
+  width: calc(var(--card-w) * 0.44);
+  height: calc(var(--card-w) * 0.44);
+}
+.duel:not(.cpu-watch, #_) .field-spell-zone.empty {
+  display: grid;
+  place-items: center;
+}
+.duel:not(.cpu-watch, #_) .zone .power {
+  bottom: 0;
+  padding: 2px 0;
+  font-size: clamp(9px, var(--card-w) * 0.15, 15px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: none;
+  white-space: nowrap;
+}
+.duel:not(.cpu-watch, #_) {
+  /* ---- Turn and phases ---- */
+}
+.duel:not(.cpu-watch, #_) .turn {
+  position: absolute;
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: lowercase;
+}
+.duel:not(.cpu-watch, #_) .turn::first-letter {
+  text-transform: uppercase;
+}
+.duel:not(.cpu-watch, #_) .turn b {
+  display: inline;
+  margin-left: 0.3em;
+  font-size: inherit;
+}
+.duel:not(.cpu-watch, #_) {
+  /* The two answers to a selection, written out. */
+}
+.duel:not(.cpu-watch, #_) .phases > :is(.duel-confirm, .duel-cancel) .duel-decision-label {
+  visibility: visible;
+}
+.duel:not(.cpu-watch, #_) .phases > :is(.duel-confirm, .duel-cancel) .duel-decision-icon {
+  display: none;
+}
+.duel:not(.cpu-watch, #_) {
+  /* The answers to a chain, between the two fields. */
+}
+.duel:not(.cpu-watch, #_) .field-reaction .reaction-buttons {
+  gap: 8px;
+}
+.duel:not(.cpu-watch, #_) .field-reaction .reaction-buttons > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: 92px;
+  height: 36px;
+  border: 0;
+  box-shadow: none;
+}
+.duel:not(.cpu-watch, #_) .field-reaction .reaction-context {
+  padding: 3px 6px;
+  background: #1c1e2b;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.duel:not(.cpu-watch, #_) .phases > button {
+  padding: 0;
+  border: 0;
+  text-shadow: none;
+  box-shadow: none;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  filter: none;
+}
+.duel:not(.cpu-watch, #_) .hand {
+  position: absolute;
+  padding: 0;
+  height: var(--hand);
+}
+.duel:not(.cpu-watch, #_) .hand > button {
+  height: 100%;
+}
+.duel:not(.cpu-watch, #_) .duel-tools-right {
+  position: absolute;
+  align-items: center;
+}
+.duel:not(.cpu-watch, #_) .duel-turn-buttons {
+  display: flex;
+}
+.duel:not(.cpu-watch, #_) .duel-turn-buttons > button,
+.duel:not(.cpu-watch, #_) .duel-tools-right > button {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  border: 0;
+  margin: 0;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  opacity: 1;
+  filter: none;
+}
+.duel:not(.cpu-watch, #_) .duel-tools-right > .duel-square-button {
+  flex: none;
+  width: var(--square);
+  height: var(--square);
+  padding: 0;
+}
+.duel:not(.cpu-watch, #_) #chain-toggle {
+  visibility: hidden;
+  position: static;
+  height: var(--square);
+  max-width: none;
+  max-height: none;
+  transform: none;
+}
+.duel:not(.cpu-watch, #_) {
+  /* ---- Questions: over the field, clear of the bars and buttons ---- */
+}
+.duel:not(.cpu-watch, #_) .duel-main > .prompt {
+  top: calc(var(--bar) + 2 * var(--gap));
+  right: calc(var(--side) + 6px);
+  left: 6px;
+}
+.duel:not(.cpu-watch, #_) .duel-main > .selection-dialog {
+  top: 0;
+  right: calc(var(--side) + 6px);
+  bottom: 0;
+  left: 6px;
+}
+.duel:not(.cpu-watch, #_) .duel-main > .field-selection {
+  top: auto;
+  bottom: calc(var(--below) - var(--relics) - var(--gap));
+}
+.duel:not(.cpu-watch, #_) .duel-main > .return-prompt {
+  bottom: calc(var(--below) + 4px);
+}
+.duel:not(.cpu-watch, #_) .duel-main > .return-prompt {
+  right: calc(var(--side) + 8px);
+}
+.duel:not(.cpu-watch, #_) .duel-main > .field-selection:not(.reaction-prompt),
+.duel:not(.cpu-watch, #_) .duel-main > .reaction-picker,
+.duel:not(.cpu-watch, #_) .duel-main > .reaction-prompt {
+  left: calc((100% - var(--side)) / 2);
+  right: auto;
+  width: max-content;
+  max-width: calc(100% - var(--side) - 12px);
+  transform: translateX(-50%);
+}
+.duel:not(.cpu-watch, #_) {
+  /* ---- Card panel ---- */
+}
+.duel:not(.cpu-watch, #_) > .inspection {
+  background: #272a3b;
+  border: 0;
+  margin: 0;
+}
+.duel:not(.cpu-watch, #_) > .inspection > h3 {
+  margin: 0;
+  color: #f6f4fb;
+  line-height: 1.15;
+}
+.duel:not(.cpu-watch, #_) > .inspection .panel-read {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: #353950;
+}
+.duel:not(.cpu-watch, #_) > .inspection .panel-stats {
+  display: none;
+  font-weight: 700;
+  line-height: 1;
+}
+.duel:not(.cpu-watch, #_) > .inspection .panel-stats > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.duel:not(.cpu-watch, #_) > .inspection .panel-stats .duel-glyph {
+  width: 16px;
+  height: 16px;
+}
+.duel:not(.cpu-watch, #_) > .inspection .panel-stats .glyph-attack {
+  color: #ffbf9f;
+}
+.duel:not(.cpu-watch, #_) > .inspection .panel-stats .glyph-defense {
+  color: #a9cff9;
+}
+
+/* Places in the markup's nine columns, on seven: one step to the left, the outer two onto the Graveyard. */
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column:2"],
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column: 2"],
+.duel:not(.cpu-watch, #_) .mat > [style*="/ 2;"] {
+  grid-column: 1 !important;
+}
+
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column:3"],
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column: 3"],
+.duel:not(.cpu-watch, #_) .mat > [style*="/ 3;"] {
+  grid-column: 2 !important;
+}
+
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column:4"],
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column: 4"],
+.duel:not(.cpu-watch, #_) .mat > [style*="/ 4;"] {
+  grid-column: 3 !important;
+}
+
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column:5"],
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column: 5"],
+.duel:not(.cpu-watch, #_) .mat > [style*="/ 5;"] {
+  grid-column: 4 !important;
+}
+
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column:6"],
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column: 6"],
+.duel:not(.cpu-watch, #_) .mat > [style*="/ 6;"] {
+  grid-column: 5 !important;
+}
+
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column:7"],
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column: 7"],
+.duel:not(.cpu-watch, #_) .mat > [style*="/ 7;"] {
+  grid-column: 6 !important;
+}
+
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column:8"],
+.duel:not(.cpu-watch, #_) .mat > [style*="grid-column: 8"],
+.duel:not(.cpu-watch, #_) .mat > [style*="/ 8;"] {
+  grid-column: 7 !important;
+}
+
+.duel:not(.cpu-watch, #_) .mat > [data-pile="1,banished"] {
+  grid-column: 1 !important;
+}
+
+.duel:not(.cpu-watch, #_) .mat > [data-pile="0,banished"] {
+  grid-column: 7 !important;
+}
+
+/* ---- Colours ---- */
+.duel:not(.cpu-watch) .life {
+  background: #353950;
+  color: #f6f4fb;
+}
+.duel:not(.cpu-watch) .life::before,
+.duel:not(.cpu-watch) .life > .life-meter {
+  background: #3f5684;
+}
+.duel:not(.cpu-watch) .life > .life-meter {
+  background: #a9cff9;
+}
+.duel:not(.cpu-watch) .life.enemy::before {
+  background: #7b4457;
+}
+.duel:not(.cpu-watch) .life.enemy > .life-meter {
+  background: #f9b0b8;
+}
+.duel:not(.cpu-watch) .life > .life-meter-over {
+  background: #f7dfa0;
+}
+.duel:not(.cpu-watch) .field-character {
+  background: #7b4457;
+}
+.duel:not(.cpu-watch) .field-character.own {
+  background: #3f5684;
+}
+.duel:not(.cpu-watch) .field-character.fx-turn {
+  box-shadow: 0 0 0 2px #f7dfa0;
+}
+.duel:not(.cpu-watch) .zone:not(.selectable) {
+  border: 2px solid #3f5684;
+  background: #272a3b;
+  box-shadow: none;
+}
+.duel:not(.cpu-watch) .zone.enemy:not(.selectable) {
+  border-color: #7b4457;
+}
+.duel:not(.cpu-watch) .zone:not(.empty, .pile, .selectable) {
+  border-color: transparent;
+}
+.duel:not(.cpu-watch) .zone.pile:not(.selectable) {
+  border-color: transparent;
+  background: #353950;
+}
+.duel:not(.cpu-watch) .field-spell-zone.empty {
+  color: #a9cff9;
+}
+.duel:not(.cpu-watch) .field-spell-zone.enemy.empty {
+  color: #f9b0b8;
+}
+.duel:not(.cpu-watch) .phases > button {
+  background: #272a3b;
+  color: #bcc2da;
+}
+.duel:not(.cpu-watch) .phases > button:not(:disabled, .active) {
+  background: #4b5070;
+  color: #f6f4fb;
+}
+.duel:not(.cpu-watch) .phases > button.active {
+  background: #f6f4fb;
+  color: #1c1e2b;
+}
+.duel:not(.cpu-watch) .phases > .duel-confirm.duel-confirm,
+.duel:not(.cpu-watch) .duel-battle {
+  background: #a9cff9;
+  color: #1c1e2b;
+}
+.duel:not(.cpu-watch) .phases > .duel-cancel.duel-cancel,
+.duel:not(.cpu-watch) .duel-end,
+.duel:not(.cpu-watch) .duel-tools-right > button {
+  background: #4b5070;
+  color: #f6f4fb;
+}
+.duel:not(.cpu-watch) .duel-turn-buttons > button:disabled {
+  background: #353950;
+  color: #868db0;
+}
+
+/* ---- Actions of the chosen card, in the panel ---- */
+.action-pop.docked {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: #272a3b;
+  box-shadow: none;
+}
+.action-pop.docked > button:not(#_) {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  flex: 1 1 40%;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  background: #4b5070;
+  color: #f6f4fb;
+  font-size: 15px;
+  line-height: 1.1;
+  text-align: center;
+}
+.action-pop.docked > button:not(#_):first-child:not(.greyed) {
+  background: #ffbf9f;
+  color: #33201c;
+}
+
+/* ---- Upright ---- */
+@media (orientation: portrait) {
+  body:has(> .action-pop.docked) .duel:not(.cpu-watch, #_) > .inspection > .card-text {
+    visibility: hidden;
+  }
+  .duel:not(.cpu-watch, #_) {
+    display: block;
+    --gap: clamp(6px, 1.3cqh, 12px);
+    --bar: clamp(42px, 6cqh, 52px);
+    --bar-name: 14px;
+    --hand: clamp(64px, 10.4cqh, 110px);
+    --foot: 46px;
+    --square: 46px;
+    --panel: 116px;
+    --middle: 28px;
+    --col-gap: 6px;
+    --bar-w: min(100cqw - 12px, 640px);
+    --below: calc(
+      var(--hand) + var(--foot) + var(--panel) + var(--relics) + 4 * var(--gap)
+    );
+    --card-h: min(
+      (var(--bar-w) - 6 * var(--col-gap)) / 7 * 1.447,
+      (
+          100cqh - var(--below) - 2 * var(--bar) - var(--middle) - 4 *
+            var(--row-gap) - 2 * var(--gap)
+        ) /
+        4
+    );
+  }
+  .duel:not(.cpu-watch, #_):has(> .portrait-relics button) {
+    --relics: 34px;
+  }
+  .duel:not(.cpu-watch, #_) > .duel-main {
+    position: absolute;
+    inset: 0;
+  }
+  .duel:not(.cpu-watch, #_) .turn {
+    top: calc(50% - 0.5em);
+    left: calc((100% - var(--mat-width)) / 2);
+    font-size: 13px;
+  }
+  .duel:not(.cpu-watch, #_) .phases {
+    grid-column: 1/-1;
+    margin-left: 68px;
+    gap: 5px;
+  }
+  .duel:not(.cpu-watch, #_) .phases > button {
+    flex: 1 1 0;
+    width: auto;
+    height: 28px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  .duel:not(.cpu-watch, #_) .phases .phase-full {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_) .phases {
+    /* While cards are being picked, the row is for the two answers. */
+  }
+  .duel:not(.cpu-watch, #_) .phases:has(> .duel-confirm, > .duel-cancel) > [data-phase] {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_) .hand {
+    right: 4px;
+    bottom: calc(var(--foot) + var(--gap));
+    left: 4px;
+  }
+  .duel:not(.cpu-watch, #_) .duel-tools-right {
+    right: auto;
+    bottom: 0;
+    left: calc((100% - var(--bar-w)) / 2);
+    width: var(--bar-w);
+    height: var(--foot);
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .duel:not(.cpu-watch, #_) #chain-toggle {
+    flex: none;
+    width: var(--square);
+    min-width: 0;
+    max-width: var(--square);
+    overflow: hidden;
+  }
+  .duel:not(.cpu-watch, #_) {
+    /* One number under a monster, the one of its position; the panel has both. */
+  }
+  .duel:not(.cpu-watch, #_) .zone .power {
+    font-size: 0;
+  }
+  .duel:not(.cpu-watch, #_) .zone .power b {
+    font-size: clamp(11px, var(--card-w) * 0.27, 18px);
+  }
+  .duel:not(.cpu-watch, #_) .zone .power b[data-stat=defense] {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_) .zone.defense .power b[data-stat=attack] {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_) .zone.defense .power b[data-stat=defense] {
+    display: inline;
+  }
+  .duel:not(.cpu-watch, #_):has(.field-reaction) :is(.phases, .turn) {
+    visibility: hidden;
+  }
+  .duel:not(.cpu-watch, #_) .duel-turn-buttons {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    gap: 6px;
+  }
+  .duel:not(.cpu-watch, #_) .duel-turn-buttons > button {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    font-size: 14px;
+  }
+  .duel:not(.cpu-watch, #_) > .portrait-relics {
+    position: absolute;
+    top: auto;
+    bottom: calc(var(--hand) + var(--foot) + var(--panel) + 3 * var(--gap));
+    left: calc((100% - var(--bar-w)) / 2);
+    width: var(--bar-w);
+    height: var(--relics);
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    align-items: center;
+    justify-content: center;
+    overflow: auto hidden;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection {
+    border-radius: 0;
+    clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+    position: absolute;
+    bottom: calc(var(--hand) + var(--foot) + 2 * var(--gap));
+    left: calc((100% - var(--bar-w)) / 2);
+    width: var(--bar-w);
+    height: var(--panel);
+    padding: 10px;
+    display: grid;
+    grid-template: 24px 20px 44px/44px minmax(0, 1fr) auto auto;
+    gap: 0 10px;
+    overflow: hidden;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > * {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > img:first-child {
+    display: block;
+    grid-area: 1/1/3/2;
+    width: 58px;
+    height: 84px;
+    max-width: none;
+    margin: -15px -7px;
+    clip-path: inset(15px 7px 25px 7px);
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > h3 {
+    display: block;
+    grid-area: 1/2;
+    overflow: hidden;
+    font-size: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > .badges {
+    display: block;
+    grid-area: 2/2/3/5;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #bcc2da;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > .badges img,
+  .duel:not(.cpu-watch, #_) > .inspection > .badges svg {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > .panel-stats {
+    display: flex;
+    grid-area: 1/3/2/5;
+    gap: 12px;
+    align-self: start;
+    padding-top: 2px;
+    font-size: 14px;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > .card-text {
+    display: -webkit-box;
+    grid-area: 3/1/4/4;
+    align-self: start;
+    padding-top: 0;
+    margin-top: 5px;
+    max-height: 42px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 14px;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > .panel-read {
+    display: flex;
+    grid-area: 3/4;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > p {
+    display: block;
+    grid-area: 1/1/4/5;
+    place-self: center;
+    font-size: 13px;
+  }
+}
+/* ---- Wide ---- */
+@media (orientation: landscape) {
+  .duel:not(.cpu-watch, #_) {
+    display: grid;
+    grid-template: 100%/var(--left) minmax(0, 1fr);
+    --left: clamp(170px, 23.6vw, 340px);
+    --right: clamp(136px, 18vw, 260px);
+    --pad: clamp(8px, 1.6vw, 24px);
+    --gap: clamp(5px, 1.5cqh, 14px);
+    --middle: clamp(4px, 1.6cqh, 16px);
+    --bar: clamp(32px, 6.2cqh, 56px);
+    --bar-name: clamp(12px, 1.9cqh, 17px);
+    --hand: clamp(58px, 15.4cqh, 170px);
+    --square: clamp(30px, 4.9cqh, 44px);
+    --col-gap: clamp(4px, 0.8cqw, 12px);
+    --row-gap: clamp(3px, 1.1cqh, 10px);
+    --side: var(--right);
+    --center: calc(100cqw - var(--right));
+    --bar-w: min(var(--center) - 2 * 48px, max(700px, var(--mat-width) + 28px));
+    --below: calc(var(--hand) + 3 * var(--gap));
+    --card-h: min(
+      (var(--center) - 2 * 48px - 6 * var(--col-gap)) / 7 * 1.447,
+      (
+          100cqh - var(--below) - 2 * var(--bar) - var(--middle) - 4 *
+            var(--row-gap) - 3 * var(--gap)
+        ) /
+        4
+    );
+    --mat-height: calc(4 * var(--card-h) + 4 * var(--row-gap) + var(--middle));
+    --line: clamp(24px, 4.9cqh, 44px);
+  }
+  .duel:not(.cpu-watch, #_) > .duel-main {
+    grid-area: 1/2;
+  }
+  .duel:not(.cpu-watch, #_) .field-wrap,
+  .duel:not(.cpu-watch, #_) .lpbar {
+    top: var(--gap);
+    right: var(--right);
+  }
+  .duel:not(.cpu-watch, #_) .duel-tools-right {
+    inset: 0 0 0 auto;
+    width: var(--right);
+    height: auto;
+    max-width: none;
+    padding: var(--pad);
+    flex-flow: row wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    justify-content: flex-end;
+    gap: 8px;
+    background: #272a3b;
+    z-index: 0;
+  }
+  .duel:not(.cpu-watch, #_) .turn {
+    top: calc(var(--pad) - var(--gap));
+    left: calc(100% + var(--pad));
+    line-height: var(--square);
+    font-size: clamp(14px, 2.4cqh, 22px);
+  }
+  .duel:not(.cpu-watch, #_) .phases {
+    position: absolute;
+    grid-area: 1/1/-1/-1;
+    z-index: 2;
+    top: calc(var(--pad) + var(--square) + var(--pad) - var(--gap) - (100cqh - var(--below) - var(--gap) - var(--mat-height)) / 2);
+    left: calc(100% + (var(--center) - var(--mat-width)) / 2 + var(--pad));
+    width: calc(var(--right) - 2 * var(--pad));
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(3px, 0.9cqh, 8px);
+  }
+  .duel:not(.cpu-watch, #_) .phases > button {
+    border-radius: 0;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    flex: none;
+    width: 100%;
+    height: var(--line);
+    font-size: clamp(11px, 1.8cqh, 16px);
+  }
+  .duel:not(.cpu-watch, #_) .phases > button:not(.active, .duel-confirm):disabled {
+    background: #353950;
+  }
+  .duel:not(.cpu-watch, #_) .phases .phase-short {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_) #chain-toggle {
+    order: 1;
+    width: 100%;
+  }
+  .duel:not(.cpu-watch, #_) {
+    --button: clamp(32px, 6.2cqh, 56px);
+    --button-gap: clamp(5px, 1.3cqh, 12px);
+  }
+  .duel:not(.cpu-watch, #_) .duel-tools-right > .duel-options-button {
+    margin-bottom: calc(100cqh - 2 * var(--pad) - 2 * var(--square) - 2 * var(--button) - var(--button-gap) - 16px);
+  }
+  .duel:not(.cpu-watch, #_) .duel-turn-buttons {
+    order: 2;
+    width: 100%;
+    flex-direction: column;
+    gap: var(--button-gap);
+  }
+  .duel:not(.cpu-watch, #_) .duel-turn-buttons > button {
+    width: 100%;
+    height: var(--button);
+    font-size: clamp(13px, 1.9cqh, 17px);
+  }
+  .duel:not(.cpu-watch, #_) .duel-main > .field-selection {
+    bottom: var(--gap);
+  }
+  .duel:not(.cpu-watch, #_) .duel-main > .field-selection.hand-pick {
+    bottom: calc(var(--below) + var(--bar) + 4px);
+  }
+  .duel:not(.cpu-watch, #_) .hand {
+    right: calc(var(--right) + 8px);
+    bottom: var(--gap);
+    left: 8px;
+  }
+  .duel:not(.cpu-watch, #_) > .portrait-relics {
+    position: absolute;
+    top: var(--gap);
+    bottom: auto;
+    left: calc(var(--left) + 4px);
+    width: 40px;
+    max-height: calc(100% - 2 * var(--gap));
+    padding: 0;
+    border: 0;
+    background: none;
+    z-index: 4;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection {
+    grid-area: 1/1;
+    /* The last strip of the column is the actions' place. */
+    margin-bottom: calc(var(--pad) + clamp(38px, 6.2vh, 56px));
+    box-shadow: 0 100px 0 #272a3b;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 1.2cqh, 12px);
+    padding: var(--pad);
+    overflow: auto;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > img:first-child {
+    flex: none;
+    align-self: center;
+    width: 100%;
+    max-height: 48cqh;
+    object-fit: contain;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > h3 {
+    font-size: clamp(15px, 2.6cqh, 24px);
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > .badges {
+    font-size: clamp(12px, 1.75cqh, 16px);
+    line-height: 1.35;
+    color: #bcc2da;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > .stats {
+    font-size: clamp(13px, 2cqh, 18px);
+    line-height: 1.4;
+  }
+  .duel:not(.cpu-watch, #_) > .inspection > .card-text {
+    font-size: clamp(12px, 1.75cqh, 16px);
+    line-height: 1.45;
+  }
+  .action-pop.docked > button:not(#_) {
+    min-height: clamp(38px, 6.2vh, 56px);
+  }
+}
+/* ---- Chain prompts: a button like its neighbours; its colour tells the mode ---- */
+.chain-control:not(#_) {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 8px;
+  border: 0;
+  background: #4b5070;
+  color: #f6f4fb;
+  box-shadow: none;
+  filter: none;
+}
+.chain-control:not(#_)::before, .chain-control:not(#_)::after {
+  display: none;
+}
+.chain-control:not(#_) img {
+  position: static;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  opacity: 1;
+  clip-path: none;
+  filter: none;
+}
+.chain-control:not(#_) span {
+  position: static;
+  inset: auto;
+  width: auto;
+  transform: none;
+  font-size: clamp(12px, 1.8vh, 16px);
+  font-weight: 600;
+  line-height: 1.1;
+  text-shadow: none;
+  color: inherit;
+}
+.chain-control:not(#_)[aria-pressed=true] {
+  background: #3f5684;
+}
+.chain-control:not(#_).chain-disabled {
+  background: #353950;
+  color: #bcc2da;
+}
+@media (orientation: portrait) {
+  .chain-control:not(#_) {
+    padding: 0;
+  }
+  .chain-control:not(#_) span {
+    display: none;
+  }
+  .chain-control:not(#_).chain-disabled::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 50% 9px auto;
+    height: 3px;
+    background: #f9b0b8;
+    rotate: -45deg;
+  }
+  .chain-control:not(#_).chain-sometimes::after {
+    content: "?";
+    display: block;
+    position: absolute;
+    inset: auto 7px 3px auto;
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+/* The main menu as the mockup of 2026-12-31 (src/ui/title-menu.js): the duelist on the night road with the logo, Continue
+   and New Run, a tile for everything else. Upright phones stack the two parts, wide screens set them side by side.
+   `:not(#_)` outweighs the older menu rules. */
+.title:has(> .title-stage):not(#_) {
+  position: relative;
+  display: grid;
+  place-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  container: title-screen/size;
+  background: #272a3b;
+  color: #f6f4fb;
+  /* ---- Scene ---- */
+}
+.title:has(> .title-stage):not(#_) > .game-vector-background {
+  display: none;
+}
+.title:has(> .title-stage):not(#_) .title-stage {
+  grid-area: 1/1;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #1c1e2b;
+}
+.title:has(> .title-stage):not(#_) .title-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.title:has(> .title-stage):not(#_) .far,
+.title:has(> .title-stage):not(#_) .road {
+  fill: #272a3b;
+}
+.title:has(> .title-stage):not(#_) .near {
+  fill: #353950;
+}
+.title:has(> .title-stage):not(#_) .windows,
+.title:has(> .title-stage):not(#_) .edge {
+  fill: #cfbff7;
+}
+.title:has(> .title-stage):not(#_) .spire-lit {
+  fill: #5a4d88;
+}
+.title:has(> .title-stage):not(#_) .spire-dark {
+  fill: #4b5070;
+}
+.title:has(> .title-stage):not(#_) .tip-lit {
+  fill: #f7dfa0;
+}
+.title:has(> .title-stage):not(#_) .tip-dark {
+  fill: #6b5a3d;
+}
+.title:has(> .title-stage):not(#_) .ground {
+  fill: #1c1e2b;
+}
+.title:has(> .title-stage):not(#_) .lane {
+  fill: #3f5684;
+}
+.title:has(> .title-stage):not(#_) .lane-edge {
+  fill: #a9cff9;
+}
+.title:has(> .title-stage):not(#_) .title-duelist {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 92%;
+  max-width: 640px;
+  height: 72%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+}
+.title:has(> .title-stage):not(#_) .game-logo {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  width: auto;
+  max-width: 58%;
+  height: auto;
+  max-height: 32%;
+  margin: 0;
+  transform: translateX(-50%);
+  filter: none;
+}
+.title:has(> .title-stage):not(#_) {
+  /* ---- Icons at the top ---- */
+}
+.title:has(> .title-stage):not(#_) .title-top {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+.title:has(> .title-stage):not(#_) .title-top > * {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #353950;
+  color: #f6f4fb;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: none;
+  transform: none;
+  pointer-events: auto;
+}
+.title:has(> .title-stage):not(#_) .title-top svg {
+  width: 22px;
+  height: 22px;
+}
+.title:has(> .title-stage):not(#_) .title-top .language-flag {
+  width: 24px;
+  height: auto;
+  max-height: 18px;
+  object-fit: contain;
+}
+.title:has(> .title-stage):not(#_) .title-top {
+  /* The dot of a new poll and the count of mods stay inside the cut shape. */
+}
+.title:has(> .title-stage):not(#_) .title-top .has-poll::after {
+  top: 9px;
+  right: 9px;
+}
+.title:has(> .title-stage):not(#_) .title-top .mods-count {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 11px;
+}
+.title:has(> .title-stage):not(#_) {
+  /* ---- Buttons ---- */
+}
+.title:has(> .title-stage):not(#_) .title-side {
+  background: #272a3b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.4cqh, 16px);
+  min-width: 0;
+  min-height: 0;
+}
+.title:has(> .title-stage):not(#_) .title-menu {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.3cqh, 16px);
+}
+.title:has(> .title-stage):not(#_) .title-large,
+.title:has(> .title-stage):not(#_) .title-tile {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  border: 0;
+  margin: 0;
+  box-shadow: none;
+  text-align: center;
+}
+.title:has(> .title-stage):not(#_) .title-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 16px;
+  background: #a9cff9;
+  color: #1c1e2b;
+}
+.title:has(> .title-stage):not(#_) .title-large svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.title:has(> .title-stage):not(#_) .title-large span {
+  display: grid;
+  gap: 5px;
+}
+.title:has(> .title-stage):not(#_) .title-large b {
+  font-size: clamp(16px, 2.6cqh, 24px);
+  line-height: 1;
+}
+.title:has(> .title-stage):not(#_) .title-large small {
+  font-size: clamp(12px, 1.8cqh, 18px);
+  font-weight: 600;
+  line-height: 1;
+  color: inherit;
+}
+.title:has(> .title-stage):not(#_) .title-continue {
+  height: clamp(44px, 8.5cqh, 104px);
+  background: #ffbf9f;
+  color: #33201c;
+}
+.title:has(> .title-stage):not(#_) .title-characters {
+  height: clamp(38px, 6.4cqh, 80px);
+}
+.title:has(> .title-stage):not(#_) .title-characters b {
+  font-size: clamp(15px, 2.1cqh, 21px);
+}
+.title:has(> .title-stage):not(#_) .title-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1.2cqh, 16px);
+}
+.title:has(> .title-stage):not(#_) .title-large b,
+.title:has(> .title-stage):not(#_) .title-tile b {
+  font-weight: 700;
+}
+.title:has(> .title-stage):not(#_) .title-tile {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1cqh, 12px);
+  height: var(--tile);
+  padding: 0 3px;
+  background: #353950;
+  color: #f6f4fb;
+}
+.title:has(> .title-stage):not(#_) .title-tile i {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--tile) * 0.42);
+  height: calc(var(--tile) * 0.42);
+  color: #1c1e2b;
+}
+.title:has(> .title-stage):not(#_) .title-tile svg {
+  width: 58%;
+  height: 58%;
+}
+.title:has(> .title-stage):not(#_) .title-tile b {
+  font-size: clamp(var(--tile-text, 11.5px), 1.5cqh, 17px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.title:has(> .title-stage):not(#_) {
+  /* A last row with one or two tiles fills its width. */
+}
+.title:has(> .title-stage):not(#_) [data-left="2"] > .title-tile:nth-last-child(-n+2) {
+  grid-column: span 3;
+}
+.title:has(> .title-stage):not(#_) [data-left="1"] > .title-tile:last-child {
+  grid-column: span 6;
+  flex-direction: row;
+  gap: 12px;
+  height: calc(var(--tile) * 0.7);
+}
+.title:has(> .title-stage):not(#_) .title-large:hover,
+.title:has(> .title-stage):not(#_) .title-tile:hover {
+  filter: none;
+}
+.title:has(> .title-stage):not(#_) .title-tile:hover {
+  background: #4b5070;
+}
+.title:has(> .title-stage):not(#_) :is(.title-large, .title-tile, .title-top > *):focus-visible {
+  outline: 3px solid #f6f4fb;
+  outline-offset: -5px;
+}
+.title:has(> .title-stage):not(#_) .tone-blue {
+  background: #a9cff9;
+}
+.title:has(> .title-stage):not(#_) .tone-green {
+  background: #b2e5c4;
+}
+.title:has(> .title-stage):not(#_) .tone-purple {
+  background: #cfbff7;
+}
+.title:has(> .title-stage):not(#_) .tone-red {
+  background: #f9b0b8;
+}
+.title:has(> .title-stage):not(#_) .tone-gold {
+  background: #f7dfa0;
+}
+.title:has(> .title-stage):not(#_) .tone-muted {
+  background: #bcc2da;
+}
+.title:has(> .title-stage):not(#_) .tone-action {
+  background: #ffbf9f;
+}
+.title:has(> .title-stage):not(#_) {
+  /* ---- Foot ---- */
+}
+.title:has(> .title-stage):not(#_) .title-meta {
+  position: static;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: #bcc2da;
+}
+.title:has(> .title-stage):not(#_) .title-meta small {
+  position: static;
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  transform: none;
+}
+.title:has(> .title-stage):not(#_) .title-meta small::before,
+.title:has(> .title-stage):not(#_) .title-meta small::after {
+  display: none;
+}
+.title:has(> .title-stage):not(#_) .title-side > small {
+  position: static;
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  color: #bcc2da;
+}
+.title:has(> .title-stage):not(#_) {
+  /* The offer to install the web app (web-boot) has a place of its own over the scene. */
+}
+.title:has(> .title-stage):not(#_) > .web-install-menu {
+  position: absolute;
+  z-index: 3;
+  right: auto;
+  bottom: 10px;
+  left: 10px;
+  margin: 0;
+}
+
+@media (orientation: portrait) {
+  .title:has(> .title-stage):not(#_) {
+    grid-template: minmax(0, 1fr) auto/minmax(0, 1fr);
+    --tile: clamp(58px, 9.4cqh, 104px);
+  }
+  .title:has(> .title-stage):not(#_) .title-side {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    padding: clamp(8px, 1.7cqh, 18px) 16px clamp(6px, 1.2cqh, 14px);
+    justify-self: center;
+  }
+  .title:has(> .title-stage):not(#_) {
+    /* A stack on each side of the logo. */
+  }
+  .title:has(> .title-stage):not(#_) .title-top {
+    inset: 10px 12px auto;
+    grid-template: repeat(3, 44px)/44px 44px;
+    justify-content: space-between;
+  }
+  .title:has(> .title-stage):not(#_) .patch-notes-button {
+    grid-area: 1/1;
+  }
+  .title:has(> .title-stage):not(#_) .language-button {
+    grid-area: 2/1;
+  }
+  .title:has(> .title-stage):not(#_) .discord-link {
+    grid-area: 3/1;
+  }
+  .title:has(> .title-stage):not(#_) .title-settings {
+    grid-area: 1/2;
+  }
+  .title:has(> .title-stage):not(#_) .close-game-button {
+    grid-area: 2/2;
+  }
+  .title:has(> .title-stage):not(#_) .mods-button {
+    grid-area: 3/2;
+  }
+  .title:has(> .title-stage):not(#_) > .web-install-menu {
+    bottom: calc(100cqh - 100%);
+  }
+}
+@media (orientation: landscape) {
+  .title:has(> .title-stage):not(#_) {
+    grid-template: 100%/minmax(0, 1fr) minmax(300px, 40%);
+    --tile: clamp(50px, 14cqh, 148px);
+  }
+  .title:has(> .title-stage):not(#_) .title-side {
+    box-sizing: border-box;
+    padding: clamp(54px, 13cqh, 120px) clamp(12px, 3.3cqw, 48px) clamp(6px, 3cqh, 32px);
+  }
+  .title:has(> .title-stage):not(#_) .title-top {
+    top: clamp(8px, 3.4cqh, 32px);
+    right: clamp(12px, 3.3cqw, 48px);
+    grid-auto-flow: column;
+    gap: 10px;
+  }
+  .title:has(> .title-stage):not(#_) .title-top > * {
+    width: clamp(38px, 5.4cqh, 52px);
+    height: clamp(38px, 5.4cqh, 52px);
+  }
+  .title:has(> .title-stage):not(#_) .title-settings {
+    order: 1;
+  }
+  .title:has(> .title-stage):not(#_) .close-game-button {
+    order: 2;
+  }
+  .title:has(> .title-stage):not(#_) .title-continue {
+    height: clamp(42px, 11.5cqh, 108px);
+  }
+  .title:has(> .title-stage):not(#_) .title-characters {
+    height: clamp(36px, 8.6cqh, 80px);
+  }
+  .title:has(> .title-stage):not(#_) .title-duelist {
+    height: 70%;
+  }
+}
+/* A phone on its side: smaller words, so a long name keeps to two lines. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .title:has(> .title-stage):not(#_) {
+    --tile-text: 10px;
+  }
+}

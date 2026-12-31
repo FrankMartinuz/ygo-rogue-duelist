@@ -21,7 +21,7 @@ describe("chain offer buttons", () => {
     vi.resetModules();
     observers = [];
     page = {
-      ".phases": element(300, 200, 400, 20),
+      ".duel .mat": element(300, 100, 400, 220),
       ".mat [data-zone]": element(0, 0, 60, 80),
       ".field-reaction": element(0, 0, 100, 30),
     };
@@ -53,16 +53,16 @@ describe("chain offer buttons", () => {
       (module) => module.placeReactionControls,
     );
 
-  it("stand on the middle of the phase strip", async () => {
+  it("stand on the middle of the mat, between the two fields", async () => {
     (await load())();
     const { style } = page[".field-reaction"];
     expect([style.left, style.top]).toEqual(["400px", "160px"]);
     expect(style["--reaction-spacing"]).toBe("65px");
   });
 
-  it("move with the strip when the field changes size", async () => {
+  it("move with the mat when the field changes size", async () => {
     (await load())();
-    page[".phases"].box = { left: 120, top: 400, width: 300, height: 20 };
+    page[".duel .mat"].box = { left: 120, top: 300, width: 300, height: 220 };
     observers[0].resized();
     const { style } = page[".field-reaction"];
     expect([style.left, style.top]).toEqual(["170px", "360px"]);

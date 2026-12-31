@@ -569,6 +569,14 @@ import { wakeActGlowBlink } from "./src/duel/act-glow-blink.js";
 import { duelLogMarkup } from "./src/duel/duel-log-ui.js";
 import { saveDuelWhenHidden } from "./src/duel/hidden-save.js";
 import { duelOptionsMarkup, surrenderMarkup } from "./src/duel/duel-options.js";
+import {
+  dockActions,
+  duelGlyph,
+  handCountMarkup,
+  panelExtras,
+  syncHandCounts,
+  turnButtonsMarkup,
+} from "./src/duel/duel-panel.js";
 import { lowerHandCard, raiseHandCard } from "./src/duel/hand-raise.js";
 import {
   lockReactionControls,
@@ -837,7 +845,12 @@ import {
 
 import { shopRerollPrice } from "./src/packs/experience-ui.js";
 
-import { mountMenuMotion } from "./src/ui/menu-motion.js?v=online-wrap-duplicate-2";
+import {
+  stepTitleFocus,
+  titleButtonsMarkup,
+  titleSettingsMarkup,
+  titleStageMarkup,
+} from "./src/ui/title-menu.js";
 import { mountMenuFeel } from "./src/ui/menu-feel.js";
 
 import {
@@ -1646,7 +1659,7 @@ const baseMenu = [
     "achievements",
   ],
   [
-    "Tutorial",
+    "How to play",
     91595718,
     "spell",
     "Learn the field, shops and controls.",
@@ -4328,7 +4341,9 @@ function previewMarkup() {
 
   if (!cardInfo)
     return "<p>Tap a card to inspect it. Tap it again or choose an action to play.</p>";
-  return `<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id, inspectOwner())}${cardFactsMarkup(cardInfo, declaredCardLine())}`;
+  const shownStats = cardInfo.summoned || cardInfo,
+    stat = (value) => (value < 0 ? "?" : statText(value));
+  return `<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id, inspectOwner())}${cardFactsMarkup(cardInfo, declaredCardLine())}${cardInfo.data.type & TYPE_MONSTER ? panelExtras(cardInfo.id, stat(shownStats.atk), stat(shownStats.defense)) : panelExtras(cardInfo.id, null)}`;
 }
 // A card's name, type line, Level, ATK/DEF and text, for the preview beside the field and the revealed cards.
 // note: one more line above the text.
@@ -4511,8 +4526,6 @@ function summonedStats(live, seq) {
   }
 }
 
-let titleMotion = null;
-
 // Draws the current `screen` into #app. Every screen change and most state changes end here; it first tears down
 // anything the previous screen left running (tour, shopkeeper animation, duel DOM), then calls the screen's render function.
 function render() {
@@ -4530,8 +4543,6 @@ function render() {
     resetHandDrag();
   }
   if (screen !== "ending") clearShadowVictory();
-  titleMotion?.destroy();
-  titleMotion = null;
   if (screen === "tag") {
     tagUI?.render();
     return;
@@ -4680,12 +4691,21 @@ function closeGame() {
       toast("Your progress is saved. Close this tab or window to quit.");
   }, 300);
 }
-// Draws the main menu carousel (menu cards, footer, version label, notices).
+// The duelist on the main menu: the saved run's, else the last one picked.
+const titleDuelist = () =>
+  content.characters[state.run?.character ?? selected] || content.characters[0];
+// The line under Continue: where the saved run stands. Several saves have their own list, so then there is none.
+function titleProgress() {
+  const saves = (state.slots || []).filter((slot) => slot.run);
+  if (saves.length !== 1) return "";
+  const run = saves[0].run;
+  return `${esc(tr(`Duel ${(run.round || 0) + 1}`))} · ${Number(run.lp) || 0} LP`;
+}
+// Draws the main menu (buttons, footer, version label, notices).
 function renderTitle() {
   resetPageZoom();
   void remindReplayUpload(() => screen === "title");
   queueMicrotask(askDualScreens);
-  titleMotion?.destroy();
   const activeMenu = menuPageEntry || menu[menuIndex]?.[4];
   menuPageEntry = null;
   const hasSave = (state.slots || []).some((slot) => slot.run);
@@ -4694,7 +4714,7 @@ function renderTitle() {
       ? [...onlineMenu]
       : baseMenu.filter(
           (item) =>
-            !["tutorial", "achievements"].includes(item[4]) &&
+            item[4] !== "achievements" &&
             (item[4] !== "duel-bets" ||
               state.profile.shadow_betting_unlocked) &&
             (item[4] !== "sandbox" || sandboxUnlocked()) &&
@@ -4708,89 +4728,10 @@ function renderTitle() {
       0,
       menu.findIndex((item) => item[4] === "characters"),
     );
-  app.innerHTML = `<div class="title"><a class="discord-link" href="https://discord.gg/QD36Q3VG7F" target="_blank" rel="noopener noreferrer" aria-label="Join YGO Rogue Duelist on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a20 20 0 0 0-4.9 1.5C.6 9 .1 13.5.4 18a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4c3.8 1.8 7.9 1.8 11.6 0l.5.4-1.9.9 1.2 2a20 20 0 0 0 6-3c.4-5.2-.7-9.6-3.3-13.6ZM8.3 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>${modsReleased() ? `<button class="mods-button" data-do="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>${modsActive() ? `<b class="mods-count">${modsInfo().mods.length}</b>` : ""}</button>` : ""}${Array.from({ length: 24 }, (_, i) => `<i class="particle" style="left:${i * 4.2}%;animation-delay:-${i * 0.47}s;animation-duration:${6 + (i % 5)}s"></i>`).join("")}<button class="patch-notes-button" data-do="patch-notes" aria-label="Patch notes" title="Patch notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}</button><button class="close-game-button" data-do="close-game" aria-label="Close the game" title="Close the game">×</button><img class="game-logo" src="assets/rogue-duelist-logo.png" alt="Yu-Gi-Oh: Rogue Duelist"><div class="carousel">${menu
-    .map((item, i) => {
-      let offset = (i - menuIndex + menu.length) % menu.length;
-      if (offset > 3) offset -= menu.length;
-      return `<button class="menu-card menu-frame ${esc(item[2])}" data-menu="${i}" data-distance="${Math.abs(offset)}" style="--menu-offset:${offset};left:${50 + offset * 23}%;scale:${offset ? ".72" : "1"};z-index:${10 - Math.abs(offset)};filter:${offset ? "brightness(.58)" : "none"};animation-delay:-${i * 0.8}s" ${Math.abs(offset) > 2 ? "hidden" : ""}><span class="menu-frame-skin" aria-hidden="true"></span><div class="art"><img src="${item[4] === "gallery" ? "assets/Meerkat.png" : "assets/menu/" + item[1] + ".jpg" + (item[4] === "online" ? "?v=unity-610" : "")}" alt=""></div><h3>${esc(tr(item[0]))}</h3></button>`;
-    })
-    .join(
-      "",
-    )}</div><div class="title-meta"><small class="title-version">v${esc(replayVersion)}</small>${titleCompletion()}</div>${cloudSaveNotice()}${launcherNotice()}<small style="padding-bottom:8px">Fan Experiment · EDOPro core · Progress saved on this device</small></div>`;
-  titleMotion = mountMenuMotion(
-    app.querySelector(".carousel"),
-    menu.length,
-    menuIndex,
-    (index) => {
-      menuIndex = index;
-    },
-  );
-  fitMenuTitles();
+  app.innerHTML = `<div class="title"><div class="title-top"><a class="discord-link" href="https://discord.gg/QD36Q3VG7F" target="_blank" rel="noopener noreferrer" aria-label="Join YGO Rogue Duelist on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a20 20 0 0 0-4.9 1.5C.6 9 .1 13.5.4 18a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4c3.8 1.8 7.9 1.8 11.6 0l.5.4-1.9.9 1.2 2a20 20 0 0 0 6-3c.4-5.2-.7-9.6-3.3-13.6ZM8.3 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>${modsReleased() ? `<button class="mods-button" data-do="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>${modsActive() ? `<b class="mods-count">${modsInfo().mods.length}</b>` : ""}</button>` : ""}<button class="patch-notes-button" data-do="patch-notes" aria-label="Patch notes" title="Patch notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}</button><button class="close-game-button" data-do="close-game" aria-label="Close the game" title="Close the game">×</button>${titleSettingsMarkup(menu)}</div>${titleStageMarkup("assets/" + titleDuelist().sprite)}<div class="title-side">${titleButtonsMarkup(menu, { text: (label) => esc(tr(label)), progress: titleProgress() })}<div class="title-meta"><small class="title-version">v${esc(replayVersion)}</small>${titleCompletion()}</div>${cloudSaveNotice()}${launcherNotice()}<small class="title-credit">Fan Experiment · EDOPro core · Progress saved on this device</small></div></div>`;
   initSurvey150k(dialog, content, { unmodded: resultsAllowed });
   void maybeShowNewPatchNotes(dialog, () => screen === "title" && !modal.open);
 }
-// Menu card names stay on one line in every language: a name too long for its box gets a smaller font instead
-// (user, 2026-11-09). Runs after the translation pass and again once the card font has loaded or the window resizes.
-function fitMenuTitles() {
-  requestAnimationFrame(() => {
-    // Cards far from the centre are [hidden] (display:none) and measure 0, so they were never fitted and stayed
-    // clipped once the carousel brought them in (Kzulu, 2026-11-10: "WATCH CPU DU"). Un-hide them for the
-    // measurement and hide them again in the same task, so nothing is painted. Reads and writes are batched:
-    // one layout per pass instead of one per title.
-    const heads = [...app.querySelectorAll(".title .menu-card h3")];
-    if (!heads.length) return;
-    const hiddenCards = heads
-      .map((heading) => heading.closest(".menu-card"))
-      .filter((menuCard) => menuCard.hidden);
-    for (const menuCard of hiddenCards) menuCard.hidden = false;
-    for (const heading of heads) heading.style.fontSize = "";
-    let todo = heads;
-    for (let pass = 0; pass < 3 && todo.length; pass++) {
-      const next = todo
-        .map((heading) => {
-          if (
-            heading.scrollWidth <= heading.clientWidth + 1 ||
-            !heading.clientWidth
-          )
-            return null;
-          const style = getComputedStyle(heading),
-            pad =
-              parseFloat(style.paddingLeft) + parseFloat(style.paddingRight),
-            size = parseFloat(style.fontSize);
-          return [
-            heading,
-            Math.max(
-              6,
-              Math.floor(
-                ((size * (heading.clientWidth - pad)) /
-                  (heading.scrollWidth - pad)) *
-                  10,
-              ) / 10,
-            ),
-          ];
-        })
-        .filter(Boolean);
-      for (const [heading, size] of next) heading.style.fontSize = size + "px";
-      todo = next.filter(([, size]) => size > 6).map(([heading]) => heading);
-    }
-    for (const menuCard of hiddenCards) menuCard.hidden = true;
-  });
-}
-document.fonts?.ready.then(() => {
-  if (screen === "title") fitMenuTitles();
-});
-// The card font loads on first use, after the first fit measured the fallback font.
-document.fonts?.addEventListener?.("loadingdone", () => {
-  if (screen === "title") fitMenuTitles();
-});
-addEventListener(
-  "resize",
-  () => {
-    if (screen === "title") fitMenuTitles();
-  },
-  { passive: true },
-);
-
 let copycatTaps = 0,
   deviceSecretTaps = 0,
   secretPlaying = false;
@@ -11453,6 +11394,11 @@ function showCardActions(el, player, loc, seq, code) {
   // hotkey open its window. A card with nothing to do now opens no menu at all.
   if (!pop.children.length) return;
   document.body.append(pop);
+  if (dockActions(pop, el)) {
+    raiseHandCard(el);
+    lesson?.coach.sync();
+    return;
+  }
   const rect = pageRect(el),
     height = pop.offsetHeight + raiseHandCard(el);
   pop.style.left =
@@ -11816,7 +11762,7 @@ function zone(live, player, loc, seq, col, row, label = "") {
       1;
   // Dec 23b: a face-up negated card (is_disabled, the core's STATUS_DISABLED, as the dual screen reads it) gets "negated":
   // greyed out by CSS only (_02-duel-field.scss), no per-frame work.
-  return `<button class="zone ${player ? "enemy" : ""} ${!live ? "empty" : ""}${locked ? " locked-zone" : ""}${known && !hidden && live.is_disabled ? " negated" : ""} ${loc === L.SZONE && seq === 5 ? "field-spell-zone" : ""} ${mon && live && live.position & 12 ? "defense" : ""} ${option || target ? "selectable" : ""}${attack ? " can-attack" : ""}${!attack && mon && player === 0 && live && live.position & 1 && canDragIntoBattle(pending) ? " can-attack-next" : ""} ${target && targetPicked(pending, target.i) ? "target-picked" : ""}" style="grid-column:${col};grid-row:${row}" data-zone="${player},${loc},${seq}"${locked ? ' title="Locked zone"' : ""} ${target ? `data-field-target="${target.i}"` : ""} ${known ? `data-code="${live.code}" data-preview="${live.code}"` : ""}${known && !hidden ? ` data-frame="${cardFrame(live.code)}"` : ""}>${live ? `<img src="${hidden && !live.watchRevealed ? fieldBack(live, player, loc, seq) : image(live.code)}" alt="${known ? esc(card(live.code)?.name) : "Face-down card"}">${known && !hidden ? fieldShinyFoil(live, player, loc, seq) : ""}${hidden && live.watchRevealed ? '<span class="cpu-set-badge">SET</span>' : ""}${masked ? '<span class="masked-badge" title="Blindfold" aria-hidden="true">?</span>' : ""}` : loc === L.SZONE && seq === 5 ? '<span class="field-spell-icon" aria-hidden="true"></span>' : esc(label || "")}${known && mon && !hidden ? `<span class="power"><b data-stat="attack" data-value="${live.attack}" class="${live.attack > (card(live.code)?.atk ?? live.attack) ? "stat-up" : live.attack < (card(live.code)?.atk ?? live.attack) ? "stat-down" : ""}">${statText(live.attack)}</b> / <b data-stat="defense" data-value="${live.defense}">${statText(live.defense)}</b></span>` : ""}${known && !hidden ? cardCountersMarkup(live) : ""}${known && mon ? levelChangeMarkup(live) : ""}${attack ? '<span class="sword" role="img" aria-label="Can attack" title="Can attack"></span>' : ""}</button>`;
+  return `<button class="zone ${player ? "enemy" : ""} ${!live ? "empty" : ""}${locked ? " locked-zone" : ""}${known && !hidden && live.is_disabled ? " negated" : ""} ${loc === L.SZONE && seq === 5 ? "field-spell-zone" : ""} ${mon && live && live.position & 12 ? "defense" : ""} ${option || target ? "selectable" : ""}${attack ? " can-attack" : ""}${!attack && mon && player === 0 && live && live.position & 1 && canDragIntoBattle(pending) ? " can-attack-next" : ""} ${target && targetPicked(pending, target.i) ? "target-picked" : ""}" style="grid-column:${col};grid-row:${row}" data-zone="${player},${loc},${seq}"${locked ? ' title="Locked zone"' : ""} ${target ? `data-field-target="${target.i}"` : ""} ${known ? `data-code="${live.code}" data-preview="${live.code}"` : ""}${known && !hidden ? ` data-frame="${cardFrame(live.code)}"` : ""}>${live ? `<img src="${hidden && !live.watchRevealed ? fieldBack(live, player, loc, seq) : image(live.code)}" alt="${known ? esc(card(live.code)?.name) : "Face-down card"}">${known && !hidden ? fieldShinyFoil(live, player, loc, seq) : ""}${hidden && live.watchRevealed ? '<span class="cpu-set-badge">SET</span>' : ""}${masked ? '<span class="masked-badge" title="Blindfold" aria-hidden="true">?</span>' : ""}` : loc === L.SZONE && seq === 5 ? duelGlyph("field") : esc(label || "")}${known && mon && !hidden ? `<span class="power"><b data-stat="attack" data-value="${live.attack}" class="${live.attack > (card(live.code)?.atk ?? live.attack) ? "stat-up" : live.attack < (card(live.code)?.atk ?? live.attack) ? "stat-down" : ""}">${statText(live.attack)}</b> / <b data-stat="defense" data-value="${live.defense}">${statText(live.defense)}</b></span>` : ""}${known && !hidden ? cardCountersMarkup(live) : ""}${known && mon ? levelChangeMarkup(live) : ""}${attack ? '<span class="sword" role="img" aria-label="Can attack" title="Can attack"></span>' : ""}</button>`;
 }
 
 // Contact Fusions such as XY-Dragon Cannon are Special Summoned straight from the Extra Deck, with no Spell to prompt them.
@@ -11877,16 +11823,16 @@ function pile(player, kind, col, row) {
   // like the field's cards (data-frame, _31-duel-looks.scss); it showed the whole card shrunk, blurry.
   const frame =
     visible && kind !== "deck" ? ` data-frame="${cardFrame(shown)}"` : "";
-  return `<button class="zone pile${kind === "deck" && count > 10 ? " stacked" : ""}${extraSummonReady(player, kind) ? " summon-ready" : ""}" style="grid-column:${col};grid-row:${row}" data-pile="${player},${kind}" ${visible ? `data-preview="${shown}"` : ""}${frame}>${img ? `<img src="${img}">` : ""}<span class="count">${count || 0}</span><span class="zone-name">${name}</span></button>`;
+  return `<button class="zone pile${kind === "deck" && count > 10 ? " stacked" : ""}${extraSummonReady(player, kind) ? " summon-ready" : ""}" style="grid-column:${col};grid-row:${row}" data-pile="${player},${kind}" ${visible ? `data-preview="${shown}"` : ""}${frame}>${img ? `<img src="${img}">` : duelGlyph(kind)}<span class="count">${count || 0}</span><span class="zone-name">${name}</span></button>`;
 }
 
 const phases = [
-  [1, "DP"],
-  [2, "SP"],
-  [4, "MP1"],
-  [8, "BP"],
-  [256, "MP2"],
-  [512, "EP"],
+  [1, "DP", "Draw Phase"],
+  [2, "SP", "Standby Phase"],
+  [4, "MP1", "Main Phase 1"],
+  [8, "BP", "Battle Phase"],
+  [256, "MP2", "Main Phase 2"],
+  [512, "EP", "End Phase"],
 ];
 
 // Display name of an EDOPro phase bit (PHASE_DRAW 1, STANDBY 2, MAIN1 4, BATTLE 8-128, MAIN2 256, END 512).
@@ -12380,18 +12326,14 @@ function renderDuel() {
   );
 
   rows.push(
-    `<button id="chain-toggle" data-do="toggle-chain" class="chain-control ${!heldAlwaysChain && (rightClickNoChain || chainMode === "never") ? "chain-disabled" : !heldAlwaysChain && !rightClickNoChain && chainMode === "sometimes" ? "chain-sometimes" : ""}" aria-label="Chain prompts" aria-pressed="${heldAlwaysChain ? "true" : rightClickNoChain ? "false" : chainMode === "sometimes" ? "mixed" : chainMode === "always"}" title="${chainLabel()}" style="grid-column:9;grid-row:5"><img src="textures/chain.png" alt=""><span>${chainLabel()}</span></button>`,
-  );
-
-  rows.push(
-    `<div class="phases">${phases.map(([phase, label]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}>${label}</button>`).join("")}${selectionEntries(pending).length && !attackTargetSelection(pending) && selectionEntries(pending).every((x) => boardEntry(x.c)) ? fieldSelectionControls(pending) : ""}${attackTargetSelection(pending) && pending.can_cancel && !attackDrag.owesTarget ? duelCancel("Cancel attack", "cancel-target") : ""}</div>`,
+    `<div class="phases">${phases.map(([phase, label, name]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}><span class="phase-short">${label}</span><span class="phase-full">${name}</span></button>`).join("")}${selectionEntries(pending).length && !attackTargetSelection(pending) && selectionEntries(pending).every((x) => boardEntry(x.c)) ? fieldSelectionControls(pending) : ""}${attackTargetSelection(pending) && pending.can_cancel && !attackDrag.owesTarget ? duelCancel("Cancel attack", "cancel-target") : ""}</div>`,
   );
 
   // patchHand's stand-in hand cards are not the template's, so the reconciler (duel-dom.js) would keep them for good.
   app.querySelectorAll(".hand-temp").forEach((node) => node.remove());
   renderDuelDOM(
     app,
-    `<div class="duel"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.name)}</span></div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.name)}</span><strong>${lpText(board.lp[1])}</strong></div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}"><div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}<div class="hand"${handStyle}>${board.players[0].hand
+    `<div class="duel"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.name)}</span>${handCountMarkup(handCount)}</div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.name)}</span><strong>${lpText(board.lp[1])}</strong>${handCountMarkup(board.players[1].hand.length)}</div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}"><div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}<div class="hand"${handStyle}>${board.players[0].hand
       .map((entry, i) => {
         if (!entry) return "";
         if (!entry.code)
@@ -12403,13 +12345,13 @@ function renderDuel() {
       })
       .join(
         "",
-      )}</div><div class="duel-tools duel-tools-left">${relicIndicatorMarkup()}</div><div class="duel-tools duel-tools-right">${tagUI ? `<span class="duel-room-code" aria-label="Room code">${esc(tagUI.session?.code || "")}</span>` : ""}${cheatVisible() ? cheatButton() : ""}${tagUI ? (syncOnlineChat(tagUI), chatDuelButton()) : ""}${squareBtn("Log", "log", logBoxIcon, "duel-log-button")}${squareBtn("Options", "duel-options", navigationIcons.settings, "duel-options-button")}</div></section></div>`,
+      )}</div><div class="duel-tools duel-tools-left">${relicIndicatorMarkup()}</div><div class="duel-tools duel-tools-right">${tagUI ? `<span class="duel-room-code" aria-label="Room code">${esc(tagUI.session?.code || "")}</span>` : ""}${cheatVisible() ? cheatButton() : ""}${tagUI ? (syncOnlineChat(tagUI), chatDuelButton()) : ""}${squareBtn("Log", "log", logBoxIcon, "duel-log-button")}${squareBtn("Options", "duel-options", navigationIcons.settings, "duel-options-button")}<button id="chain-toggle" data-do="toggle-chain" class="chain-control ${!heldAlwaysChain && (rightClickNoChain || chainMode === "never") ? "chain-disabled" : !heldAlwaysChain && !rightClickNoChain && chainMode === "sometimes" ? "chain-sometimes" : ""}" aria-label="Chain prompts" aria-pressed="${heldAlwaysChain ? "true" : rightClickNoChain ? "false" : chainMode === "sometimes" ? "mixed" : chainMode === "always"}" title="${chainLabel()}"><img src="textures/chain.png" alt=""><span>${chainLabel()}</span></button>${turnButtonsMarkup(phaseOpen)}</div></section></div>`,
   );
 
   // A redraw during the Battle Phase guard keeps BP disabled until the guard's timer ends (the drawn board says phaseOpen).
   if (performance.now() < battleBlockedUntil)
     app
-      .querySelectorAll('.phases [data-phase="8"]')
+      .querySelectorAll('[data-phase="8"]')
       .forEach((b) => (b.disabled = true));
   if (
     pending?.type === M.SELECT_CHAIN &&
@@ -13965,6 +13907,10 @@ async function playBoardCue(
 // turn they jumped at the end. Each draw or move now takes the card out of or adds it to its hand row as it lands. The
 // rows list the hand in sequence order, as the engine numbers it, and renderDuel() redraws them properly afterwards.
 function patchHand(cue) {
+  moveHandCards(cue);
+  syncHandCounts(app);
+}
+function moveHandCards(cue) {
   if (handsDrawnFrom === snapshot) return;
   // The hand row of the player at location p (controller 0 = you).
   const row = (place) =>
@@ -16435,16 +16381,11 @@ document.addEventListener("click", async (e) => {
 
   try {
     if (el.dataset.menu !== undefined) {
-      const index = +el.dataset.menu;
-      if (index !== menuIndex) {
-        titleMotion.select(index);
-      } else {
-        if (menu[index][4] === "settings") playUISound("inspect-open");
-        else menuSelectionSound();
-        await titleMotion.open(el, () =>
-          changeScreen(menu[index][4], () => action(menu[index][4], el, true)),
-        );
-      }
+      menuIndex = +el.dataset.menu;
+      const entry = menu[menuIndex][4];
+      if (entry === "settings") playUISound("inspect-open");
+      else menuSelectionSound();
+      changeScreen(entry, () => action(entry, el, true));
       return;
     }
 
@@ -18000,7 +17941,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
   }
   // Steps the title screen's menu carousel (title hotkeys and the controller).
   if (a === "menu-prev" || a === "menu-next") {
-    titleMotion?.step(a === "menu-next" ? 1 : -1);
+    stepTitleFocus(app, a === "menu-next" ? 1 : -1);
     return;
   }
 
@@ -24386,7 +24327,7 @@ const padControl = installGamepad({
           ]
         : [["a", "Select"], ...look, ...tabs, ...pages, ["b", "Close"]];
     if (screen === "title")
-      return !focus || focus.matches(".menu-card")
+      return !focus || focus.matches(".title-menu [data-menu]")
         ? [
             ["dpad", "Browse"],
             ["a", "Open"],
@@ -24461,22 +24402,6 @@ const padControl = installGamepad({
             : ":not(*)",
       ),
     ].find(padUsable) || null,
-  carousel: () =>
-    screen === "title" && titleMotion && !modal.open
-      ? {
-          center: [...app.querySelectorAll(".menu-card")].reduce(
-            (best, el) =>
-              !best ||
-              Math.abs(el.dataset.distance) < Math.abs(best.dataset.distance)
-                ? el
-                : best,
-            null,
-          ),
-          step: (dir) => action(dir > 0 ? "menu-next" : "menu-prev"),
-          owns: (el) => !!el?.closest?.(".menu-card"),
-          up: () => app.querySelector('[data-do="patch-notes"]'),
-        }
-      : null,
   // B steps back from the screens a main-menu card opens, from the Online submenu, and from the opponent screen.
   screenBack: () => {
     if (modal.open || busy) return false;

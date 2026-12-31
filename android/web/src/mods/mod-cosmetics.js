@@ -544,7 +544,7 @@ export const LOOK_SETTINGS=/*json*/[
  {"key":"phaseActiveBackground","label":"Current phase","group":"Duel field","kind":"paint","rule":[".duel .phases button.active","background"]},
  {"key":"phaseActiveText","label":"Current phase text","group":"Duel field","kind":"colour","rule":[".duel .phases button.active","color"]},
  {"key":"cardBack","label":"Card back (cards without a sleeve)","group":"Duel field","kind":"picture","special":"cardBack"},
- {"key":"lpBarBackground","label":"Life Points bar","group":"Life Points","kind":"paint","rule":[".duel .lpbar","background"]},
+ {"key":"lpBarBackground","label":"Life Points bar","group":"Life Points","kind":"paint","rule":[".duel .lpbar>.life","background"]},
  {"key":"lifeBackground","label":"Behind the Life Points","group":"Life Points","kind":"paint","rule":[".duel .life,.duel .life.enemy","background"]},
  {"key":"lifeMeter","label":"Your Life Points meter","group":"Life Points","kind":"paint","rule":[".duel .life .life-meter","background"]},
  {"key":"enemyLifeMeter","label":"Opponent's Life Points meter","group":"Life Points","kind":"paint","rule":[".duel .life.enemy .life-meter","background"]},

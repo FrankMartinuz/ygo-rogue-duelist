@@ -15,8 +15,8 @@ const MAX_PRESS_SCALE = 0.99;
 // their scrolling content to new layers, which tripled the first-frame cost of a page in profiling.
 const settles = [
   [":scope>header", -8],
-  [":scope>.game-logo", -8],
-  [":scope>.carousel", 12],
+  [".title-stage>.game-logo", -8],
+  [".title-menu", 12],
 ];
 // The next opponents are dealt in one after the other (user, 2026-12-29).
 const DEAL_MS = 260;

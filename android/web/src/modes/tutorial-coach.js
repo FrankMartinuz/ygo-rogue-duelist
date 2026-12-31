@@ -77,38 +77,26 @@ export class LessonCoach {
     this.el.classList.toggle("lesson-blocking", next);
     this.place();
   }
-  // Where the bubble sits, so it never covers what the player must tap: on a phone, in the free space under the card
-  // window; on a wide screen, over the opponent's hand and back row (the tutorial opponent never uses them).
+  // Where the bubble sits, so it never covers what the player must tap: over the opponent's hand and back row (the tutorial opponent never uses them).
   place() {
     const mat = document.querySelector(".duel .mat"),
-      lp = document.querySelector(".duel .lpbar"),
+      lp = document.querySelector(".duel .lpbar .life.enemy"),
       box = document.querySelector(".duel>.inspection"),
       style = this.el.style;
     if (!mat || !lp || !box) return;
-    if (matchMedia("(orientation:portrait)").matches) {
-      const rect = pageRect(box);
-      Object.assign(style, {
-        left: "8px",
-        right: "8px",
-        width: "auto",
-        top: "auto",
-        bottom: Math.max(0, pageHeight() - rect.bottom + 6) + "px",
-      });
-    } else {
-      const rect = pageRect(mat),
-        width = Math.min(BUBBLE_MAX_WIDTH, rect.width * BUBBLE_MAT_SHARE);
-      // An explanation of the opponent'style own cards sits over the player'style back row instead, so their hand and field stay in view.
-      const low = this.waiting?.info.dock === "low";
-      Object.assign(style, {
-        left: Math.round(rect.left + rect.width / 2 - width / 2) + "px",
-        right: "auto",
-        width: Math.round(width) + "px",
-        top: low ? "auto" : Math.round(pageRect(lp).bottom + 4) + "px",
-        bottom: low
-          ? Math.max(0, Math.round(pageHeight() - rect.bottom)) + "px"
-          : "auto",
-      });
-    }
+    const rect = pageRect(mat),
+      width = Math.min(BUBBLE_MAX_WIDTH, rect.width * BUBBLE_MAT_SHARE);
+    // An explanation of the opponent'style own cards sits over the player'style back row instead, so their hand and field stay in view.
+    const low = this.waiting?.info.dock === "low";
+    Object.assign(style, {
+      left: Math.round(rect.left + rect.width / 2 - width / 2) + "px",
+      right: "auto",
+      width: Math.round(width) + "px",
+      top: low ? "auto" : Math.round(pageRect(lp).bottom + 4) + "px",
+      bottom: low
+        ? Math.max(0, Math.round(pageHeight() - rect.bottom)) + "px"
+        : "auto",
+    });
   }
   // A card the player must read and dismiss. Resolves on Next.
   card(info, glow = () => []) {
@@ -150,7 +138,11 @@ export class LessonCoach {
         const box = document.querySelector(".duel>.inspection");
         if (stop.focus === "hand") return [document.querySelector(".hand")];
         if (stop.part === "window") return [box];
-        if (stop.part === "stats") return [box?.querySelector(".stats")];
+        if (stop.part === "stats")
+          return [
+            box?.querySelector(".stats"),
+            box?.querySelector(".panel-stats"),
+          ];
         if (stop.part === "genre") return [box?.querySelector(".badges")];
         if (stop.part === "text") return [box?.querySelector(".card-text")];
         return [hand()?.querySelector("img"), box?.querySelector("img")];
