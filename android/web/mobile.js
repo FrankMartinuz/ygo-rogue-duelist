@@ -568,6 +568,14 @@ import { wakeActGlowBlink } from "./src/duel/act-glow-blink.js";
 
 import { duelLogMarkup } from "./src/duel/duel-log-ui.js";
 import { duelOptionsMarkup, surrenderMarkup } from "./src/duel/duel-options.js";
+import {
+  dockActions,
+  duelGlyph,
+  handCountMarkup,
+  panelExtras,
+  syncHandCounts,
+  turnButtonsMarkup,
+} from "./src/duel/duel-panel.js";
 import { lowerHandCard, raiseHandCard } from "./src/duel/hand-raise.js";
 import {
   lockReactionControls,
@@ -4326,7 +4334,9 @@ function previewMarkup() {
 
   if (!cardInfo)
     return "<p>Tap a card to inspect it. Tap it again or choose an action to play.</p>";
-  return `<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id, inspectOwner())}${cardFactsMarkup(cardInfo, declaredCardLine())}`;
+  const shownStats = cardInfo.summoned || cardInfo,
+    stat = (value) => (value < 0 ? "?" : statText(value));
+  return `<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id, inspectOwner())}${cardFactsMarkup(cardInfo, declaredCardLine())}${cardInfo.data.type & TYPE_MONSTER ? panelExtras(cardInfo.id, stat(shownStats.atk), stat(shownStats.defense)) : panelExtras(cardInfo.id, null)}`;
 }
 // A card's name, type line, Level, ATK/DEF and text, for the preview beside the field and the revealed cards.
 // note: one more line above the text.
@@ -11434,6 +11444,11 @@ function showCardActions(el, player, loc, seq, code) {
   // hotkey open its window. A card with nothing to do now opens no menu at all.
   if (!pop.children.length) return;
   document.body.append(pop);
+  if (dockActions(pop, el)) {
+    raiseHandCard(el);
+    lesson?.coach.sync();
+    return;
+  }
   const rect = pageRect(el),
     height = pop.offsetHeight + raiseHandCard(el);
   pop.style.left =
@@ -11797,7 +11812,7 @@ function zone(live, player, loc, seq, col, row, label = "") {
       1;
   // Dec 23b: a face-up negated card (is_disabled, the core's STATUS_DISABLED, as the dual screen reads it) gets "negated":
   // greyed out by CSS only (_02-duel-field.scss), no per-frame work.
-  return `<button class="zone ${player ? "enemy" : ""} ${!live ? "empty" : ""}${locked ? " locked-zone" : ""}${known && !hidden && live.is_disabled ? " negated" : ""} ${loc === L.SZONE && seq === 5 ? "field-spell-zone" : ""} ${mon && live && live.position & 12 ? "defense" : ""} ${option || target ? "selectable" : ""}${attack ? " can-attack" : ""}${!attack && mon && player === 0 && live && live.position & 1 && canDragIntoBattle(pending) ? " can-attack-next" : ""} ${target && targetPicked(pending, target.i) ? "target-picked" : ""}" style="grid-column:${col};grid-row:${row}" data-zone="${player},${loc},${seq}"${locked ? ' title="Locked zone"' : ""} ${target ? `data-field-target="${target.i}"` : ""} ${known ? `data-code="${live.code}" data-preview="${live.code}"` : ""}${known && !hidden ? ` data-frame="${cardFrame(live.code)}"` : ""}>${live ? `<img src="${hidden && !live.watchRevealed ? fieldBack(live, player, loc, seq) : image(live.code)}" alt="${known ? esc(card(live.code)?.name) : "Face-down card"}">${known && !hidden ? fieldShinyFoil(live, player, loc, seq) : ""}${hidden && live.watchRevealed ? '<span class="cpu-set-badge">SET</span>' : ""}${masked ? '<span class="masked-badge" title="Blindfold" aria-hidden="true">?</span>' : ""}` : loc === L.SZONE && seq === 5 ? '<span class="field-spell-icon" aria-hidden="true"></span>' : esc(label || "")}${known && mon && !hidden ? `<span class="power"><b data-stat="attack" data-value="${live.attack}" class="${live.attack > (card(live.code)?.atk ?? live.attack) ? "stat-up" : live.attack < (card(live.code)?.atk ?? live.attack) ? "stat-down" : ""}">${statText(live.attack)}</b> / <b data-stat="defense" data-value="${live.defense}">${statText(live.defense)}</b></span>` : ""}${known && !hidden ? cardCountersMarkup(live) : ""}${known && mon ? levelChangeMarkup(live) : ""}${attack ? '<span class="sword" role="img" aria-label="Can attack" title="Can attack"></span>' : ""}</button>`;
+  return `<button class="zone ${player ? "enemy" : ""} ${!live ? "empty" : ""}${locked ? " locked-zone" : ""}${known && !hidden && live.is_disabled ? " negated" : ""} ${loc === L.SZONE && seq === 5 ? "field-spell-zone" : ""} ${mon && live && live.position & 12 ? "defense" : ""} ${option || target ? "selectable" : ""}${attack ? " can-attack" : ""}${!attack && mon && player === 0 && live && live.position & 1 && canDragIntoBattle(pending) ? " can-attack-next" : ""} ${target && targetPicked(pending, target.i) ? "target-picked" : ""}" style="grid-column:${col};grid-row:${row}" data-zone="${player},${loc},${seq}"${locked ? ' title="Locked zone"' : ""} ${target ? `data-field-target="${target.i}"` : ""} ${known ? `data-code="${live.code}" data-preview="${live.code}"` : ""}${known && !hidden ? ` data-frame="${cardFrame(live.code)}"` : ""}>${live ? `<img src="${hidden && !live.watchRevealed ? fieldBack(live, player, loc, seq) : image(live.code)}" alt="${known ? esc(card(live.code)?.name) : "Face-down card"}">${known && !hidden ? fieldShinyFoil(live, player, loc, seq) : ""}${hidden && live.watchRevealed ? '<span class="cpu-set-badge">SET</span>' : ""}${masked ? '<span class="masked-badge" title="Blindfold" aria-hidden="true">?</span>' : ""}` : loc === L.SZONE && seq === 5 ? duelGlyph("field") : esc(label || "")}${known && mon && !hidden ? `<span class="power"><b data-stat="attack" data-value="${live.attack}" class="${live.attack > (card(live.code)?.atk ?? live.attack) ? "stat-up" : live.attack < (card(live.code)?.atk ?? live.attack) ? "stat-down" : ""}">${statText(live.attack)}</b> / <b data-stat="defense" data-value="${live.defense}">${statText(live.defense)}</b></span>` : ""}${known && !hidden ? cardCountersMarkup(live) : ""}${known && mon ? levelChangeMarkup(live) : ""}${attack ? '<span class="sword" role="img" aria-label="Can attack" title="Can attack"></span>' : ""}</button>`;
 }
 
 // Contact Fusions such as XY-Dragon Cannon are Special Summoned straight from the Extra Deck, with no Spell to prompt them.
@@ -11858,16 +11873,16 @@ function pile(player, kind, col, row) {
   // like the field's cards (data-frame, _31-duel-looks.scss); it showed the whole card shrunk, blurry.
   const frame =
     visible && kind !== "deck" ? ` data-frame="${cardFrame(shown)}"` : "";
-  return `<button class="zone pile${kind === "deck" && count > 10 ? " stacked" : ""}${extraSummonReady(player, kind) ? " summon-ready" : ""}" style="grid-column:${col};grid-row:${row}" data-pile="${player},${kind}" ${visible ? `data-preview="${shown}"` : ""}${frame}>${img ? `<img src="${img}">` : ""}<span class="count">${count || 0}</span><span class="zone-name">${name}</span></button>`;
+  return `<button class="zone pile${kind === "deck" && count > 10 ? " stacked" : ""}${extraSummonReady(player, kind) ? " summon-ready" : ""}" style="grid-column:${col};grid-row:${row}" data-pile="${player},${kind}" ${visible ? `data-preview="${shown}"` : ""}${frame}>${img ? `<img src="${img}">` : duelGlyph(kind)}<span class="count">${count || 0}</span><span class="zone-name">${name}</span></button>`;
 }
 
 const phases = [
-  [1, "DP"],
-  [2, "SP"],
-  [4, "MP1"],
-  [8, "BP"],
-  [256, "MP2"],
-  [512, "EP"],
+  [1, "DP", "Draw Phase"],
+  [2, "SP", "Standby Phase"],
+  [4, "MP1", "Main Phase 1"],
+  [8, "BP", "Battle Phase"],
+  [256, "MP2", "Main Phase 2"],
+  [512, "EP", "End Phase"],
 ];
 
 // Display name of an EDOPro phase bit (PHASE_DRAW 1, STANDBY 2, MAIN1 4, BATTLE 8-128, MAIN2 256, END 512).
@@ -12361,18 +12376,14 @@ function renderDuel() {
   );
 
   rows.push(
-    `<button id="chain-toggle" data-do="toggle-chain" class="chain-control ${!heldAlwaysChain && (rightClickNoChain || chainMode === "never") ? "chain-disabled" : !heldAlwaysChain && !rightClickNoChain && chainMode === "sometimes" ? "chain-sometimes" : ""}" aria-label="Chain prompts" aria-pressed="${heldAlwaysChain ? "true" : rightClickNoChain ? "false" : chainMode === "sometimes" ? "mixed" : chainMode === "always"}" title="${chainLabel()}" style="grid-column:9;grid-row:5"><img src="textures/chain.png" alt=""><span>${chainLabel()}</span></button>`,
-  );
-
-  rows.push(
-    `<div class="phases">${phases.map(([phase, label]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}>${label}</button>`).join("")}${selectionEntries(pending).length && !attackTargetSelection(pending) && selectionEntries(pending).every((x) => boardEntry(x.c)) ? fieldSelectionControls(pending) : ""}${attackTargetSelection(pending) && pending.can_cancel && !attackDrag.owesTarget ? duelCancel("Cancel attack", "cancel-target") : ""}</div>`,
+    `<div class="phases">${phases.map(([phase, label, name]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}><span class="phase-short">${label}</span><span class="phase-full">${name}</span></button>`).join("")}${selectionEntries(pending).length && !attackTargetSelection(pending) && selectionEntries(pending).every((x) => boardEntry(x.c)) ? fieldSelectionControls(pending) : ""}${attackTargetSelection(pending) && pending.can_cancel && !attackDrag.owesTarget ? duelCancel("Cancel attack", "cancel-target") : ""}</div>`,
   );
 
   // patchHand's stand-in hand cards are not the template's, so the reconciler (duel-dom.js) would keep them for good.
   app.querySelectorAll(".hand-temp").forEach((node) => node.remove());
   renderDuelDOM(
     app,
-    `<div class="duel"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.name)}</span></div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.name)}</span><strong>${lpText(board.lp[1])}</strong></div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}"><div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}<div class="hand"${handStyle}>${board.players[0].hand
+    `<div class="duel"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.name)}</span>${handCountMarkup(handCount)}</div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.name)}</span><strong>${lpText(board.lp[1])}</strong>${handCountMarkup(board.players[1].hand.length)}</div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}"><div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}<div class="hand"${handStyle}>${board.players[0].hand
       .map((entry, i) => {
         if (!entry) return "";
         if (!entry.code)
@@ -12384,13 +12395,13 @@ function renderDuel() {
       })
       .join(
         "",
-      )}</div><div class="duel-tools duel-tools-left">${relicIndicatorMarkup()}</div><div class="duel-tools duel-tools-right">${tagUI ? `<span class="duel-room-code" aria-label="Room code">${esc(tagUI.session?.code || "")}</span>` : ""}${cheatVisible() ? cheatButton() : ""}${tagUI ? (syncOnlineChat(tagUI), chatDuelButton()) : ""}${squareBtn("Log", "log", logBoxIcon, "duel-log-button")}${squareBtn("Options", "duel-options", navigationIcons.settings, "duel-options-button")}</div></section></div>`,
+      )}</div><div class="duel-tools duel-tools-left">${relicIndicatorMarkup()}</div><div class="duel-tools duel-tools-right">${tagUI ? `<span class="duel-room-code" aria-label="Room code">${esc(tagUI.session?.code || "")}</span>` : ""}${cheatVisible() ? cheatButton() : ""}${tagUI ? (syncOnlineChat(tagUI), chatDuelButton()) : ""}${squareBtn("Log", "log", logBoxIcon, "duel-log-button")}${squareBtn("Options", "duel-options", navigationIcons.settings, "duel-options-button")}<button id="chain-toggle" data-do="toggle-chain" class="chain-control ${!heldAlwaysChain && (rightClickNoChain || chainMode === "never") ? "chain-disabled" : !heldAlwaysChain && !rightClickNoChain && chainMode === "sometimes" ? "chain-sometimes" : ""}" aria-label="Chain prompts" aria-pressed="${heldAlwaysChain ? "true" : rightClickNoChain ? "false" : chainMode === "sometimes" ? "mixed" : chainMode === "always"}" title="${chainLabel()}"><img src="textures/chain.png" alt=""><span>${chainLabel()}</span></button>${turnButtonsMarkup(phaseOpen)}</div></section></div>`,
   );
 
   // A redraw during the Battle Phase guard keeps BP disabled until the guard's timer ends (the drawn board says phaseOpen).
   if (performance.now() < battleBlockedUntil)
     app
-      .querySelectorAll('.phases [data-phase="8"]')
+      .querySelectorAll('[data-phase="8"]')
       .forEach((b) => (b.disabled = true));
   if (
     pending?.type === M.SELECT_CHAIN &&
@@ -13946,6 +13957,10 @@ async function playBoardCue(
 // turn they jumped at the end. Each draw or move now takes the card out of or adds it to its hand row as it lands. The
 // rows list the hand in sequence order, as the engine numbers it, and renderDuel() redraws them properly afterwards.
 function patchHand(cue) {
+  moveHandCards(cue);
+  syncHandCounts(app);
+}
+function moveHandCards(cue) {
   if (handsDrawnFrom === snapshot) return;
   // The hand row of the player at location p (controller 0 = you).
   const row = (place) =>
