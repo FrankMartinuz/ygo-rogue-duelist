@@ -138,6 +138,7 @@ def profile():
         "max_bought": 0,
         "max_artifacts": 0,
         "decks_bought": 0,
+        "marks_earned": 0,
     }.items():
         player_profile.setdefault(key, default)
     # A part of the profile that is missing, null or of the wrong kind starts from its default instead of stopping every
@@ -163,6 +164,7 @@ def profile():
         "max_bought",
         "max_artifacts",
         "decks_bought",
+        "marks_earned",
     ):
         if player_profile[key] is None:
             player_profile[key] = 0
@@ -1008,7 +1010,7 @@ def merge_room_profile(incoming, current=None):
     ):
         if current.get(key):
             merged[key] = current[key]
-    for key in ("wins", "runs", "victories"):
+    for key in ("wins", "runs", "victories", "marks_earned"):
         if isinstance(current.get(key), (int, float)) and isinstance(
             incoming.get(key), (int, float)
         ):
@@ -1090,6 +1092,7 @@ def merge_desktop_profile(raw, metrics=()):
         "packs_variety",
         "relic_variety",
         "singles_bought",
+        "marks_earned",
     }
     for key in keys:
         if key.startswith("won_as:") or key not in incoming:
