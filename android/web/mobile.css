@@ -48009,10 +48009,15 @@ button.main-action {
   width: 56px;
   height: 56px;
 }
-.event-relics > .event-relic > span:last-child {
+.event-relics > .event-relic > .event-relic-text:not(#_) {
   display: grid;
+  flex: 1;
   gap: 4px;
   font-weight: 400;
+  text-align: left;
+}
+.event-relics > .event-relic.selected small {
+  color: #33201c;
 }
 .event-relics > .event-relic.selected {
   color: #33201c;

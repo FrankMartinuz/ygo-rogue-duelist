@@ -631,10 +631,15 @@ $phone-on-side: "(orientation: landscape) and (max-height: 500px)";
     width: 56px;
     height: 56px;
   }
-  > span:last-child {
+  > .event-relic-text:not(#_) {
     display: grid;
+    flex: 1;
     gap: 4px;
     font-weight: 400;
+    text-align: left;
+  }
+  &.selected small {
+    color: palette.$action-text;
   }
   &.selected {
     color: palette.$action-text;

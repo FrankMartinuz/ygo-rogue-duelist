@@ -1,9 +1,13 @@
 // The event lane of the opponent screen (game/run/crossroads_events.py, 2026-12-31): its icon, cost, reward and button,
 // what happened once it is accepted, and the window where the player picks the cards or the relic it asks for. mobile.js
 // adds the lane after the opponents; route-lanes.js gives it a sign and a place on the road.
-import { curseDescription, curseIconFile } from "../packs/experience-ui.js";
-import { escapeEncounter as esc } from "./encounter-reveal.js";
-import { translateWith } from "../core/i18n.js";
+import {
+  curseDescription,
+  curseIconFile,
+  safe as esc,
+} from "../packs/experience-ui.js";
+import { translateWith } from "../cards/card-links.js";
+import { t } from "../core/i18n.js";
 
 const icon = (name) => `assets/icons/pixel/action-${name}.png`;
 // coins: what the event costs, checked again by the backend. ask: the picking window's sentence.
@@ -69,7 +73,7 @@ export function crossroadsEvent(run) {
 // What an accepted event did, in one sentence.
 function outcome(content, event, cardName) {
   const { cards = [], lp, won, relic } = event.result,
-    name = (id) => esc(cardName(id)),
+    name = (id) => esc(t(cardName(id))),
     amount = Number(lp || 0).toLocaleString();
   switch (event.kind) {
     case "peddler":
@@ -93,7 +97,7 @@ function outcome(content, event, cardName) {
     case "trade":
       return translateWith(
         "You gave up {0}.",
-        esc(content.artifacts[relic]?.[0]),
+        esc(t(content.artifacts[relic]?.[0] || "")),
       );
     default:
       return translateWith("You recovered {0} LP.", amount);
@@ -138,14 +142,14 @@ export function eventPickMarkup(
           .map((index) =>
             cardButton(
               run.pool[index],
-              `data-do="crossroads-pick" data-code="${run.pool[index]}" data-pick="${index}" aria-pressed="false"`,
+              `data-do="crossroads-pick" data-code="${run.pool[index]}" data-event-pick="${index}" aria-pressed="false"`,
             ),
           )
           .join("")
       : options.relics
           .map((key) => {
             const [name, price, text] = content.artifacts[key];
-            return `<button type="button" class="event-relic" data-do="crossroads-pick" data-pick="${esc(key)}" aria-pressed="false">${relicArtwork(relicImage(content.artifactInfo[key].art))}<span><b>${esc(name)}</b><span>${esc(text)}</span><small>Shop price ${price}</small></span></button>`;
+            return `<button type="button" class="event-relic" data-do="crossroads-pick" data-event-pick="${esc(key)}" aria-pressed="false">${relicArtwork(relicImage(content.artifactInfo[key].art))}<span class="event-relic-text"><b>${esc(name)}</b><span>${esc(text)}</span><small>Shop price ${price}</small></span></button>`;
           })
           .join("");
   return `<div class="event-pick" data-count="${options.count}"><p>${ask}</p><div class="${options.cards ? "cardgrid relic-card-choices" : "event-relics"}">${choices}</div><div class="pick-confirm">${options.count > 1 ? `<output class="event-picked">0 / ${options.count}</output>` : ""}${button(confirm, "crossroads-confirm", "disabled", "primary")}</div></div>`;
@@ -173,5 +177,6 @@ function press(choice, on) {
 // The picks to send: card pool places as numbers, relics by their key.
 export const eventPicks = (window) =>
   [...window.querySelectorAll('[aria-pressed="true"]')].map(
-    ({ dataset: { code, pick } }) => (code ? Number(pick) : pick),
+    ({ dataset: { code, eventPick } }) =>
+      code ? Number(eventPick) : eventPick,
   );
