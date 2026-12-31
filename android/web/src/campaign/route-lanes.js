@@ -73,6 +73,56 @@ function roadPaths(width, height, count, picked) {
   return `<g transform="translate(${width / 2} ${round(horizon)}) scale(${round(scale * 100) / 100})">${CITY}</g><path class="black" d="M0 ${round(horizon)}H${width}V${height}H0Z"/><path class="surface" d="${quad(0, count)}"/><path class="lit" d="${quad(picked, picked + 1)}"/><path class="mirror" d="${dashes}"/><path class="windows" d="${strip(0, horizon, height, 0.012)}${strip(count, horizon, height, 0.012)}"/><path class="blue" d="${strip(picked, horizon, height, 0.012)}${strip(picked + 1, horizon, height, 0.012)}"/><path class="line" d="M${left} 36H${right}V44H${left}ZM${left} 36h8V${feet}h-8ZM${right} 36h-8V${feet}h8Z"/>`;
 }
 
+// Changing lane: the rivals slide to their new size and place, the new lane lights up, the bike leans that way and the new
+// opponent's panel comes in from that side. The choice counts at once: a second tap does not wait for it.
+const CHANGE_MS = 240;
+const LEAN_DEGREES = 7;
+const LEAN_SHIFT = 0.09;
+const PANEL_SHIFT = 28;
+function changeLane(scene, panel, before, steps) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const side = Math.sign(steps),
+    timing = { duration: CHANGE_MS, easing: "cubic-bezier(.2,.7,.3,1)" };
+  scene.querySelectorAll(".road-rival").forEach((rival, index) => {
+    const old = before[index],
+      now = pageRect(rival);
+    if (!old?.width || !now.width) return;
+    const dx = old.left + old.width / 2 - now.left - now.width / 2;
+    rival.style.transformOrigin = "bottom";
+    rival.animate(
+      [
+        {
+          transform: `translateX(-50%) translateX(${round(dx)}px) scale(${old.width / now.width})`,
+        },
+        { transform: "translateX(-50%)" },
+      ],
+      timing,
+    );
+  });
+  scene
+    .querySelector(".lit")
+    ?.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+  const bike = scene.querySelector(".own-bike"),
+    lean = (part) =>
+      `translateX(${-50 + side * LEAN_SHIFT * 100 * part}%) rotate(${side * LEAN_DEGREES * part}deg)`;
+  bike.getAnimations().forEach((animation) => animation.cancel());
+  bike.animate(
+    [
+      { transform: lean(0) },
+      { transform: lean(1), offset: 0.4 },
+      { transform: lean(0) },
+    ],
+    { duration: CHANGE_MS * 1.6, easing: "ease-in-out" },
+  );
+  panel.animate(
+    [
+      { opacity: 0, translate: `${side * PANEL_SHIFT}px 0` },
+      { opacity: 1, translate: "0 0" },
+    ],
+    timing,
+  );
+}
+
 // page: the .route-page element. The lane picked before a redraw (a reveal, for one) stays picked.
 let lastPicked = null;
 export function mountRouteLanes(page) {
@@ -133,12 +183,18 @@ export function mountRouteLanes(page) {
       signs[index].setAttribute("aria-pressed", index === picked);
     });
   };
+  const places = () =>
+    [...scene.querySelectorAll(".road-rival")].map((rival) => pageRect(rival));
   scene.addEventListener("click", (event) => {
     const lane = event.target.closest("[data-lane]");
     if (!lane) return;
+    const from = picked,
+      before = places();
     picked = Number(lane.dataset.lane);
     lastPicked = lanes[picked].dataset.encounter;
     draw();
+    if (picked !== from)
+      changeLane(scene, lanes[picked], before, picked - from);
   });
   const watcher = new ResizeObserver(draw);
   watcher.observe(scene);

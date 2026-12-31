@@ -418,6 +418,14 @@ import {
   sumMaterialsText,
   forcedSourceArt,
 } from "./src/duel/selection-feedback.js";
+import {
+  endHurry,
+  hurriesDuel,
+  hurryRate,
+  endHurrySoon,
+  keepHurry,
+  startHurry,
+} from "./src/duel/hurry.js";
 import { compactLifeBursts } from "./src/duel/lp-cue-burst.js";
 
 import {
@@ -2911,10 +2919,25 @@ function waitForInspection() {
 }
 
 // A setTimeout promise for duel pacing that freezes while inspection pauses the duel.
+// A tap on the board hurries what the duel is playing (hurry.js); it lasts until the player has something to decide.
+let cuesPlaying = 0;
+document.addEventListener(
+  "pointerdown",
+  (event) => {
+    if (
+      cuesPlaying &&
+      !lesson &&
+      !inspectionPaused() &&
+      hurriesDuel(event.target)
+    )
+      startHurry(inspectionDelays);
+  },
+  true,
+);
 function duelDelay(milliseconds) {
   return new Promise((resolve) => {
     const delay = {
-      remaining: milliseconds,
+      remaining: milliseconds / hurryRate(),
       timer: null,
       started: 0,
       start() {
@@ -12991,6 +13014,17 @@ function trackMotion(owner, ...effects) {
 const relicShown = new Map(); // relic key -> until when its picture counts as just shown (playCue)
 // Plays the queued engine cues (summons, attacks, chain links, damage, ...) one after another as animations.
 async function playDuelCues(playerAction = false, answered = false) {
+  keepHurry();
+  cuesPlaying++;
+  try {
+    await playQueuedCues(playerAction, answered);
+  } finally {
+    cuesPlaying--;
+    if (!engine?.pending || snapshot?.finished) endHurry();
+    else if (engine.pending.player === 0) endHurrySoon();
+  }
+}
+async function playQueuedCues(playerAction, answered) {
   // Summon Cut-ins off (Settings → Effects, itch.io request; user 2026-11-22): no Fusion Summon or signature cut-in, and the
   // legendary summon below is skipped, so those monsters land with the normal summon effect.
   const presentationOwner = engine,
@@ -13109,6 +13143,7 @@ async function playDuelCues(playerAction = false, answered = false) {
 // The full-screen summon of a legendary monster (legendary-summon.js), when Summon Cut-ins are on. True when it played.
 function legendaryCutIn(code, field, owner, reduced) {
   if (!effectOn("cutins")) return Promise.resolve(false);
+  endHurry(); // a cut-in keeps its own timing
   return playLegendarySummon(code, {
     field,
     image: standardImage, // only the art shows, the same in every Card Style
@@ -13175,6 +13210,7 @@ async function playDuelCue(
   // A Fusion Summon's own summon cue is skipped for this cut-in, so a legendary Fusion Monster (Blue-Eyes Ultimate
   // Dragon, every Fusion with 3000+ ATK: user, 2026-11-23) gets its legendary summon right after it.
   if (cue.kind === "fusion-summon") {
+    endHurry();
     duelSfx.cue(cue);
     await playFusionSummonAnimation(cue, field, owner);
     if (
