@@ -8,6 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 import {
+  cleanArchive,
   copyBucket,
   deleteBucket,
   indexPage,
@@ -181,6 +182,27 @@ test("copies go to a private GitHub repository, are checked, and may then leave 
     await assert.rejects(readFile(packed), { code: "ENOENT" });
     const confirmed = { confirmed: true };
     assert.equal(await deleteBucket(server, folder, BUCKET, confirmed), 1);
+  }));
+
+test("the weekly clean-up copies, uploads and deletes; a failed copy or upload deletes nothing", () =>
+  withFolder(async (folder) => {
+    const { rows, server } = setUp(),
+      oneBucket = (work) => work(BUCKET),
+      clean = (gh, using = server) =>
+        cleanArchive(using, folder, gh, oneBucket),
+      broken = { ...server, page: () => Promise.reject(Error("offline")) };
+    addReplay(rows, 0);
+    const flagged = addReplay(rows, 0, { flagged: true });
+    await assert.rejects(clean(fakeGitHub(), broken), /offline/);
+    await assert.rejects(clean(fakeGitHub({ damaged: true })), /arrive whole/);
+    await assert.rejects(clean(fakeGitHub({ isPrivate: false })), /private/);
+    assert.equal(rows.size, 2);
+    const result = await clean(fakeGitHub());
+    assert.equal(result.deleted, 1);
+    assert.deepEqual([...rows.keys()], [flagged]);
+    addReplay(rows, 0);
+    assert.equal((await clean(fakeGitHub())).deleted, 1);
+    assert.deepEqual([...rows.keys()], [flagged]);
   }));
 
 test("the delete route needs the maintainer's token and ids of its bucket, and keeps flagged replays", async () => {
