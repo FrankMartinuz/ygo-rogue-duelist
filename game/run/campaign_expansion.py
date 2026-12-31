@@ -890,8 +890,10 @@ def install(g) -> None:
         choices = [i for i in choices if i not in defeated and i != run["character"]]
         # A mod mode's fixed opponent for this duel (modes.json "order") is offered alone (mod_modes.fixed_order). A mod's
         # run.json duels "count" sets how many the screen offers, and "fill": false offers only the opponents it names.
+        import route_count
+
         screen = mod_hooks.route_screen(run, boss)
-        want = screen.get("count", 5)
+        want = screen.get("count", route_count.MOST)
         if len(choices) < want and not (
             choices and (mod_modes.fixed_order(run) or screen.get("fill") is False)
         ):
@@ -913,13 +915,17 @@ def install(g) -> None:
             )
         return choices
 
-    def routes(run: Run, rng: Rng = random, exclude=(), avoid_curses=()):
-        """Draw the opponent routes for this duel (5 choices, or the single planned boss every 3rd duel) and their curses."""
+    def routes(run: Run, rng: Rng = random, exclude=(), avoid_curses=(), offered=None):
+        """Draw the opponent routes for this duel (2-5 choices, or the single planned boss every 3rd duel) and their curses.
+
+        offered: how many opponents an ordinary duel offers; route_count draws it when left out.
+        """
         rd = run["round"]
         boss = run_timeline.is_boss(run)
         tutorial = deck_round(run) == 0 and not run.get("loop")
         # Next boss preview (2026-11-15): the stretch's boss is rolled when it starts and used when its round arrives.
         import boss_preview
+        import route_count
 
         plan = (
             boss_preview.planned(run)
@@ -931,6 +937,7 @@ def install(g) -> None:
         import mod_hooks
 
         screen = mod_hooks.route_screen(run, boss)
+        want = screen.get("count") or offered or route_count.draw(run, rng, boss)
         forced = [] if exclude else _forced_opponents(run)
         if boss and plan and not exclude and not forced:
             run["routes"] = [plan["opponent"]]
@@ -954,7 +961,7 @@ def install(g) -> None:
             run["routes"] = stall_weights.sample(
                 rng,
                 choices,
-                min(1 if boss else screen.get("count", 5), len(choices)),
+                min(1 if boss else want, len(choices)),
                 stall_weights.tier(run),
             )
         if forced:
@@ -963,7 +970,7 @@ def install(g) -> None:
                 forced
                 if only
                 else (forced + [i for i in run["routes"] if i not in forced])[
-                    : max(len(forced), screen.get("count", 5))
+                    : max(len(forced), want)
                 ]
             )[: max(1, len(forced)) if boss else None]
             run.pop("mod_next_opponents", None)
