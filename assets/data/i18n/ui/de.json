@@ -8181,5 +8181,15 @@
  "{0} links": "{0} Glieder",
  "LP left": "LP übrig",
  "Biggest hit": "Stärkster Treffer",
- "Turns": "Züge"
+ "Turns": "Züge",
+ "Champions": "Champions",
+ "registered": "registriert",
+ "completed": "abgeschlossen",
+ "discovered": "entdeckt",
+ "Card text and effects": "Kartentext und Effekte",
+ "Card types": "Kartentypen",
+ "All achievements": "Alle",
+ "Runs won by duelist": "Gewonnene Runs je Duellant",
+ "Mine": "Meine",
+ "Global": "Global"
 }

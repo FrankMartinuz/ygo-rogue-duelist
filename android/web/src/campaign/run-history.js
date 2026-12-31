@@ -1,6 +1,6 @@
-// Collection > Run History: one row per finished run (user, 2026-12-25, UI ideas 70.1 and 70.2). Won or Lost, the duelist
-// (opens the run card), mode and level, then victories, LP, coins and date in fixed columns, with the run's relics as
-// pictures under them. Details opens the replays and the timeline inside the row; mobile.js builds those only then.
+// Collection > Run History: one row per finished run (user, 2026-12-25, UI ideas 70.1 and 70.2). The duelist (opens the run card),
+// mode, level, date and Won or Lost (mockup 35, 2026-12-31). The rest of the row opens victories, LP, coins, the run's
+// relics, the replays and the timeline inside it; mobile.js builds the last two only then.
 import { currentLocale } from "../core/i18n.js";
 import { relicImage } from "../cosmetics/ui-art.js";
 import { lpText } from "../engine/lp-cap.js";
@@ -15,8 +15,8 @@ const esc = (s) =>
         c
       ],
   );
-const EXPAND_ICON =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>';
+const OPEN_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>';
 
 // "Dec 24, 11:30"; the year only for older years.
 function runDate(row, now = new Date()) {
@@ -63,7 +63,7 @@ const runNumber = (label, value) =>
 export function runRowMarkup(row, index, content) {
   const duelist = content.characters[row.character],
     won = row.result === "complete";
-  return `<article class="panel run-history-row ${won ? "run-won" : "run-lost"}"><b class="run-result">${won ? "Won" : "Lost"}</b><button class="run-history-card" data-do="run-card-view" data-index="${index}" aria-label="View run card"><img loading="lazy" src="assets/${duelist?.sprite}" alt="">${EXPAND_ICON}</button><div class="run-name"><h2>${esc(duelist?.name || "Unknown character")}</h2><p>${runMode(row, content)}</p>${row.loss?.text ? `<p>${esc(row.loss.text)}</p>` : ""}</div><div class="run-numbers">${runNumber("Victories", `${row.round || 0} / ${runLength(row)}`)}${runNumber("LP", lpText(row.lp || 0))}${runNumber("Coins", coinLabel(row.gold))}</div><time>${runDate(row)}</time><button type="button" class="run-details-button" data-do="run-details" data-index="${index}" aria-expanded="false">Details</button>${runRelics(row, content)}<div class="run-details" hidden></div></article>`;
+  return `<article class="panel run-history-row ${won ? "run-won" : "run-lost"}"><button class="run-history-card" data-do="run-card-view" data-index="${index}" aria-label="View run card"><img loading="lazy" src="assets/${duelist?.sprite}" alt=""></button><div class="run-name"><h2>${esc(duelist?.name || "Unknown character")}</h2><p>${runMode(row, content)}</p><p><time>${runDate(row)}</time></p></div><b class="run-result">${won ? "Won" : "Lost"}</b><button type="button" class="run-details-button" data-do="run-details" data-index="${index}" aria-expanded="false" aria-label="Details">${OPEN_ICON}</button><div class="run-numbers">${runNumber("Victories", `${row.round || 0} / ${runLength(row)}`)}${runNumber("LP", lpText(row.lp || 0))}${runNumber("Coins", coinLabel(row.gold))}</div>${row.loss?.text ? `<p class="run-loss">${esc(row.loss.text)}</p>` : ""}${runRelics(row, content)}<div class="run-details" hidden></div></article>`;
 }
 // Opens or closes the details of the row `button` belongs to; markup() builds them the first time.
 export function toggleRunDetails(button, markup) {

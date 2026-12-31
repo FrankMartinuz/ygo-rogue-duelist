@@ -737,6 +737,7 @@ import { smartContext, relicTableKinds } from "./src/ai/smart_policy.js";
 import { playlists, duelTheme } from "./src/audio/music-config.js";
 
 import {
+  packRarities,
   allCardsPackDescription,
   formatPackChance,
   sortPackCards,
@@ -789,6 +790,16 @@ import {
 } from "./src/campaign/crossroads-event.js";
 import { mountShopTabs, refreshShopTabs } from "./src/shop/shop-tabs.js";
 import { mountHeaderMenu } from "./src/ui/header-menu.js";
+import {
+  COLLECTION_ICONS,
+  collectionNav,
+  filterBox,
+  filterToggle,
+  iconPick,
+  kindTabs,
+  mountDetail,
+  progressLine,
+} from "./src/collection/collection-desk.js";
 import {
   mountDeckDesk,
   refreshDeckDesk,
@@ -7443,23 +7454,23 @@ const COLLECTION_TABS = [
   ["cards", "Cards"],
   ["packs", "Packs"],
   ["relics", "Relics"],
-  ["decks", "My decks"],
-  ["history", "Run History"],
+  ["decks", "My decks", "Decks"],
+  ["history", "Run History", "Runs"],
   ["replays", "Replays"],
-  ["collectors", "Ultimate Collectors"],
+  ["collectors", "Ultimate Collectors", "Champions"],
   ["achievements", "Achievements"],
 ];
 // Stats have their own main-menu entry (2026-11-04), separate from the Collection.
 const STATS_TABS = [
-  ["personal", "Device Stats"],
-  ["global", "Global Stats"],
-  ["characters", "Character Stats"],
-  ["cpu", "CPU Stats"],
+  ["personal", "Device Stats", "Mine"],
+  ["global", "Global Stats", "Global"],
+  ["characters", "Character Stats", "Duelists"],
+  ["cpu", "CPU Stats", "CPU"],
 ];
 let statsKind = "personal";
 // Tab bar of the Statistics screens (global, characters, CPU, personal ...).
 function statsNavigation(active) {
-  return `<div class="collection-nav">${STATS_TABS.map(([kind, label]) => btn(label, "stats-kind", `data-kind="${kind}"`, kind === active ? "primary" : "")).join("")}</div>`;
+  return `<div class="collection-nav stats-nav">${STATS_TABS.map(([kind, label, short]) => btn(short, "stats-kind", `data-kind="${kind}" aria-label="${label}"`, kind === active ? "primary" : "")).join("")}</div>`;
 }
 // Draws the Statistics screen for the tab chosen in statsKind.
 function renderStats() {
@@ -7472,9 +7483,14 @@ function renderStats() {
         : renderPersonalStats();
 }
 
-// Tab bar of the Collection screens.
-function collectionNavigation(active) {
-  return `<div class="collection-nav collection-tabs">${COLLECTION_TABS.map(([kind, label]) => btn(label, "collection-kind", `data-kind="${kind}"`, kind === active ? "primary" : "")).join("")}</div>`;
+// Draws a Collection page: the header, the sections and the page's own parts (src/collection/collection-desk.js).
+function collectionPage(kind, body) {
+  shell(
+    "Collection",
+    `${collectionNav(COLLECTION_TABS, kind)}<div class="collection-main" data-section="${kind}">${body}</div>`,
+    "",
+    "collection-page",
+  );
 }
 
 // Achievements sort (user, 2026-11-14): kept per device; sorts within each group.
@@ -7564,41 +7580,60 @@ document.addEventListener("change", (e) => {
   if (screen === "draft") renderDraft();
   else if (screen === "tag") tagUI?.render();
 });
-// Draws the achievements grouped into sections (characters, difficulties, sleeves ...), as tiles three or more to a row
-// (user, 2026-12-25, UI idea 71.1).
+// The sections of Collection > Achievements: the name of its tab and heading, and which achievements it holds.
+const ACHIEVEMENT_GROUPS = [
+  ["Characters", (a) => a.id.startsWith("character:")],
+  [
+    "Difficulties",
+    (a) => !a.id.startsWith("sleeve:") && /level|difficulty/i.test(a.id),
+  ],
+  ["Gallery", (a) => /gallery/i.test(a.id)],
+  [
+    "Milestones",
+    (a) =>
+      !a.id.startsWith("character:") &&
+      !a.id.startsWith("sleeve:") &&
+      !/level|difficulty|gallery/i.test(a.id),
+  ],
+  ["Card Sleeves", (a) => a.id.startsWith("sleeve:")],
+];
+let achievementGroup = "All";
+document.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-achievement-group]");
+  if (!tab) return;
+  achievementGroup = tab.dataset.achievementGroup;
+  renderAchievements();
+});
+// Draws the achievements: how many are done, a tab per section, and a tile with its progress for each (mockup 38).
 function renderAchievements() {
-  const groups = [
-    ["Characters", (a) => a.id.startsWith("character:")],
-    [
-      "Difficulties",
-      (a) => !a.id.startsWith("sleeve:") && /level|difficulty/i.test(a.id),
-    ],
-    ["Gallery", (a) => /gallery/i.test(a.id)],
-    [
-      "Milestones",
-      (a) =>
-        !a.id.startsWith("character:") &&
-        !a.id.startsWith("sleeve:") &&
-        !/level|difficulty|gallery/i.test(a.id),
-    ],
-    ["Card Sleeves", (a) => a.id.startsWith("sleeve:")],
-  ];
-  shell(
-    "Collection",
-    `${collectionNavigation("achievements")}<div class="achievement-tools"><label>Sort<select data-achievement-sort>${ACHIEVEMENT_SORTS.map((sort) => `<option value="${sort}" ${sort === achievementSort ? "selected" : ""}>${sort}</option>`).join("")}</select></label></div><div class="scroll">${groups
-      .map(([title, test]) => {
-        const rows = sortAchievements(
-          state.achievements.filter(
-            (a) =>
-              !a.id.startsWith("card:") && !a.id.startsWith("pack:") && test(a),
-          ),
-        );
-        return rows.length
-          ? `<h2>${title}</h2><div class="achievement-grid">${rows.map((a) => `<section class="panel achievement ${a.done ? "complete" : ""}"><img loading="lazy" class="achievement-art" src="assets/${a.image}" alt=""><div class="achievement-text"><h3>${esc(a.name)}</h3><b>${a.done ? "COMPLETED" : "IN PROGRESS"}</b><p>${esc(a.description)}</p></div><progress max="${a.target}" value="${Math.min(a.value, a.target)}"></progress><small>${Math.min(a.value, a.target)} / ${a.target} · ${a.cumulative ? "Across all runs" : "Best run"} · ${esc(a.reward)}</small></section>`).join("")}</div>`
-          : "";
-      })
+  const all = state.achievements.filter(
+      (a) => !a.id.startsWith("card:") && !a.id.startsWith("pack:"),
+    ),
+    groups = ACHIEVEMENT_GROUPS.map(([title, test]) => [
+      title,
+      all.filter(test),
+    ]).filter(([, rows]) => rows.length);
+  if (!groups.some(([title]) => title === achievementGroup))
+    achievementGroup = "All";
+  collectionPage(
+    "achievements",
+    `<div class="achievement-tools collection-find">${progressLine(all.filter((a) => a.done).length, all.length, "completed")}${iconPick("sort", "Sort", `<select data-achievement-sort aria-label="Sort">${ACHIEVEMENT_SORTS.map((sort) => `<option value="${sort}" ${sort === achievementSort ? "selected" : ""}>${sort}</option>`).join("")}</select>`, achievementSort !== "Default")}</div>${kindTabs(
+      [["All", "All achievements"], ...groups.map(([title]) => [title, title])],
+      "data-achievement-group",
+      achievementGroup,
+      "Achievements",
+    )}<div class="scroll">${groups
+      .filter(([title]) => ["All", title].includes(achievementGroup))
+      .map(
+        ([title, rows]) =>
+          `${achievementGroup === "All" ? `<h2>${title}</h2>` : ""}<div class="achievement-grid">${sortAchievements(rows).map(achievementTile).join("")}</div>`,
+      )
       .join("")}</div>`,
   );
+}
+function achievementTile(a) {
+  const value = Math.min(a.value, a.target);
+  return `<section class="panel achievement ${a.done ? "complete" : ""}"><img loading="lazy" class="achievement-art" src="assets/${a.image}" alt=""><div class="achievement-text"><h3>${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${a.cumulative ? "Across all runs" : "Best run"} · ${esc(a.reward)}</small></div>${a.done ? `<b class="achievement-done" aria-label="COMPLETED" title="COMPLETED">${COLLECTION_ICONS.done}</b>` : ""}<progress max="${a.target}" value="${value}"></progress><b class="achievement-count" data-no-i18n>${value} / ${a.target}</b></section>`;
 }
 
 // Draws a simple list of the relics the current run owns.
@@ -7628,9 +7663,9 @@ let collectorLeaders = [];
 
 // Draws the Collection tab listing the surviving Ultimate Collector duelists fetched from the server.
 async function renderCollectorLeaderboard() {
-  shell(
-    "Collection",
-    `${collectionNavigation("collectors")}<p>Loading surviving duelists…</p>`,
+  collectionPage(
+    "collectors",
+    '<p class="collection-empty">Loading surviving duelists…</p>',
   );
 
   try {
@@ -7649,9 +7684,9 @@ async function renderCollectorLeaderboard() {
     const result = await response.json();
     if (screen !== "collection" || collectionKind !== "collectors") return;
     collectorLeaders = result.leaderboard;
-    shell(
-      "Collection",
-      `${collectionNavigation("collectors")}<div class="scroll"><div class="collector-leader-grid">${
+    collectionPage(
+      "collectors",
+      `<div class="scroll"><div class="collector-leader-grid">${
         collectorLeaders
           .map((leader, i) => {
             const duelist = content.characters[leader.character],
@@ -7669,9 +7704,9 @@ async function renderCollectorLeaderboard() {
   } catch (error) {
     const reason = await explainOnlineError(error);
     if (screen === "collection")
-      shell(
-        "Collection",
-        `${collectionNavigation("collectors")}<p>${esc(reason)}</p>`,
+      collectionPage(
+        "collectors",
+        `<p class="collection-empty">${esc(reason)}</p>`,
       );
   }
 }
@@ -7780,10 +7815,7 @@ async function savedCollectionDecks() {
 async function renderCollectionDecks() {
   const list = await savedCollectionDecks();
   if (screen !== "collection" || collectionKind !== "decks") return;
-  shell(
-    "Collection",
-    collectionNavigation("decks") + collectionDecksMarkup(content, list),
-  );
+  collectionPage("decks", collectionDecksMarkup(content, list));
 }
 function closeCollectionDeckEditor() {
   collectionDeckEditor?.destroy();
@@ -7844,15 +7876,15 @@ function drawCollectionPage(tools, list) {
   collectionListKey = key;
   collectionList?.stop();
   collectionList = null;
-  shell(
-    "Collection",
-    `${collectionNavigation(collectionKind)}<div class="collection-tools">${tools}</div>${list}`,
+  collectionPage(
+    collectionKind,
+    `<div class="collection-tools">${tools}</div>${list}`,
   );
   return place;
 }
 // The search field of a Collection page with its button.
 const collectionSearchField = (placeholder) =>
-  `<span class="collection-search"><input id="collection-search" type="search" placeholder="${placeholder}" aria-label="${placeholder}" value="${esc(collectionQuery)}">${btn("Search", "collection-search")}</span>`;
+  `<span class="collection-search"><input id="collection-search" type="search" placeholder="${placeholder}" aria-label="${placeholder}" value="${esc(collectionQuery)}">${btn(COLLECTION_ICONS.search, "collection-search", 'aria-label="Search" title="Search"')}</span>`;
 const nameMatchesCollection = (name) =>
   name.toLowerCase().includes(collectionQuery.toLowerCase());
 
@@ -7899,8 +7931,34 @@ function collectionCardTools(shown) {
             `<option value="${value}" ${value === current ? "selected" : ""}>${value}</option>`,
         )
         .join("");
-  return `${collectionSearchField("Search collection")}${searchButton("collection")}${collectionFilters()}<label>Sort<select data-collection-sort>${options(Object.keys(collectionSorts), collectionSort)}</select></label><select data-collection-filter="registration" aria-label="Registration">${options(REGISTRATION_FILTERS, collectionRegistration)}</select><span class="collection-count">${shown < all.length ? `<small>${shown} cards</small>` : ""}<small class="registration-progress">${registered} / ${all.length} registered</small></span>`;
+  const filters = [
+    collectionAttribute !== "All attributes",
+    collectionRegistration !== "All cards",
+    /filters active/.test(searchButton("collection")),
+  ].filter(Boolean).length;
+  return `<div class="collection-find">${collectionSearchField("Search collection")}${filterToggle(filters)}${iconPick("sort", "Sort", `<select data-collection-sort aria-label="Sort">${options(Object.keys(collectionSorts), collectionSort)}</select>`, collectionSort !== "Default")}</div>${kindTabs(
+    [
+      ["All types", "All"],
+      ["Monster", "Monsters"],
+      ["Spell", "Spells"],
+      ["Trap", "Traps"],
+    ],
+    "data-collection-type",
+    collectionType,
+    "Card types",
+  )}${filterBox(`${collectionFilters()}<select data-collection-filter="registration" aria-label="Registration">${options(REGISTRATION_FILTERS, collectionRegistration)}</select><span class="collection-effects">${searchButton("collection")}<span>Card text and effects</span></span>`)}${progressLine(registered, all.length, "registered")}${shown < all.length ? `<small class="collection-count">${shown} cards</small>` : ""}`;
 }
+// The card in hand beside the list, on wide screens.
+const collectionCardDetail = (id) => {
+  const info = card(id);
+  return `<img src="${image(id)}" alt=""><b>${esc(localCardText(info)?.name || info.name)}</b><div class="detail-text">${cardFacts(info)}<p>${esc(displayCardText(info.desc))}</p></div>`;
+};
+document.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-collection-type]");
+  if (!tab) return;
+  collectionType = tab.dataset.collectionType;
+  renderCollection();
+});
 // The name is written in the game's language at once: a tile that changed its height later would move the list.
 const collectionCardTile = (id, name) =>
   `<button class="cardbtn ${registeredCard(id) ? "card-registered" : ""}" data-inspect="${id}"><img loading="lazy" src="${image(id)}">${shinyFoil(id)}<span>${esc(name)}</span></button>`;
@@ -7923,6 +7981,14 @@ function renderCardCollection() {
     place,
   });
   watchLetterBar(letters, showCollectionLetter);
+  mountDetail(app.querySelector(".page"), {
+    section: "cards",
+    tiles: ".cardbtn[data-inspect]",
+    idOf: (tile) => Number(tile.dataset.inspect),
+    markup: collectionCardDetail,
+    // Through its tile the card window knows the cards beside it.
+    open: (id, tile) => (tile ? tile.click() : inspect(id)),
+  });
 }
 // Shows the cards of one letter; that needs the list in name order.
 function showCollectionLetter(letter) {
@@ -7957,6 +8023,7 @@ function collectionPackRows() {
       id: pack.id,
       name: pack.name,
       img: packPicture(pack.id),
+      size: new Set([...(pack.common || []), ...(pack.rare || [])]).size,
       group: isFavouritePack(pack.id) ? "Favourite packs" : packKind(pack),
       matches: collectionPackCards
         ? packFilterCount(content, pack.id, collectionPackCards)
@@ -7966,6 +8033,7 @@ function collectionPackRows() {
       id: "deck:" + deck.id,
       name: deck.name,
       img: `assets/decks/${deck.art}.jpg`,
+      size: deck.cards.length,
       group: deckKind(deck),
       deck: true,
       matches: 0,
@@ -7980,7 +8048,7 @@ function collectionPackRows() {
   return rows.sort((a, b) => b.matches - a.matches);
 }
 function collectionPackTile(row) {
-  const tile = `<button class="cardbtn" data-do="collection-item" data-id="${row.id}"><img loading="lazy" src="${row.img}"><span>${esc(row.name)}</span>${row.matches ? `<small class="pack-match-count" title="Matching cards in this pack">${row.matches}</small>` : ""}</button>`;
+  const tile = `<button class="cardbtn" data-do="collection-item" data-id="${row.id}"><img loading="lazy" src="${row.img}" alt=""><span>${esc(row.name)}</span><small class="pack-size">${row.size} cards</small>${row.matches ? `<small class="pack-match-count" title="Matching cards in this pack">${row.matches}</small>` : ""}</button>`;
   return row.deck
     ? tile
     : `<div class="collection-pack${isFavouritePack(row.id) ? " favourite-pack" : ""}">${tile}${packStar(row.id, row.name, "collection-pack-fav")}</div>`;
@@ -7988,7 +8056,7 @@ function collectionPackTile(row) {
 // Collection › Packs.
 function renderPackCollection() {
   drawGroupedPage(
-    `${collectionSearchField("Search packs or cards")}${btn('<span aria-hidden="true">★</span> <span>Favourites</span>', "collection-favourite-packs", `aria-pressed="${collectionFavouritePacks}"`, collectionFavouritePacks ? "primary" : "")}${packCardsFilter()}`,
+    `<div class="collection-find">${collectionSearchField("Search packs or cards")}${btn(COLLECTION_ICONS.star, "collection-favourite-packs", `aria-pressed="${collectionFavouritePacks}" aria-label="Favourites" title="Favourites"`, "collection-pick")}${iconPick("filters", "Cards", packCardsFilter(), !!collectionPackCards)}</div>`,
     listGroups(collectionPackRows(), PACK_KINDS),
     collectionPackTile,
     "Kinds of packs",
@@ -8045,12 +8113,21 @@ function renderRelicCollection() {
     UNDISCOVERED,
   ]);
   drawGroupedPage(
-    `${relicTabButtons()}${collectionSearchField("Search relics")}${relicTab === "Fused Relics" ? `<span class="collection-count"><small class="registration-progress">${fusedFound()} / ${fusedTotal()} discovered</small></span>` : ""}`,
+    `<div class="collection-find">${collectionSearchField("Search relics")}</div>${relicTabButtons()}${relicTab === "Fused Relics" ? progressLine(fusedFound(), fusedTotal(), "discovered") : ""}`,
     groups,
     collectionRelicTile,
     "Kinds of relics",
     '<p class="collection-empty">No matching relics.</p>',
   );
+  mountDetail(app.querySelector(".page"), {
+    section: "relics",
+    tiles: 'button.cardbtn[data-do="collection-item"]',
+    idOf: (tile) => tile.dataset.id,
+    markup: (id) =>
+      `${relicArtwork(relicImage(content.artifactInfo[id].art))}<b>${esc(content.artifacts[id][0])}</b><div class="detail-text"><p>${esc(content.artifacts[id][2])}</p></div>`,
+    open: (id) => dialog("", relicInfoMarkup(id)),
+    tapFirst: true,
+  });
 }
 // Turns the page of an endless Collection list: Page Up, Page Down, Home and End, and a controller's triggers.
 // Returns the first tile then on show, so a controller's selection can go there.
@@ -20288,9 +20365,9 @@ function inspectHovered() {
 function stepTab(dir, from = null) {
   const area = modal.open ? modal : app,
     rows = [
+      ".collection-nav button",
       '[role="tablist"] [role="tab"]',
       ".draft-tabs [data-draft-tab]",
-      ".collection-nav button",
     ];
   if (from)
     rows.sort(
@@ -21994,7 +22071,7 @@ function packCardsFilter() {
   const { themes, types } = packFilterOptions(content),
     opt = (value, label) =>
       `<option value="${esc(value)}" ${value === collectionPackCards ? "selected" : ""}>${esc(label)}</option>`;
-  return `<label>Cards<select data-collection-filter="pack-cards">${opt("", "Any card")}<optgroup label="${esc(tr("Support"))}">${themes.map((x) => opt("theme:" + x, PACK_FILTER_LABELS[x] || x)).join("")}</optgroup><optgroup label="${esc(tr("Monster Type"))}">${types.map((x) => opt("race:" + x, x)).join("")}</optgroup></select></label>`;
+  return `<select data-collection-filter="pack-cards" aria-label="Cards">${opt("", "Any card")}<optgroup label="${esc(tr("Support"))}">${themes.map((x) => opt("theme:" + x, PACK_FILTER_LABELS[x] || x)).join("")}</optgroup><optgroup label="${esc(tr("Monster Type"))}">${types.map((x) => opt("race:" + x, x)).join("")}</optgroup></select>`;
 }
 // The Collection's filter definitions: [key, current value, option list].
 function collectionFilters() {
@@ -22143,7 +22220,7 @@ async function inspectPack(pid, filter = "") {
   loadActiveFavourites();
   dialog(
     pack.name,
-    `<div class="pack-fav-row">${packFavouriteToggle(pid)}</div>${modLockText(state.profile, "pack", pid) ? `<p class="pack-summary mod-lock">${esc(modLockText(state.profile, "pack", pid))}</p>` : ""}<p class="pack-summary pack-details" data-no-i18n>${packDetailsHtml(packTermCounts(content, pid), packDescription(pack))}</p><section data-pack-inspection><p>Loading card odds…</p></section>`,
+    `<div class="window-body pack-window"><div class="pack-head"><img src="${packPicture(pid)}" alt=""><div class="pack-found"><small>${new Set([...(pack.common || []), ...(pack.rare || [])]).size} cards</small></div></div>${modLockText(state.profile, "pack", pid) ? `<p class="pack-summary mod-lock">${esc(modLockText(state.profile, "pack", pid))}</p>` : ""}<p class="pack-summary pack-details" data-no-i18n>${packDetailsHtml(packTermCounts(content, pid), packDescription(pack))}</p><section data-pack-inspection><p>Loading card odds…</p></section></div><div class="window-actions pack-fav-row">${packFavouriteToggle(pid)}</div>`,
   );
 
   const panel = modal.querySelector("[data-pack-inspection]");
@@ -22216,7 +22293,17 @@ async function inspectPack(pid, filter = "") {
       starred = (id) => cardMark(markRun, id) === 1,
       stars = entries.filter((x) => starred(x.id)).length;
 
-    panel.innerHTML = `<label>Sort by <select data-pack-sort><option value="rarity">Rarity (rarest pulls first)</option><option value="frame">Card frame</option><option value="unregistered">Unregistered first</option></select></label>${packSearchInput()}<small class="muted pack-registration-count">${unregistered} / ${entries.length} cards unregistered · Odds per ${packCardCount(pid)}-card pack, rounded</small>${stars ? `<small class="pack-star-count" title="Your ★ cards in this pack"><b>★</b> <span>${stars}</span></small>` : ""}<div class="pack-term-filter" role="status" hidden></div><div class="cardgrid"></div><button data-pack-more>Show more</button>`;
+    modal
+      .querySelector(".pack-found")
+      .insertAdjacentHTML(
+        "beforeend",
+        progressLine(
+          entries.length - unregistered,
+          entries.length,
+          "registered",
+        ),
+      );
+    panel.innerHTML = `<label>Sort by <select data-pack-sort><option value="rarity">Rarity (rarest pulls first)</option><option value="frame">Card frame</option><option value="unregistered">Unregistered first</option></select></label>${packSearchInput()}<small class="muted pack-registration-count">Odds per ${packCardCount(pid)}-card pack, rounded</small>${stars ? `<small class="pack-star-count" title="Your ★ cards in this pack"><b>★</b> <span>${stars}</span></small>` : ""}<div class="pack-term-filter" role="status" hidden></div><div class="cardgrid"></div><button data-pack-more>Show more</button>`;
 
     const select = panel.querySelector("select"),
       grid = panel.querySelector(".cardgrid"),
@@ -22240,12 +22327,22 @@ async function inspectPack(pid, filter = "") {
       if (termFilter)
         chip.innerHTML = `<span data-no-i18n>${translateWith("Showing only {0}", `<b>${esc(termFilter.label)}</b>`)}</span> <small>${list.length} / ${entries.length}</small><button type="button" class="pack-term-clear" data-pack-term-clear aria-label="Clear filter" title="Clear filter">✕</button>`;
       sorted = sortPackCards(list, select.value, card, registeredCard);
+      // Sorted by rarity, each printed rarity stands under its own heading.
+      const rarity = select.value === "rarity" ? packRarities(pack) : null;
+      if (rarity) sorted.sort((a, b) => rarity.rank(a.id) - rarity.rank(b.id));
+      let heading = null;
+      const title = (id) => {
+        const name = rarity?.name(id);
+        if (!name || name === heading) return "";
+        heading = name;
+        return `<h3 class="pack-rarity" data-rarity="${name}"><span>${name}</span><small data-no-i18n>${sorted.filter((x) => rarity.name(x.id) === name).length}</small></h3>`;
+      };
       grid.innerHTML = sorted.length
         ? sorted
             .slice(0, shown)
             .map(
               (x) =>
-                `<button class="cardbtn" data-preview="${x.id}" data-inspect="${x.id}" aria-label="${esc(card(x.id)?.name || "Card")} · ${x.locked ? "Locked" : formatPackChance(x.chance)}"><img draggable="false" loading="lazy" src="${image(x.id)}" alt="${esc(card(x.id)?.name || "Card")}">${starred(x.id) ? '<i class="card-mark yes pack-star" aria-hidden="true">★</i>' : ""}<span>${x.locked ? "Locked" : formatPackChance(x.chance)}</span></button>`,
+                `${title(x.id)}<button class="cardbtn" data-preview="${x.id}" data-inspect="${x.id}" aria-label="${esc(card(x.id)?.name || "Card")} · ${x.locked ? "Locked" : formatPackChance(x.chance)}"><img draggable="false" loading="lazy" src="${image(x.id)}" alt="${esc(card(x.id)?.name || "Card")}">${starred(x.id) ? '<i class="card-mark yes pack-star" aria-hidden="true">★</i>' : ""}<span>${x.locked ? "Locked" : formatPackChance(x.chance)}</span></button>`,
             )
             .join("")
         : '<p class="muted pack-term-empty">No cards in this pack match.</p>';
@@ -22542,9 +22639,9 @@ async function renderReplays() {
     esc,
     language: document.documentElement.lang,
   });
-  shell(
-    "Collection",
-    `${collectionNavigation("replays")}<div class="replay-tools"><p class="muted">The last 100 duels on this device.</p>${btn("Open a replay file", "open-replay-file")}</div><div class="scroll">${
+  collectionPage(
+    "replays",
+    `<div class="replay-tools"><p class="muted">The last 100 duels on this device.</p>${btn(`${COLLECTION_ICONS.folder}<span>Open a replay file</span>`, "open-replay-file")}</div><div class="scroll">${
       tiles
         ? `<div class="replay-grid">${tiles}</div>`
         : '<div class="panel"><h2>No replays yet</h2><p>Your next duels are saved here.</p></div>'
@@ -22752,22 +22849,27 @@ const runDetailsMarkup = (row) =>
   runTimelineMarkup(row);
 // Draws the run history (Collection tab) with its runs and records views.
 function renderRunHistory() {
-  const rows = runHistoryRows();
-  shell(
-    "Collection",
-    `${collectionNavigation("history")}<div class="history-views">${[
-      ["runs", "Runs"],
-      ["records", "Records"],
-    ]
-      .map(([kind, label]) =>
-        btn(
-          label,
-          "history-view",
-          `data-view="${kind}" aria-pressed="${historyView === kind}"`,
-          historyView === kind ? "primary" : "",
-        ),
-      )
-      .join("")}</div><div class="scroll run-history">${
+  const rows = runHistoryRows(),
+    figure = (value, label) =>
+      `<span><b data-no-i18n>${value}</b><small>${label}</small></span>`;
+  collectionPage(
+    "history",
+    `${kindTabs(
+      [
+        ["runs", "Runs"],
+        ["records", "Records"],
+      ],
+      'data-do="history-view" data-view',
+      historyView,
+      "Run History",
+    )}${
+      rows.length
+        ? `<div class="history-figures">${figure(rows.length, "Runs")}${figure(rows.filter((row) => row.result === "complete").length, "Runs won")}${figure(
+            rows.reduce((sum, row) => sum + (row.round || 0), 0),
+            "Duels won",
+          )}</div>`
+        : ""
+    }<div class="scroll run-history">${
       (historyView === "records"
         ? characterRecordsMarkup(rows)
         : rows
@@ -22972,9 +23074,11 @@ const CHARACTER_LIST_SORTS = [
     ["name", "A–Z"],
   ],
   CHARACTER_LEVELS = [-1, 0, 1, 2, 3, 4, 5, 6];
+// The palette's red, gold or green (styles/mobile/_palette.scss) for a share of 0 to 1.
+const rateColor = (share) =>
+  share < 1 / 3 ? "#f9b0b8" : share < 2 / 3 ? "#f7dfa0" : "#b2e5c4";
 // Coloured by the player's run win rate: red low, green high (most duelists win 10-30% of runs).
-const charRateColor = (rate) =>
-  `hsl(${Math.round(120 * Math.min(1, rate / 0.35))},62%,52%)`;
+const charRateColor = (rate) => rateColor(rate / 0.35);
 // Best/Lowest put duelists with under 10 runs last.
 function sortCharacterList(rows) {
   // Under 10 runs is too few for a fair rate.
@@ -23285,8 +23389,7 @@ const CPU_LIST_SORTS = [
   ["name", "A–Z"],
 ];
 // Coloured by the CPU's win rate: green is easy for players, red is tough (most CPUs sit under 30%).
-const cpuRateColor = (rate) =>
-  `hsl(${Math.round(120 * (1 - Math.min(1, rate * 2.2)))},62%,52%)`;
+const cpuRateColor = (rate) => rateColor(1 - rate * 2.2);
 // True on wide screens (760 px and up), where the CPU statistics use a split view.
 const cpuWide = () => matchMedia("(min-width: 760px)").matches;
 // rows: player-side {w,l}; the CPU won l. Toughest/Easiest put opponents with under 10 duels last.
@@ -23827,6 +23930,26 @@ async function updateCoinMilestones(silent = false) {
 }
 
 // Personal statistics on this device: runs, wins, play time and records.
+// How many of the recorded runs each duelist won, the most wins first (mockup 39).
+function duelistWinsMarkup(rows) {
+  const tally = new Map();
+  for (const row of rows) {
+    if (!content.characters[row.character]) continue;
+    const total = tally.get(row.character) || { runs: 0, wins: 0 };
+    total.runs++;
+    total.wins += row.result === "complete";
+    tally.set(row.character, total);
+  }
+  if (!tally.size) return "";
+  return `<section class="duelist-wins"><h2>Runs won by duelist</h2>${[...tally]
+    .sort(([, a], [, b]) => b.wins - a.wins || b.runs - a.runs)
+    .map(
+      ([id, { runs, wins }]) =>
+        `<div><img loading="lazy" decoding="async" src="assets/${esc(content.characters[id].sprite)}" alt=""><b>${esc(content.characters[id].name)}</b><progress max="${runs}" value="${wins}"></progress><span data-no-i18n>${wins} / ${runs}</span></div>`,
+    )
+    .join("")}</section>`;
+}
+
 function renderPersonalStats() {
   const profile = state.profile,
     rows = state.history || profile.run_history || [],
@@ -23853,7 +23976,7 @@ function renderPersonalStats() {
 
   shell(
     "Stats",
-    `${statsNavigation("personal")}<div class="scroll personal-stats">${statsSince(Number.isFinite(first) && first * 1000)}<div class="personal-stat-grid">${metrics.map(([name, count]) => `<article class="panel"><strong>${Number(count).toLocaleString()}</strong><span>${name}</span></article>`).join("")}</div><section class="device-records"><div class="device-record-tabs" role="tablist">${[
+    `${statsNavigation("personal")}<div class="scroll personal-stats">${statsSince(Number.isFinite(first) && first * 1000)}<div class="personal-stat-grid">${metrics.map(([name, count]) => `<article class="panel"><strong>${Number(count).toLocaleString()}</strong><span>${name}</span></article>`).join("")}</div>${duelistWinsMarkup(rows)}<section class="device-records"><div class="device-record-tabs" role="tablist">${[
       ["collectors", "Fallen Ultimate Collectors"],
       ["opponents", "Opponents"],
       ["online", "Online"],

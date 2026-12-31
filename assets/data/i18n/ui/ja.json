@@ -8272,5 +8272,15 @@
  "{0} links": "{0}つ",
  "LP left": "残りLP",
  "Biggest hit": "最大ダメージ",
- "Turns": "ターン"
+ "Turns": "ターン",
+ "Champions": "覇者",
+ "registered": "登録済み",
+ "completed": "達成",
+ "discovered": "発見済み",
+ "Card text and effects": "テキストと効果",
+ "Card types": "カードの種類",
+ "All achievements": "すべて",
+ "Runs won by duelist": "決闘者別クリア回数",
+ "Mine": "自分",
+ "Global": "全体"
 }

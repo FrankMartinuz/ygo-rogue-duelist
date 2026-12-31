@@ -47224,5 +47224,65 @@
   "en": "Turns",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Champions",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "registered",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "completed",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "discovered",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Card text and effects",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Card types",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "All achievements",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Runs won by duelist",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Mine",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Global",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

@@ -56946,3 +56946,2189 @@ body.toss-animating .lesson-coach {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+/* ==== The Collection (mockups 30-38; src/collection/collection-desk.js) ====
+   Eight sections always on show: a 4x2 grid under the header on phones, a column at the left on wide screens. Then one
+   line with search, filters and sort, the page's tabs, and the list. Wide screens keep the card or relic in hand in a
+   column at the right. Older rules reach these parts with long selectors, so every rule here weighs an id (:not(#_)). */
+/* Read by screen readers only. */
+.page.collection-page:not(#_) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: #1c1e2b !important;
+}
+.page.collection-page:not(#_) > .game-vector-background {
+  display: none;
+}
+.page.collection-page:not(#_) > header {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.page.collection-page:not(#_) > header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+}
+.page.collection-page:not(#_) > header .tools > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.page.collection-page:not(#_) {
+  /* ---- The sections ---- */
+}
+.page.collection-page:not(#_) > .collection-nav {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 16px 14px;
+  margin: 0;
+  background: none;
+}
+.page.collection-page:not(#_) > .collection-nav > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) > .collection-nav > button > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.page.collection-page:not(#_) > .collection-nav > button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 54px;
+  padding: 5px 3px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #bcc2da;
+  white-space: normal;
+}
+.page.collection-page:not(#_) > .collection-nav > button > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page.collection-page:not(#_) > .collection-nav > button > .tab-full {
+  display: none;
+}
+.page.collection-page:not(#_) > .collection-nav > button.primary {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.collection-page:not(#_) {
+  /* ---- The page ---- */
+}
+.page.collection-page:not(#_) > .collection-main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 16px 0;
+  overflow: hidden;
+  background: #272a3b;
+}
+.page.collection-page:not(#_) > .collection-main > * {
+  flex: none;
+  margin: 0;
+}
+.page.collection-page:not(#_) > .collection-main > :is(.scroll, .collection-body) {
+  flex: 1 1 0;
+  min-height: 0;
+  padding-block: 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+.page.collection-page:not(#_) > .collection-main > .collection-body {
+  gap: 8px;
+  padding: 0;
+  overflow: hidden;
+  /* The letters stand in the page's margin. */
+  margin-right: -12px;
+}
+.page.collection-page:not(#_) > .collection-main > .collection-body > .scroll {
+  flex: 1;
+  padding-block: 3px 16px;
+  scrollbar-width: none;
+}
+.page.collection-page:not(#_) > .collection-main h2 {
+  margin: 6px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.page.collection-page:not(#_) .collection-tools {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 11px;
+  align-items: stretch;
+  padding: 0;
+}
+.page.collection-page:not(#_) .collection-tools:empty {
+  display: none;
+}
+.page.collection-page:not(#_) {
+  /* ---- Search, filters, sort ---- */
+}
+.page.collection-page:not(#_) .collection-find {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.page.collection-page:not(#_) .collection-search {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  flex: 1;
+  flex-direction: row-reverse;
+  gap: 0;
+  max-width: none;
+}
+.page.collection-page:not(#_) .collection-search:focus-within {
+  background: #4b5070;
+}
+.page.collection-page:not(#_) .collection-search > input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 44px;
+  min-height: 0;
+  padding: 0 10px 0 0;
+  font-size: 16px;
+  color: #f6f4fb;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+.page.collection-page:not(#_) .collection-search > input::placeholder {
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .collection-search > button > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.page.collection-page:not(#_) .collection-search > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  min-width: 0;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  color: #bcc2da;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .collection-pick {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .collection-pick > svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+.page.collection-page:not(#_) .collection-pick {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.page.collection-page:not(#_) .collection-pick.on, .page.collection-page:not(#_) .collection-pick:is([aria-expanded=true], [aria-pressed=true]) {
+  color: #1c1e2b;
+  background: #a9cff9;
+}
+.page.collection-page:not(#_) .collection-pick > b {
+  position: absolute;
+  inset: 3px 3px auto auto;
+  min-width: 16px;
+  font-size: 11px;
+  line-height: 16px;
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.collection-page:not(#_) .collection-pick > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+}
+.page.collection-page:not(#_) .collection-pick:focus-within {
+  outline: 2px solid #a9cff9;
+  outline-offset: -2px;
+}
+.page.collection-page:not(#_) .collection-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.page.collection-page:not(#_) .collection-more[hidden] {
+  display: none;
+}
+.page.collection-page:not(#_) .collection-more > select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+}
+.page.collection-page:not(#_) {
+  /* The tabs above say the type already. */
+}
+.page.collection-page:not(#_) .collection-more > [data-collection-filter=type] {
+  display: none;
+}
+.page.collection-page:not(#_) .collection-effects {
+  display: flex;
+  grid-column: 1/-1;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .collection-effects > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+.page.collection-page:not(#_) .collection-effects > span {
+  order: 3;
+}
+.page.collection-page:not(#_) {
+  /* ---- Tabs of a page ---- */
+}
+.page.collection-page:not(#_) :is(.collection-kinds, .relic-tabs) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.page.collection-page:not(#_) :is(.collection-kinds, .relic-tabs) > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1 0 auto;
+  gap: 5px;
+  padding: 4px 11px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #bcc2da;
+  white-space: nowrap;
+}
+.page.collection-page:not(#_) :is(.collection-kinds, .relic-tabs) > button:is([aria-pressed=true], [aria-selected=true]) {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.collection-page:not(#_) :is(.collection-kinds, .relic-tabs) > button small {
+  color: inherit;
+  opacity: 1;
+}
+.page.collection-page:not(#_) .relic-tabs > button {
+  flex: 1 1 0;
+  white-space: normal;
+}
+.page.collection-page:not(#_) .jump-bar {
+  --jump-bar-background: #272a3b;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 0 0 10px;
+  margin: 0;
+}
+.page.collection-page:not(#_) .jump-bar > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1 0 auto;
+  gap: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .jump-bar > button.active {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.collection-page:not(#_) .jump-bar > button small {
+  font-size: 13px;
+  color: inherit;
+}
+.page.collection-page:not(#_) {
+  /* ---- How much of it is found ---- */
+}
+.page.collection-page:not(#_) .collection-progress {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  font-size: 14px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .collection-progress > b {
+  font-size: 16px;
+  color: #f6f4fb;
+  white-space: nowrap;
+}
+.page.collection-page:not(#_) .collection-progress > progress {
+  appearance: none;
+  height: 8px;
+  overflow: hidden;
+  background: #4b5070;
+  border: 0;
+  border-radius: 0;
+}
+.page.collection-page:not(#_) .collection-progress > progress::-webkit-progress-bar {
+  background: #4b5070;
+  border-radius: 0;
+}
+.page.collection-page:not(#_) .collection-progress > progress::-webkit-progress-value {
+  background: #f7dfa0;
+  border-radius: 0;
+}
+.page.collection-page:not(#_) .collection-progress > progress::-moz-progress-bar {
+  background: #f7dfa0;
+}
+.page.collection-page:not(#_) .collection-progress > progress {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+}
+.page.collection-page:not(#_) .collection-tools > .collection-progress {
+  flex: none;
+}
+.page.collection-page:not(#_) .collection-count {
+  font-size: 13px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .collection-empty {
+  grid-column: 1/-1;
+  padding: 24px 0;
+  font-size: 15px;
+  color: #bcc2da;
+  text-align: center;
+}
+.page.collection-page:not(#_) {
+  /* ---- Tiles ---- */
+}
+.page.collection-page:not(#_) .cardgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+}
+.page.collection-page:not(#_) .cardbtn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .cardbtn > img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  object-fit: fill;
+}
+.page.collection-page:not(#_) .cardbtn > span {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-align: center;
+}
+.page.collection-page:not(#_) .cardbtn > small {
+  margin-top: -4px;
+  font-size: 13px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .cardbtn:focus-visible {
+  outline: 3px solid #ffbf9f;
+  outline-offset: 0;
+}
+.page.collection-page:not(#_) .card-list .cardbtn.in-hand {
+  outline: 3px solid #ffbf9f;
+  outline-offset: 0;
+}
+.page.collection-page:not(#_) .collection-main .scroll {
+  padding-inline: 3px;
+  margin-inline: -3px;
+}
+.page.collection-page:not(#_) .card-list .cardbtn > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.page.collection-page:not(#_) .card-list .cardbtn:not(.card-registered) > img {
+  filter: grayscale(1) brightness(0.55);
+}
+.page.collection-page:not(#_) .letter-bar {
+  padding: 0 0 12px;
+}
+.page.collection-page:not(#_) .letter-bar button {
+  border-radius: 0;
+}
+.page.collection-page:not(#_) .letter-bar button.active {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.collection-page:not(#_) .letter-bubble {
+  border-radius: 0;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page.collection-page:not(#_) {
+  /* Packs */
+}
+.page.collection-page:not(#_) [data-section=packs] .cardgrid, .page.collection-page:not(#_):has([data-section=packs]) .cardgrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+.page.collection-page:not(#_) .collection-pack > .pack-star,
+.page.collection-page:not(#_) .collection-pack > button:not(.cardbtn) {
+  top: 4px;
+  right: 4px;
+}
+.page.collection-page:not(#_) {
+  /* Relics */
+}
+.page.collection-page:not(#_) .collection-relic-art {
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  aspect-ratio: 1;
+  background: #1c1e2b;
+}
+.page.collection-page:not(#_) .collection-relic-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.page.collection-page:not(#_):has([data-section=relics]) .cardgrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.page.collection-page:not(#_) .cardbtn:has(> .collection-relic-art) > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.page.collection-page:not(#_) .cardbtn.in-hand > .collection-relic-art {
+  box-shadow: inset 0 0 0 3px #ffbf9f;
+  outline: 0;
+  padding: 3px;
+}
+.page.collection-page:not(#_) .relic-undiscovered {
+  opacity: 1;
+}
+.page.collection-page:not(#_) {
+  /* ---- The card or relic in hand ---- */
+}
+.page.collection-page:not(#_) .collection-detail {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  display: grid;
+  grid-template: auto 1fr/58px minmax(0, 1fr) 44px;
+  gap: 2px 12px;
+  align-items: start;
+  padding: 12px;
+  background: #353950;
+}
+.page.collection-page:not(#_) .collection-detail[hidden] {
+  display: none;
+}
+.page.collection-page:not(#_) .collection-detail > img {
+  grid-row: 1/3;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: #1c1e2b;
+}
+.page.collection-page:not(#_) .collection-detail > b {
+  font-size: 16px;
+  line-height: 1.2;
+}
+.page.collection-page:not(#_) .collection-detail .detail-text {
+  grid-column: 2/3;
+  max-height: 78px;
+  overflow: hidden auto;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.page.collection-page:not(#_) .collection-detail .detail-text p {
+  margin: 0;
+  white-space: pre-line;
+}
+.page.collection-page:not(#_) .collection-detail .detail-text :is(h3, .card-text) {
+  display: none;
+}
+.page.collection-page:not(#_) .collection-detail .inspect-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  margin: 0 0 12px;
+}
+.page.collection-page:not(#_) .collection-detail .inspect-facts > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.page.collection-page:not(#_) .collection-detail .inspect-facts small {
+  display: block;
+  font-size: 12px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .collection-detail :is(.pixel-badge, .genre-icon) {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.page.collection-page:not(#_) .collection-detail .effect-icons {
+  display: none;
+}
+.page.collection-page:not(#_) .detail-open {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .detail-open > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.page.collection-page:not(#_) .detail-open {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-area: 1/3/3/4;
+  align-self: center;
+  width: 44px;
+  background: #4b5070;
+}
+.page.collection-page:not(#_) .detail-open > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.page.collection-page:not(#_) .collection-main[data-section=cards] > .collection-detail {
+  display: none;
+}
+.page.collection-page:not(#_) {
+  /* ---- My decks ---- */
+}
+.page.collection-page:not(#_) .collection-new-deck {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .collection-new-deck > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.page.collection-page:not(#_) .collection-new-deck {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #33201c;
+  background: #ffbf9f;
+  flex-direction: row;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 700;
+}
+.page.collection-page:not(#_) .collection-decks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+}
+.page.collection-page:not(#_) .collection-deck-wrap {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background: #353950;
+}
+.page.collection-page:not(#_) .collection-deck-cards {
+  display: flex;
+  gap: 4px;
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+.page.collection-page:not(#_) .collection-deck-cards > img {
+  width: 40px;
+  height: auto;
+  aspect-ratio: 59/86;
+  margin: 0;
+  transform: none;
+}
+.page.collection-page:not(#_) .collection-deck-name {
+  display: block;
+  padding: 0;
+  text-align: left;
+  background: none;
+}
+.page.collection-page:not(#_) .collection-deck-name > * {
+  display: block;
+}
+.page.collection-page:not(#_) .collection-deck-name > strong {
+  margin-bottom: 3px;
+  font-size: 16px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.page.collection-page:not(#_) .collection-deck-name > small {
+  font-size: 14px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .collection-deck-sprite {
+  width: 48px;
+  height: 58px;
+  object-fit: cover;
+  object-position: top;
+  background: #3f5684;
+}
+.page.collection-page:not(#_) .collection-deck-actions {
+  display: flex;
+  grid-column: 1/-1;
+  gap: 8px;
+}
+.page.collection-page:not(#_) .collection-deck-actions > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .collection-deck-actions > button > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.page.collection-page:not(#_) .collection-deck-actions > button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: static;
+  flex-direction: row;
+  font-size: 15px;
+  font-weight: 700;
+  background: #4b5070;
+}
+.page.collection-page:not(#_) .collection-deck-actions > .collection-deck {
+  flex: 1;
+}
+.page.collection-page:not(#_) .collection-deck-actions > .collection-deck-delete {
+  width: 48px;
+  height: 44px;
+}
+.page.collection-page:not(#_) {
+  /* ---- Runs ---- */
+}
+.page.collection-page:not(#_) .history-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.page.collection-page:not(#_) .history-figures > span {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  padding: 9px 6px;
+  text-align: center;
+  background: #353950;
+}
+.page.collection-page:not(#_) .history-figures b,
+.page.collection-page:not(#_) .history-figures small {
+  display: block;
+}
+.page.collection-page:not(#_) .history-figures b {
+  font-size: 19px;
+}
+.page.collection-page:not(#_) .history-figures small {
+  font-size: 13px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .run-history-row {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  position: relative;
+  display: grid;
+  grid-template: auto/54px minmax(0, 1fr) auto 26px;
+  grid-template-areas: none;
+  gap: 10px 12px;
+  align-items: center;
+  padding: 10px 10px 10px 12px;
+  margin: 0 0 8px;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  contain-intrinsic-size: auto 80px;
+}
+.page.collection-page:not(#_) .run-history-row > * {
+  grid-area: auto;
+}
+.page.collection-page:not(#_) .run-history-row > :is(.run-numbers, .run-loss, .run-relics, .run-details) {
+  grid-column: 1/-1;
+}
+.page.collection-page:not(#_) .run-history-row > .run-numbers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+}
+.page.collection-page:not(#_) .run-history-row > .run-numbers small {
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .run-history-row > .run-loss {
+  margin: 0;
+  font-size: 14px;
+}
+.page.collection-page:not(#_) .run-history-row {
+  /* What the arrow opens lies over its button's tap area, which is the whole row. */
+}
+.page.collection-page:not(#_) .run-history-row > :is(.run-history-card, .run-numbers, .run-relics, .run-details) {
+  z-index: 1;
+}
+.page.collection-page:not(#_) .run-history-row:has(> .run-details-button[aria-expanded=false]) > :is(.run-numbers, .run-loss, .run-relics) {
+  display: none;
+}
+.page.collection-page:not(#_) .run-history-row h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.page.collection-page:not(#_) .run-history-card {
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  position: relative;
+  width: 54px;
+  height: 58px;
+  background: #3f5684;
+}
+.page.collection-page:not(#_) .run-history-card > img {
+  object-fit: cover;
+  object-position: top;
+}
+.page.collection-page:not(#_) .run-lost > .run-history-card {
+  background: #7b4457;
+}
+.page.collection-page:not(#_) .run-name p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .run-result {
+  align-self: center;
+  min-width: 0;
+  padding: 4px 9px;
+  font-size: 13px;
+  color: #f6f4fb;
+  background: #7b4457;
+  border-radius: 0;
+}
+.page.collection-page:not(#_) .run-won > .run-result {
+  color: #f6f4fb;
+  background: #3c6555;
+}
+.page.collection-page:not(#_) .run-details-button > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.page.collection-page:not(#_) .run-details-button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .run-details-button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.page.collection-page:not(#_) .run-details-button[aria-expanded=true] > svg {
+  transform: rotate(90deg);
+}
+.page.collection-page:not(#_) .run-details-button:focus-visible {
+  outline: 0;
+}
+.page.collection-page:not(#_) .run-details-button:focus-visible::after {
+  box-shadow: inset 0 0 0 3px #ffbf9f;
+}
+.page.collection-page:not(#_) .run-details:not([hidden]) {
+  min-width: 0;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .page.collection-page:not(#_) .character-records :is(th, td) {
+    padding-inline: 4px;
+    letter-spacing: 0;
+  }
+  .page.collection-page:not(#_) .character-records thead th {
+    font-size: 10px;
+    hyphens: auto;
+  }
+  .page.collection-page:not(#_) .character-records th[scope=row] {
+    gap: 6px;
+  }
+}
+.page.collection-page:not(#_) {
+  /* ---- Replays ---- */
+}
+.page.collection-page:not(#_) .replay-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  align-items: stretch;
+  padding: 0;
+}
+.page.collection-page:not(#_) .replay-tools p {
+  margin: 0;
+  font-size: 14px;
+}
+.page.collection-page:not(#_) .replay-tools button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .replay-tools button > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.page.collection-page:not(#_) .replay-tools button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+.page.collection-page:not(#_) .replay-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.page.collection-page:not(#_) .replay-tile {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  background: #353950;
+}
+.page.collection-page:not(#_) .replay-poster {
+  display: flex;
+  gap: 3px;
+  height: auto;
+  background: none;
+}
+.page.collection-page:not(#_) .replay-side {
+  display: flex;
+  flex: none;
+  width: 44px;
+  height: 54px;
+  overflow: hidden;
+  background: #3f5684;
+}
+.page.collection-page:not(#_) .replay-side + .replay-side {
+  background: #7b4457;
+}
+.page.collection-page:not(#_) .replay-side img {
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: top;
+}
+.page.collection-page:not(#_) .replay-names {
+  padding-left: 4px;
+}
+.page.collection-page:not(#_) .replay-names > b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.page.collection-page:not(#_) .replay-names > time {
+  font-size: 13px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .replay-tile > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .replay-tile > button > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.page.collection-page:not(#_) .replay-tile > button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: static;
+  width: 44px;
+  height: 44px;
+  background: #4b5070;
+}
+.page.collection-page:not(#_) .replay-tile > button.replay-watch {
+  color: #1c1e2b;
+  background: #a9cff9;
+}
+.page.collection-page:not(#_) .replay-tile > button::after {
+  content: none;
+}
+.page.collection-page:not(#_) {
+  /* ---- Ultimate Collectors ---- */
+}
+.page.collection-page:not(#_) .collector-leader-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+}
+.page.collection-page:not(#_) .collector-leader-grid > .collector-slot {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0 0 10px;
+  text-align: left;
+  background: #1c1e2b;
+}
+.page.collection-page:not(#_) .collector-leader-grid > .collector-slot > img {
+  width: 100%;
+  height: 96px;
+  margin-bottom: 5px;
+  object-fit: cover;
+  object-position: top;
+  background: #5a4d88;
+}
+.page.collection-page:not(#_) .collector-leader-grid > .collector-slot > span,
+.page.collection-page:not(#_) .collector-leader-grid > .collector-slot > small {
+  padding: 0 10px;
+  overflow-wrap: anywhere;
+}
+.page.collection-page:not(#_) .collector-leader-grid > .collector-slot > .collector-slot-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.page.collection-page:not(#_) .collector-leader-grid > .collector-slot > .collector-rank {
+  font-size: 13px;
+}
+.page.collection-page:not(#_) .collector-leader-grid > .collector-slot > small {
+  font-size: 13px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) {
+  /* ---- Achievements ---- */
+}
+.page.collection-page:not(#_) .achievement-tools {
+  justify-content: flex-start;
+}
+.page.collection-page:not(#_) .achievement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.page.collection-page:not(#_) .achievement {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  display: grid;
+  grid-template: 1fr auto/48px minmax(0, 1fr) auto;
+  gap: 10px 12px;
+  align-items: center;
+  padding: 12px;
+  margin: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.page.collection-page:not(#_) .achievement > progress {
+  appearance: none;
+  height: 8px;
+  overflow: hidden;
+  background: #4b5070;
+  border: 0;
+  border-radius: 0;
+}
+.page.collection-page:not(#_) .achievement > progress::-webkit-progress-bar {
+  background: #4b5070;
+  border-radius: 0;
+}
+.page.collection-page:not(#_) .achievement > progress::-webkit-progress-value {
+  background: #f7dfa0;
+  border-radius: 0;
+}
+.page.collection-page:not(#_) .achievement > progress::-moz-progress-bar {
+  background: #f7dfa0;
+}
+.page.collection-page:not(#_) .achievement > progress {
+  grid-column: 1/3;
+  width: 100%;
+}
+.page.collection-page:not(#_) .achievement.complete > progress::-webkit-progress-value {
+  background: #b2e5c4;
+}
+.page.collection-page:not(#_) .achievement.complete > progress::-moz-progress-bar {
+  background: #b2e5c4;
+}
+.page.collection-page:not(#_) .achievement-art {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  object-position: top;
+  background: #3f5684;
+}
+.page.collection-page:not(#_) .achievement-text {
+  grid-column: 2/4;
+}
+.page.collection-page:not(#_) .achievement-text > h3 {
+  display: block;
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+.page.collection-page:not(#_) .achievement-text > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #f6f4fb;
+}
+.page.collection-page:not(#_) .achievement-text > small {
+  font-size: 13px;
+  color: #bcc2da;
+}
+.page.collection-page:not(#_) .complete > .achievement-text {
+  grid-column: 2/3;
+}
+.page.collection-page:not(#_) .achievement-done > svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.page.collection-page:not(#_) .achievement-done {
+  color: #b2e5c4;
+}
+.page.collection-page:not(#_) .achievement-count {
+  min-width: 40px;
+  font-size: 14px;
+  text-align: right;
+  white-space: nowrap;
+}
+.page.collection-page:not(#_) {
+  /* ==== Wide screens: sections at the left, the tile in hand at the right ==== */
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .page.collection-page:not(#_) {
+    display: grid;
+    grid-template: auto minmax(0, 1fr)/280px minmax(0, 1fr);
+  }
+  .page.collection-page:not(#_) > header {
+    grid-column: 1/-1;
+    padding: 14px 28px;
+  }
+  .page.collection-page:not(#_) > .collection-nav {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 8px 18px 18px 28px;
+    overflow: hidden auto;
+  }
+  .page.collection-page:not(#_) > .collection-nav > button > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .page.collection-page:not(#_) > .collection-nav > button {
+    flex-direction: row;
+    gap: 12px;
+    justify-content: flex-start;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  .page.collection-page:not(#_) > .collection-nav > button > .tab-full {
+    display: block;
+  }
+  .page.collection-page:not(#_) > .collection-nav > button > .tab-short {
+    display: none;
+  }
+  .page.collection-page:not(#_) > .collection-main {
+    gap: 14px;
+    padding: 22px 28px 0;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail {
+    display: grid;
+    grid-template: auto minmax(0, 1fr)/minmax(0, 1fr) 320px;
+    column-gap: 0;
+    padding-right: 0;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > :not(.collection-detail) {
+    grid-column: 1;
+    margin-right: 28px;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > .collection-body {
+    margin-right: 16px;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > .collection-detail {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1/2/3/3;
+    gap: 14px;
+    align-items: stretch;
+    padding: 22px 28px;
+    margin: -22px 0 0;
+    clip-path: none;
+    background: #1c1e2b;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > .collection-detail[hidden] {
+    display: none;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > .collection-detail > img {
+    width: 100%;
+    height: auto;
+    max-height: 46%;
+    object-fit: contain;
+    background: none;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > .collection-detail > b {
+    font-size: 19px;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > .collection-detail .detail-text {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    font-size: 15px;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > .collection-detail > .detail-open {
+    gap: 10px;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 700;
+    background: #353950;
+  }
+  .page.collection-page:not(#_) > .collection-main.has-detail > .collection-detail > .detail-open > span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .page.collection-page:not(#_) .jump-bar {
+    flex-wrap: wrap;
+  }
+  .page.collection-page:not(#_) .cardgrid {
+    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+    gap: 12px;
+  }
+  .page.collection-page:not(#_):has([data-section=packs]) .cardgrid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px 16px;
+  }
+  .page.collection-page:not(#_):has([data-section=relics]) .cardgrid {
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  }
+  .page.collection-page:not(#_) .collection-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  }
+  .page.collection-page:not(#_) .collection-effects {
+    grid-column: auto;
+  }
+  .page.collection-page:not(#_) .collection-decks {
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  }
+  .page.collection-page:not(#_) .collection-deck-cards > img {
+    width: 48px;
+  }
+  .page.collection-page:not(#_) .achievement-grid {
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 12px;
+  }
+  .page.collection-page:not(#_) .collector-leader-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  .page.collection-page:not(#_) .collector-leader-grid > .collector-slot > img {
+    height: 150px;
+  }
+}
+.page.collection-page:not(#_) {
+  /* ==== Phones held sideways: the sections in one line ==== */
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .page.collection-page:not(#_) > header {
+    padding-block: calc(6px + env(safe-area-inset-top, 0px)) 6px;
+  }
+  .page.collection-page:not(#_) > .collection-nav {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+  .page.collection-page:not(#_) > .collection-nav > button {
+    min-height: 40px;
+    gap: 1px;
+    font-size: 11px;
+  }
+  .page.collection-page:not(#_) > .collection-main {
+    gap: 7px;
+    padding-top: 8px;
+  }
+  .page.collection-page:not(#_) .cardgrid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .page.collection-page:not(#_):has([data-section=packs]) .cardgrid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .page.collection-page:not(#_):has([data-section=relics]) .cardgrid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .page.collection-page:not(#_) .achievement-grid,
+  .page.collection-page:not(#_) .collection-decks,
+  .page.collection-page:not(#_) .replay-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==== What a pack holds (mockup 32): the pack and what is registered of it, then its cards by rarity ==== */
+#modal:not(#_):has(> .pack-window) > .pack-window {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#modal:not(#_):has(> .pack-window) > .pack-window > * {
+  margin: 0;
+}
+#modal:not(#_):has(> .pack-window) .pack-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+#modal:not(#_):has(> .pack-window) .pack-head > img {
+  width: 84px;
+  height: auto;
+  max-height: 150px;
+  object-fit: contain;
+}
+#modal:not(#_):has(> .pack-window) .pack-found {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  color: #bcc2da;
+}
+#modal:not(#_):has(> .pack-window) .collection-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+#modal:not(#_):has(> .pack-window) .collection-progress > b {
+  font-size: 17px;
+  color: #f6f4fb;
+}
+#modal:not(#_):has(> .pack-window) .collection-progress > progress {
+  appearance: none;
+  height: 8px;
+  overflow: hidden;
+  background: #4b5070;
+  border: 0;
+  border-radius: 0;
+}
+#modal:not(#_):has(> .pack-window) .collection-progress > progress::-webkit-progress-bar {
+  background: #4b5070;
+  border-radius: 0;
+}
+#modal:not(#_):has(> .pack-window) .collection-progress > progress::-webkit-progress-value {
+  background: #f7dfa0;
+  border-radius: 0;
+}
+#modal:not(#_):has(> .pack-window) .collection-progress > progress::-moz-progress-bar {
+  background: #f7dfa0;
+}
+#modal:not(#_):has(> .pack-window) .collection-progress > progress {
+  flex: 1 1 90px;
+  min-width: 0;
+  width: 0;
+}
+#modal:not(#_):has(> .pack-window) .pack-details {
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  #modal:not(#_):has(> .pack-window) .pack-count-icons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  #modal:not(#_):has(> .pack-window) .pack-count-icons > * {
+    flex: none;
+  }
+}
+#modal:not(#_):has(> .pack-window) [data-pack-inspection] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+#modal:not(#_):has(> .pack-window) [data-pack-inspection] > label {
+  font-size: 0;
+}
+#modal:not(#_):has(> .pack-window) [data-pack-inspection] :is(select, .pack-search) {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 400;
+}
+#modal:not(#_):has(> .pack-window) [data-pack-inspection] > :not(label, .pack-search) {
+  grid-column: 1/-1;
+  margin: 0;
+}
+#modal:not(#_):has(> .pack-window) .cardgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 8px;
+  padding: 0;
+}
+#modal:not(#_):has(> .pack-window) .cardbtn {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#modal:not(#_):has(> .pack-window) .cardbtn > img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  object-fit: fill;
+}
+#modal:not(#_):has(> .pack-window) .cardbtn > span {
+  padding: 3px 0 0;
+  font-size: 13px;
+  color: #bcc2da;
+  text-align: center;
+}
+#modal:not(#_):has(> .pack-window) .cardbtn:focus-visible {
+  outline: 3px solid #ffbf9f;
+}
+#modal:not(#_):has(> .pack-window) .pack-rarity {
+  display: flex;
+  grid-column: 1/-1;
+  gap: 9px;
+  align-items: center;
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+#modal:not(#_):has(> .pack-window) .pack-rarity::before {
+  width: 10px;
+  height: 10px;
+  content: "";
+  background: #bcc2da;
+  transform: rotate(45deg);
+}
+#modal:not(#_):has(> .pack-window) .pack-rarity[data-rarity=Rare]::before {
+  background: #f7dfa0;
+}
+#modal:not(#_):has(> .pack-window) .pack-rarity[data-rarity="Super Rare"]::before {
+  background: #a9cff9;
+}
+#modal:not(#_):has(> .pack-window) .pack-rarity:is([data-rarity="Ultra Rare"], [data-rarity="Ultimate Rare"])::before {
+  background: #cfbff7;
+}
+#modal:not(#_):has(> .pack-window) .pack-rarity[data-rarity="Secret Rare"]::before {
+  background: #f9b0b8;
+}
+#modal:not(#_):has(> .pack-window) .pack-rarity > small {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 400;
+  color: #bcc2da;
+}
+#modal:not(#_):has(> .pack-window) .window-actions > .pack-fav-toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+#modal:not(#_):has(> .pack-window) .window-actions > .pack-fav-toggle[aria-pressed=true] {
+  color: #f7dfa0;
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  #modal:not(#_):has(> .pack-window) {
+    width: min(1040px, 94vw);
+  }
+  #modal:not(#_):has(> .pack-window) .cardgrid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 14px 12px;
+  }
+  #modal:not(#_):has(> .pack-window) .pack-head > img {
+    width: 110px;
+  }
+}
+
+/* ==== Stats (mockup 39) and Cosmetics (mockup 40) ==== */
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: #272a3b !important;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > .game-vector-background {
+  display: none;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > header {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  margin: 0;
+  background: #1c1e2b;
+  border: 0;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > header .tools > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > .stats-nav {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 8px;
+  justify-content: stretch;
+  padding: 14px 16px 12px;
+  margin: 0;
+  background: none;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > .stats-nav > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1 1 0;
+  padding: 4px 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #bcc2da;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > .stats-nav > button.primary {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > .scroll {
+  flex: 1 1 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  overflow: hidden auto;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) h2 {
+  margin: 18px 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.page:is(:has(> .stats-nav), .cosmetics-page):not(#_) .scroll > p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #bcc2da;
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > header {
+    padding: 14px 28px;
+  }
+  .page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > .stats-nav {
+    padding: 20px 28px 16px;
+  }
+  .page:is(:has(> .stats-nav), .cosmetics-page):not(#_) > .scroll {
+    padding-inline: 28px;
+  }
+}
+
+.page:has(> .stats-nav):not(#_) :is(.personal-stat-grid, .global-stats-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.page:has(> .stats-nav):not(#_) :is(.personal-stat-grid, .global-stats-grid) > .panel {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 10px 8px;
+  margin: 0;
+  text-align: center;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.page:has(> .stats-nav):not(#_) :is(.personal-stat-grid, .global-stats-grid) :is(strong, h2) {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #f6f4fb;
+}
+.page:has(> .stats-nav):not(#_) :is(.personal-stat-grid, .global-stats-grid) :is(span, p) {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #bcc2da;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 32%) minmax(0, 1fr) 46px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > img {
+  border-radius: 0;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  object-position: top;
+  background: #3f5684;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > b {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > progress {
+  appearance: none;
+  height: 12px;
+  overflow: hidden;
+  background: #4b5070;
+  border: 0;
+  border-radius: 0;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > progress::-webkit-progress-bar {
+  background: #4b5070;
+  border-radius: 0;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > progress::-webkit-progress-value {
+  background: #f7dfa0;
+  border-radius: 0;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > progress::-moz-progress-bar {
+  background: #f7dfa0;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > progress {
+  width: 100%;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > progress::-webkit-progress-value {
+  background: #a9cff9;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > progress::-moz-progress-bar {
+  background: #a9cff9;
+}
+.page:has(> .stats-nav):not(#_) .duelist-wins > div > span {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+.page:has(> .stats-nav):not(#_) .device-records {
+  padding: 0;
+  margin: 20px 0 0;
+  border: 0;
+}
+.page:has(> .stats-nav):not(#_) :is(.device-record-tabs, .cpu-sorts) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.page:has(> .stats-nav):not(#_) :is(.device-record-tabs, .cpu-sorts) > button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1 0 auto;
+  padding: 4px 11px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #bcc2da;
+}
+.page:has(> .stats-nav):not(#_) :is(.device-record-tabs, .cpu-sorts) > button.primary {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.page:has(> .stats-nav):not(#_) .device-record-tabs:not(.cpu-tier-tabs) > button {
+  flex: 1 1 0;
+  white-space: normal;
+}
+.page:has(> .stats-nav):not(#_) .stats-search {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+  height: 44px;
+  padding: 0 12px;
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.page:has(> .stats-nav):not(#_) .opponent-record {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+}
+.page:has(> .stats-nav):not(#_) :is(.scroll > button, .char-all-cpu, .cpu-back) {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.page:has(> .stats-nav):not(#_) .char-all-cpu {
+  background: #4b5070;
+}
+.page:has(> .stats-nav):not(#_) .cpu-list,
+.page:has(> .stats-nav):not(#_) .cpu-detail,
+.page:has(> .stats-nav):not(#_) .cpu-hero-pic,
+.page:has(> .stats-nav):not(#_) .cpu-facts div,
+.page:has(> .stats-nav):not(#_) .cpu-vs-track,
+.page:has(> .stats-nav):not(#_) .cpu-vs-track i,
+.page:has(> .stats-nav):not(#_) .char-levels i,
+.page:has(> .stats-nav):not(#_) .cpu-pill,
+.page:has(> .stats-nav):not(#_) .cpu-item img,
+.page:has(> .stats-nav):not(#_) .cpu-vs-who img {
+  border-radius: 0;
+}
+.page:has(> .stats-nav):not(#_) .cpu-hero-pic {
+  background: #3f5684;
+  border: 0;
+}
+.page:has(> .stats-nav):not(#_) .cpu-hero h2 {
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: none;
+}
+.page:has(> .stats-nav):not(#_) .cpu-facts span {
+  font-size: 12px;
+}
+.page:has(> .stats-nav):not(#_) .cpu-vs h3 {
+  font-size: 15px;
+  color: #f6f4fb;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.page:has(> .stats-nav):not(#_) .cpu-item.on {
+  background: #4b5070;
+  box-shadow: inset 4px 0 #ffbf9f;
+}
+.page:has(> .stats-nav):not(#_) .cpu-item {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  border: 0;
+  border-radius: 0;
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .page:has(> .stats-nav):not(#_) :is(.personal-stat-grid, .global-stats-grid) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .page:has(> .stats-nav):not(#_) :is(.personal-stat-grid, .global-stats-grid) > .panel {
+    min-height: 96px;
+  }
+  .page:has(> .stats-nav):not(#_) .cpu-sorts {
+    flex-wrap: wrap;
+  }
+  .page:has(> .stats-nav):not(#_) .global-stats-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .page:has(> .stats-nav):not(#_) .duelist-wins > div {
+    grid-template-columns: 40px 170px minmax(0, 1fr) 60px;
+  }
+}
+
+.page.cosmetics-page:not(#_) > .cosmetics {
+  display: block;
+  padding-top: 16px;
+}
+.page.cosmetics-page:not(#_) .set-group {
+  padding: 0;
+  margin: 0 0 24px;
+  background: none;
+  border: 0;
+}
+.page.cosmetics-page:not(#_) .set-row {
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.page.cosmetics-page:not(#_) .set-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  margin: 0 0 12px;
+}
+.page.cosmetics-page:not(#_) .set-text > b {
+  font-size: 17px;
+  font-weight: 700;
+}
+.page.cosmetics-page:not(#_) .set-text small {
+  margin: 0;
+  font-size: 13px;
+  font-style: normal;
+  color: #bcc2da;
+}
+.page.cosmetics-page:not(#_) .duel-looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+.page.cosmetics-page:not(#_) .card-styles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.page.cosmetics-page:not(#_) :is(.duel-look, .sleeve-option) {
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.page.cosmetics-page:not(#_) :is(.duel-look, .sleeve-option) > img {
+  padding: 0;
+  border-radius: 0;
+}
+.page.cosmetics-page:not(#_) :is(.duel-look, .sleeve-option):has(input:checked) > img {
+  outline: 3px solid #ffbf9f;
+  outline-offset: 2px;
+}
+.page.cosmetics-page:not(#_) :is(.duel-look, .sleeve-option):has(input:focus-visible) > img {
+  outline: 3px solid #a9cff9;
+  outline-offset: 2px;
+}
+.page.cosmetics-page:not(#_) .duel-look.paused {
+  opacity: 1;
+  filter: grayscale(1) brightness(0.6);
+}
+.page.cosmetics-page:not(#_) .duel-look > span {
+  padding: 8px 2px 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+}
+.page.cosmetics-page:not(#_) .duel-look > span small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.page.cosmetics-page:not(#_) .sleeve-count {
+  order: 2;
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 700;
+}
+.page.cosmetics-page:not(#_) .sleeve-tools {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  order: 3;
+  gap: 10px 16px;
+  align-items: center;
+  margin: 4px 0 0;
+}
+.page.cosmetics-page:not(#_) .sleeve-tools select {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+}
+.page.cosmetics-page:not(#_) .sleeve-credit {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-style: normal;
+  color: #bcc2da;
+}
+.page.cosmetics-page:not(#_) .sleeve-picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px 10px;
+  padding: 4px;
+  margin: 0 -4px;
+}
+.page.cosmetics-page:not(#_) .sleeve-option > span {
+  padding: 5px 0 0;
+  font-size: 11px;
+  color: #bcc2da;
+}
+.page.cosmetics-page:not(#_) {
+  /* A padlock on the sleeves still to win. */
+}
+.page.cosmetics-page:not(#_) .sleeve-option.locked::before {
+  position: absolute;
+  top: calc(50% - 20px);
+  left: calc(50% - 11px);
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  content: "";
+  background: #f6f4fb;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .page.cosmetics-page:not(#_) .duel-looks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+  .page.cosmetics-page:not(#_) .card-styles {
+    grid-template-columns: repeat(3, 170px);
+  }
+  .page.cosmetics-page:not(#_) .sleeve-picker {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 16px 14px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .page.cosmetics-page:not(#_) .duel-looks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .page.cosmetics-page:not(#_) .card-styles {
+    grid-template-columns: repeat(3, 120px);
+  }
+  .page.cosmetics-page:not(#_) .sleeve-picker {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+/* One relic's window: the picture, its effect and what it fuses into, with the close button of every window. */
+#modal:not(#_):has(> .relic-card):not(:has(> .window-body)) {
+  border-radius: 0;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  padding: 20px;
+  background: #272a3b;
+  border: 0;
+}
+#modal:not(#_):has(> .relic-card):not(:has(> .window-body)) > .modal-head {
+  padding: 0;
+  background: none;
+}
+#modal:not(#_):has(> .relic-card):not(:has(> .window-body)) > .modal-head > [data-do=close] {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  min-height: 44px;
+  background: #353950;
+  border: 0;
+}
+#modal:not(#_):has(> .relic-card):not(:has(> .window-body)) h3 {
+  color: #f6f4fb;
+}

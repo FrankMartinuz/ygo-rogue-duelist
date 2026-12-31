@@ -8268,5 +8268,15 @@
  "{0} links": "{0}개",
  "LP left": "남은 LP",
  "Biggest hit": "최대 데미지",
- "Turns": "턴"
+ "Turns": "턴",
+ "Champions": "챔피언",
+ "registered": "등록됨",
+ "completed": "완료",
+ "discovered": "발견됨",
+ "Card text and effects": "카드 텍스트와 효과",
+ "Card types": "카드 종류",
+ "All achievements": "전체",
+ "Runs won by duelist": "듀얼리스트별 승리한 런",
+ "Mine": "내 기록",
+ "Global": "전체"
 }

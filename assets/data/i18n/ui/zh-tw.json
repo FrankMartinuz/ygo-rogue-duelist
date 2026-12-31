@@ -8288,5 +8288,15 @@
  "{0} links": "{0}個",
  "LP left": "剩餘LP",
  "Biggest hit": "最高傷害",
- "Turns": "回合"
+ "Turns": "回合",
+ "Champions": "霸主",
+ "registered": "已登記",
+ "completed": "已完成",
+ "discovered": "已發現",
+ "Card text and effects": "卡片文字與效果",
+ "Card types": "卡片種類",
+ "All achievements": "全部",
+ "Runs won by duelist": "各決鬥者通關次數",
+ "Mine": "我的",
+ "Global": "全球"
 }

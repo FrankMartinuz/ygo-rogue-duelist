@@ -75,7 +75,17 @@
   "You win": "لقد فزت",
   "LP left": "LP المتبقية",
   "Biggest hit": "أقوى ضربة",
-  "Turns": "الأدوار"
+  "Turns": "الأدوار",
+  "Champions": "الأبطال",
+  "registered": "مسجلة",
+  "completed": "مكتملة",
+  "discovered": "مكتشفة",
+  "Card text and effects": "نص البطاقة وتأثيراتها",
+  "Card types": "أنواع البطاقات",
+  "All achievements": "الكل",
+  "Runs won by duelist": "الجولات المكسوبة لكل مبارز",
+  "Mine": "إحصاءاتي",
+  "Global": "عالمية"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -153,7 +163,17 @@
   "You win": "Du gewinnst",
   "LP left": "LP übrig",
   "Biggest hit": "Stärkster Treffer",
-  "Turns": "Züge"
+  "Turns": "Züge",
+  "Champions": "Champions",
+  "registered": "registriert",
+  "completed": "abgeschlossen",
+  "discovered": "entdeckt",
+  "Card text and effects": "Kartentext und Effekte",
+  "Card types": "Kartentypen",
+  "All achievements": "Alle",
+  "Runs won by duelist": "Gewonnene Runs je Duellant",
+  "Mine": "Meine",
+  "Global": "Global"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -231,7 +251,17 @@
   "You win": "Has ganado",
   "LP left": "LP restantes",
   "Biggest hit": "Mayor golpe",
-  "Turns": "Turnos"
+  "Turns": "Turnos",
+  "Champions": "Supremos",
+  "registered": "registradas",
+  "completed": "completados",
+  "discovered": "descubiertas",
+  "Card text and effects": "Texto y efectos de las cartas",
+  "Card types": "Tipos de carta",
+  "All achievements": "Todos",
+  "Runs won by duelist": "Partidas ganadas por duelista",
+  "Mine": "Míos",
+  "Global": "Globales"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -309,7 +339,17 @@
   "You win": "Victoire",
   "LP left": "LP restants",
   "Biggest hit": "Plus gros coup",
-  "Turns": "Tours"
+  "Turns": "Tours",
+  "Champions": "Suprêmes",
+  "registered": "enregistrées",
+  "completed": "terminés",
+  "discovered": "découvertes",
+  "Card text and effects": "Texte et effets des cartes",
+  "Card types": "Types de carte",
+  "All achievements": "Tous",
+  "Runs won by duelist": "Parties gagnées par duelliste",
+  "Mine": "Moi",
+  "Global": "Mondiales"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -387,7 +427,17 @@
   "You win": "Kamu menang",
   "LP left": "LP tersisa",
   "Biggest hit": "Serangan terbesar",
-  "Turns": "Giliran"
+  "Turns": "Giliran",
+  "Champions": "Juara",
+  "registered": "terdaftar",
+  "completed": "selesai",
+  "discovered": "ditemukan",
+  "Card text and effects": "Teks dan efek kartu",
+  "Card types": "Jenis kartu",
+  "All achievements": "Semua",
+  "Runs won by duelist": "Run dimenangkan per duelist",
+  "Mine": "Milikku",
+  "Global": "Global"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -465,7 +515,17 @@
   "You win": "Hai vinto",
   "LP left": "LP rimasti",
   "Biggest hit": "Colpo più forte",
-  "Turns": "Turni"
+  "Turns": "Turni",
+  "Champions": "Supremi",
+  "registered": "registrate",
+  "completed": "completati",
+  "discovered": "scoperte",
+  "Card text and effects": "Testo ed effetti delle carte",
+  "Card types": "Tipi di carta",
+  "All achievements": "Tutti",
+  "Runs won by duelist": "Partite vinte per duellante",
+  "Mine": "Mie",
+  "Global": "Globali"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -543,7 +603,17 @@
   "You win": "あなたの勝ち",
   "LP left": "残りLP",
   "Biggest hit": "最大ダメージ",
-  "Turns": "ターン"
+  "Turns": "ターン",
+  "Champions": "覇者",
+  "registered": "登録済み",
+  "completed": "達成",
+  "discovered": "発見済み",
+  "Card text and effects": "テキストと効果",
+  "Card types": "カードの種類",
+  "All achievements": "すべて",
+  "Runs won by duelist": "決闘者別クリア回数",
+  "Mine": "自分",
+  "Global": "全体"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -621,7 +691,17 @@
   "You win": "승리했습니다",
   "LP left": "남은 LP",
   "Biggest hit": "최대 데미지",
-  "Turns": "턴"
+  "Turns": "턴",
+  "Champions": "챔피언",
+  "registered": "등록됨",
+  "completed": "완료",
+  "discovered": "발견됨",
+  "Card text and effects": "카드 텍스트와 효과",
+  "Card types": "카드 종류",
+  "All achievements": "전체",
+  "Runs won by duelist": "듀얼리스트별 승리한 런",
+  "Mine": "내 기록",
+  "Global": "전체"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -699,7 +779,17 @@
   "You win": "Você venceu",
   "LP left": "LP restantes",
   "Biggest hit": "Maior golpe",
-  "Turns": "Turnos"
+  "Turns": "Turnos",
+  "Champions": "Supremos",
+  "registered": "registradas",
+  "completed": "concluídas",
+  "discovered": "descobertas",
+  "Card text and effects": "Texto e efeitos dos cards",
+  "Card types": "Tipos de card",
+  "All achievements": "Todas",
+  "Runs won by duelist": "Partidas vencidas por duelista",
+  "Mine": "Minhas",
+  "Global": "Globais"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -777,7 +867,17 @@
   "You win": "Kazandın",
   "LP left": "Kalan LP",
   "Biggest hit": "En büyük vuruş",
-  "Turns": "Turlar"
+  "Turns": "Turlar",
+  "Champions": "Şampiyonlar",
+  "registered": "kayıtlı",
+  "completed": "tamamlandı",
+  "discovered": "keşfedildi",
+  "Card text and effects": "Kart metni ve efektleri",
+  "Card types": "Kart türleri",
+  "All achievements": "Tümü",
+  "Runs won by duelist": "Düellocuya göre kazanılan oyunlar",
+  "Mine": "Benim",
+  "Global": "Genel"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -855,7 +955,17 @@
   "You win": "你赢了",
   "LP left": "剩余LP",
   "Biggest hit": "最高伤害",
-  "Turns": "回合"
+  "Turns": "回合",
+  "Champions": "霸主",
+  "registered": "已登记",
+  "completed": "已完成",
+  "discovered": "已发现",
+  "Card text and effects": "卡片文本与效果",
+  "Card types": "卡片种类",
+  "All achievements": "全部",
+  "Runs won by duelist": "各决斗者通关次数",
+  "Mine": "我的",
+  "Global": "全球"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -933,6 +1043,16 @@
   "You win": "你贏了",
   "LP left": "剩餘LP",
   "Biggest hit": "最高傷害",
-  "Turns": "回合"
+  "Turns": "回合",
+  "Champions": "霸主",
+  "registered": "已登記",
+  "completed": "已完成",
+  "discovered": "已發現",
+  "Card text and effects": "卡片文字與效果",
+  "Card types": "卡片種類",
+  "All achievements": "全部",
+  "Runs won by duelist": "各決鬥者通關次數",
+  "Mine": "我的",
+  "Global": "全球"
  }
 }

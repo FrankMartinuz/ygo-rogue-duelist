@@ -11,10 +11,11 @@ import {
   savedDeckVisible,
 } from "./cpu-deck-editor.js";
 import { isRandomId } from "../collector/collector-rules.js";
+import { COLLECTION_ICONS } from "../collection/collection-desk.js";
 import { keyCards } from "./key-cards.js";
 
 // Cards shown on each deck's tile.
-const TILE_CARDS = 4;
+const TILE_CARDS = 3;
 
 const esc = (s) =>
   String(s ?? "").replace(
@@ -86,18 +87,16 @@ function tileCards(deck, cards) {
     .join("");
 }
 
-// The page: a New Deck tile, then a tile per deck with its key cards and full name (user, 2026-12-25). A character's
+// The page: the New Deck button, then a box per deck with its key cards, full name, Edit and Delete (mockup 34). A character's
 // edited deck also shows whose it is.
 export function collectionDecksMarkup(content, list) {
   const cards = new Map((content.cards || []).map((c) => [c.id, c]));
-  const add =
-    '<button class="collection-deck collection-new-deck" data-do="collection-deck" data-key=""><b aria-hidden="true">+</b><span>New Deck</span></button>';
-  return `<div class="scroll collection-decks">${add}${list
+  return `<div class="collection-tools"><button class="collection-new-deck primary" data-do="collection-deck" data-key="">${COLLECTION_ICONS.add}<span>New Deck</span></button></div><div class="scroll collection-decks">${list
     .map((o) => {
       const sprite = o.sprite
         ? `<img class="collection-deck-sprite" loading="lazy" src="${esc("assets/" + o.sprite)}" alt="">`
         : "";
-      return `<div class="collection-deck-wrap"><button class="collection-deck${o.sprite ? " collection-deck-character" : ""}" data-do="collection-deck" data-key="${esc(o.key)}" aria-label="Edit ${esc(o.title)}"><span class="collection-deck-cards">${tileCards(o.deck, cards)}</span><span class="collection-deck-name">${sprite}<strong>${esc(o.title)}</strong><span class="collection-deck-facts"><small>${esc(o.label)}</small><small>${o.deck.main.length + o.deck.extra.length} cards</small></span></span></button><button class="collection-deck-delete" data-do="collection-deck-delete" data-key="${esc(o.key)}" aria-label="Delete ${esc(o.title)}" title="Delete">×</button></div>`;
+      return `<article class="collection-deck-wrap"><span class="collection-deck-cards">${tileCards(o.deck, cards)}</span><span class="collection-deck-name"><strong>${esc(o.title)}</strong><small>${o.deck.main.length + o.deck.extra.length} cards</small><small>${esc(o.label)}</small></span>${sprite}<span class="collection-deck-actions"><button class="collection-deck" data-do="collection-deck" data-key="${esc(o.key)}" aria-label="Edit ${esc(o.title)}">${COLLECTION_ICONS.edit}<span>Edit deck</span></button><button class="collection-deck-delete" data-do="collection-deck-delete" data-key="${esc(o.key)}" aria-label="Delete ${esc(o.title)}" title="Delete">${COLLECTION_ICONS.remove}</button></span></article>`;
     })
     .join(
       "",

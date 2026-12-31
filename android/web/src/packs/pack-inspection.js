@@ -64,6 +64,19 @@ const RARITY_RANK = [
   "Super Rare",
   "Rare",
 ];
+// The printed rarity each card of a pack is filed under, its rarest one: { rank(id), name(id) }, rank 0 first. Null for a
+// pack without printed rarities. Foil variants outside the list count as Common, like cards without one.
+export function packRarities(pack) {
+  if (!Object.keys(pack?.rarities || {}).length) return null;
+  const rank = (id) =>
+    Math.min(
+      RARITY_RANK.length,
+      ...(pack.rarities[id] || [])
+        .map((name) => RARITY_RANK.indexOf(name))
+        .filter((at) => at >= 0),
+    );
+  return { rank, name: (id) => RARITY_RANK[rank(id)] || "Common" };
+}
 export function rarestPackCards(pack, limit = 8) {
   if (!pack) return [];
   const rank = (id) => {
