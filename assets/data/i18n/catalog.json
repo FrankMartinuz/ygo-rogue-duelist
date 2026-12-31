@@ -47482,5 +47482,11 @@
   "en": "Your collection lives on.",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Free Duels don't unlock achievements, except in Tournament mode.",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

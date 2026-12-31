@@ -120,7 +120,8 @@
   "Win and take 5 cards from your opponent.": "إذا فزت تأخذ 5 بطاقات من خصمك.",
   "Lose and this duelist is gone forever.": "إذا خسرت تفقد هذا المبارز إلى الأبد.",
   "Best of three Duels.": "الأفضل من ثلاث مبارزات.",
-  "Your collection lives on.": "مجموعتك مستمرة."
+  "Your collection lives on.": "مجموعتك مستمرة.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "المبارزات الحرة لا تفتح الإنجازات، إلا في وضع البطولة."
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -243,7 +244,8 @@
   "Win and take 5 cards from your opponent.": "Bei einem Sieg erhältst du 5 Karten deines Gegners.",
   "Lose and this duelist is gone forever.": "Bei einer Niederlage ist dieser Duellant für immer verloren.",
   "Best of three Duels.": "Best of Three.",
-  "Your collection lives on.": "Deine Sammlung lebt weiter."
+  "Your collection lives on.": "Deine Sammlung lebt weiter.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "Freie Duelle schalten keine Erfolge frei, außer im Turniermodus."
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -366,7 +368,8 @@
   "Win and take 5 cards from your opponent.": "Si ganas, te llevas 5 cartas de tu adversario.",
   "Lose and this duelist is gone forever.": "Si pierdes, este duelista desaparece para siempre.",
   "Best of three Duels.": "Al mejor de tres Duelos.",
-  "Your collection lives on.": "Tu colección sigue viva."
+  "Your collection lives on.": "Tu colección sigue viva.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "Los duelos libres no desbloquean logros, salvo en el modo Torneo."
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -489,7 +492,8 @@
   "Win and take 5 cards from your opponent.": "Si tu gagnes, tu prends 5 cartes à ton adversaire.",
   "Lose and this duelist is gone forever.": "Si tu perds, ce duelliste disparaît pour toujours.",
   "Best of three Duels.": "Au meilleur des trois Duels.",
-  "Your collection lives on.": "Ta collection continue."
+  "Your collection lives on.": "Ta collection continue.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "Les duels libres ne débloquent pas de succès, sauf en mode Tournoi."
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -612,7 +616,8 @@
   "Win and take 5 cards from your opponent.": "Jika menang, kamu mengambil 5 kartu lawan.",
   "Lose and this duelist is gone forever.": "Jika kalah, duelist ini hilang selamanya.",
   "Best of three Duels.": "Terbaik dari tiga Duel.",
-  "Your collection lives on.": "Koleksimu tetap bertahan."
+  "Your collection lives on.": "Koleksimu tetap bertahan.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "Duel Bebas tidak membuka pencapaian, kecuali dalam mode Turnamen."
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -735,7 +740,8 @@
   "Win and take 5 cards from your opponent.": "Se vinci prendi 5 carte dell'avversario.",
   "Lose and this duelist is gone forever.": "Se perdi, questo duellante è eliminato per sempre.",
   "Best of three Duels.": "Al meglio dei tre Duelli.",
-  "Your collection lives on.": "La tua collezione continua."
+  "Your collection lives on.": "La tua collezione continua.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "I Duelli liberi non sbloccano obiettivi, tranne in modalità Torneo."
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -858,7 +864,8 @@
   "Win and take 5 cards from your opponent.": "勝つと相手のカードを5枚獲得します。",
   "Lose and this duelist is gone forever.": "負けるとこのデュエリストは永久に失われます。",
   "Best of three Duels.": "デュエル3本勝負。",
-  "Your collection lives on.": "あなたのコレクションは続きます。"
+  "Your collection lives on.": "あなたのコレクションは続きます。",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "フリーデュエルでは実績は解除されません（トーナメントモードを除く）。"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -981,7 +988,8 @@
   "Win and take 5 cards from your opponent.": "이기면 상대의 카드 5장을 가져옵니다.",
   "Lose and this duelist is gone forever.": "지면 이 듀얼리스트를 영원히 잃습니다.",
   "Best of three Duels.": "3판 2선승제.",
-  "Your collection lives on.": "당신의 컬렉션은 계속됩니다."
+  "Your collection lives on.": "당신의 컬렉션은 계속됩니다.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "자유 듀얼에서는 업적이 해제되지 않습니다(토너먼트 모드 제외)."
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1104,7 +1112,8 @@
   "Win and take 5 cards from your opponent.": "Se vencer, você leva 5 cards do oponente.",
   "Lose and this duelist is gone forever.": "Se perder, este duelista some para sempre.",
   "Best of three Duels.": "Melhor de três Duelos.",
-  "Your collection lives on.": "Sua coleção continua."
+  "Your collection lives on.": "Sua coleção continua.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "Os duelos livres não desbloqueiam conquistas, exceto no modo Torneio."
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1227,7 +1236,8 @@
   "Win and take 5 cards from your opponent.": "Kazanırsan rakibinden 5 kart alırsın.",
   "Lose and this duelist is gone forever.": "Kaybedersen bu düellocu sonsuza dek gider.",
   "Best of three Duels.": "Üç Düellonun en iyisi.",
-  "Your collection lives on.": "Koleksiyonun yaşamaya devam ediyor."
+  "Your collection lives on.": "Koleksiyonun yaşamaya devam ediyor.",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "Serbest Düellolar, Turnuva modu dışında başarım açmaz."
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1350,7 +1360,8 @@
   "Win and take 5 cards from your opponent.": "获胜可得到对手的5张卡。",
   "Lose and this duelist is gone forever.": "落败将永久失去这名决斗者。",
   "Best of three Duels.": "三局两胜。",
-  "Your collection lives on.": "你的收藏得以延续。"
+  "Your collection lives on.": "你的收藏得以延续。",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "自由决斗不会解锁成就，锦标赛模式除外。"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1473,6 +1484,7 @@
   "Win and take 5 cards from your opponent.": "獲勝可得到對手的5張卡。",
   "Lose and this duelist is gone forever.": "落敗將永久失去這名決鬥者。",
   "Best of three Duels.": "三戰兩勝。",
-  "Your collection lives on.": "你的收藏得以延續。"
+  "Your collection lives on.": "你的收藏得以延續。",
+  "Free Duels don't unlock achievements, except in Tournament mode.": "自由決鬥不會解鎖成就，錦標賽模式除外。"
  }
 }

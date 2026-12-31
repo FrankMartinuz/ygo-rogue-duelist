@@ -8315,5 +8315,6 @@
  "Win and take 5 cards from your opponent.": "勝つと相手のカードを5枚獲得します。",
  "Lose and this duelist is gone forever.": "負けるとこのデュエリストは永久に失われます。",
  "Best of three Duels.": "デュエル3本勝負。",
- "Your collection lives on.": "あなたのコレクションは続きます。"
+ "Your collection lives on.": "あなたのコレクションは続きます。",
+ "Free Duels don't unlock achievements, except in Tournament mode.": "フリーデュエルでは実績は解除されません（トーナメントモードを除く）。"
 }

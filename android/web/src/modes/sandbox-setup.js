@@ -5,7 +5,7 @@ import { CPUViewer } from "../replays/cpu-viewer.js";
 import { relicImage, relicArtwork, relicIconArt } from "../cosmetics/ui-art.js";
 import { relicCard } from "../relics/relic-inspect.js";
 import { randomSeat } from "./free-tag-duel.js";
-import { deckSize, tierTabs } from "../replays/cpu-setup-view.js";
+import { setupIcon, setupTool } from "../replays/cpu-setup-view.js";
 import {
   loadTournament,
   saveTournament,
@@ -45,7 +45,7 @@ const DUEL_SEATS = [0, 1],
 // the Deck editor's saved drafts (cpu-deck-editor.js).
 // The remembered setup object (see remember()) or null; mobile.js passes it back as options.initial.
 // Relic icons shown on a seat's relic button before "+N".
-const RELIC_ICONS_SHOWN = 8;
+const RELIC_ICONS_SHOWN = 3;
 // A press this long (ms) on a relic tile opens its card.
 const HOLD_MS = 500;
 // A pointer that moves further than this (px) during a press is scrolling, not holding.
@@ -116,25 +116,18 @@ export class SandboxSetup extends CPUViewer {
   }
   // Screen texts that the base viewer shows.
   get text() {
-    return this.tag
-      ? {
-          title: "Free Duel",
-          subtitle:
-            "You and a CPU partner against two CPU opponents. Free Duels don't unlock achievements, except in Tournament mode.",
-          footer: "8,000 LP per team · Nothing is saved",
-          start: "Duel",
-          testLabel: false,
-          ownDeck: "Saved deck",
-        }
-      : {
-          title: "Free Duel",
-          subtitle:
-            "Build any deck and duel any opponent. Free Duels don't unlock achievements, except in Tournament mode.",
-          footer: "8,000 LP each · Nothing is saved",
-          start: "Duel",
-          testLabel: false,
-          ownDeck: "Saved deck",
-        };
+    return {
+      title: "Free Duels",
+      footer: this.tag
+        ? "8,000 LP per team · Nothing is saved"
+        : "8,000 LP each · Nothing is saved",
+      note: "Free Duels don't unlock achievements, except in Tournament mode.",
+      start: "Start duel",
+      testLabel: false,
+    };
+  }
+  get phoneRoster() {
+    return true;
   }
   // Name shown on a seat's tab.
   seatLabel(seat) {
@@ -150,9 +143,15 @@ export class SandboxSetup extends CPUViewer {
   seats() {
     return this.tag ? TAG_SEATS : DUEL_SEATS;
   }
-  // The Tag Duel switch and the Random button beside Exit and Deck editor.
+  // The Random button beside Deck editor.
   headerExtra() {
-    return `<button class="sandbox-tag-toggle" data-cpu="tag" role="switch" aria-checked="${!!this.tag}"><span class="sandbox-switch" aria-hidden="true"></span><span>Tag Duel</span></button><button class="sandbox-random" data-cpu="random" title="Random opponents"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg><span>Random</span></button>`;
+    return setupTool("random", "random", "Random opponents", "sandbox-random");
+  }
+  // One duelist per side, two per side, or a tournament.
+  modeTabs() {
+    const tab = (action, text, active, extra = "") =>
+      `<button data-cpu="${action}" ${extra} class="${active ? "active" : ""}" aria-pressed="${active}">${text}</button>`;
+    return `<nav class="sandbox-modes" aria-label="Free Duels">${tab("tag", "1 vs 1", !this.tag, 'data-tag="0"')}${tab("tag", "Tag Duel", !!this.tag, 'data-tag="1"')}${this.options?.presenter ? tab("tournament", "Tournament", false) : ""}</nav>`;
   }
   // Gives a seat a random character and tier (randomSeat in free-tag-duel.js); drops its saved deck.
   randomize(seat) {
@@ -271,27 +270,18 @@ export class SandboxSetup extends CPUViewer {
       info = this.content.artifactInfo?.[key];
     return `<span class="sandbox-relic-icon" title="${esc(artifact?.[0] || key)}">${relicIconArt(info?.art, 'loading="lazy" decoding="async"')}</span>`;
   }
-  // The right column: one tab per seat, then the open seat's duelist, deck and relics.
+  // The modes, the seats and the relics of both sides.
   seatPanel() {
-    const side = this.editSide,
-      id = this.characters[side],
-      character = this.content.characters[id],
-      own = this.ownDecks[side],
-      seats = this.seats();
-    const tab = (seat) =>
-      `<button data-cpu="side" data-side="${seat}" class="${side === seat ? "active" : ""}" aria-pressed="${side === seat}"><small>${this.seatLabel(seat)}</small><strong>${esc(this.ownDecks[seat]?.title || this.content.characters[this.characters[seat]].name)}</strong></button>`;
-    const deck = own
-      ? `<h3>${this.text.ownDeck}</h3><p class="cpu-own-title"><strong>${esc(own.title)}</strong></p><p class="cpu-own-pilot"><small>Played by</small> ${esc(character.name)}</p>`
-      : `<h3>Choose Deck</h3>${tierTabs(this.content.cpuDecks[id], this.tiers[side], side)}`;
-    return `<div class="cpu-side-tabs${seats.length > 2 ? " cpu-side-tabs-four" : ""}">${seats.map(tab).join("")}</div><aside class="char-details"><div class="duelist-hero" style="background-image:url('assets/${character.background || "character-backgrounds/" + id + ".jpg"}')"><img src="assets/${character.sprite}" alt="${esc(character.name)}"><h2>${esc(character.name)}</h2></div><div class="cpu-deck-select">${deck}<p>${deckSize(this.seatDeck(side))}</p><button data-cpu="deck">Inspect deck</button>${own ? ' <button data-cpu="clear-own">Use campaign deck</button>' : ""}</div>${this.relicButton(side)}</aside>`;
+    return `${this.modeTabs()}${super.seatPanel()}<div class="sandbox-relics">${this.relicButton(0)}${this.relicButton(1)}</div>`;
   }
-  // The relic button under a seat; relics belong to a team (side & 1), so partners share them.
-  relicButton(side) {
-    // In a Tag Duel the relics are the team's: yours count for your partner too.
-    const team = side & 1,
-      list = this.relics[team],
+  // The relic row of a side; in a Tag Duel both partners share them.
+  relicButton(team) {
+    const list = this.relics[team],
       shown = list.slice(0, RELIC_ICONS_SHOWN);
-    return `<div class="sandbox-relics"><h3>${team ? "Opponent relics" : this.tag ? "Team relics" : "Your relics"}</h3><button class="sandbox-relic-button" data-cpu="relics" aria-label="Choose relics"><span class="sandbox-relic-icons">${shown.length ? shown.map((key) => this.relicIcon(key)).join("") + (list.length > shown.length ? `<b>+${list.length - shown.length}</b>` : "") : "<em>No relics</em>"}</span><small>Choose relics · ${list.length}/${SANDBOX_LIMIT}</small></button></div>`;
+    return `<button class="sandbox-relic-button" data-cpu="relics" data-team="${team}"><strong>${this.relicTitle(team)}</strong><span class="sandbox-relic-icons">${shown.map((key) => this.relicIcon(key)).join("")}${list.length > shown.length ? `<b>+${list.length - shown.length}</b>` : ""}</span><i>${setupIcon("plus")}</i></button>`;
+  }
+  relicTitle(team) {
+    return team ? "Opponent relics" : this.tag ? "Team relics" : "Your relics";
   }
   // "Duel with this deck" in the Deck editor puts the edited deck in your seat.
   editedDeck(deck, title, label) {
@@ -331,9 +321,12 @@ export class SandboxSetup extends CPUViewer {
   }
   // Handles the data-cpu buttons of this screen (relics, tag, random, start, character, own); others go to CPUViewer.
   async action(action, button) {
-    if (action === "relics") return this.chooseRelics(this.editSide & 1);
+    if (action === "relics")
+      return this.chooseRelics(Number(button.dataset.team) & 1);
     if (action === "tag") {
-      this.tag = !this.tag;
+      const tag = button.dataset.tag === "1";
+      if (tag === !!this.tag) return;
+      this.tag = tag;
       if (!this.tag && !this.seats().includes(this.editSide)) {
         this.editSide = this.editSide & 1;
         this.category = this.categoryFor(this.editSide);
@@ -351,6 +344,7 @@ export class SandboxSetup extends CPUViewer {
     if (action === "character") {
       const id = Number(button.dataset.id);
       if (!this.ids.includes(id)) return;
+      this.choosing = false;
       this.ownDecks[this.editSide] = null;
       this.characters[this.editSide] = id;
       return this.setup();
@@ -361,6 +355,7 @@ export class SandboxSetup extends CPUViewer {
       );
       if (!ownDeck?.deck.main.length) return;
       const side = this.editSide;
+      this.choosing = false;
       this.ownDecks[side] = { ...ownDeck, deck: structuredClone(ownDeck.deck) };
       if (ownDeck.character != null) {
         this.characters[side] = ownDeck.character;
@@ -631,7 +626,7 @@ export class SandboxSetup extends CPUViewer {
     dialog.className = "cpu-test-picker sandbox-relic-picker";
     this.relicPicker = dialog;
     let only = false;
-    dialog.innerHTML = `<header><h2>${side ? "Opponent relics" : this.tag ? "Team relics" : "Your relics"}</h2><button type="button" data-relic-done>Done</button></header><div class="sandbox-relic-tools"><input type="search" aria-label="Search relics" placeholder="Relic name or effect" autocomplete="off"><button type="button" data-relic-only aria-pressed="false">Chosen only</button><button type="button" data-relic-clear>Clear</button></div><p class="sandbox-relic-count" role="status"></p><p class="sandbox-relic-hint">Hold or right-click a relic to read its full effect.</p><div class="sandbox-relic-list">${keys.map((key) => `<button type="button" class="sandbox-relic" data-relic="${esc(key)}" aria-pressed="${picked.has(key)}" title="${esc(this.relicTip(key))}">${relicArtwork(relicImage(content.artifactInfo?.[key]?.art), 'loading="lazy" decoding="async"')}<span><strong>${esc(content.artifacts[key][0])}</strong><small>${esc(content.artifacts[key][2] || "")}</small></span></button>`).join("")}</div>`;
+    dialog.innerHTML = `<header><h2>${this.relicTitle(side)}</h2><button type="button" data-relic-done>Done</button></header><div class="sandbox-relic-tools"><input type="search" aria-label="Search relics" placeholder="Relic name or effect" autocomplete="off"><button type="button" data-relic-only aria-pressed="false">Chosen only</button><button type="button" data-relic-clear>Clear</button></div><p class="sandbox-relic-count" role="status"></p><p class="sandbox-relic-hint">Hold or right-click a relic to read its full effect.</p><div class="sandbox-relic-list">${keys.map((key) => `<button type="button" class="sandbox-relic" data-relic="${esc(key)}" aria-pressed="${picked.has(key)}" title="${esc(this.relicTip(key))}">${relicArtwork(relicImage(content.artifactInfo?.[key]?.art), 'loading="lazy" decoding="async"')}<span><strong>${esc(content.artifacts[key][0])}</strong><small>${esc(content.artifacts[key][2] || "")}</small></span></button>`).join("")}</div>`;
     const input = dialog.querySelector("input"),
       count = dialog.querySelector(".sandbox-relic-count"),
       tiles = [...dialog.querySelectorAll(".sandbox-relic")];
@@ -760,6 +755,10 @@ export class SandboxSetup extends CPUViewer {
     if (this.relicPicker?.open) {
       this.relicPicker.close();
       return;
+    }
+    if (this.choosing && !this.tournamentOpen && !this.editor) {
+      this.choosing = false;
+      return this.setup();
     }
     return super.back();
   }

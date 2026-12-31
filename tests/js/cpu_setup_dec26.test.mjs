@@ -102,9 +102,20 @@ it("shows both duelists of a watched duel, each with their own deck buttons", as
   expect(viewer.characters).toEqual([1, 3]);
 });
 
-it("keeps the seat tabs and the relic button of Free Duels", () => {
-  const { root } = openSetup(SandboxSetup);
-  expect(root.innerHTML).toContain("cpu-side-tabs");
-  expect(root.innerHTML).toContain('data-cpu="relics"');
-  expect(root.innerHTML).not.toContain("cpu-poster");
+it("shows the seats, the modes and both relic rows of Free Duels", async () => {
+  const { viewer, root } = openSetup(SandboxSetup);
+  expect(root.innerHTML.match(/class="cpu-poster-side /g)).toHaveLength(2);
+  expect(root.innerHTML.match(/data-cpu="relics"/g)).toHaveLength(2);
+  // A phone opens the roster on its own once a seat is tapped, and closes it with the choice.
+  await viewer.action("side", { dataset: { side: "1" } });
+  expect(root.innerHTML).toContain("roster-apart choosing");
+  await viewer.action("character", { dataset: { id: "3" } });
+  expect(root.innerHTML).not.toContain("choosing");
+  expect(viewer.characters.slice(0, 2)).toEqual([1, 3]);
+  // The mode tabs set the mode they name.
+  await viewer.action("tag", { dataset: { tag: "1" } });
+  expect(viewer.tag).toBe(true);
+  expect(root.innerHTML.match(/class="cpu-poster-side /g)).toHaveLength(4);
+  await viewer.action("tag", { dataset: { tag: "1" } });
+  expect(viewer.tag).toBe(true);
 });

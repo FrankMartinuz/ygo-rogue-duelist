@@ -5,6 +5,7 @@
 import {
   DECK_TIERS,
   TOURNAMENT_SIZES,
+  closeButton,
   playerSizes,
   faceMarkup,
   filled,
@@ -66,12 +67,13 @@ function settingRows(tournament, player) {
 function lineup(tournament, content, player) {
   const face = (slot) =>
     faceMarkup(tournament, content, tournament.slots[slot], {
+      names: true,
       slot: !player || isYou(tournament.slots[slot]) ? slot : null,
     });
   return Array.from(
     { length: tournament.size / 2 },
     (_, match) =>
-      `<div class="t-pair">${face(2 * match)}<b aria-hidden="true">VS</b>${face(2 * match + 1)}</div>`,
+      `<div class="t-pair">${face(2 * match)}${face(2 * match + 1)}</div>`,
   ).join("");
 }
 function lineupNote(tournament, player) {
@@ -91,5 +93,5 @@ export function tournamentSetupMarkup(tournament, content, player = false) {
       : choosing
         ? "Fill empty slots"
         : "New line-up";
-  return `<section class="page cpu-tournament${player ? " t-player-mode" : ""}"><header><button data-cpu="t-close">Back</button><h2>Tournament</h2>${gearButton}</header><div class="t-setup"><div class="t-setup-rows">${settingRows(tournament, player)}</div><div class="t-lineup" data-size="${tournament.size}"><header><p>${lineupNote(tournament, player)}</p><button type="button" data-cpu="t-random"${choosing && filled(tournament) ? " disabled" : ""}>${draw}</button></header><div class="t-pairs">${lineup(tournament, content, player)}</div></div><button type="button" class="main-action t-setup-start" data-cpu="t-start">Start tournament</button></div>${tournament.picking != null ? pickerMarkup(tournament, content) : ""}</section>`;
+  return `<section class="page cpu-tournament${player ? " t-player-mode" : ""}"><header><h2>Tournament</h2>${gearButton}${closeButton}</header><div class="t-setup"><div class="t-setup-rows">${settingRows(tournament, player)}</div><div class="t-lineup" data-size="${tournament.size}"><header><p>${lineupNote(tournament, player)}</p><button type="button" data-cpu="t-random"${choosing && filled(tournament) ? " disabled" : ""}>${draw}</button></header><div class="t-pairs">${lineup(tournament, content, player)}</div></div></div><footer><button type="button" class="main-action t-setup-start" data-cpu="t-start">Start tournament</button></footer>${tournament.picking != null ? pickerMarkup(tournament, content) : ""}</section>`;
 }

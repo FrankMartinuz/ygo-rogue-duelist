@@ -49,6 +49,8 @@ import {
   nameMatches,
   rosterSearchField,
   matchPoster,
+  setupIcon,
+  setupTool,
 } from "./cpu-setup-view.js";
 import { tournamentSetupMarkup } from "./tournament-setup.js";
 import { TagDuel } from "../engine/tag-duel.js";
@@ -97,9 +99,6 @@ const TYPE_MONSTER = 1;
 const VS_INTRO_MS = 2300;
 const RESULT_PAUSE_MS = 3500;
 const NEXT_DUEL_DELAY_MS = 5000;
-// Duelists per row of the setup screen's roster, and the fewest rows My decks is laid out for.
-const ROSTER_COLUMNS = 6;
-const MIN_OWN_ROWS = 4;
 const NOTHING_FOUND =
   '<p class="roster-empty">Nothing matches this search.</p>';
 // Skip duel replays a drawn duel at most this many times.
@@ -178,15 +177,10 @@ export class CPUViewer {
     this.query ??= "";
     const chosen = this.content.characters[this.characters[this.editSide]];
     this.category ??= chosen.ultimate_collector ? "uc" : "regular";
-    const mine = this.category === "mine",
-      listed = mine
-        ? this.ownDeckList().length
-        : this.ids.filter((id) => this.inTab(id)).length,
-      rows = Math.max(
-        mine ? MIN_OWN_ROWS : 1,
-        Math.ceil(listed / ROSTER_COLUMNS),
-      );
-    this.root.innerHTML = `<section class="page character-select-page cpu-setup"><header><button data-cpu="editor">Deck editor</button>${this.options?.presenter ? '<button data-cpu="tournament">Tournament</button>' : ""}${this.headerExtra()}<button class="cpu-exit" data-cpu="exit" aria-label="Exit" title="Exit">×</button></header><div class="cpu-picker-title"><h2>${this.text.title}</h2><p>${this.text.subtitle}</p><nav class="cpu-category-tabs" aria-label="Opponent category">${[
+    const mine = this.category === "mine";
+    const { title, footer, start, note = "" } = this.text,
+      open = this.choosing;
+    this.root.innerHTML = `<section class="page character-select-page cpu-setup${this.phoneRoster ? " roster-apart" : ""}${open ? " choosing" : ""}"><header>${open ? `<button class="cpu-roster-back" data-cpu="roster-back" aria-label="Back" title="Back">${setupIcon("back")}</button>` : ""}<h2>${title}</h2>${setupTool("editor", "editor", "Deck editor")}${this.headerExtra()}<button class="cpu-exit" data-cpu="exit" aria-label="Exit" title="Exit">${setupIcon("exit")}</button></header><div class="cpu-roster-side"><nav class="cpu-category-tabs" aria-label="Opponent category">${[
       ["regular", "Characters"],
       ["uc", "Ultimate Collector"],
       ["mine", "My decks"],
@@ -197,7 +191,7 @@ export class CPUViewer {
       )
       .join(
         "",
-      )}</nav>${rosterSearchField(this.query, mine ? "Search decks" : "Search duelists")}</div><div class="char-layout"><div class="roster cpu-roster-${this.category}${mine ? " cpu-own-roster" : ""}" style="--roster-rows:${rows}">${this.rosterTiles()}</div><div class="duelist-selection">${this.seatPanel()}<p class="cpu-fair-match">${this.text.footer}</p><button class="primary cpu-start" data-cpu="start">${this.text.start}</button></div></div></section>`;
+      )}</nav>${rosterSearchField(this.query, mine ? "Search decks" : "Search duelists")}<div class="roster cpu-roster-${this.category}${mine ? " cpu-own-roster" : ""}">${this.rosterTiles()}</div></div><div class="cpu-seat-side">${this.seatPanel()}<p class="cpu-fair-match">${footer}${note ? `<br>${note}` : ""}</p></div><footer><button class="primary cpu-start" data-cpu="start">${setupIcon(this.playerMode ? "duel" : "deck")}<span>${start}</span></button></footer></section>`;
   }
   // Whether a duelist belongs on the open tab (Characters or Ultimate Collector).
   inTab(id) {
@@ -236,7 +230,11 @@ export class CPUViewer {
     roster.innerHTML = this.rosterTiles();
     roster.scrollTop = 0;
   }
-  // The right column above the Start button: here both duelists on one poster, each with their deck.
+  // Whether phones show the roster on its own, after a seat is tapped (Free Duels).
+  get phoneRoster() {
+    return false;
+  }
+  // The duelists of the match, each with their deck.
   seatPanel() {
     return matchPoster(
       this.seats().map((side) => ({
@@ -249,6 +247,7 @@ export class CPUViewer {
         tier: this.tiers[side],
         deck: this.seatDeck(side),
       })),
+      { change: this.phoneRoster },
     );
   }
   // The deck a seat plays: its saved deck, or the duelist's campaign deck of the chosen tier.
@@ -263,7 +262,6 @@ export class CPUViewer {
   get text() {
     return {
       title: "Watch CPU duel",
-      subtitle: "Choose two opponents and their current campaign decks",
       footer: "8,000 LP each · No relics or curses",
       start: "Watch duel",
       testLabel: false,
@@ -279,7 +277,9 @@ export class CPUViewer {
     return [0, 1];
   }
   headerExtra() {
-    return "";
+    return this.options?.presenter
+      ? setupTool("tournament", "tournament", "Tournament")
+      : "";
   }
   seatBadge(id) {
     const seat = this.seats().find(
@@ -863,12 +863,17 @@ export class CPUViewer {
       return;
     }
     if (action === "exit") return this.exitToMenu();
+    if (action === "roster-back") {
+      this.choosing = false;
+      return this.setup();
+    }
     if (action === "category") {
       if (!["regular", "uc", "mine"].includes(button.dataset.category)) return;
       this.category = button.dataset.category;
       return this.setup();
     }
     if (action === "side") {
+      this.choosing = this.phoneRoster;
       this.editSide = Number(button.dataset.side);
       this.category = this.ownDecks?.[this.editSide]
         ? "mine"
@@ -1057,6 +1062,11 @@ export class CPUViewer {
       t.pickSeat = Number(button.dataset.seat) ? 1 : 0;
       return this.showTournament();
     }
+    // Phones show one round of the bracket at a time.
+    if (action === "t-round") {
+      t.view = button.dataset.round;
+      return this.showTournament();
+    }
     if (action === "t-tab") {
       t.tab = button.dataset.tab;
       return this.showTournament();
@@ -1206,6 +1216,11 @@ export class CPUViewer {
       bracket.scrollLeft = bracketScroll[0];
       bracket.scrollTop = bracketScroll[1];
     }
+    // The match to play next stays in view in a tall bracket.
+    if (t.started && tree)
+      tree
+        .querySelector(".t-match.current")
+        ?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     const picker = this.root.querySelector(".t-picker-grid");
     if (picker && pickerScroll) picker.scrollTop = pickerScroll;
     // After a duelist is picked, the bracket scrolls to the next empty slot if it is off screen (Araw, Discord Dec 11:
@@ -1288,6 +1303,7 @@ export class CPUViewer {
       outcome = recordDuel(t, key, side),
       name = (slot) => entryName(this.content, slot);
     t.note = resultNote(outcome, side, finish, match, name);
+    t.view = null;
     if (outcome.winner != null) {
       t.fresh = { key, side: outcome.winner };
       if (champion(t)) t.celebrate = true;
