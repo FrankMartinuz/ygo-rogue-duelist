@@ -47044,5 +47044,35 @@
   "en": "Reroll · Rerolls: {0}",
   "kind": "pattern",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Every boss you beat gives you a mark, kept even when you lose the run.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0} marks of {1}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Left after unlocking: {0}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Unlock with {0} marks",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Boss marks: {0}",
+  "kind": "pattern",
+  "ctx": "interface"
  }
 ]

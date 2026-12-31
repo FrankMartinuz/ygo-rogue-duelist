@@ -44,7 +44,12 @@
   "{0} is ready to buy": "{0} مستعد للشراء",
   "{0} wants to reroll": "{0} يريد إعادة السحب",
   "{0} is ready for the next duel": "{0} مستعد للمبارزة التالية",
-  "Reroll · Rerolls: {0}": "تجديد · مرات التجديد: {0}"
+  "Reroll · Rerolls: {0}": "تجديد · مرات التجديد: {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "كل زعيم تهزمه يمنحك علامة، وتبقى حتى لو خسرت الجولة.",
+  "{0} marks of {1}": "{0} علامات من {1}",
+  "Left after unlocking: {0}": "المتبقي بعد الفتح: {0}",
+  "Unlock with {0} marks": "افتح بـ {0} علامات",
+  "Boss marks: {0}": "علامات الزعماء: {0}"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -91,7 +96,12 @@
   "{0} is ready to buy": "{0} ist bereit zum Kauf",
   "{0} wants to reroll": "{0} möchte neu würfeln",
   "{0} is ready for the next duel": "{0} ist bereit für das nächste Duell",
-  "Reroll · Rerolls: {0}": "Aktualisieren · Aktualisierungen: {0}"
+  "Reroll · Rerolls: {0}": "Aktualisieren · Aktualisierungen: {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "Jeder besiegte Boss gibt dir eine Marke, die auch bei verlorenem Durchlauf bleibt.",
+  "{0} marks of {1}": "{0} von {1} Marken",
+  "Left after unlocking: {0}": "Übrig nach dem Freischalten: {0}",
+  "Unlock with {0} marks": "Mit {0} Marken freischalten",
+  "Boss marks: {0}": "Boss-Marken: {0}"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -138,7 +148,12 @@
   "{0} is ready to buy": "{0} está listo para comprar",
   "{0} wants to reroll": "{0} quiere cambiar la tienda",
   "{0} is ready for the next duel": "{0} está listo para el próximo duelo",
-  "Reroll · Rerolls: {0}": "Renovar · Renovaciones: {0}"
+  "Reroll · Rerolls: {0}": "Renovar · Renovaciones: {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "Cada jefe que derrotes te da una marca, que conservas aunque pierdas la partida.",
+  "{0} marks of {1}": "{0} marcas de {1}",
+  "Left after unlocking: {0}": "Quedan tras desbloquear: {0}",
+  "Unlock with {0} marks": "Desbloquear con {0} marcas",
+  "Boss marks: {0}": "Marcas de jefe: {0}"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -185,7 +200,12 @@
   "{0} is ready to buy": "{0} est prêt à acheter",
   "{0} wants to reroll": "{0} veut renouveler",
   "{0} is ready for the next duel": "{0} est prêt pour le prochain duel",
-  "Reroll · Rerolls: {0}": "Relancer · Relances : {0}"
+  "Reroll · Rerolls: {0}": "Relancer · Relances : {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "Chaque boss vaincu te donne une marque, conservée même si tu perds la partie.",
+  "{0} marks of {1}": "{0} marques sur {1}",
+  "Left after unlocking: {0}": "Restantes après le déblocage : {0}",
+  "Unlock with {0} marks": "Débloquer avec {0} marques",
+  "Boss marks: {0}": "Marques de boss : {0}"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -232,7 +252,12 @@
   "{0} is ready to buy": "{0} siap membeli",
   "{0} wants to reroll": "{0} ingin mengacak ulang",
   "{0} is ready for the next duel": "{0} siap untuk duel berikutnya",
-  "Reroll · Rerolls: {0}": "Reroll · Reroll: {0}"
+  "Reroll · Rerolls: {0}": "Reroll · Reroll: {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "Setiap bos yang dikalahkan memberimu satu tanda, tetap tersimpan meski run kalah.",
+  "{0} marks of {1}": "{0} dari {1} tanda",
+  "Left after unlocking: {0}": "Sisa setelah membuka: {0}",
+  "Unlock with {0} marks": "Buka dengan {0} tanda",
+  "Boss marks: {0}": "Tanda bos: {0}"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -279,7 +304,12 @@
   "{0} is ready to buy": "{0} è pronto a comprare",
   "{0} wants to reroll": "{0} vuole cambiare",
   "{0} is ready for the next duel": "{0} è pronto per il prossimo duello",
-  "Reroll · Rerolls: {0}": "Cambia · Cambi: {0}"
+  "Reroll · Rerolls: {0}": "Cambia · Cambi: {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "Ogni Boss battuto ti dà un marchio, che resta anche se perdi la partita.",
+  "{0} marks of {1}": "{0} marchi su {1}",
+  "Left after unlocking: {0}": "Dopo lo sblocco: {0}",
+  "Unlock with {0} marks": "Sblocca con {0} marchi",
+  "Boss marks: {0}": "Marchi dei Boss: {0}"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -326,7 +356,12 @@
   "{0} is ready to buy": "{0}は購入の準備ができました",
   "{0} wants to reroll": "{0}はリロールを希望しています",
   "{0} is ready for the next duel": "{0}は次のデュエルの準備ができました",
-  "Reroll · Rerolls: {0}": "リロール · リロール回数： {0}"
+  "Reroll · Rerolls: {0}": "リロール · リロール回数： {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "ボスを倒すたびに印を1つ獲得し、ランに敗れても残ります。",
+  "{0} marks of {1}": "印 {1}個のうち{0}個",
+  "Left after unlocking: {0}": "解放後の残り：{0}",
+  "Unlock with {0} marks": "印{0}個で解放",
+  "Boss marks: {0}": "ボスの印：{0}"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -373,7 +408,12 @@
   "{0} is ready to buy": "{0}이(가) 구매할 준비가 되었습니다",
   "{0} wants to reroll": "{0}이(가) 다시 뽑기를 원합니다",
   "{0} is ready for the next duel": "{0}이(가) 다음 듀얼 준비를 마쳤습니다",
-  "Reroll · Rerolls: {0}": "리롤 · 리롤 횟수: {0}"
+  "Reroll · Rerolls: {0}": "리롤 · 리롤 횟수: {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "보스를 쓰러뜨릴 때마다 표식을 얻으며, 런에서 패배해도 유지됩니다.",
+  "{0} marks of {1}": "표식 {1}개 중 {0}개",
+  "Left after unlocking: {0}": "해금 후 남는 수: {0}",
+  "Unlock with {0} marks": "표식 {0}개로 해금",
+  "Boss marks: {0}": "보스 표식: {0}"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -420,7 +460,12 @@
   "{0} is ready to buy": "{0} está pronto para comprar",
   "{0} wants to reroll": "{0} quer trocar",
   "{0} is ready for the next duel": "{0} está pronto para o próximo duelo",
-  "Reroll · Rerolls: {0}": "Atualizar · Atualizações: {0}"
+  "Reroll · Rerolls: {0}": "Atualizar · Atualizações: {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "Cada chefe derrotado dá uma marca, mantida mesmo que perca a jornada.",
+  "{0} marks of {1}": "{0} marcas de {1}",
+  "Left after unlocking: {0}": "Restam após desbloquear: {0}",
+  "Unlock with {0} marks": "Desbloquear com {0} marcas",
+  "Boss marks: {0}": "Marcas de chefe: {0}"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -467,7 +512,12 @@
   "{0} is ready to buy": "{0} satın almaya hazır",
   "{0} wants to reroll": "{0} yenilemek istiyor",
   "{0} is ready for the next duel": "{0} sonraki düelloya hazır",
-  "Reroll · Rerolls: {0}": "Yenile · Yenilemeler: {0}"
+  "Reroll · Rerolls: {0}": "Yenile · Yenilemeler: {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "Yendiğin her boss sana bir nişan verir; serüveni kaybetsen bile kalır.",
+  "{0} marks of {1}": "{1} nişandan {0} tanesi",
+  "Left after unlocking: {0}": "Kilit açıldıktan sonra kalan: {0}",
+  "Unlock with {0} marks": "{0} nişanla aç",
+  "Boss marks: {0}": "Boss nişanları: {0}"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -514,7 +564,12 @@
   "{0} is ready to buy": "{0}已准备购买",
   "{0} wants to reroll": "{0}想要刷新",
   "{0} is ready for the next duel": "{0}已准备好下一场决斗",
-  "Reroll · Rerolls: {0}": "刷新 · 刷新次数： {0}"
+  "Reroll · Rerolls: {0}": "刷新 · 刷新次数： {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "每击败一个首领可获得1个印记，即使冒险失败也会保留。",
+  "{0} marks of {1}": "{1} 个印记中的 {0} 个",
+  "Left after unlocking: {0}": "解锁后剩余：{0}",
+  "Unlock with {0} marks": "用 {0} 个印记解锁",
+  "Boss marks: {0}": "首领印记：{0}"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -561,6 +616,11 @@
   "{0} is ready to buy": "{0}已準備購買",
   "{0} wants to reroll": "{0}想要刷新",
   "{0} is ready for the next duel": "{0}已準備好下一場決鬥",
-  "Reroll · Rerolls: {0}": "重新抽選 · 重新抽選次數： {0}"
+  "Reroll · Rerolls: {0}": "重新抽選 · 重新抽選次數： {0}",
+  "Every boss you beat gives you a mark, kept even when you lose the run.": "每擊敗一個首領可獲得1個印記，即使冒險失敗也會保留。",
+  "{0} marks of {1}": "{1} 個印記中的 {0} 枚",
+  "Left after unlocking: {0}": "解鎖後剩餘：{0}",
+  "Unlock with {0} marks": "用 {0} 個印記解鎖",
+  "Boss marks: {0}": "首領印記：{0}"
  }
 }

@@ -1,0 +1,175 @@
+/* ==== Windows ====
+   The one layout for windows (mockups of 2026-12-31): a head with its title and a close button, a body that scrolls and
+   a row of buttons that stays in place. The whole screen on phones, a centred box on PC. A window takes it by building
+   its markup as `.window-body` followed by an optional `.window-actions`. */
+@use "cut";
+@use "palette";
+
+$small: "(max-width: 650px), (max-height: 480px)";
+
+#modal:not(#_):has(> .window-body) {
+  width: min(560px, 92vw);
+  max-width: none;
+  max-height: min(88dvh, var(--modal-viewport-height, 88dvh));
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  background: palette.$surface;
+  border: 0;
+  @include cut.corners(16px);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  > .modal-head {
+    position: static;
+    flex: none;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 16px 20px 12px;
+    background: none;
+
+    h2 {
+      flex: 1;
+      min-width: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: left;
+    }
+    > [data-do="close"] {
+      @include cut.corners(9px);
+      display: grid;
+      flex: none;
+      width: 44px;
+      min-width: 0;
+      height: 44px;
+      min-height: 0;
+      padding: 0;
+      font-size: 0;
+      color: palette.$text;
+      background: palette.$raised;
+      border: 0;
+      place-content: center;
+
+      &::before {
+        width: 20px;
+        height: 20px;
+        content: "";
+        background: currentcolor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+      }
+    }
+  }
+  > .window-body {
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 4px 20px 20px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  > .window-actions {
+    display: flex;
+    flex: none;
+    gap: 10px;
+    padding: 14px 20px;
+    margin: 0;
+    background: palette.$ink;
+
+    > button {
+      @include cut.corners(11px);
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      height: auto;
+      min-height: 50px;
+      padding: 6px 12px;
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: palette.$text;
+      text-transform: none;
+      letter-spacing: 0;
+      background: palette.$raised;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    > .primary {
+      flex-grow: 1.5;
+      color: palette.$action-text;
+      background: palette.$action;
+    }
+    > .danger {
+      color: palette.$text;
+      background: palette.$red-deep;
+    }
+    > button:disabled {
+      color: palette.$muted;
+      background: palette.$raised;
+      opacity: 1;
+    }
+  }
+}
+
+@media #{$small} {
+  #modal:not(#_):has(> .window-body) {
+    inset: 0;
+    width: 100vw;
+    height: var(--modal-viewport-height, 100dvh);
+    max-height: none;
+    margin: 0;
+    clip-path: none;
+
+    > .modal-head {
+      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+    }
+    > .window-body {
+      flex: 1 1 0;
+      padding: 4px 16px 16px;
+    }
+    > .window-actions {
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* A window that asks one thing: an icon, the question and what follows from it, in the middle. */
+#modal .window-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  .ask-icon {
+    @include cut.corners(9px);
+    display: grid;
+    width: 72px;
+    height: 72px;
+    color: palette.$ink;
+    background: palette.$red;
+    place-items: center;
+
+    > svg {
+      width: 36px;
+      height: 36px;
+    }
+  }
+  h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  p {
+    max-width: 38ch;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: palette.$text;
+  }
+}

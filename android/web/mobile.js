@@ -167,7 +167,7 @@ import {
   changesStats,
   mergeStatSources,
 } from "./src/cards/active-effects.js";
-import { marksButton } from "./src/campaign/boss-marks.js";
+import { marksButton, unlockMarkup } from "./src/campaign/boss-marks.js";
 import { openDuelCard } from "./src/campaign/duel-loading.js";
 import { relicEyeIcon } from "./src/relics/relic-eye-icon.js";
 import { installRelicSiteBridge } from "./src/relics/relic-site-bridge.js";
@@ -755,6 +755,7 @@ import {
   packFilterCount,
   parsePackFilter,
 } from "./src/packs/pack-summary.js";
+import { mountDuelistSelect } from "./src/campaign/duelist-select.js";
 import { mountBossScene } from "./src/campaign/boss-scene.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
 import {
@@ -3475,7 +3476,7 @@ function dialog(title, body, showClose = true) {
     desktopRPC("native-visible", false).catch(console.error);
   inspectParent = null;
   removeActions();
-  modal.innerHTML = `<div class="modal-head">${title ? `<h2>${esc(title)}</h2>` : ""}${!showClose || (tagUI?.isCollector && title === "Surrender this duel?") ? "" : btn("Close", "close")}</div>${body}`;
+  modal.innerHTML = `<div class="modal-head">${title ? `<h2>${esc(title)}</h2>` : ""}${!showClose || (tagUI?.isCollector && title === "Surrender") ? "" : btn("Close", "close")}</div>${body}`;
   modal.classList.toggle(
     "card-inspect-modal",
     !!modal.querySelector(".inspect"),
@@ -5580,7 +5581,7 @@ function renderCharacters() {
           .join(
             "",
           )}</div></div><div class="starting-relic"><div class="starting-relic-art">${info ? relicArtwork(relicImage(info.art)) : relic === "none" ? "" : '<img class="random-relic" src="assets/card-back.jpg" alt="Random relic">'}</div><div><h3>${esc(relicName)}</h3><p>${esc(relicText)}</p>${moreRelics.length ? `<p>Also starts with ${esc(moreRelics.join(", "))}.</p>` : ""}</div></div>`
-  }${duelist.copycat ? '<p class="duelist-special">Opponent deck + one Copycat. Relics only.</p>' : ""}</aside>${locked && row?.marks ? marksButton(row, state.marks || 0, { btn, esc }) : locked && row?.description ? btn(esc(row.description), "new", "disabled", "start-run start-run-unlock") : btn(locked ? "LOCKED" : "START RUN", "new", locked ? "disabled" : "", "start-run")}</div></div>`;
+  }${duelist.copycat ? '<p class="duelist-special">Opponent deck + one Copycat. Relics only.</p>' : ""}</aside>${locked && row?.marks ? marksButton(row, state.marks || 0, { btn, esc }) : locked && row?.description ? btn(esc(row.description), "new", "disabled", "start-run start-run-unlock") : btn(locked ? "Locked" : "<span>Start run</span>" + swordsIcon("start-swords"), "new", locked ? "disabled" : "", "start-run")}</div></div>`;
   // Picking another duelist swaps only the details panel; rebuilding the roster reloaded every portrait and flickered the screen (2026-11-05).
   const layout =
       screen === "characters" &&
@@ -5602,6 +5603,7 @@ function renderCharacters() {
         );
         b.dataset.standing = duelistStanding(state.profile, character);
       });
+      mountDuelistSelect(app.querySelector(".page"), { marks: state.marks });
       return;
     }
   }
@@ -5611,6 +5613,8 @@ function renderCharacters() {
     btn("Random character", "random-character", "", "random-character-button"),
     "character-select-page",
   );
+  mountHeaderMenu(app.querySelector(".page"));
+  mountDuelistSelect(app.querySelector(".page"), { marks: state.marks });
 }
 
 // Window listing the save slots, to pick one to resume or to start a new run in.
@@ -17580,15 +17584,18 @@ async function action(a, el = { dataset: {} }, silent = false) {
     // Surrender asks first: one duel of the best of three in collector rooms, the team's run in Tag.
     if (a === "surrender") {
       dialog(
-        tagUI.isCollector
-          ? "Surrender this duel?"
-          : "Surrender the team’s run?",
+        "Surrender",
         tagUI.isCollector
           ? surrenderMarkup(
+              "Surrender this duel?",
               "This concedes the current duel. Your opponent gains one win in the best-of-three match.",
               "close",
             )
-          : surrenderMarkup("This ends the current run.", "close"),
+          : surrenderMarkup(
+              "Surrender the team’s run?",
+              "This ends the current run.",
+              "close",
+            ),
       );
       return;
     }
@@ -17766,8 +17773,35 @@ async function action(a, el = { dataset: {} }, silent = false) {
     applyRosterFilter(el);
     return;
   }
+  // Asks before spending boss marks on the selected locked duelist.
+  if (a === "ask-unlock-duelist") {
+    const duelist = content.characters[selected],
+      relic = content.artifacts[duelist.starting_relic],
+      art = content.artifactInfo[duelist.starting_relic]?.art;
+    dialog(
+      "Unlock duelist",
+      unlockMarkup(
+        {
+          name: duelist.name,
+          sprite: duelist.sprite,
+          price: state.achievements.find(
+            (row) => row.id === "character:" + selected,
+          )?.marks,
+          marks: state.marks || 0,
+          relic: relic && {
+            name: relic[0],
+            text: relic[2],
+            art: relicImage(art),
+          },
+        },
+        { btn, esc },
+      ),
+    );
+    return;
+  }
   // Spends boss marks on the selected locked duelist.
   if (a === "unlock-duelist") {
+    closeDialog();
     await command("unlock-duelist", selected);
     renderCharacters();
     return;
@@ -19423,8 +19457,12 @@ async function action(a, el = { dataset: {} }, silent = false) {
   // Asks to confirm surrendering the duel.
   if (a === "surrender") {
     dialog(
-      "Surrender this run?",
-      surrenderMarkup("This ends the current run.", "resume-duel"),
+      "Surrender",
+      surrenderMarkup(
+        "Surrender this run?",
+        "This ends the current run.",
+        "resume-duel",
+      ),
     );
     return;
   }

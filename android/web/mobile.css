@@ -52416,3 +52416,827 @@ body.toss-animating .lesson-coach {
     transform: scale(0.1) rotate(-20deg);
   }
 }
+/* ==== Choosing a duelist, and the window that unlocks one (mockup of 2026-12-31) ====
+   src/campaign/duelist-select.js and boss-marks.js. The older layouts of this screen use !important and long selectors:
+   the two :not(#_#_) outweigh them. */
+.character-select-page:not(#_#_) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: #272a3b;
+}
+.character-select-page:not(#_#_) > header {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 10px 16px;
+  justify-self: stretch;
+  margin: 0;
+  background: #1c1e2b;
+  border: 0;
+}
+.character-select-page:not(#_#_) > header h2 {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: left;
+}
+.character-select-page:not(#_#_) > header .tools {
+  position: static;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: auto;
+}
+.character-select-page:not(#_#_) > header .tools > button,
+.character-select-page:not(#_#_) > header .marks-chip {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  min-width: 44px;
+  height: 44px;
+  background: #353950;
+  border: 0;
+}
+.character-select-page:not(#_#_) > header .marks-chip {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 0 13px;
+  font-size: 16px;
+  background: #6b5a3d;
+}
+.character-select-page:not(#_#_) .mark-icon {
+  width: 20px;
+  height: 20px;
+}
+.character-select-page:not(#_#_) > .char-layout {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  padding: 12px 0 0;
+  margin: 0;
+  background: none;
+}
+.character-select-page:not(#_#_) {
+  /* ---- The duelists ---- */
+}
+.character-select-page:not(#_#_) .roster {
+  flex: none;
+  gap: 8px;
+  height: auto;
+  max-height: none;
+  padding: 0 16px;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.character-select-page:not(#_#_) .portrait {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+}
+.character-select-page:not(#_#_) .portrait > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transform: none;
+}
+.character-select-page:not(#_#_) .portrait > span {
+  display: none;
+}
+.character-select-page:not(#_#_) .portrait.selected {
+  background: #ffbf9f;
+}
+.character-select-page:not(#_#_) .portrait.selected > img {
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  background: #3f5684;
+}
+.character-select-page:not(#_#_) .portrait.golden-complete:not(.selected) {
+  background: #6b5a3d;
+}
+.character-select-page:not(#_#_) .portrait.locked {
+  opacity: 1;
+  filter: none;
+}
+.character-select-page:not(#_#_) .portrait.locked > img {
+  filter: grayscale(1) brightness(0.45);
+  opacity: 1;
+}
+.character-select-page:not(#_#_) .portrait {
+  /* The padlock. */
+}
+.character-select-page:not(#_#_) .portrait.locked::after {
+  content: "";
+  position: absolute;
+  top: auto;
+  right: 7px;
+  bottom: 7px;
+  left: auto;
+  width: 16px;
+  height: 16px;
+  background: #f6f4fb;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2'%3E%3Crect width='18' height='11' x='3' y='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.character-select-page:not(#_#_) {
+  /* ---- The chosen one ---- */
+}
+.character-select-page:not(#_#_) .duelist-selection {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.character-select-page:not(#_#_) .char-details {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: flex-start;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0 16px 14px;
+  margin: 0;
+  overflow: hidden auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.character-select-page:not(#_#_) .duelist-hero {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: clamp(120px, 19vh, 170px);
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background-color: #1c1e2b;
+  background-position: center;
+  background-size: cover;
+  border: 0;
+  box-shadow: none;
+}
+.character-select-page:not(#_#_) .duelist-hero::before, .character-select-page:not(#_#_) .duelist-hero::after {
+  display: none;
+}
+.character-select-page:not(#_#_) .duelist-hero > img {
+  position: absolute;
+  top: 6px;
+  right: 4%;
+  bottom: auto;
+  left: auto;
+  width: auto;
+  max-width: 60%;
+  height: 135%;
+  max-height: none;
+  object-fit: contain;
+  object-position: top;
+  transform: none;
+}
+.character-select-page:not(#_#_) .duelist-hero > h2 {
+  position: absolute;
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  max-width: 75%;
+  padding: 10px 18px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f6f4fb;
+  text-align: left;
+  text-shadow: none;
+  background: #1c1e2b;
+  transform: none;
+}
+.character-select-page:not(#_#_) .duelist-hero > .level-badge {
+  position: absolute;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+  width: auto;
+  min-width: 44px;
+  height: 40px;
+  min-height: 0;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6f4fb;
+  background: #3c6555;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.character-select-page:not(#_#_) .duelist-hero > .level-badge > strong {
+  font: inherit;
+  line-height: 1;
+  color: inherit;
+}
+.character-select-page:not(#_#_) .duelist-hero > .char-settings-gear {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  background: #353950;
+  border: 0;
+}
+.character-select-page:not(#_#_) .variant-selector {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.character-select-page:not(#_#_) .variant-selector > button {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  width: 100%;
+  height: 46px;
+  min-height: 0;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #bcc2da;
+  text-transform: none;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+.character-select-page:not(#_#_) .variant-selector > button.active {
+  color: #33201c;
+  background: #ffbf9f;
+}
+.character-select-page:not(#_#_) .variant-selector > button:disabled {
+  color: #868db0;
+}
+.character-select-page:not(#_#_) .variant-selector > small {
+  grid-column: 1/-1;
+  width: auto;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #bcc2da;
+  text-align: left;
+}
+.character-select-page:not(#_#_) .variant-selector > .loadout-challenge {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 14px;
+  background: #353950;
+}
+.character-select-page:not(#_#_) .variant-selector > .loadout-challenge > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.character-select-page:not(#_#_) .variant-selector > .loadout-challenge > span {
+  flex: 1;
+  min-width: 0;
+}
+.character-select-page:not(#_#_) .variant-selector > .loadout-challenge b {
+  display: block;
+  font-size: 14px;
+  color: #f6f4fb;
+}
+.character-select-page:not(#_#_) .variant-selector > .loadout-challenge em {
+  flex: none;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  color: #f7dfa0;
+}
+.character-select-page:not(#_#_) {
+  /* Packs and cards in one row. */
+}
+.character-select-page:not(#_#_) .duelist-loadout {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  gap: 6px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.character-select-page:not(#_#_) .duelist-loadout .draft-pack-fan,
+.character-select-page:not(#_#_) .duelist-loadout .signature-cards {
+  display: contents;
+}
+.character-select-page:not(#_#_) .duelist-loadout .draft-pack-fan > span {
+  align-self: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.character-select-page:not(#_#_) .duelist-loadout .draft-pack-fan > img,
+.character-select-page:not(#_#_) .duelist-loadout .signature-cards > button {
+  position: static;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  max-width: 74px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+.character-select-page:not(#_#_) .duelist-loadout .draft-pack-fan > img {
+  aspect-ratio: 4/7;
+  object-fit: fill;
+}
+.character-select-page:not(#_#_) .duelist-loadout .signature-cards > button > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 610/889;
+  object-fit: fill;
+  border-radius: 0;
+  box-shadow: none;
+}
+.character-select-page:not(#_#_) .starting-relic {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  gap: 13px;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.character-select-page:not(#_#_) .starting-relic .starting-relic-art {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  flex: none;
+  width: 56px;
+  height: 56px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #1c1e2b;
+  border: 0;
+}
+.character-select-page:not(#_#_) .starting-relic .starting-relic-art > * {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.character-select-page:not(#_#_) .starting-relic h3 {
+  margin: 0 0 2px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6f4fb;
+  text-align: left;
+}
+.character-select-page:not(#_#_) .starting-relic p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: #bcc2da;
+  text-align: left;
+}
+.character-select-page:not(#_#_) .duelist-selection > .start-run {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: 58px;
+  padding: 8px 18px;
+  margin: 12px 16px calc(24px + var(--safe-bottom));
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #33201c;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #ffbf9f;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 0 0 100vmax #1c1e2b;
+}
+.character-select-page:not(#_#_) .duelist-selection > .start-run:disabled {
+  color: #bcc2da;
+  background: #353950;
+  opacity: 1;
+}
+.character-select-page:not(#_#_) .duelist-selection > .start-run .start-swords {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* Upright: two rows of duelists that scroll sideways. */
+@media (orientation: portrait), (max-width: 699px) {
+  .character-select-page:not(#_#_) .roster {
+    display: grid;
+    grid-template: repeat(2, clamp(68px, 9.5vh, 110px))/none;
+    grid-auto-columns: clamp(68px, 9.5vh, 110px);
+    grid-auto-flow: column;
+    width: 100%;
+    overflow: auto hidden;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+}
+/* On its side and on PC: every duelist on the left, the chosen one on the right. */
+@media (min-width: 700px) and (orientation: landscape) {
+  .character-select-page:not(#_#_) {
+    display: grid;
+    grid-template: auto minmax(0, 1fr)/minmax(0, 1fr) clamp(300px, 33vw, 480px);
+    background: #1c1e2b;
+  }
+  .character-select-page:not(#_#_) > header {
+    grid-area: 1/2;
+    padding: clamp(8px, 2vh, 20px) 24px 10px;
+  }
+  .character-select-page:not(#_#_) > header h2 {
+    font-size: clamp(16px, 1.5vw, 21px);
+  }
+  .character-select-page:not(#_#_) > header .main-menu-button > .main-menu-label {
+    display: none;
+  }
+  .character-select-page:not(#_#_) > header .main-menu-button > svg {
+    display: block;
+  }
+  .character-select-page:not(#_#_) > .char-layout {
+    display: contents;
+  }
+  .character-select-page:not(#_#_) .roster {
+    display: grid;
+    grid-area: 1/1/3/2;
+    grid-template: none/repeat(6, minmax(0, 1fr));
+    grid-auto-rows: calc((100% - 12px * (var(--roster-rows) - 1)) / var(--roster-rows));
+    gap: 12px;
+    align-content: start;
+    width: auto;
+    height: 100%;
+    padding: clamp(10px, 3vh, 28px);
+    overflow: hidden auto;
+    background: #272a3b;
+  }
+  .character-select-page:not(#_#_) .duelist-selection {
+    grid-area: 2/2;
+    height: 100%;
+  }
+  .character-select-page:not(#_#_) .char-details {
+    gap: 14px;
+    padding: 0 24px 14px;
+  }
+  .character-select-page:not(#_#_) .duelist-hero {
+    height: clamp(110px, 26vh, 260px);
+  }
+  .character-select-page:not(#_#_) .duelist-hero > h2 {
+    font-size: clamp(18px, 1.9vw, 27px);
+  }
+  .character-select-page:not(#_#_) .duelist-selection > .start-run {
+    margin: 8px 24px clamp(10px, 3vh, 26px);
+    box-shadow: none;
+  }
+}
+@media (min-width: 700px) and (orientation: landscape) and (max-height: 500px) {
+  .character-select-page:not(#_#_) .roster {
+    grid-auto-rows: 74px;
+    gap: 8px;
+  }
+  .character-select-page:not(#_#_) .duelist-selection > .start-run {
+    min-height: 46px;
+  }
+}
+/* ---- Unlocking a duelist with boss marks ---- */
+.unlock-duelist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+}
+.unlock-duelist .unlock-portrait {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  object-position: top;
+  background: #7b4457;
+}
+.unlock-duelist h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+.unlock-duelist p {
+  max-width: 38ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #bcc2da;
+}
+.unlock-duelist .unlock-row {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  background: #353950;
+}
+.unlock-duelist .unlock-row > img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: #1c1e2b;
+}
+.unlock-duelist .unlock-row b {
+  display: block;
+  font-size: 16px;
+}
+.unlock-duelist .unlock-row small {
+  font-size: 14px;
+  line-height: 1.3;
+  color: #bcc2da;
+}
+.unlock-duelist .unlock-price {
+  justify-content: center;
+}
+.unlock-duelist .unlock-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.unlock-duelist .unlock-marks > i {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  display: grid;
+  width: 44px;
+  height: 44px;
+  color: #1c1e2b;
+  background: #f7dfa0;
+  place-items: center;
+}
+.unlock-duelist .unlock-marks .mark-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ==== Windows ====
+   The one layout for windows (mockups of 2026-12-31): a head with its title and a close button, a body that scrolls and
+   a row of buttons that stays in place. The whole screen on phones, a centred box on PC. A window takes it by building
+   its markup as `.window-body` followed by an optional `.window-actions`. */
+#modal:not(#_):has(> .window-body) {
+  width: min(560px, 92vw);
+  max-width: none;
+  max-height: min(88vh, var(--modal-viewport-height, 88vh));
+  max-height: min(88dvh, var(--modal-viewport-height, 88dvh));
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  background: #272a3b;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+#modal:not(#_):has(> .window-body)[open] {
+  display: flex;
+  flex-direction: column;
+}
+#modal:not(#_):has(> .window-body) > .modal-head {
+  position: static;
+  flex: none;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  background: none;
+}
+#modal:not(#_):has(> .window-body) > .modal-head h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+#modal:not(#_):has(> .window-body) > .modal-head > [data-do=close] {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  display: grid;
+  flex: none;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  font-size: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  place-content: center;
+}
+#modal:not(#_):has(> .window-body) > .modal-head > [data-do=close]::before {
+  width: 20px;
+  height: 20px;
+  content: "";
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#modal:not(#_):has(> .window-body) > .window-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 4px 20px 20px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+#modal:not(#_):has(> .window-body) > .window-actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  padding: 14px 20px;
+  margin: 0;
+  background: #1c1e2b;
+}
+#modal:not(#_):has(> .window-body) > .window-actions > button {
+  border-radius: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 50px;
+  padding: 6px 12px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#modal:not(#_):has(> .window-body) > .window-actions > .primary {
+  flex-grow: 1.5;
+  color: #33201c;
+  background: #ffbf9f;
+}
+#modal:not(#_):has(> .window-body) > .window-actions > .danger {
+  color: #f6f4fb;
+  background: #7b4457;
+}
+#modal:not(#_):has(> .window-body) > .window-actions > button:disabled {
+  color: #bcc2da;
+  background: #353950;
+  opacity: 1;
+}
+
+@media (max-width: 650px), (max-height: 480px) {
+  #modal:not(#_):has(> .window-body) {
+    inset: 0;
+    width: 100vw;
+    height: var(--modal-viewport-height, 100vh);
+    height: var(--modal-viewport-height, 100dvh);
+    max-height: none;
+    margin: 0;
+    clip-path: none;
+  }
+  #modal:not(#_):has(> .window-body) > .modal-head {
+    padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+  }
+  #modal:not(#_):has(> .window-body) > .window-body {
+    flex: 1 1 0;
+    padding: 4px 16px 16px;
+  }
+  #modal:not(#_):has(> .window-body) > .window-actions {
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  }
+}
+/* A window that asks one thing: an icon, the question and what follows from it, in the middle. */
+#modal .window-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#modal .window-ask .ask-icon {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  display: grid;
+  width: 72px;
+  height: 72px;
+  color: #1c1e2b;
+  background: #f9b0b8;
+  place-items: center;
+}
+#modal .window-ask .ask-icon > svg {
+  width: 36px;
+  height: 36px;
+}
+#modal .window-ask h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+#modal .window-ask p {
+  max-width: 38ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #f6f4fb;
+}

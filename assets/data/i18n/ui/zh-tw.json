@@ -8258,5 +8258,10 @@
  "Challenge Level {0} Completed!": "挑戰等級{0}完成！",
  "{0} LOST · DUEL {1} OF {2}": "{0} 失敗 · 決鬥 {1} / {2}",
  "Press {0} on {1} to lock in your deck and pick.": "在{1}上按{0}以鎖定你的牌組和選擇。",
- "Reroll · Rerolls: {0}": "重新抽選 · 重新抽選次數： {0}"
+ "Reroll · Rerolls: {0}": "重新抽選 · 重新抽選次數： {0}",
+ "Every boss you beat gives you a mark, kept even when you lose the run.": "每擊敗一個首領可獲得1個印記，即使冒險失敗也會保留。",
+ "{0} marks of {1}": "{1} 個印記中的 {0} 枚",
+ "Left after unlocking: {0}": "解鎖後剩餘：{0}",
+ "Unlock with {0} marks": "用 {0} 個印記解鎖",
+ "Boss marks: {0}": "首領印記：{0}"
 }

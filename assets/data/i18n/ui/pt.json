@@ -8181,5 +8181,10 @@
  "Challenge Level {0} Completed!": "Nível de Desafio {0} concluído!",
  "{0} LOST · DUEL {1} OF {2}": "{0} PERDIDA · DUELO {1} DE {2}",
  "Press {0} on {1} to lock in your deck and pick.": "Pressione {0} em {1} para confirmar seu Deck e sua escolha.",
- "Reroll · Rerolls: {0}": "Atualizar · Atualizações: {0}"
+ "Reroll · Rerolls: {0}": "Atualizar · Atualizações: {0}",
+ "Every boss you beat gives you a mark, kept even when you lose the run.": "Cada chefe derrotado dá uma marca, mantida mesmo que perca a jornada.",
+ "{0} marks of {1}": "{0} marcas de {1}",
+ "Left after unlocking: {0}": "Restam após desbloquear: {0}",
+ "Unlock with {0} marks": "Desbloquear com {0} marcas",
+ "Boss marks: {0}": "Marcas de chefe: {0}"
 }

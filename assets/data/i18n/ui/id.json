@@ -8161,5 +8161,10 @@
  "Challenge Level {0} Completed!": "Level Tantangan {0} selesai!",
  "{0} LOST · DUEL {1} OF {2}": "{0} KALAH · DUEL {1} DARI {2}",
  "Press {0} on {1} to lock in your deck and pick.": "Tekan {0} pada {1} untuk mengunci Deck dan pilihanmu.",
- "Reroll · Rerolls: {0}": "Reroll · Reroll: {0}"
+ "Reroll · Rerolls: {0}": "Reroll · Reroll: {0}",
+ "Every boss you beat gives you a mark, kept even when you lose the run.": "Setiap bos yang dikalahkan memberimu satu tanda, tetap tersimpan meski run kalah.",
+ "{0} marks of {1}": "{0} dari {1} tanda",
+ "Left after unlocking: {0}": "Sisa setelah membuka: {0}",
+ "Unlock with {0} marks": "Buka dengan {0} tanda",
+ "Boss marks: {0}": "Tanda bos: {0}"
 }

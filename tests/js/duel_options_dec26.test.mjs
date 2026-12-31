@@ -55,7 +55,11 @@ describe("duel Options", () => {
 
 describe("surrender", () => {
   it("surrenders with a normal tap, and offers a way back", () => {
-    const html = surrenderMarkup("This ends the current run.", "resume-duel");
+    const html = surrenderMarkup(
+      "Surrender this run?",
+      "This ends the current run.",
+      "resume-duel",
+    );
     expect(html).toContain('data-do="resume-duel">Keep dueling');
     expect(html).toContain('data-do="confirm-surrender">Surrender');
     expect(html).not.toContain("data-hold");

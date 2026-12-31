@@ -78,6 +78,11 @@ export function loadoutLockText(
     );
   return `Beat Challenge LVL ${row?.unlock_level ?? UNLOCK_LEVEL}`;
 }
+// How far the duelist's own challenge is, for the challenge loadout's line.
+const lockProgress = ({ variant }, base, profile, character) =>
+  variant === CHALLENGE_VARIANT
+    ? ` data-progress="${profile?.loadout_challenges?.[character] ?? 0}/${base.challenge_loadout.challenge.target}"`
+    : "";
 // The loadout buttons. attr(variant) gives each button its action attributes (data-do / data-tag ...).
 export function loadoutSelector({
   profile,
@@ -103,7 +108,7 @@ export function loadoutSelector({
   const lockLines = locked
     .map(
       (l) =>
-        `<small>${locked.length > 1 ? `<b>${esc(l.name)}</b> · ` : ""}<span>${esc(loadoutLockText(base, l.variant, profile, character))}</span></small>`,
+        `<small data-variant="${l.variant}"${lockProgress(l, base, profile, character)}>${locked.length > 1 ? `<b>${esc(l.name)}</b> · ` : ""}<span>${esc(loadoutLockText(base, l.variant, profile, character))}</span></small>`,
     )
     .join("");
   return `<div class="variant-selector${list.length > 2 ? " variant-selector-many" : ""}">${buttons}${lockLines}</div>`;

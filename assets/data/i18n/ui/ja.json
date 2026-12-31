@@ -8242,5 +8242,10 @@
  "Challenge Level {0} Completed!": "チャレンジレベル{0}クリア！",
  "{0} LOST · DUEL {1} OF {2}": "{0} 敗北 · デュエル {1} / {2}",
  "Press {0} on {1} to lock in your deck and pick.": "{1}の{0}を押してデッキと選択を確定します。",
- "Reroll · Rerolls: {0}": "リロール · リロール回数： {0}"
+ "Reroll · Rerolls: {0}": "リロール · リロール回数： {0}",
+ "Every boss you beat gives you a mark, kept even when you lose the run.": "ボスを倒すたびに印を1つ獲得し、ランに敗れても残ります。",
+ "{0} marks of {1}": "印 {1}個のうち{0}個",
+ "Left after unlocking: {0}": "解放後の残り：{0}",
+ "Unlock with {0} marks": "印{0}個で解放",
+ "Boss marks: {0}": "ボスの印：{0}"
 }

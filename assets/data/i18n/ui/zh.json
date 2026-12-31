@@ -8238,5 +8238,10 @@
  "Challenge Level {0} Completed!": "挑战等级{0}完成！",
  "{0} LOST · DUEL {1} OF {2}": "{0} 失败 · 决斗 {1} / {2}",
  "Press {0} on {1} to lock in your deck and pick.": "在{1}上按{0}以锁定你的卡组和选择。",
- "Reroll · Rerolls: {0}": "刷新 · 刷新次数： {0}"
+ "Reroll · Rerolls: {0}": "刷新 · 刷新次数： {0}",
+ "Every boss you beat gives you a mark, kept even when you lose the run.": "每击败一个首领可获得1个印记，即使冒险失败也会保留。",
+ "{0} marks of {1}": "{1} 个印记中的 {0} 个",
+ "Left after unlocking: {0}": "解锁后剩余：{0}",
+ "Unlock with {0} marks": "用 {0} 个印记解锁",
+ "Boss marks: {0}": "首领印记：{0}"
 }
