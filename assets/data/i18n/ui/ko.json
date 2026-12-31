@@ -8318,5 +8318,13 @@
  "Regress for {0} ★": "{0} ★ 받고 되돌리기",
  "Next ★ at {0} coins earned.": "다음 ★: 코인 {0}개 획득 시.",
  "Turn order": "턴 순서",
- "with {0}": "파트너: {0}"
+ "with {0}": "파트너: {0}",
+ "Move to the Deck": "덱으로 옮기기",
+ "Move to the Side Deck": "사이드 덱으로 옮기기",
+ "Add to the Side Deck": "사이드 덱에 넣기",
+ "Remove from the Side Deck": "사이드 덱에서 빼기",
+ "{0} owned · {1} in the Side Deck": "보유 {0}장 · 사이드 덱에 {1}장",
+ "{0} deck checks · {1} UC restrictions": "덱 확인 {0}건 · UC 제한 {1}건",
+ "Deck size and copies OK · {0} UC restrictions": "덱 장수 이상 없음 · UC 제한 {0}건",
+ "Saved draft": "저장된 초안"
 }

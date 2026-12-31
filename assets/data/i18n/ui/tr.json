@@ -8237,5 +8237,13 @@
  "Regress for {0} ★": "{0} ★ için geri dön",
  "Next ★ at {0} coins earned.": "Sonraki ★: {0} jeton kazanınca.",
  "Turn order": "Tur sırası",
- "with {0}": "{0} ile"
+ "with {0}": "{0} ile",
+ "Move to the Deck": "Desteye taşı",
+ "Move to the Side Deck": "Yan Desteye taşı",
+ "Add to the Side Deck": "Yan Desteye ekle",
+ "Remove from the Side Deck": "Yan Desteden çıkar",
+ "{0} owned · {1} in the Side Deck": "{0} sende · {1} Yan Destede",
+ "{0} deck checks · {1} UC restrictions": "{0} deste uyarısı · {1} UC kısıtlaması",
+ "Deck size and copies OK · {0} UC restrictions": "Deste boyutu ve kopyalar uygun · {0} UC kısıtlaması",
+ "Saved draft": "Kayıtlı taslak"
 }

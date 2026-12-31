@@ -8231,5 +8231,13 @@
  "Regress for {0} ★": "Zurücksetzen für {0} ★",
  "Next ★ at {0} coins earned.": "Nächster ★ bei {0} verdienten Münzen.",
  "Turn order": "Zugreihenfolge",
- "with {0}": "mit {0}"
+ "with {0}": "mit {0}",
+ "Move to the Deck": "Ins Deck verschieben",
+ "Move to the Side Deck": "Ins Side Deck verschieben",
+ "Add to the Side Deck": "Zum Side Deck hinzufügen",
+ "Remove from the Side Deck": "Aus dem Side Deck entfernen",
+ "{0} owned · {1} in the Side Deck": "{0} im Besitz · {1} im Side Deck",
+ "{0} deck checks · {1} UC restrictions": "{0} Deck-Hinweise · {1} UC-Beschränkungen",
+ "Deck size and copies OK · {0} UC restrictions": "Deckgröße und Kopien in Ordnung · {0} UC-Beschränkungen",
+ "Saved draft": "Gespeicherter Entwurf"
 }

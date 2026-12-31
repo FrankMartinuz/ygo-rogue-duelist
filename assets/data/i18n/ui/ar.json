@@ -8252,5 +8252,13 @@
  "Regress for {0} ★": "تراجع مقابل {0} ★",
  "Next ★ at {0} coins earned.": "★ التالية عند كسب {0} عملة.",
  "Turn order": "ترتيب الأدوار",
- "with {0}": "مع {0}"
+ "with {0}": "مع {0}",
+ "Move to the Deck": "نقل إلى المجموعة",
+ "Move to the Side Deck": "نقل إلى المجموعة الجانبية",
+ "Add to the Side Deck": "إضافة إلى المجموعة الجانبية",
+ "Remove from the Side Deck": "إزالة من المجموعة الجانبية",
+ "{0} owned · {1} in the Side Deck": "تملك {0} · {1} في المجموعة الجانبية",
+ "{0} deck checks · {1} UC restrictions": "{0} من تنبيهات المجموعة · {1} من قيود UC",
+ "Deck size and copies OK · {0} UC restrictions": "حجم المجموعة والنسخ صحيحان · {0} من قيود UC",
+ "Saved draft": "مسودة محفوظة"
 }

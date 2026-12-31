@@ -8322,5 +8322,13 @@
  "Regress for {0} ★": "{0} ★でやり直す",
  "Next ★ at {0} coins earned.": "次の★は獲得コイン{0}枚で。",
  "Turn order": "ターン順",
- "with {0}": "パートナー：{0}"
+ "with {0}": "パートナー：{0}",
+ "Move to the Deck": "デッキに移す",
+ "Move to the Side Deck": "サイドデッキに移す",
+ "Add to the Side Deck": "サイドデッキに加える",
+ "Remove from the Side Deck": "サイドデッキから外す",
+ "{0} owned · {1} in the Side Deck": "所持{0}枚・サイドデッキに{1}枚",
+ "{0} deck checks · {1} UC restrictions": "デッキの注意{0}件・UC制限{1}件",
+ "Deck size and copies OK · {0} UC restrictions": "枚数はOK・UC制限{0}件",
+ "Saved draft": "保存した下書き"
 }

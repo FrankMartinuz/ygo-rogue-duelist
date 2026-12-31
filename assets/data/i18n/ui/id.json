@@ -8241,5 +8241,13 @@
  "Regress for {0} ★": "Mundur untuk {0} ★",
  "Next ★ at {0} coins earned.": "★ berikutnya saat {0} koin diperoleh.",
  "Turn order": "Urutan giliran",
- "with {0}": "bersama {0}"
+ "with {0}": "bersama {0}",
+ "Move to the Deck": "Pindahkan ke Deck",
+ "Move to the Side Deck": "Pindahkan ke Side Deck",
+ "Add to the Side Deck": "Tambahkan ke Side Deck",
+ "Remove from the Side Deck": "Hapus dari Side Deck",
+ "{0} owned · {1} in the Side Deck": "Punya {0} · {1} di Side Deck",
+ "{0} deck checks · {1} UC restrictions": "{0} peringatan Deck · {1} batasan UC",
+ "Deck size and copies OK · {0} UC restrictions": "Ukuran dan salinan Deck sesuai · {0} batasan UC",
+ "Saved draft": "Draf tersimpan"
 }
