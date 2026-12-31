@@ -47972,16 +47972,58 @@ button.main-action {
 }
 
 /* The window where the player picks what the event asks for. */
-.event-pick > .pick-confirm {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  justify-content: flex-end;
-  background: #272a3b;
+#modal:not(#_):has(> .event-pick) > .event-pick > p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: #bcc2da;
 }
-
-.event-picked {
+#modal:not(#_):has(> .event-pick) > .event-pick > .cardgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 8px;
+  max-height: none;
+  padding: 3px;
+  margin: 0 -3px;
+  overflow: visible;
+}
+#modal:not(#_):has(> .event-pick) > .event-pick .cardbtn {
+  width: auto;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#modal:not(#_):has(> .event-pick) > .event-pick .cardbtn > img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+#modal:not(#_):has(> .event-pick) > .event-pick .cardbtn > span {
+  font-size: 12px;
+  line-height: 1.2;
+}
+#modal:not(#_):has(> .event-pick) > .event-pick .cardbtn.selected {
+  outline: 3px solid #ffbf9f;
+}
+#modal:not(#_):has(> .event-pick) > .event-pick > .event-relics {
+  margin: 0;
+}
+#modal:not(#_):has(> .event-pick) .event-picked {
+  align-self: center;
+  font-size: 17px;
   font-weight: 700;
+  white-space: nowrap;
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  #modal:not(#_):has(> .event-pick) {
+    width: min(760px, 92vw);
+  }
+  #modal:not(#_):has(> .event-pick) > .event-pick > .cardgrid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
 }
 
 .event-relics {
@@ -49406,6 +49448,8 @@ dialog:has(.reward-tally)::backdrop,
   position: relative;
   padding: 0;
   container: duel-screen/size;
+  /* Nothing may scroll the board, not even a focus or a click that brings its target into view. */
+  overflow: clip;
   background: #1c1e2b;
   --relics: 0px;
   --side: 0px; /* room of the column on the right */

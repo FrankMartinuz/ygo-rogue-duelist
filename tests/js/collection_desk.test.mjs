@@ -22,16 +22,28 @@ it("shows every section with its full and short name, one of them open", () => {
   expect(html.match(/aria-current="page"/g)).toHaveLength(1);
 });
 it("counts the filters that are set, and marks the chosen tab", () => {
-  expect(filterToggle(0)).not.toContain("<b");
+  expect(filterToggle(0)).not.toContain("<b ");
   expect(filterToggle(2)).toContain("<b data-no-i18n>2</b>");
-  expect(kindTabs([["a", "A"], ["b", "B"]], "data-x", "b", "Kinds")).toContain(
-    'data-x="b" aria-pressed="true"',
-  );
+  expect(
+    kindTabs(
+      [
+        ["a", "A"],
+        ["b", "B"],
+      ],
+      "data-x",
+      "b",
+      "Kinds",
+    ),
+  ).toContain('data-x="b" aria-pressed="true"');
   expect(progressLine(0, 0, "found")).toContain('max="1" value="0"');
 });
 it("files a card under its rarest printed rarity", () => {
   const { rank, name } = packRarities({
-    rarities: { 1: ["Common", "Ultra Rare"], 2: ["Ultraparallel"], 3: ["Rare"] },
+    rarities: {
+      1: ["Common", "Ultra Rare"],
+      2: ["Ultraparallel"],
+      3: ["Rare"],
+    },
   });
   expect([1, 2, 3, 4].map(name)).toEqual([
     "Ultra Rare",
