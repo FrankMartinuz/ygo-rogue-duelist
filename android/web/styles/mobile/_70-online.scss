@@ -786,7 +786,7 @@
     @include cut.corners(13px);
     display: flex;
     flex: none;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 12px;
     align-items: center;
     justify-content: space-between;
