@@ -50296,6 +50296,16 @@ dialog:has(.reward-tally)::backdrop,
   }
 }
 
+/* ---- Time Wizard's wheel: the palette's night, and the tutorial's bubble above it ---- */
+.duel .coin-toss.tw-overlay {
+  background: #1c1e2b;
+}
+
+body.toss-animating .lesson-coach {
+  top: 8px !important;
+  bottom: auto !important;
+}
+
 /* The main menu as the mockup of 2026-12-31 (src/ui/title-menu.js): the duelist on the night road with the logo, Continue
    and New Run, a tile for everything else. Upright phones stack the two parts, wide screens set them side by side.
    `:not(#_)` outweighs the older menu rules. */

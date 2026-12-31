@@ -1016,3 +1016,12 @@ $ratio: 1.447;
     }
   }
 }
+
+/* ---- Time Wizard's wheel: the palette's night, and the tutorial's bubble above it ---- */
+.duel .coin-toss.tw-overlay {
+  background: palette.$ink;
+}
+body.toss-animating .lesson-coach {
+  top: 8px !important;
+  bottom: auto !important;
+}
