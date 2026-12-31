@@ -9,7 +9,7 @@ import { isBattleCause, lossPart } from "../engine/log-lines.js";
 // Per card list: the name->id map and the name regex, built once because logs are re-read on every open.
 const indexes = new WeakMap();
 const MAX_THUMBS = 3;
-const TURN = /^Turn \d+ · /;
+const TURN = /^Turn (\d+) · /;
 // Escapes regex characters so a card name can be matched literally.
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const esc = (text) =>
@@ -109,12 +109,24 @@ function logRow(logs, i, cards, image, codes) {
 // The engine keeps the log newest first and writes "Turn N" when that turn starts, so in the list the turn's line
 // comes after its own actions; each heading is moved above them (smoke test 2026-12-25: actions sat under the next
 // turn's heading).
-export function duelLogMarkup(logs, cards, image = null, codes = []) {
+// `skippedTurns`: 1 when the opponent starts, as the core then opens with an empty turn of the player's. It gets no
+// heading and does not count, so the numbers match the turn shown on the field (mobile.js displayTurn).
+export function duelLogMarkup(
+  logs,
+  cards,
+  image = null,
+  codes = [],
+  skippedTurns = 0,
+) {
   let html = "",
     turnRows = "";
   logs.forEach((text, i) => {
-    if (TURN.test(text)) {
-      html += `<h4 class="log-turn">${esc(text)}</h4>${turnRows}`;
+    const turn = Number(TURN.exec(text)?.[1]);
+    if (turn) {
+      const shown = turn - skippedTurns;
+      if (shown > 0)
+        html += `<h4 class="log-turn">${esc(text.replace(TURN, `Turn ${shown} · `))}</h4>`;
+      html += turnRows;
       turnRows = "";
     } else turnRows += logRow(logs, i, cards, image, codes);
   });
