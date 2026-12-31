@@ -50297,3 +50297,427 @@ dialog:has(.reward-tally)::backdrop,
     line-height: 1;
   }
 }
+
+/* The main menu as the mockup of 2026-12-31 (src/ui/title-menu.js): the duelist on the night road with the logo, Continue
+   and New Run, a tile for everything else. Upright phones stack the two parts, wide screens set them side by side.
+   `:not(#_)` outweighs the older menu rules. */
+.title:has(> .title-stage):not(#_) {
+  position: relative;
+  display: grid;
+  place-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  container: title-screen/size;
+  background: #272a3b;
+  color: #f6f4fb;
+  /* ---- Scene ---- */
+}
+.title:has(> .title-stage):not(#_) > .game-vector-background {
+  display: none;
+}
+.title:has(> .title-stage):not(#_) .title-stage {
+  grid-area: 1/1;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #1c1e2b;
+}
+.title:has(> .title-stage):not(#_) .title-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.title:has(> .title-stage):not(#_) .far,
+.title:has(> .title-stage):not(#_) .road {
+  fill: #272a3b;
+}
+.title:has(> .title-stage):not(#_) .near {
+  fill: #353950;
+}
+.title:has(> .title-stage):not(#_) .windows,
+.title:has(> .title-stage):not(#_) .edge {
+  fill: #cfbff7;
+}
+.title:has(> .title-stage):not(#_) .spire-lit {
+  fill: #5a4d88;
+}
+.title:has(> .title-stage):not(#_) .spire-dark {
+  fill: #4b5070;
+}
+.title:has(> .title-stage):not(#_) .tip-lit {
+  fill: #f7dfa0;
+}
+.title:has(> .title-stage):not(#_) .tip-dark {
+  fill: #6b5a3d;
+}
+.title:has(> .title-stage):not(#_) .ground {
+  fill: #1c1e2b;
+}
+.title:has(> .title-stage):not(#_) .lane {
+  fill: #3f5684;
+}
+.title:has(> .title-stage):not(#_) .lane-edge {
+  fill: #a9cff9;
+}
+.title:has(> .title-stage):not(#_) .title-duelist {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 92%;
+  max-width: 640px;
+  height: 72%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+}
+.title:has(> .title-stage):not(#_) .game-logo {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  width: auto;
+  max-width: 58%;
+  height: auto;
+  max-height: 32%;
+  margin: 0;
+  transform: translateX(-50%);
+  filter: none;
+}
+.title:has(> .title-stage):not(#_) {
+  /* ---- Icons at the top ---- */
+}
+.title:has(> .title-stage):not(#_) .title-top {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+.title:has(> .title-stage):not(#_) .title-top > * {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #353950;
+  color: #f6f4fb;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: none;
+  transform: none;
+  pointer-events: auto;
+}
+.title:has(> .title-stage):not(#_) .title-top svg {
+  width: 22px;
+  height: 22px;
+}
+.title:has(> .title-stage):not(#_) .title-top .language-flag {
+  width: 24px;
+  height: auto;
+  max-height: 18px;
+  object-fit: contain;
+}
+.title:has(> .title-stage):not(#_) .title-top {
+  /* The dot of a new poll and the count of mods stay inside the cut shape. */
+}
+.title:has(> .title-stage):not(#_) .title-top .has-poll::after {
+  top: 9px;
+  right: 9px;
+}
+.title:has(> .title-stage):not(#_) .title-top .mods-count {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 11px;
+}
+.title:has(> .title-stage):not(#_) {
+  /* ---- Buttons ---- */
+}
+.title:has(> .title-stage):not(#_) .title-side {
+  background: #272a3b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.4cqh, 16px);
+  min-width: 0;
+  min-height: 0;
+}
+.title:has(> .title-stage):not(#_) .title-menu {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.3cqh, 16px);
+}
+.title:has(> .title-stage):not(#_) .title-large,
+.title:has(> .title-stage):not(#_) .title-tile {
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  border: 0;
+  margin: 0;
+  box-shadow: none;
+  text-align: center;
+}
+.title:has(> .title-stage):not(#_) .title-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 16px;
+  background: #a9cff9;
+  color: #1c1e2b;
+}
+.title:has(> .title-stage):not(#_) .title-large svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.title:has(> .title-stage):not(#_) .title-large span {
+  display: grid;
+  gap: 5px;
+}
+.title:has(> .title-stage):not(#_) .title-large b {
+  font-size: clamp(16px, 2.6cqh, 24px);
+  line-height: 1;
+}
+.title:has(> .title-stage):not(#_) .title-large small {
+  font-size: clamp(12px, 1.8cqh, 18px);
+  font-weight: 600;
+  line-height: 1;
+  color: inherit;
+}
+.title:has(> .title-stage):not(#_) .title-continue {
+  height: clamp(44px, 8.5cqh, 104px);
+  background: #ffbf9f;
+  color: #33201c;
+}
+.title:has(> .title-stage):not(#_) .title-characters {
+  height: clamp(38px, 6.4cqh, 80px);
+}
+.title:has(> .title-stage):not(#_) .title-characters b {
+  font-size: clamp(15px, 2.1cqh, 21px);
+}
+.title:has(> .title-stage):not(#_) .title-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1.2cqh, 16px);
+}
+.title:has(> .title-stage):not(#_) .title-large b,
+.title:has(> .title-stage):not(#_) .title-tile b {
+  font-weight: 700;
+}
+.title:has(> .title-stage):not(#_) .title-tile {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1cqh, 12px);
+  height: var(--tile);
+  padding: 0 3px;
+  background: #353950;
+  color: #f6f4fb;
+}
+.title:has(> .title-stage):not(#_) .title-tile i {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--tile) * 0.42);
+  height: calc(var(--tile) * 0.42);
+  color: #1c1e2b;
+}
+.title:has(> .title-stage):not(#_) .title-tile svg {
+  width: 58%;
+  height: 58%;
+}
+.title:has(> .title-stage):not(#_) .title-tile b {
+  font-size: clamp(var(--tile-text, 11.5px), 1.5cqh, 17px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.title:has(> .title-stage):not(#_) {
+  /* A last row with one or two tiles fills its width. */
+}
+.title:has(> .title-stage):not(#_) [data-left="2"] > .title-tile:nth-last-child(-n+2) {
+  grid-column: span 3;
+}
+.title:has(> .title-stage):not(#_) [data-left="1"] > .title-tile:last-child {
+  grid-column: span 6;
+  flex-direction: row;
+  gap: 12px;
+  height: calc(var(--tile) * 0.7);
+}
+.title:has(> .title-stage):not(#_) .title-large:hover,
+.title:has(> .title-stage):not(#_) .title-tile:hover {
+  filter: none;
+}
+.title:has(> .title-stage):not(#_) .title-tile:hover {
+  background: #4b5070;
+}
+.title:has(> .title-stage):not(#_) :is(.title-large, .title-tile, .title-top > *):focus-visible {
+  outline: 3px solid #f6f4fb;
+  outline-offset: -5px;
+}
+.title:has(> .title-stage):not(#_) .tone-blue {
+  background: #a9cff9;
+}
+.title:has(> .title-stage):not(#_) .tone-green {
+  background: #b2e5c4;
+}
+.title:has(> .title-stage):not(#_) .tone-purple {
+  background: #cfbff7;
+}
+.title:has(> .title-stage):not(#_) .tone-red {
+  background: #f9b0b8;
+}
+.title:has(> .title-stage):not(#_) .tone-gold {
+  background: #f7dfa0;
+}
+.title:has(> .title-stage):not(#_) .tone-muted {
+  background: #bcc2da;
+}
+.title:has(> .title-stage):not(#_) .tone-action {
+  background: #ffbf9f;
+}
+.title:has(> .title-stage):not(#_) {
+  /* ---- Foot ---- */
+}
+.title:has(> .title-stage):not(#_) .title-meta {
+  position: static;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: #bcc2da;
+}
+.title:has(> .title-stage):not(#_) .title-meta small {
+  position: static;
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  transform: none;
+}
+.title:has(> .title-stage):not(#_) .title-meta small::before,
+.title:has(> .title-stage):not(#_) .title-meta small::after {
+  display: none;
+}
+.title:has(> .title-stage):not(#_) .title-side > small {
+  position: static;
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  color: #bcc2da;
+}
+.title:has(> .title-stage):not(#_) {
+  /* The offer to install the web app (web-boot) has a place of its own over the scene. */
+}
+.title:has(> .title-stage):not(#_) > .web-install-menu {
+  position: absolute;
+  z-index: 3;
+  right: auto;
+  bottom: 10px;
+  left: 10px;
+  margin: 0;
+}
+
+@media (orientation: portrait) {
+  .title:has(> .title-stage):not(#_) {
+    grid-template: minmax(0, 1fr) auto/minmax(0, 1fr);
+    --tile: clamp(58px, 9.4cqh, 104px);
+  }
+  .title:has(> .title-stage):not(#_) .title-side {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    padding: clamp(8px, 1.7cqh, 18px) 16px clamp(6px, 1.2cqh, 14px);
+    justify-self: center;
+  }
+  .title:has(> .title-stage):not(#_) {
+    /* A stack on each side of the logo. */
+  }
+  .title:has(> .title-stage):not(#_) .title-top {
+    inset: 10px 12px auto;
+    grid-template: repeat(3, 44px)/44px 44px;
+    justify-content: space-between;
+  }
+  .title:has(> .title-stage):not(#_) .patch-notes-button {
+    grid-area: 1/1;
+  }
+  .title:has(> .title-stage):not(#_) .language-button {
+    grid-area: 2/1;
+  }
+  .title:has(> .title-stage):not(#_) .discord-link {
+    grid-area: 3/1;
+  }
+  .title:has(> .title-stage):not(#_) .title-settings {
+    grid-area: 1/2;
+  }
+  .title:has(> .title-stage):not(#_) .close-game-button {
+    grid-area: 2/2;
+  }
+  .title:has(> .title-stage):not(#_) .mods-button {
+    grid-area: 3/2;
+  }
+  .title:has(> .title-stage):not(#_) > .web-install-menu {
+    bottom: calc(100cqh - 100%);
+  }
+}
+@media (orientation: landscape) {
+  .title:has(> .title-stage):not(#_) {
+    grid-template: 100%/minmax(0, 1fr) minmax(300px, 40%);
+    --tile: clamp(50px, 14cqh, 148px);
+  }
+  .title:has(> .title-stage):not(#_) .title-side {
+    box-sizing: border-box;
+    padding: clamp(54px, 13cqh, 120px) clamp(12px, 3.3cqw, 48px) clamp(6px, 3cqh, 32px);
+  }
+  .title:has(> .title-stage):not(#_) .title-top {
+    top: clamp(8px, 3.4cqh, 32px);
+    right: clamp(12px, 3.3cqw, 48px);
+    grid-auto-flow: column;
+    gap: 10px;
+  }
+  .title:has(> .title-stage):not(#_) .title-top > * {
+    width: clamp(38px, 5.4cqh, 52px);
+    height: clamp(38px, 5.4cqh, 52px);
+  }
+  .title:has(> .title-stage):not(#_) .title-settings {
+    order: 1;
+  }
+  .title:has(> .title-stage):not(#_) .close-game-button {
+    order: 2;
+  }
+  .title:has(> .title-stage):not(#_) .title-continue {
+    height: clamp(42px, 11.5cqh, 108px);
+  }
+  .title:has(> .title-stage):not(#_) .title-characters {
+    height: clamp(36px, 8.6cqh, 80px);
+  }
+  .title:has(> .title-stage):not(#_) .title-duelist {
+    height: 70%;
+  }
+}
+/* A phone on its side: smaller words, so a long name keeps to two lines. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .title:has(> .title-stage):not(#_) {
+    --tile-text: 10px;
+  }
+}

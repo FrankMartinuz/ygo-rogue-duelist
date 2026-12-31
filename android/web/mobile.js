@@ -843,7 +843,12 @@ import {
 
 import { shopRerollPrice } from "./src/packs/experience-ui.js";
 
-import { mountMenuMotion } from "./src/ui/menu-motion.js?v=online-wrap-duplicate-2";
+import {
+  stepTitleFocus,
+  titleButtonsMarkup,
+  titleSettingsMarkup,
+  titleStageMarkup,
+} from "./src/ui/title-menu.js";
 import { mountMenuFeel } from "./src/ui/menu-feel.js";
 
 import {
@@ -1652,7 +1657,7 @@ const baseMenu = [
     "achievements",
   ],
   [
-    "Tutorial",
+    "How to play",
     91595718,
     "spell",
     "Learn the field, shops and controls.",
@@ -4519,8 +4524,6 @@ function summonedStats(live, seq) {
   }
 }
 
-let titleMotion = null;
-
 // Draws the current `screen` into #app. Every screen change and most state changes end here; it first tears down
 // anything the previous screen left running (tour, shopkeeper animation, duel DOM), then calls the screen's render function.
 function render() {
@@ -4538,8 +4541,6 @@ function render() {
     resetHandDrag();
   }
   if (screen !== "ending") clearShadowVictory();
-  titleMotion?.destroy();
-  titleMotion = null;
   if (screen === "tag") {
     tagUI?.render();
     return;
@@ -4688,12 +4689,21 @@ function closeGame() {
       toast("Your progress is saved. Close this tab or window to quit.");
   }, 300);
 }
-// Draws the main menu carousel (menu cards, footer, version label, notices).
+// The duelist on the main menu: the saved run's, else the last one picked.
+const titleDuelist = () =>
+  content.characters[state.run?.character ?? selected] || content.characters[0];
+// The line under Continue: where the saved run stands. Several saves have their own list, so then there is none.
+function titleProgress() {
+  const saves = (state.slots || []).filter((slot) => slot.run);
+  if (saves.length !== 1) return "";
+  const run = saves[0].run;
+  return `${esc(tr(`Duel ${(run.round || 0) + 1}`))} · ${Number(run.lp) || 0} LP`;
+}
+// Draws the main menu (buttons, footer, version label, notices).
 function renderTitle() {
   resetPageZoom();
   void remindReplayUpload(() => screen === "title");
   queueMicrotask(askDualScreens);
-  titleMotion?.destroy();
   const activeMenu = menuPageEntry || menu[menuIndex]?.[4];
   menuPageEntry = null;
   const hasSave = (state.slots || []).some((slot) => slot.run);
@@ -4702,7 +4712,7 @@ function renderTitle() {
       ? [...onlineMenu]
       : baseMenu.filter(
           (item) =>
-            !["tutorial", "achievements"].includes(item[4]) &&
+            item[4] !== "achievements" &&
             (item[4] !== "duel-bets" ||
               state.profile.shadow_betting_unlocked) &&
             (item[4] !== "sandbox" || sandboxUnlocked()) &&
@@ -4716,89 +4726,10 @@ function renderTitle() {
       0,
       menu.findIndex((item) => item[4] === "characters"),
     );
-  app.innerHTML = `<div class="title"><a class="discord-link" href="https://discord.gg/QD36Q3VG7F" target="_blank" rel="noopener noreferrer" aria-label="Join YGO Rogue Duelist on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a20 20 0 0 0-4.9 1.5C.6 9 .1 13.5.4 18a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4c3.8 1.8 7.9 1.8 11.6 0l.5.4-1.9.9 1.2 2a20 20 0 0 0 6-3c.4-5.2-.7-9.6-3.3-13.6ZM8.3 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>${modsReleased() ? `<button class="mods-button" data-do="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>${modsActive() ? `<b class="mods-count">${modsInfo().mods.length}</b>` : ""}</button>` : ""}${Array.from({ length: 24 }, (_, i) => `<i class="particle" style="left:${i * 4.2}%;animation-delay:-${i * 0.47}s;animation-duration:${6 + (i % 5)}s"></i>`).join("")}<button class="patch-notes-button" data-do="patch-notes" aria-label="Patch notes" title="Patch notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}</button><button class="close-game-button" data-do="close-game" aria-label="Close the game" title="Close the game">×</button><img class="game-logo" src="assets/rogue-duelist-logo.png" alt="Yu-Gi-Oh: Rogue Duelist"><div class="carousel">${menu
-    .map((item, i) => {
-      let offset = (i - menuIndex + menu.length) % menu.length;
-      if (offset > 3) offset -= menu.length;
-      return `<button class="menu-card menu-frame ${esc(item[2])}" data-menu="${i}" data-distance="${Math.abs(offset)}" style="--menu-offset:${offset};left:${50 + offset * 23}%;scale:${offset ? ".72" : "1"};z-index:${10 - Math.abs(offset)};filter:${offset ? "brightness(.58)" : "none"};animation-delay:-${i * 0.8}s" ${Math.abs(offset) > 2 ? "hidden" : ""}><span class="menu-frame-skin" aria-hidden="true"></span><div class="art"><img src="${item[4] === "gallery" ? "assets/Meerkat.png" : "assets/menu/" + item[1] + ".jpg" + (item[4] === "online" ? "?v=unity-610" : "")}" alt=""></div><h3>${esc(tr(item[0]))}</h3></button>`;
-    })
-    .join(
-      "",
-    )}</div><div class="title-meta"><small class="title-version">v${esc(replayVersion)}</small>${titleCompletion()}</div>${cloudSaveNotice()}${launcherNotice()}<small style="padding-bottom:8px">Fan Experiment · EDOPro core · Progress saved on this device</small></div>`;
-  titleMotion = mountMenuMotion(
-    app.querySelector(".carousel"),
-    menu.length,
-    menuIndex,
-    (index) => {
-      menuIndex = index;
-    },
-  );
-  fitMenuTitles();
+  app.innerHTML = `<div class="title"><div class="title-top"><a class="discord-link" href="https://discord.gg/QD36Q3VG7F" target="_blank" rel="noopener noreferrer" aria-label="Join YGO Rogue Duelist on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a20 20 0 0 0-4.9 1.5C.6 9 .1 13.5.4 18a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4c3.8 1.8 7.9 1.8 11.6 0l.5.4-1.9.9 1.2 2a20 20 0 0 0 6-3c.4-5.2-.7-9.6-3.3-13.6ZM8.3 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>${modsReleased() ? `<button class="mods-button" data-do="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>${modsActive() ? `<b class="mods-count">${modsInfo().mods.length}</b>` : ""}</button>` : ""}<button class="patch-notes-button" data-do="patch-notes" aria-label="Patch notes" title="Patch notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}</button><button class="close-game-button" data-do="close-game" aria-label="Close the game" title="Close the game">×</button>${titleSettingsMarkup(menu)}</div>${titleStageMarkup("assets/" + titleDuelist().sprite)}<div class="title-side">${titleButtonsMarkup(menu, { text: (label) => esc(tr(label)), progress: titleProgress() })}<div class="title-meta"><small class="title-version">v${esc(replayVersion)}</small>${titleCompletion()}</div>${cloudSaveNotice()}${launcherNotice()}<small class="title-credit">Fan Experiment · EDOPro core · Progress saved on this device</small></div></div>`;
   initSurvey150k(dialog, content, { unmodded: resultsAllowed });
   void maybeShowNewPatchNotes(dialog, () => screen === "title" && !modal.open);
 }
-// Menu card names stay on one line in every language: a name too long for its box gets a smaller font instead
-// (user, 2026-11-09). Runs after the translation pass and again once the card font has loaded or the window resizes.
-function fitMenuTitles() {
-  requestAnimationFrame(() => {
-    // Cards far from the centre are [hidden] (display:none) and measure 0, so they were never fitted and stayed
-    // clipped once the carousel brought them in (Kzulu, 2026-11-10: "WATCH CPU DU"). Un-hide them for the
-    // measurement and hide them again in the same task, so nothing is painted. Reads and writes are batched:
-    // one layout per pass instead of one per title.
-    const heads = [...app.querySelectorAll(".title .menu-card h3")];
-    if (!heads.length) return;
-    const hiddenCards = heads
-      .map((heading) => heading.closest(".menu-card"))
-      .filter((menuCard) => menuCard.hidden);
-    for (const menuCard of hiddenCards) menuCard.hidden = false;
-    for (const heading of heads) heading.style.fontSize = "";
-    let todo = heads;
-    for (let pass = 0; pass < 3 && todo.length; pass++) {
-      const next = todo
-        .map((heading) => {
-          if (
-            heading.scrollWidth <= heading.clientWidth + 1 ||
-            !heading.clientWidth
-          )
-            return null;
-          const style = getComputedStyle(heading),
-            pad =
-              parseFloat(style.paddingLeft) + parseFloat(style.paddingRight),
-            size = parseFloat(style.fontSize);
-          return [
-            heading,
-            Math.max(
-              6,
-              Math.floor(
-                ((size * (heading.clientWidth - pad)) /
-                  (heading.scrollWidth - pad)) *
-                  10,
-              ) / 10,
-            ),
-          ];
-        })
-        .filter(Boolean);
-      for (const [heading, size] of next) heading.style.fontSize = size + "px";
-      todo = next.filter(([, size]) => size > 6).map(([heading]) => heading);
-    }
-    for (const menuCard of hiddenCards) menuCard.hidden = true;
-  });
-}
-document.fonts?.ready.then(() => {
-  if (screen === "title") fitMenuTitles();
-});
-// The card font loads on first use, after the first fit measured the fallback font.
-document.fonts?.addEventListener?.("loadingdone", () => {
-  if (screen === "title") fitMenuTitles();
-});
-addEventListener(
-  "resize",
-  () => {
-    if (screen === "title") fitMenuTitles();
-  },
-  { passive: true },
-);
-
 let copycatTaps = 0,
   deviceSecretTaps = 0,
   secretPlaying = false;
@@ -16419,16 +16350,11 @@ document.addEventListener("click", async (e) => {
 
   try {
     if (el.dataset.menu !== undefined) {
-      const index = +el.dataset.menu;
-      if (index !== menuIndex) {
-        titleMotion.select(index);
-      } else {
-        if (menu[index][4] === "settings") playUISound("inspect-open");
-        else menuSelectionSound();
-        await titleMotion.open(el, () =>
-          changeScreen(menu[index][4], () => action(menu[index][4], el, true)),
-        );
-      }
+      menuIndex = +el.dataset.menu;
+      const entry = menu[menuIndex][4];
+      if (entry === "settings") playUISound("inspect-open");
+      else menuSelectionSound();
+      changeScreen(entry, () => action(entry, el, true));
       return;
     }
 
@@ -17983,7 +17909,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
   }
   // Steps the title screen's menu carousel (title hotkeys and the controller).
   if (a === "menu-prev" || a === "menu-next") {
-    titleMotion?.step(a === "menu-next" ? 1 : -1);
+    stepTitleFocus(app, a === "menu-next" ? 1 : -1);
     return;
   }
 
@@ -24369,7 +24295,7 @@ const padControl = installGamepad({
           ]
         : [["a", "Select"], ...look, ...tabs, ...pages, ["b", "Close"]];
     if (screen === "title")
-      return !focus || focus.matches(".menu-card")
+      return !focus || focus.matches(".title-menu [data-menu]")
         ? [
             ["dpad", "Browse"],
             ["a", "Open"],
@@ -24444,22 +24370,6 @@ const padControl = installGamepad({
             : ":not(*)",
       ),
     ].find(padUsable) || null,
-  carousel: () =>
-    screen === "title" && titleMotion && !modal.open
-      ? {
-          center: [...app.querySelectorAll(".menu-card")].reduce(
-            (best, el) =>
-              !best ||
-              Math.abs(el.dataset.distance) < Math.abs(best.dataset.distance)
-                ? el
-                : best,
-            null,
-          ),
-          step: (dir) => action(dir > 0 ? "menu-next" : "menu-prev"),
-          owns: (el) => !!el?.closest?.(".menu-card"),
-          up: () => app.querySelector('[data-do="patch-notes"]'),
-        }
-      : null,
   // B steps back from the screens a main-menu card opens, from the Online submenu, and from the opponent screen.
   screenBack: () => {
     if (modal.open || busy) return false;
