@@ -908,5 +908,52 @@
       "background_card": "Machine Conversion Factory",
       "background": "character-backgrounds/variant-38.jpg"
     }
+  },
+  "challenge_loadouts": {
+    "0": {
+      "name": "Chaos Knight",
+      "starting_relic": "ritual_incense",
+      "supporting_packs": ["JP-304", "EN-MRL"],
+      "cards": [
+        "Black Luster Soldier",
+        "Black Luster Ritual",
+        "Gaia The Fierce Knight"
+      ],
+      "background_card": "Black Luster Soldier",
+      "background": "character-backgrounds/challenge-0.jpg",
+      "challenge": {
+        "kind": "ritual_win",
+        "target": 3,
+        "text": "As Yami Yugi, win 3 duels in one run in which you Summoned a Ritual Monster"
+      }
+    },
+    "1": {
+      "name": "Total Control",
+      "starting_relic": "tactical_espionage",
+      "supporting_packs": ["JP-PP7", "EN-AST"],
+      "cards": ["Crush Card Virus", "Enemy Controller", "Vorse Raider"],
+      "background_card": "Crush Card Virus",
+      "background": "character-backgrounds/challenge-1.jpg",
+      "challenge": {
+        "kind": "boss_without_card",
+        "card": "Blue-Eyes White Dragon",
+        "target": 1,
+        "text": "As Seto Kaiba, beat a boss without Blue-Eyes White Dragon in your Main Deck"
+      }
+    },
+    "18": {
+      "name": "Fortress of the Deep",
+      "starting_relic": "tide",
+      "supporting_packs": ["CUSTOM-STORM-TIDE", "EN-LON"],
+      "cards": ["Fortress Whale", "Fortress Whale's Oath", "Tornado Wall"],
+      "background_card": "Fortress Whale",
+      "background": "character-backgrounds/challenge-18.jpg",
+      "challenge": {
+        "kind": "boss_only_attribute",
+        "attribute": "WATER",
+        "target": 1,
+        "text": "As Mako Tsunami, beat a boss with only WATER monsters in your Main Deck"
+      }
+    }
   }
 }

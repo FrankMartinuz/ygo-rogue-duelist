@@ -1,7 +1,7 @@
 """Alternate loadouts share character identity, progress, and booster pools.
 
-A duelist has a main loadout (variant 0), an optional alternate (variant 1) and up to two mod loadouts
-(variants 2 and 3). content.py installs them at start-up; campaign_expansion.py picks the loadout for a run.
+A duelist has a main loadout (variant 0), an optional alternate (variant 1), up to two mod loadouts (variants 2 and 3)
+and an optional challenge loadout (variant 4), opened by the duelist's own challenge (loadout_challenges.py). content.py installs them at start-up; campaign_expansion.py picks the loadout for a run.
 """
 
 import json
@@ -13,6 +13,9 @@ DATA = json.loads(
     (game_path.DATA / "character-variants.json").read_text(encoding="utf8")
 )
 VARIANTS = DATA["variants"]
+CHALLENGE_LOADOUTS = DATA["challenge_loadouts"]
+# Its own number, after the mods' two, so mods and their saved runs keep theirs.
+CHALLENGE_VARIANT = 4
 # Main loadout names, shown instead of "Standard" (user, 2026-11-27).
 MAIN_NAMES = json.loads(
     (game_path.DATA / "loadout-names.json").read_text(encoding="utf8")
@@ -44,6 +47,32 @@ def install(characters) -> None:
             )
         c["alternate"] = alternate
         c["alternate"].pop("pack_additions", None)
+    for index, row in CHALLENGE_LOADOUTS.items():
+        c = characters[int(index)]
+        c["challenge_loadout"] = {
+            **row,
+            "starting_packs": [c["pack"]] * 2 + row["supporting_packs"],
+        }
+
+
+def challenge(index: int):
+    """The challenge that opens duelist `index`'s challenge loadout, or None when there is none."""
+    return CHALLENGE_LOADOUTS.get(str(index), {}).get("challenge")
+
+
+def challenge_progress(profile: Profile, index: int):
+    """The most duels of one run that counted towards duelist `index`'s challenge."""
+    count = profile.get("loadout_challenges", {}).get(str(index), 0)
+    return count if isinstance(count, int) else 0
+
+
+def challenge_unlocked(profile: Profile, index: int):
+    """True when the challenge loadout (variant 4) of duelist `index` is open for this profile."""
+    rule = challenge(index)
+    return bool(rule) and (
+        bool(profile.get("variants_unlocked"))
+        or challenge_progress(profile, index) >= rule["target"]
+    )
 
 
 def unlocked(profile: Profile, index: int):
@@ -102,6 +131,8 @@ def loadout_name(c, variant):
         return c.get("loadout_name", "Standard")
     if variant == 1:
         return (c.get("alternate") or {}).get("name")
+    if variant == CHALLENGE_VARIANT:
+        return (c.get("challenge_loadout") or {}).get("name")
     rows = c.get("extra_loadouts") or []
     return rows[variant - 2].get("name") if variant - 2 < len(rows) else None
 
@@ -117,9 +148,19 @@ def own_more(c, row):
     )
 
 
+def _challenge_loadout(c, index: int, profile: Profile):
+    """The character record of the challenge loadout; raises ValueError while it is locked."""
+    row = c["challenge_loadout"]
+    if not challenge_unlocked(profile, index):
+        raise ValueError("Locked: " + row["challenge"]["text"])
+    return {**c, **row, "name": c["name"], "more_starting_relics": own_more(c, row)}
+
+
 def loadout(characters, index: int, variant, profile: Profile):
     """Return the character record to play for the chosen variant; raises ValueError if unknown or still locked."""
     c = characters[index]
+    if variant == CHALLENGE_VARIANT and c.get("challenge_loadout"):
+        return _challenge_loadout(c, index, profile)
     if (
         not isinstance(variant, int)
         or isinstance(variant, bool)

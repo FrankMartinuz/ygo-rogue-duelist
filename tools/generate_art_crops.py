@@ -288,9 +288,9 @@ def generate():
                 quality=94,
             )
     # Variant portraits reuse signature-card illustration crops, matching standard portraits.
-    from character_variants import VARIANTS
+    from character_variants import CHALLENGE_LOADOUTS, VARIANTS
 
-    for index, row in VARIANTS.items():
+    for row in [*VARIANTS.values(), *CHALLENGE_LOADOUTS.values()]:
         cid = campaign.BY_NAME[row["background_card"]]["id"]
         with Image.open(ROOT / "assets/img/cards" / f"{cid}.jpg") as im:
             w, h = im.size

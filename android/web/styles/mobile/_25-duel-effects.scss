@@ -1039,7 +1039,7 @@ textarea,
 :where(.wide-rows) .page:not(.boss) .routes:not(.tag-routes) {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
-  grid-template-rows: repeat(5, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(var(--route-rows, 5), minmax(0, 1fr)) !important;
   flex: 1;
   min-height: 0;
   height: auto !important;
@@ -1291,7 +1291,10 @@ textarea,
    words. The list scrolls when five rows do not fit. */
 @media (orientation: landscape) {
   :where(.very-short-screen) .page:not(.boss) .routes:not(.tag-routes) {
-    grid-template-rows: repeat(5, minmax(49px, 1fr)) !important;
+    grid-template-rows: repeat(
+      var(--route-rows, 5),
+      minmax(49px, 1fr)
+    ) !important;
     overflow-y: auto !important;
   }
   :where(.very-short-screen)

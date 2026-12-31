@@ -4,8 +4,8 @@
 import { levelText } from "./challenge-level.js";
 // True when the alternate loadout of `character` is open: the debug code, level 2 beaten, or a Level -1 (no relics) win.
 const ALTERNATE_UNLOCK_LEVEL = 2; // beating this Challenge Level opens the alternate loadout
-const SHARED_CLEARS = 3; // different characters that must beat a level before it counts for everyone
-const SHARED_START_CAP = 5; // shared starts never go above this level
+const SHARED_CLEARS = 1; // different duelists that must beat a level to open the next for everyone
+const SHARED_START_CAP = 6; // the highest level sharing opens; mods' levels above it are earned by each duelist
 const TOP_LEVEL = 6; // highest built-in Challenge Level
 export function alternateUnlocked(profile, character) {
   // Testing Code "alteregos" (debug) unlocks every alternate variant.
@@ -21,21 +21,20 @@ export function alternateUnlocked(profile, character) {
     )
   );
 }
-// Shared Challenge Level starts (user, 2026-11-26; Nov 30: next level): once 3 different characters have beaten Level X, every character can
-// try Level X+1, up to 5. Unlocks only: character_levels (the roster colours, "Completed") stay each character's own clears.
+// Shared Challenge Level starts (user, 2026-12-30): once any duelist has beaten Level X, every duelist can start at X+1,
+// up to Level 6. Unlocks only: character_levels (the roster colours, "Completed") stay each duelist's own clears.
 // Same rule as challenge_levels.shared_start.
 export function sharedStart(profile) {
   const levels = Object.values(profile?.character_levels || {})
     .map(Number)
     .filter(Number.isFinite);
   let best = 0;
-  // User, 2026-11-30: beating Level X with 3 characters unlocks Level X+1 for everyone, still capped at 5.
   for (let level = 0; level <= SHARED_START_CAP; level++)
     if (levels.filter((beaten) => beaten >= level).length >= SHARED_CLEARS)
       best = level + 1;
   return Math.min(SHARED_START_CAP, best);
 }
-// The highest Level 3 different characters have beaten (-1 if none): the level the menu's note names.
+// The highest level that counts as beaten for everyone (-1 if none): the level the menu's note names.
 export function sharedBeaten(profile) {
   const levels = Object.values(profile?.character_levels || {})
     .map(Number)

@@ -8,6 +8,7 @@ from collections import Counter
 
 import boss_marks
 import duel_rewards
+import loadout_challenges
 from game_types import Profile, Run
 
 TYPE_MONSTER = 0x1  # EDOPro type bit of every monster card
@@ -30,6 +31,7 @@ def observe(profile: Profile, run: Run) -> None:
     boss_marks.credit(profile, run)
     for key in run.get("character_challenges", []):
         profile[key] = 1
+    loadout_challenges.credit(profile, run)
     if run.get("secret_challenge") and run.get("encore_won"):
         profile[
             (
@@ -96,6 +98,7 @@ def duel(game, run: Run, result, won, boss) -> None:
     boss_marks.earn(run, won, boss)
     metrics = duel_rewards.metrics(run, result.get("events", []), game.BY_ID)
     conditions = _conditions(run, cards, result, metrics, boss)
+    loadout_challenges.duel(run, cards, metrics, won, boss)
     import sleeve_progress
 
     # Who was beaten, for the 'Defeat <duelist> 5 times' sleeves (2026-11-20); the loop challenge is the World Champion

@@ -130,7 +130,13 @@ def next_loop(g, run: Run):
         curses=[],
         boss_cursed=[],
     )
-    for key in ("encore_opponent", "variant_unlocked", "finished_at", "final_loop"):
+    for key in (
+        "encore_opponent",
+        "variant_unlocked",
+        "loadout_unlocked",
+        "finished_at",
+        "final_loop",
+    ):
         nxt.pop(key, None)
     nxt.setdefault("previous_loop_opponents", []).append(
         nxt.get("defeated_opponents", [])

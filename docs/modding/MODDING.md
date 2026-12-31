@@ -877,6 +877,8 @@ Example: `examples/roster-sample`.
   `starting_packs`, `cards`, `starter_core` and `background` replace the main loadout's. `unlock_level` is the Challenge Level to
   beat with that duelist first (0 = open from the start; default 2). An `unlock` (see "Unlocks" under Achievements)
   locks the loadout behind an achievement instead.
+- Some duelists also have a challenge loadout of the game's own, loadout number 4 (`data/character-variants.json`,
+  `challenge_loadouts`). It does not use up a mod's two; `"hide_loadouts": [4]` takes it away.
 - **roster**: `order` puts duelists first on the character screen (ids or keys), `hide` takes duelists off it (not
   Yami Yugi or Seto Kaiba), `"one_loadout": true` leaves every duelist only its main loadout. More than 36 duelists scroll on the character screen.
 - New duelists are numbered after the game's own characters. A future game update that adds characters can move
@@ -1408,7 +1410,8 @@ Example: `examples/rules-sample`.
 - **duels**: the "choose your next opponent" screen of a duel (1-9, `boss` for every boss duel, `all` for every duel;
   a duel's own entry goes over `boss`, which goes over `all`):
   - `opponents` (only these), `add`, `remove`. Only opponents with a deck for that duel's tier stay.
-  - `count`: how many opponents the screen offers (1-8; the game offers 5). A boss duel keeps its one boss.
+  - `count`: how many opponents the screen offers (1-8). Left out, the game draws 2 to 5, most often 3, or offers 5 when a
+    mod names, adds or removes opponents for that duel. A boss duel keeps its one boss.
   - `reveal`: true shows every opponent without paying to reveal them.
   - `fill`: false offers only the opponents you name; left out, random ones fill the screen up to `count`.
   - `rewards`: `{"<opponent>": {"category": "Dragon", "pack": "EN-LOB", "relic": "chalice"}}` fixes what an

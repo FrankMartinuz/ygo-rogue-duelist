@@ -575,6 +575,7 @@ import { disposedCardsNotice } from "./src/rewards/disposed-cards.js";
 import { wakeActGlowBlink } from "./src/duel/act-glow-blink.js";
 
 import { duelLogMarkup } from "./src/duel/duel-log-ui.js";
+import { saveDuelWhenHidden } from "./src/duel/hidden-save.js";
 import { duelOptionsMarkup, surrenderMarkup } from "./src/duel/duel-options.js";
 import {
   dockActions,
@@ -614,6 +615,7 @@ import {
   unlockedLevel,
 } from "./src/campaign/difficulty-preference.js";
 import {
+  CHALLENGE_VARIANT,
   loadoutCharacter,
   loadoutUnlocked,
   loadoutSelector,
@@ -755,6 +757,14 @@ import {
 } from "./src/packs/pack-summary.js";
 import { mountBossScene } from "./src/campaign/boss-scene.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
+import {
+  crossroadsEvent,
+  eventLane,
+  eventPickMarkup,
+  eventPicks,
+  EVENTS as CROSSROADS_EVENTS,
+  toggleEventPick,
+} from "./src/campaign/crossroads-event.js";
 import { mountShopTabs, refreshShopTabs } from "./src/shop/shop-tabs.js";
 import { mountHeaderMenu } from "./src/ui/header-menu.js";
 import {
@@ -1344,7 +1354,7 @@ function levelMenu({ start = false } = {}) {
     `<button data-do="${start ? "choose-level-start" : "choose-level"}" data-level="${level}" ${locked ? "disabled" : ""}>${levelBadge(level)}<span class="challenge-level-copy"><b>${locked ? "Beat lvl " + (level - 1) + " to unlock" : text}</b>${locked ? "<small>??????????</small>" : level > 1 ? "<small>Includes all previous modifiers</small>" : ""}${level >= 0 && level <= beaten ? "<small>Completed</small>" : ""}</span></button>`;
   dialog(
     "Challenge level",
-    `<p>Modifiers accumulate. Clear a full run to unlock the next level for this character.</p>${sharedStart(state.profile) > beaten + 1 ? `<p class="muted" data-no-i18n>${translateWith("Three of your duelists have beaten Level {0}, so every duelist can start at Level {1}.", sharedBeaten(state.profile), sharedStart(state.profile))}</p>` : ""}<div class="level-list">${state.profile.relicless_unlocked ? row(-1, relicFreeText) : ""}${levelText.map((text, i) => row(i, text, i > open)).join("")}</div>`,
+    `<p>Modifiers accumulate. Clear a full run with any duelist to unlock the next level for all of them, up to Level 6.</p>${sharedStart(state.profile) > beaten + 1 ? `<p class="muted" data-no-i18n>${translateWith("One of your duelists has beaten Level {0}, so every duelist can start at Level {1}.", sharedBeaten(state.profile), sharedStart(state.profile))}</p>` : ""}<div class="level-list">${state.profile.relicless_unlocked ? row(-1, relicFreeText) : ""}${levelText.map((text, i) => row(i, text, i > open)).join("")}</div>`,
   );
 }
 
@@ -1950,6 +1960,7 @@ const SLOT_COMMANDS = new Set([
   "cursed-reroll",
   "cursed-skip",
   "boss-reroll",
+  "crossroads-accept",
 ]);
 const SLOT_ACTIONS = new Set([
   "buy",
@@ -1966,6 +1977,8 @@ const SLOT_ACTIONS = new Set([
   "cursed-reroll",
   "cursed-skip",
   "boss-reroll",
+  "crossroads-accept",
+  "crossroads-confirm",
 ]);
 // Counts shop-slot commands in flight; taps on SLOT_ACTIONS wait until it is 0 so an index never points at stale stock.
 let slotCommands = 0;
@@ -3728,6 +3741,14 @@ async function offerRelicChoices() {
 }
 let pickSearchTimer = 0;
 
+// Takes the event with these picks, shows what it did, then the relics it offers, if any.
+async function acceptCrossroadsEvent(picks) {
+  await command("crossroads-accept", picks);
+  modal.close();
+  render();
+  if (pendingRelicChoice(state.run)) void offerGoldenCards();
+}
+
 // Opens whichever pending choice the run has (type choice, relic, card pick, golden card ...) one at a time.
 // The Set It Up / Lucky Loot choice the backend last refused (cardChoiceKey), so it is not offered again and again.
 let refusedCardChoice = null;
@@ -4637,6 +4658,9 @@ function go(name) {
   syncBackgroundAnimations();
   render();
   if (name === "shop") settleViewport();
+  // An event's relic still to be chosen when the run was left.
+  if (name === "routes" && pendingRelicChoice(state.run) && !modal.open)
+    void offerGoldenCards();
   if (
     ["draft", "shop"].includes(name) &&
     ((state.run?.artifacts.includes("dna_rewrite") &&
@@ -4847,15 +4871,17 @@ function galleryBackgroundGroups(data, scenes) {
   const characters = (data.playable || []).flatMap((i) => {
     const x = data.characters[i];
     if (!x) return [];
-    const a = x.alternate;
     return [
       {
         src: "assets/" + (x.background || `character-backgrounds/${i}.jpg`),
         name: x.name,
       },
-      ...(a?.background
-        ? [{ src: "assets/" + a.background, name: `${x.name} · ${a.name}` }]
-        : []),
+      ...[x.alternate, x.challenge_loadout]
+        .filter((loadout) => loadout?.background)
+        .map((loadout) => ({
+          src: "assets/" + loadout.background,
+          name: `${x.name} · ${loadout.name}`,
+        })),
     ];
   });
   return { duel, characters };
@@ -6954,7 +6980,7 @@ function renderRoutes() {
   ]);
   shell(
     `Loop ${(run.loop || 0) + 1} · Duel ${run.round + 1} / ${runLength(run)}${duelName(run) ? ` · ${esc(duelName(run))}` : ""}${boss ? '<span class="header-extra"> — BOSS ENCOUNTER</span>' : ""}`,
-    `${boss ? bossBanner(run) : ""}<div class="routes">${run.routes.map((i) => encounterCard(content, run, i, { button: btn, curseIcons })).join("")}</div>${boss ? bossControls(run) : ""}`,
+    `${boss ? bossBanner(run) : ""}<div class="routes" style="--route-rows:${run.routes.length + (crossroadsEvent(run) ? 1 : 0)}">${run.routes.map((i) => encounterCard(content, run, i, { button: btn, curseIcons })).join("")}${eventLane(content, run, { button: btn, cardName: (id) => card(id)?.name || "" })}</div>${boss ? bossControls(run) : ""}`,
     `<span class="route-stats"><span class="route-lp"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span><span class="route-coins"><img src="assets/ui/coins.png" alt="Coins"><b>${coinLabel(run.gold)}</b></span></span>${run.stage === "shop" && shopOpen(run) ? btn("Back to shop", "shop", "", "route-shop-back") : ""}${deckIconButton(run)}`,
     `route-page${boss ? " boss" : ""}`,
   );
@@ -9135,11 +9161,16 @@ function sendSavedTagMarks(view) {
   });
 }
 let charEditor = null;
+// The names of a duelist's loadouts by variant number, or null with only one.
 const paneLoadouts = (index) => {
   const c = content.characters[index];
-  return c?.alternate && !c.copycat
-    ? [c.loadout_name || "Loadout 1", c.alternate.name || "Loadout 2"]
-    : null;
+  if (!c?.alternate || c.copycat) return null;
+  const names = [
+    c.loadout_name || "Loadout 1",
+    c.alternate.name || "Loadout 2",
+  ];
+  if (c.challenge_loadout) names[CHALLENGE_VARIANT] = c.challenge_loadout.name;
+  return names;
 };
 // Opens a duelist's settings window (marks, favourite packs); `from` says where to return on close.
 function openCharacterSettings(index, from = "select") {
@@ -9255,7 +9286,7 @@ function openMarksEditor(index, owner = Number(String(index).split("@")[0])) {
   dialog(
     index === SHARED_MARKS
       ? "Every character · Card marks"
-      : `${c?.name || "Character"}${loadout && c?.alternate ? ` · ${c.alternate.name}` : ""} · Card marks`,
+      : `${c?.name || "Character"}${loadout ? ` · ${paneLoadouts(owner)?.[loadout] || ""}` : ""} · Card marks`,
     editorMarkup(index, charEditor, packSources(c, content.packs)),
   );
   fillMarksEditor();
@@ -9636,7 +9667,7 @@ function renderEnding() {
       : null;
   shell(
     won ? "Run complete" : "Game over",
-    `<div class="scroll run-end" data-run-outcome="${won ? "victory" : "defeat"}"><div class="run-end-layout"><div class="run-end-left">${variantUnlockMarkup(run)}${won && run.sleeve_unlocked ? sleeveUnlockMarkup(run) : ""}${conquered ? shadowVictoryMarkup(esc(character().name)) : ""}${won && run.level_unlocked != null ? `<section class="level-unlock" aria-label="Challenge level unlocked">${unlockSparkles()}<h2>CHALLENGE LVL ${run.level_unlocked} UNLOCKED</h2><p>Clear a full run to unlock the next level for ${esc(character().name)}.</p></section>` : ""}<section class="run-end-unlocks"><h3>Unlocked during this run</h3><div class="run-end-unlock-list">${
+    `<div class="scroll run-end" data-run-outcome="${won ? "victory" : "defeat"}"><div class="run-end-layout"><div class="run-end-left">${variantUnlockMarkup(run)}${won && run.sleeve_unlocked ? sleeveUnlockMarkup(run) : ""}${conquered ? shadowVictoryMarkup(esc(character().name)) : ""}${won && run.level_unlocked != null ? `<section class="level-unlock" aria-label="Challenge level unlocked">${unlockSparkles()}<h2>CHALLENGE LVL ${run.level_unlocked} UNLOCKED</h2><p>Clear a full run to unlock the next level.</p></section>` : ""}<section class="run-end-unlocks"><h3>Unlocked during this run</h3><div class="run-end-unlock-list">${
       state.achievements
         .filter(
           (a) =>
@@ -9664,11 +9695,20 @@ function afterWinMarkup(run, next) {
 function sleeveUnlockMarkup(run) {
   return `<section class="sleeve-unlock" aria-label="Card sleeve unlocked"><img src="${sleeveImage(content, run.character)}" alt=""><div><p class="sleeve-unlock-eyebrow">Card sleeve unlocked</p><h2>${esc(content.characters[run.character]?.name || "")}</h2><p>Choose it in Settings › Display.</p></div></section>`;
 }
-// The run that unlocks a character's second variant shows it off: its art, name, signature cards and starting relic.
+// The run that unlocks a character's second variant or challenge loadout shows it off: its art, name, signature cards
+// and starting relic.
 function variantUnlockMarkup(run) {
-  const base = content.characters[run.character],
-    alt = base?.alternate;
-  if (!run.variant_unlocked || !alt) return "";
+  const base = content.characters[run.character];
+  return [
+    run.variant_unlocked && base?.alternate,
+    run.loadout_unlocked && base?.challenge_loadout,
+  ]
+    .filter(Boolean)
+    .map((loadout) => unlockedLoadoutMarkup(run, loadout))
+    .join("");
+}
+// One newly opened loadout on the end screen.
+function unlockedLoadoutMarkup(run, alt) {
   const cards = alt.cards
       .slice(0, 3)
       .map((name) => content.cards.find((row) => row.name === name)?.id)
@@ -9866,6 +9906,7 @@ function duelSignatureMonsters() {
         const names = [
           ...(duelist.cards || []),
           ...(duelist.alternate?.cards || []),
+          ...(duelist.challenge_loadout?.cards || []),
         ];
         return names
           .map((name) => content.cards.find((row) => row.name === name)?.id)
@@ -15646,6 +15687,18 @@ function markCpuDue(pending) {
   if (cpuDue?.engine !== engine || cpuDue.pending !== pending)
     cpuDue = { engine, pending, since: Date.now() };
 }
+// The moves made since the last phase reach the save when the player leaves the app (hidden-save.js). Tutorial, sandbox
+// and Tag duels are not in this save; an ending duel is saved by its own "finish".
+saveDuelWhenHidden({
+  active: () =>
+    screen === "duel" &&
+    !lesson &&
+    !sandbox &&
+    !tagUI &&
+    !duelEnding &&
+    !!state?.run?.mobile_duel,
+  save: () => command("duel-checkpoint").catch(duelSaveFailed),
+});
 // A backgrounded app or throttled tab stops this timer without firing it while hidden, so the first tick after coming
 // back saw minutes "without a move" (flag 297a54b0, 2026-11-18). A gap between ticks restarts the count.
 document.addEventListener("visibilitychange", () => {
@@ -17067,6 +17120,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
           content.cards,
           image,
           engine?.logCodes,
+          state.run?.first_player === 1 ? 1 : 0,
         ),
     );
     return;
@@ -18413,6 +18467,32 @@ async function action(a, el = { dataset: {} }, silent = false) {
     } finally {
       busy = false;
     }
+    return;
+  }
+
+  // An event of the opponent screen (crossroads-event.js): it asks for its cards or relic first, if it takes any.
+  if (a === "crossroads-accept") {
+    const { kind } = crossroadsEvent(state.run),
+      asked = await command("crossroads-options");
+    if (!asked?.count) await acceptCrossroadsEvent();
+    else
+      dialog(
+        CROSSROADS_EVENTS[kind].name,
+        eventPickMarkup(content, state.run, asked, {
+          button: btn,
+          cardButton: pickCardButton,
+          relicArtwork,
+          relicImage,
+        }),
+      );
+    return;
+  }
+  if (a === "crossroads-pick") {
+    toggleEventPick(el);
+    return;
+  }
+  if (a === "crossroads-confirm") {
+    await acceptCrossroadsEvent(eventPicks(modal));
     return;
   }
 

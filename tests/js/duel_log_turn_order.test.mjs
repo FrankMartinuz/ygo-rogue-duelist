@@ -46,6 +46,28 @@ describe("duel log turn headings", () => {
     ]);
   });
 
+  it("leaves out the player's empty first turn when the opponent starts", () => {
+    const html = duelLogMarkup(
+      [
+        "Turn 3 · Your turn",
+        "You take 500 damage.",
+        "Turn 2 · Opponent’s turn",
+        "Turn 1 · Your turn",
+        "Coin toss: tails.",
+      ],
+      [],
+      null,
+      [],
+      1,
+    );
+    expect(lines(html)).toEqual([
+      "# Turn 2 · Your turn",
+      "# Turn 1 · Opponent’s turn",
+      "- You take 500 damage.",
+      "- Coin toss: tails.",
+    ]);
+  });
+
   it("says so when nothing happened yet", () => {
     expect(duelLogMarkup([], CARDS)).toContain("No actions yet.");
   });
