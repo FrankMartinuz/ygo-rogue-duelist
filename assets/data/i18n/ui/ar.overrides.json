@@ -3263,7 +3263,7 @@
  "Duel journal stops at step": "يتوقف سجل المبارزة عند الخطوة",
  "Duel state split at step": "اختلفت حالة المبارزة عند الخطوة",
  "Dueling Engine’s fixed starter deck is read-only.": "مجموعة البداية الثابتة لمحرك المبارزة للقراءة فقط.",
- "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.": "تُلعب المبارزات على مراحل. في كل دور 6 مراحل، تظهر على الشريط في وسط الملعب.",
+ "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.": "تُلعب المبارزات على مراحل. في كل دور 6 مراحل، تظهر على الشريط المضيء.",
  "Duels play at 10× speed.": "تُعرض المبارزات بسرعة 10×.",
  "Duels play at {0}× now · next level {1}×.": "السرعة الحالية للمبارزات {0}× · المستوى التالي {1}×.",
  "During duels you bet on, cheat icons pop up now and then. Tap one before it fades.": "خلال المبارزات التي تراهن عليها، تظهر أيقونات غش من حين إلى آخر. اضغط على إحداها قبل أن تختفي.",

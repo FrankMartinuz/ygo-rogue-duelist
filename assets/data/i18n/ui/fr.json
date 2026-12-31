@@ -3464,7 +3464,7 @@
  "This short Duel teaches you how to play. Follow the glowing hints.": "Ce court Duel vous apprend à jouer. Suivez les indications lumineuses.",
  "How to win": "Comment gagner",
  "Each player has Life Points (LP). Bring your opponent's LP down to 0 and you win.": "Chaque joueur a des Life Points (LP). Faites tomber les LP de votre adversaire à 0 et vous gagnez.",
- "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.": "Un Duel se joue en phases. Chaque tour a 6 phases, affichées sur la barre au milieu du Terrain.",
+ "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.": "Un Duel se joue en phases. Chaque tour a 6 phases, affichées sur la barre lumineuse.",
  "This is when you draw 1 card.": "C'est ici que vous piochez 1 carte.",
  "This one is skipped unless an effect mentions it.": "Cette phase est passée, sauf si un effet la mentionne.",
  "During your Main Phase you can Set, Summon and activate cards from your hand.": "Pendant votre Main Phase, vous pouvez Poser, Invoquer et activer des cartes de votre main.",

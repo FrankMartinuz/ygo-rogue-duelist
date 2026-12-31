@@ -1774,7 +1774,7 @@
  "Duelists unlocked: {0}": "Açılan düellocular: {0}",
  "Duelists use their original Japanese names. Card names stay the same.": "Düellocular orijinal Japonca adlarını kullanır. Kart adları aynı kalır.",
  "Duels": "Düellolar",
- "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.": "Düellolar aşamalar halinde oynanır. Her turda sahanın ortasındaki çubukta gösterilen 6 aşama vardır.",
+ "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.": "Düellolar aşamalar halinde oynanır. Her turda, parlayan çubukta gösterilen 6 aşama vardır.",
  "Duels lost": "Kaybedilen düellolar",
  "Duels play at 10× speed.": "Düellolar 10× hızda oynanır.",
  "Duels play at {0}× now · next level {1}×.": "Düellolar şu an {0}× hızda oynanıyor · sonraki seviye {1}×.",

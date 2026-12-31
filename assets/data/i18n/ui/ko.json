@@ -3464,7 +3464,7 @@
  "This short Duel teaches you how to play. Follow the glowing hints.": "이 짧은 듀얼에서 플레이 방법을 배웁니다. 빛나는 힌트를 따라가세요.",
  "How to win": "승리하는 방법",
  "Each player has Life Points (LP). Bring your opponent's LP down to 0 and you win.": "각 플레이어에게는 라이프 포인트(LP)가 있습니다. 상대의 LP를 0으로 만들면 승리합니다.",
- "Duels are played in phases. Each turn has 6 phases, shown on the bar in the middle of the field.": "듀얼은 페이즈 순서로 진행됩니다. 한 턴에는 6개의 페이즈가 있으며, 필드 가운데의 바에 표시됩니다.",
+ "Duels are played in phases. Each turn has 6 phases, shown on the glowing bar.": "듀얼은 페이즈 순서로 진행됩니다. 한 턴에는 6개의 페이즈가 있으며, 빛나는 바에 표시됩니다.",
  "This is when you draw 1 card.": "카드를 1장 드로우하는 페이즈입니다.",
  "This one is skipped unless an effect mentions it.": "효과에서 언급하지 않는 한, 이 페이즈는 그냥 넘어갑니다.",
  "During your Main Phase you can Set, Summon and activate cards from your hand.": "메인 페이즈에는 패의 카드를 세트, 소환, 발동할 수 있습니다.",
