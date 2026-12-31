@@ -567,6 +567,7 @@ import { disposedCardsNotice } from "./src/rewards/disposed-cards.js";
 import { wakeActGlowBlink } from "./src/duel/act-glow-blink.js";
 
 import { duelLogMarkup } from "./src/duel/duel-log-ui.js";
+import { saveDuelWhenHidden } from "./src/duel/hidden-save.js";
 import { duelOptionsMarkup, surrenderMarkup } from "./src/duel/duel-options.js";
 import { lowerHandCard, raiseHandCard } from "./src/duel/hand-raise.js";
 import {
@@ -15590,6 +15591,18 @@ function markCpuDue(pending) {
   if (cpuDue?.engine !== engine || cpuDue.pending !== pending)
     cpuDue = { engine, pending, since: Date.now() };
 }
+// The moves made since the last phase reach the save when the player leaves the app (hidden-save.js). Tutorial, sandbox
+// and Tag duels are not in this save; an ending duel is saved by its own "finish".
+saveDuelWhenHidden({
+  active: () =>
+    screen === "duel" &&
+    !lesson &&
+    !sandbox &&
+    !tagUI &&
+    !duelEnding &&
+    !!state?.run?.mobile_duel,
+  save: () => command("duel-checkpoint").catch(duelSaveFailed),
+});
 // A backgrounded app or throttled tab stops this timer without firing it while hidden, so the first tick after coming
 // back saw minutes "without a move" (flag 297a54b0, 2026-11-18). A gap between ticks restarts the count.
 document.addEventListener("visibilitychange", () => {
