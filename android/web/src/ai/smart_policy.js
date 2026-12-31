@@ -32,6 +32,7 @@ import {
 import { acceptedReplayRules } from "./replay-rules.js";
 import { deckPolicy, GADGETS } from "./deck_policy.js";
 import { fusionGain } from "./fusion-gain.js";
+import { isSacrificeHeal, sacrificePick } from "./sacrifice-heal.js";
 import { cpuHints, hasCpuHints } from "./cpu-hints.js";
 import {
   attacksBurn,
@@ -53,6 +54,7 @@ import {
   heartHold,
   raigekiHold,
   dusterOpensAttack,
+  riskyAttacker,
 } from "./human-rules.js";
 // Shared vintage policy. Adapted decision principles from the supplied Classic2004SmartExecutor
 // and WindBot DefaultExecutor; see data/ai-source for attribution and the original source.
@@ -121,6 +123,9 @@ const TRYCE_ATTACK_LOSS = 500;
 const SPENT_FLIP_ATTACK = 1000;
 // Scores at or below this line are vetoes: a score above it is a choice the CPU may take.
 const VETO_LINE = -99999;
+// Altar for Tribute / Mystik Wok: activation score, and the pick score of the monster given up.
+const SACRIFICE_HEAL_SCORE = 88;
+const SACRIFICE_PICK_SCORE = 20000;
 // ATK that Kunai with Chain gives the monster it equips.
 const KUNAI_ATTACK_BONUS = 500;
 // Least ATK of a monster Normal Summoned only to attack with Riryoku: it deals this much, then must stand on its own.
@@ -2735,6 +2740,7 @@ export function smartContext(e, p, L, prompt = null) {
             "De-Spell",
             "Remove Trap",
             "Old Vindictive Magician" /* flag Dec 11 (dc3cfe46) */,
+            "Phoenix Wing Wind Blast",
           ].includes(linkName)) &&
         (link.targets || []).some(
           (target) =>
@@ -5951,6 +5957,23 @@ export function smartContext(e, p, L, prompt = null) {
     )
       return -1;
     return 98 + Math.min(15, best / 400);
+  }
+  // Altar for Tribute pays the original ATK, Mystik Wok the higher of the current ATK and DEF.
+  function sacrificeNow(cardName) {
+    return sacrificePick({
+      e,
+      p,
+      own,
+      same,
+      gain: (c) =>
+        cardName === "Mystik Wok"
+          ? Math.max(atk(c), def(c))
+          : Math.max(0, data(c).attack || 0),
+      incoming: () =>
+        e.player !== p && e.attackCard && !e.attackTarget
+          ? battleDamage(atk(e.attackCard), 1 - p)
+          : 0,
+    });
   }
   // True when our face-up Exiled Force would be destroyed in battle next turn with no ally able to answer the attacker.
   function exiledForceAtRisk() {
@@ -17290,6 +17313,10 @@ export function smartContext(e, p, L, prompt = null) {
         : -1;
     }
     // Gift of The Mystical Elf, Red Medicine and similar LP gain: low-priority, used when threatened with removal or the board is crowded.
+    if (isSacrificeHeal(cardName))
+      return !spellNegated && healingAllowed(p) && sacrificeNow(cardName)
+        ? SACRIFICE_HEAL_SCORE
+        : -1;
     if (cardName === "Gift of The Mystical Elf") {
       if (
         !healingAllowed(p) ||
@@ -20187,7 +20214,8 @@ export function smartContext(e, p, L, prompt = null) {
       !live?.attack_disabled &&
       !(live?.attack_count > 0) &&
       !attackBlocked(live, p, true) &&
-      !theirBack.some((x) => !face(x))
+      // Their Set card costs little more than a small body: players attacked with it in 29% of the Duels they drew it.
+      (!theirBack.some((x) => !face(x)) || humanRule(e, p, "reaperDirect"))
     );
   }
   // Spirit Reaper with relic-boosted ATK can win a battle this turn: stay in Attack Position when it beats a visible
@@ -24832,6 +24860,15 @@ export function smartContext(e, p, L, prompt = null) {
       others.every((x) => !face(x) || atk(x) < atk(target))
     )
       return true;
+    // Player deck 465 (Dec 31): with 2 or more face-up Attack Position monsters, the lowest ATK behind The Seal of Orichalcos
+    // cannot be attacked. We Summoned a weaker monster in Attack Position each turn to attack it.
+    if (
+      face(target) &&
+      field.some((x) => enabled(x) && name(x) === "The Seal of Orichalcos") &&
+      side.filter((x) => x.position & POS_FACEUP_ATTACK).length > 1 &&
+      others.every((x) => !face(x) || atk(x) >= atk(target))
+    )
+      return true;
     const guard = (card, covers) =>
       covers && others.some((x) => name(x) === card && enabled(x));
     if (!face(target))
@@ -24940,6 +24977,19 @@ export function smartContext(e, p, L, prompt = null) {
     )
       return HARD_VETO;
     if (!trapNegated && notes.halvedAttackLoses(attacker, target))
+      return HARD_VETO;
+    if (
+      e.player === p &&
+      !trapNegated &&
+      theirBack.some((x) => !face(x)) &&
+      !((ctx?.dmg || 0) >= e.lp[1 - p]) &&
+      riskyAttacker(e, p, {
+        attack: atk(attacker),
+        others: remainingAttackers()
+          .map(atk)
+          .filter((attack) => !target || attack > power(target)),
+      })
+    )
       return HARD_VETO;
     const score = printedAttackScore(attacker, target, ctx);
     return hint === "first" && score > VETO_LINE ? score + 3000 : score;
@@ -26083,6 +26133,10 @@ export function smartContext(e, p, L, prompt = null) {
       cand.location === L.HAND
     )
       return 10000 + projectedAttack(cand);
+    if (isSacrificeHeal(effectName) && cand.controller === p)
+      return same(cand, sacrificeNow(effectName))
+        ? SACRIFICE_PICK_SCORE
+        : -targetValue(cand);
     // cpu-decks forum review 2026-12-14 (elements group, Judge Man T1): Light of Judgment sends their best card: on the field
     // their strongest monster (or best Spell/Trap), from the hand their strongest monster or else a Spell/Trap.
     if (effectName === "Light of Judgment" && cand.controller !== p)

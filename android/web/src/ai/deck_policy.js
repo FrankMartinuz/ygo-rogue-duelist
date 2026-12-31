@@ -23,6 +23,8 @@ const SMALL_BURN = 1000;
 const MASK_OWN_TRIBUTE_CARDS = 5;
 // Armed Dragon LV5 sends the Armed Dragon LV7 it levels up into only to destroy a monster worth this much.
 const ARMED_LV5_SENDS_LV7 = 2000;
+// Phoenix Wing Wind Blast costs a discard: their card must be worth this much.
+const WIND_BLAST_MIN_VALUE = 1500;
 // EDOPro phases (e.phase): Battle Phase start, Battle Step, End Phase.
 const PHASE_BATTLE_START_STEP = 0x8;
 const PHASE_BATTLE_STEP = 0x10;
@@ -3932,7 +3934,12 @@ export function deckPolicy(x) {
       return gain >= value(tribute) ? 85 : -1; // It also hits their draws for two turns.
     }
     if (cardName === "Phoenix Wing Wind Blast")
-      return handCost(card, 1) && best(enemyCards) >= 1500 ? 90 : -1;
+      // Player deck 257 (Dec 31): not at a card our own chain already removes (Dust Tornado on the same Wave-Motion Cannon).
+      return handCost(card, 1) &&
+        best(enemyCards.filter((x) => !reservedForRemoval(x))) >=
+          WIND_BLAST_MIN_VALUE
+        ? 90
+        : -1;
     if (cardName === "Xing Zhen Hu")
       return (chain || mainPhase) &&
         theirBack.filter((x) => !face(x)).length >= 2
@@ -5252,7 +5259,9 @@ export function deckPolicy(x) {
       ].includes(effectName) &&
       [L.MZONE, L.SZONE].includes(card.location)
     )
-      return ownCard ? NEVER_TARGET : 20000 + value(card);
+      return ownCard
+        ? NEVER_TARGET
+        : (reservedForRemoval(card) ? 0 : 20000) + value(card);
     if (
       [
         "Mind Control",

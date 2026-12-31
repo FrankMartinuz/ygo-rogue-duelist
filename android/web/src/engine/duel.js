@@ -16,6 +16,10 @@ import {
 } from "../ai/deck-notes.js";
 import { earthshakerPick } from "../ai/earthshaker-policy.js";
 import { keepSacrifice, pickSacrifice } from "../ai/upkeep-guard.js";
+import {
+  noteSpecialSummon,
+  withoutFailedSummons,
+} from "../ai/failed-summons.js";
 import { relicPlay, relicRule } from "../ai/relic-play.js";
 import { relicHolds } from "../ai/relic-holds.js";
 import { handSizeLimit } from "../ai/relic-combos.js";
@@ -28,6 +32,7 @@ import {
   probeOrderPick,
   relinquishedAttack,
   bluffSetIndex,
+  flipFirstIndex,
 } from "../ai/human-rules.js";
 import { FieldKnowledge } from "../ai/field-knowledge.js";
 import { MaskedMonsters, maskedChance } from "../duel/masked-monsters.js";
@@ -127,6 +132,8 @@ const RETRY_TOSS_PROMPT = 0x7f34a1;
 const ATTACK_VETO = -99999;
 // What the ATK of a Defense Position target counts less than an Attack Position one's: beating it deals no damage.
 const DEFENSE_KILL_DISCOUNT = 500;
+// Monster Zones each player has.
+const MONSTER_ZONES = 5;
 // Battle damage divided by this decides between targets that are otherwise equal (flag ec77f7b6: the attack went to a Sheep
 // Token in Defense Position beside the one Enemy Controller had just turned to Attack Position).
 const DAMAGE_TIE_BREAK = 1000;
@@ -516,6 +523,17 @@ export class MobileDuel extends DuelEngine {
     this.battleOpen = false;
     this.chainedSinceAttack = false;
     this.activeChain = [];
+    // What the CPU remembers of this duel's prompts and Summons: the last duel's must not answer for this one.
+    this.lastIdle = null;
+    this.specialTry = null;
+    this.failedSpecials = null;
+    this.lastEffectYes = null;
+    this.lastTurnedSet = null;
+    this.normalSummoned = null;
+    this.summonTributes = 0;
+    this.spiritUpTurn = new Map();
+    this.lastDice = null;
+    this.lastToss = null;
     this.effectTargets = [];
     this.battleProtected = [false, false];
     this.attackCard = null;
@@ -2777,6 +2795,12 @@ export class MobileDuel extends DuelEngine {
       };
       // placementCode: the card whose Summon/Set/activation is being placed (read by the next zone prompt).
       this.placementCode = lists[response.action]?.[response.index]?.code || 0;
+      noteSpecialSummon(
+        this,
+        m.player,
+        response.action === I.SELECT_SPECIAL_SUMMON ? this.placementCode : 0,
+        L,
+      );
       // The Normal Summons still open when a card was activated, for target prompts that need them (Brain Control, flag c9299a1c2a).
       // Its position changes and Battle Phase too, for Equip Spell targets (flag 49546946).
       this.lastIdle =
@@ -3113,6 +3137,19 @@ export class MobileDuel extends DuelEngine {
     this.decisionViewer = m?.player;
     m = this.promptView(m);
     try {
+      const offered =
+        m?.type === M.SELECT_IDLECMD && m.special_summons.length
+          ? withoutFailedSummons(this, m.player, m.special_summons, L)
+          : null;
+      if (offered) {
+        const decision = this.auto({
+          ...m,
+          special_summons: offered.map((i) => m.special_summons[i]),
+        });
+        return decision?.action === I.SELECT_SPECIAL_SUMMON
+          ? { ...decision, index: offered[decision.index] }
+          : decision;
+      }
       let decision = this.chooseDecision(m);
       // Nuvia the Wicked and Boar Soldier destroy themselves when Normal Summoned; they can still be Set (behaviour flag 2026-11-06).
       // Except Boar Soldier summoned on purpose to turn on Last Will (cpu-combos boarWillLine, 2026-11-28).
@@ -4861,6 +4898,14 @@ export class MobileDuel extends DuelEngine {
       // Royal Magical Library has 0 ATK and 2000 DEF: players Set it (last 100,000 replays).
       const librarySet = librarySetIndex(this, p, summon?.c, m.monster_sets);
       if (librarySet >= 0) return idle(I.SELECT_MONSTER_SET, librarySet);
+      const choice = {
+        chosen: summon?.c,
+        sets: m.monster_sets,
+        enemy,
+        threat,
+      };
+      const flipSet = flipFirstIndex(this, p, smart, choice);
+      if (flipSet >= 0) return idle(I.SELECT_MONSTER_SET, flipSet);
       // True when the summoned monster alone attacks for lethal this turn (no monsters or battle protection on their
       // side).
       const summonIsLethal = (x) =>
@@ -5662,6 +5707,14 @@ export class MobileDuel extends DuelEngine {
       // Assailant (2400) from the hand while a spare Dokurorider (1900) covered the 6 Levels alone, and no monster was left
       // to summon (Ethan Shark T1 deck review, 2026-11-29). With few candidates, take the legal set of lowest total cost
       // (fewer cards on a tie); larger prompts keep the ordered search.
+      // With five monsters of ours, one of them has to be among the materials: hand cards alone leave no zone free.
+      const full =
+        this.query(p, L.MZONE).filter(Boolean).length >= MONSTER_ZONES;
+      const freesZone = (picked) =>
+        !full ||
+        picked.some(
+          (i) => order[i].c.controller === p && order[i].c.location === L.MZONE,
+        );
       let best = null;
       if (order.length <= 12) {
         const price = order.map((x) => cost(live(x.c) || x.c));
@@ -5675,6 +5728,7 @@ export class MobileDuel extends DuelEngine {
             }
           if (
             picked.some((i) => keep(order[i].c)) ||
+            !freesZone(picked) ||
             !this.sumValid(sorted, picked)
           )
             continue;
