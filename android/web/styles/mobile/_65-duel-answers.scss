@@ -731,7 +731,7 @@ $duel: ".duel:not(.cpu-watch):not(#_):not(#_#_)";
 
 @media (orientation: portrait) {
   body:has(.duel-main > .selection-dialog) .floating-chain-control:not(#_) {
-    visibility: hidden;
+    display: none !important;
   }
 }
 
