@@ -34,7 +34,12 @@ if (typeof Element !== "undefined" && !Element.prototype.checkVisibility)
   const slow = (animation) => {
     if (!seen.has(animation)) {
       seen.add(animation);
-      animation.playbackRate /= scale;
+      // A hurried duel (src/duel/hurry.js) runs one-shot animations faster.
+      const hurry =
+        animation.effect?.getTiming?.().iterations === Infinity
+          ? 1
+          : globalThis.presentationHurry || 1;
+      animation.playbackRate *= hurry / scale;
     }
     return animation;
   };

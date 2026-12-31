@@ -16,6 +16,7 @@ import {
 } from "../mods/mod-boss-intro.js";
 import { packStarMark } from "../cards/card-marks.js";
 import { asksReveal, revealQuestionMarkup } from "./reveal-question.js";
+import { BOSS_BEAMS, paintBossTone } from "./boss-scene.js";
 // Favourite packs show a star on the opponent's guaranteed pack (Discord, Nov 15: players opened each pack to check).
 // Favourite packs show a star on the opponent's guaranteed pack (Discord, Nov 15: players opened each pack to check).
 // Under Blood Toll a reveal costs this many LP per coin of its price.
@@ -24,6 +25,7 @@ const LP_PER_COIN = 10;
 const FINAL_ROUND = 8;
 // How often the cinematic checks whether it is over or was left (ms).
 const WATCH_MS = 50;
+const SKIP_KEYS = ["Escape", "Enter", " "];
 export const favouriteMark = (id) =>
   isFavouritePack(id)
     ? ' <span class="pack-fav-mark" title="Favourite pack" aria-label="Favourite pack">★</span>'
@@ -138,7 +140,7 @@ export function encounterCard(
   const reward = run.route_rewards?.[opponent],
     pack = reward && content.packs.find((entry) => entry.id === reward.pack),
     boss = isBossRound(run);
-  return `<section class="opponent${canPeekDeck(run, opponent) ? " can-peek" : ""}" data-encounter="${opponent}">${encounterPortrait(content, run, opponent)}${reward ? `<div class="reward shop-category${reward.relic ? " has-relic-chip" : ""}"${shopCategoryAttrs(reward)}><img class="boost-icon" src="${rewardIcon(reward.key)}" alt=""><span><span class="boost-caption">SHOP BOOST<br></span><b>${esc(reward.label)}</b>${shopCategoryHint(reward)}</span>${routeRelicChip(content, reward)}</div>` : ""}${pack ? `<button type="button" class="reward encounter-pack${isFavouritePack(pack.id) ? " favourite-pack" : ""}" data-do="inspect-pack" data-pack="${esc(pack.id)}" aria-label="Inspect ${esc(pack.name)} pack contents"><img src="${packPicture(pack.id)}" alt=""><span><span class="boost-caption">GUARANTEED PACK<br></span>${esc(pack.name)}${favouriteMark(pack.id)}${packStarMark(content.packs, run, pack.id)}<small>View contents</small></span></button>` : ""}${run.route_curses?.[opponent]?.length ? curseIcons(content, run.route_curses[opponent]) : ""}${canPeekDeck(run, opponent) ? button("View deck", "peek-deck", `data-opponent="${opponent}"`) : ""}${boss ? button("Challenge boss", "start", `data-opponent="${opponent}"`, "primary") : button(START_LABEL, "start", `data-opponent="${opponent}" aria-label="Start duel"`, "primary")}</section>`;
+  return `<section class="opponent${canPeekDeck(run, opponent) ? " can-peek" : ""}" data-encounter="${opponent}">${encounterPortrait(content, run, opponent)}${reward ? `<div class="reward shop-category${reward.relic ? " has-relic-chip" : ""}"${shopCategoryAttrs(reward)}><img class="boost-icon" src="${rewardIcon(reward.key)}" alt=""><span><span class="boost-caption">SHOP BOOST<br></span><b>${esc(reward.label)}</b>${shopCategoryHint(reward)}</span>${routeRelicChip(content, reward)}</div>` : ""}${pack ? `<button type="button" class="reward encounter-pack${isFavouritePack(pack.id) ? " favourite-pack" : ""}" data-do="inspect-pack" data-pack="${esc(pack.id)}" aria-label="Inspect ${esc(pack.name)} pack contents"><img src="${packPicture(pack.id)}" alt=""><span><span class="boost-caption">GUARANTEED PACK<br></span>${esc(pack.name)}${favouriteMark(pack.id)}${packStarMark(content.packs, run, pack.id)}<small>View contents</small></span></button>` : ""}${run.route_curses?.[opponent]?.length ? curseIcons(content, run.route_curses[opponent]) : ""}${canPeekDeck(run, opponent) ? button("View deck", "peek-deck", `data-opponent="${opponent}"`) : ""}${boss ? button("<span>Challenge boss</span>" + swordsIcon("start-swords"), "start", `data-opponent="${opponent}"`, "primary") : button(START_LABEL, "start", `data-opponent="${opponent}" aria-label="Start duel"`, "primary")}</section>`;
 }
 // The deck name a boss is revealed with; empty for ordinary duels. Kept as data, not shown since 2026-11-03.
 export function bossDeckName(content, run, opponent) {
@@ -177,7 +179,7 @@ export function bossControls(
   { tag = false, disabled = false, action = "boss-reroll" } = {},
 ) {
   const cost = bossRerollPrice(run);
-  return `<div class="boss-economy"><div class="boss-wallet" aria-label="${coinLabel(run.gold)} coins"><img src="assets/ui/coins.png" alt=""><div><small>YOUR COINS</small><strong>${coinLabel(run.gold)}</strong></div></div><button class="boss-reroll-shop" ${tag ? "data-tag" : "data-do"}="${action}" ${disabled || run.gold < cost ? "disabled" : ""} aria-label="Reroll ${tag ? "bosses" : "boss"} for ${cost} coins"><span class="boss-reroll-label"><span aria-hidden="true">↻</span> REROLL</span><span class="boss-reroll-price"><img src="assets/ui/coins.png" alt="Coins"><strong>${cost}</strong></span></button></div>`;
+  return `<div class="boss-economy"><div class="boss-wallet" aria-label="${coinLabel(run.gold)} coins"><img src="assets/ui/coins.png" alt=""><div><small>YOUR COINS</small><strong>${coinLabel(run.gold)}</strong></div></div><button class="boss-reroll-shop" ${tag ? "data-tag" : "data-do"}="${action}" ${disabled || run.gold < cost ? "disabled" : ""} aria-label="Reroll ${tag ? "bosses" : "boss"} for ${cost} coins"><span class="boss-reroll-label"><span aria-hidden="true">↻</span><span>Reroll</span></span><span class="boss-reroll-price"><img src="assets/ui/coins.png" alt="Coins"><strong>${cost}</strong></span></button></div>`;
 }
 // The boss reel; resolves when it ends or the player leaves. Every timer and animation is owned by the overlay and
 // cleaned up on navigation. (The versus card before a duel is duel-loading.js.)
@@ -196,21 +198,33 @@ export async function playEncounterReveal({
   const overlay = document.createElement("section");
   overlay.className = "encounter-cinematic boss-reel";
   overlay.setAttribute("role", "status");
-  overlay.innerHTML = `<div class="encounter-aura"></div><div class="cinematic-copy"><h1>FATE IS TURNING</h1></div><div class="cinematic-reels">${opponents.map(() => `<div class="cinematic-window slot-window"><img alt=""><strong></strong></div>`).join("")}</div><div class="cinematic-line"></div>`;
+  overlay.innerHTML = `${BOSS_BEAMS}<div class="cinematic-copy"><h1>FATE IS TURNING</h1></div><div class="cinematic-reels">${opponents.map(() => `<div class="cinematic-window slot-window"><img alt=""><strong></strong></div>`).join("")}</div>`;
   // Duel 9's boss comes out of the dark instead of the reel. The boss screen, and its reroll, follow as usual.
   const finale = run?.round === FINAL_ROUND && opponents.length === 1;
   if (finale) {
     const character = content.characters[opponents[0]];
     overlay.classList.add("final-reveal");
-    overlay.innerHTML = `<div class="encounter-aura"></div><h1 class="final-title">ONE LAST DUELIST</h1><div class="final-figure"><img src="assets/${esc(character.sprite)}" alt=""><img class="final-lit" src="assets/${esc(character.sprite)}" alt=""></div><strong class="final-name">${esc(character.name)}</strong>`;
+    overlay.innerHTML = `${BOSS_BEAMS}<h1 class="final-title">ONE LAST DUELIST</h1><div class="final-figure"><img src="assets/${esc(character.sprite)}" alt=""><img class="final-lit" src="assets/${esc(character.sprite)}" alt=""></div><strong class="final-name">${esc(character.name)}</strong>`;
   }
-  const concealed = [...document.querySelectorAll(".page.boss .routes")].map(
-    (el) => ({
-      el,
-      visibility: el.style.visibility,
-      hidden: el.getAttribute("aria-hidden"),
-    }),
-  );
+  overlay.classList.toggle("still", reduced);
+  paintBossTone(overlay, "assets/" + content.characters[opponents[0]].sprite);
+  // A tap, or Escape, Enter or Space, ends it.
+  let skipped = false;
+  const skip = (event) => {
+    if (event.type === "keydown" && !SKIP_KEYS.includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    skipped = true;
+  };
+  overlay.addEventListener("click", skip);
+  addEventListener("keydown", skip, true);
+  const concealed = [
+    ...document.querySelectorAll(".page.boss :is(.routes, .boss-scene)"),
+  ].map((el) => ({
+    el,
+    visibility: el.style.visibility,
+    hidden: el.getAttribute("aria-hidden"),
+  }));
   for (const routes of concealed) {
     routes.el.style.visibility = "hidden";
     routes.el.setAttribute("aria-hidden", "true");
@@ -339,6 +353,7 @@ export async function playEncounterReveal({
         elapsed += WATCH_MS;
         if (
           elapsed >= duration ||
+          skipped ||
           !active() ||
           document.hidden ||
           !overlay.isConnected
@@ -348,6 +363,7 @@ export async function playEncounterReveal({
     });
   } finally {
     stopTick();
+    removeEventListener("keydown", skip, true);
     clearTimeout(timer);
     clearTimeout(introTimer);
     clearInterval(watch);

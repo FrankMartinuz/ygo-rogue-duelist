@@ -46804,5 +46804,245 @@
   "en": "You recovered {0} LP.",
   "kind": "pattern",
   "ctx": "opponent screen event"
+ },
+ {
+  "group": "ui",
+  "en": "{0} / {1} revealed",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "+{0} counter",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "+{0} counters",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "−{0} counter",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "−{0} counters",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Add cards",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Main Deck at most {0}.",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Extra Deck at most {0}.",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "This card is Forbidden.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Shop relic: {0}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "This effect also changes your own side of the duel.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Turn {0} ·",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Away · {0}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Deck building time is up",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0} / {1} players",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Added {0}× to your cards.",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Also starts with",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "An update is ready. Use the notice in the corner to install it.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Back to your side.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Could not check for updates. Check your internet connection and try again.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Could not save",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Earned",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Favourite packs cleared for this duelist",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Clear favourites",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "No shop on this stretch",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "The opponent acts: you play their side now.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "This browser did not allow fullscreen.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "You are watching this duel.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "You have the most copies of that card your Deck rules allow.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0} of your ★ cards in this pack",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0}: Used this duel. {1}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "A card on the field may be stopping it: {0}.",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0}: monsters in Attack Position can’t attack. Defense Position monsters can.",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Tournament champion",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Left the queue",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Beat Challenge LVL {0}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Challenge Level {0} Completed!",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0} LOST · DUEL {1} OF {2}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Press {0} on {1} to lock in your deck and pick.",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Reroll · Rerolls: {0}",
+  "kind": "pattern",
+  "ctx": "interface"
  }
 ]

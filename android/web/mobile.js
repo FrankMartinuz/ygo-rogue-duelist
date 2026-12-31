@@ -418,6 +418,14 @@ import {
   sumMaterialsText,
   forcedSourceArt,
 } from "./src/duel/selection-feedback.js";
+import {
+  endHurry,
+  hurriesDuel,
+  hurryRate,
+  endHurrySoon,
+  keepHurry,
+  startHurry,
+} from "./src/duel/hurry.js";
 import { compactLifeBursts } from "./src/duel/lp-cue-burst.js";
 
 import {
@@ -747,6 +755,7 @@ import {
   packFilterCount,
   parsePackFilter,
 } from "./src/packs/pack-summary.js";
+import { mountBossScene } from "./src/campaign/boss-scene.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
 import {
   crossroadsEvent,
@@ -2923,10 +2932,25 @@ function waitForInspection() {
 }
 
 // A setTimeout promise for duel pacing that freezes while inspection pauses the duel.
+// A tap on the board hurries what the duel is playing (hurry.js); it lasts until the player has something to decide.
+let cuesPlaying = 0;
+document.addEventListener(
+  "pointerdown",
+  (event) => {
+    if (
+      cuesPlaying &&
+      !lesson &&
+      !inspectionPaused() &&
+      hurriesDuel(event.target)
+    )
+      startHurry(inspectionDelays);
+  },
+  true,
+);
 function duelDelay(milliseconds) {
   return new Promise((resolve) => {
     const delay = {
-      remaining: milliseconds,
+      remaining: milliseconds / hurryRate(),
       timer: null,
       started: 0,
       start() {
@@ -6957,12 +6981,13 @@ function renderRoutes() {
   shell(
     `Loop ${(run.loop || 0) + 1} · Duel ${run.round + 1} / ${runLength(run)}${duelName(run) ? ` · ${esc(duelName(run))}` : ""}${boss ? '<span class="header-extra"> — BOSS ENCOUNTER</span>' : ""}`,
     `${boss ? bossBanner(run) : ""}<div class="routes" style="--route-rows:${run.routes.length + (crossroadsEvent(run) ? 1 : 0)}">${run.routes.map((i) => encounterCard(content, run, i, { button: btn, curseIcons })).join("")}${eventLane(content, run, { button: btn, cardName: (id) => card(id)?.name || "" })}</div>${boss ? bossControls(run) : ""}`,
-    `<span class="route-stats"><span class="route-lp"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span>${!boss ? `<span class="route-coins"><img src="assets/ui/coins.png" alt="Coins"><b>${coinLabel(run.gold)}</b></span>` : ""}</span>${run.stage === "shop" && shopOpen(run) ? btn("Back to shop", "shop", "", "route-shop-back") : ""}${deckIconButton(run)}`,
+    `<span class="route-stats"><span class="route-lp"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span><span class="route-coins"><img src="assets/ui/coins.png" alt="Coins"><b>${coinLabel(run.gold)}</b></span></span>${run.stage === "shop" && shopOpen(run) ? btn("Back to shop", "shop", "", "route-shop-back") : ""}${deckIconButton(run)}`,
     `route-page${boss ? " boss" : ""}`,
   );
   if (hasRouteAddons()) drawRouteAddons(app.querySelector(".route-page"));
   mountRunStrip();
-  mountRouteLanes(app.querySelector(".route-page"));
+  if (!boss || !mountBossScene(app.querySelector(".route-page")))
+    mountRouteLanes(app.querySelector(".route-page"));
   mountHeaderMenu(app.querySelector(".route-page"));
   if (boss && !seenBossReveals.has(key)) {
     seenBossReveals.add(key);
@@ -13030,6 +13055,17 @@ function trackMotion(owner, ...effects) {
 const relicShown = new Map(); // relic key -> until when its picture counts as just shown (playCue)
 // Plays the queued engine cues (summons, attacks, chain links, damage, ...) one after another as animations.
 async function playDuelCues(playerAction = false, answered = false) {
+  keepHurry();
+  cuesPlaying++;
+  try {
+    await playQueuedCues(playerAction, answered);
+  } finally {
+    cuesPlaying--;
+    if (!engine?.pending || snapshot?.finished) endHurry();
+    else if (engine.pending.player === 0) endHurrySoon();
+  }
+}
+async function playQueuedCues(playerAction, answered) {
   // Summon Cut-ins off (Settings → Effects, itch.io request; user 2026-11-22): no Fusion Summon or signature cut-in, and the
   // legendary summon below is skipped, so those monsters land with the normal summon effect.
   const presentationOwner = engine,
@@ -13148,6 +13184,7 @@ async function playDuelCues(playerAction = false, answered = false) {
 // The full-screen summon of a legendary monster (legendary-summon.js), when Summon Cut-ins are on. True when it played.
 function legendaryCutIn(code, field, owner, reduced) {
   if (!effectOn("cutins")) return Promise.resolve(false);
+  endHurry(); // a cut-in keeps its own timing
   return playLegendarySummon(code, {
     field,
     image: standardImage, // only the art shows, the same in every Card Style
@@ -13214,6 +13251,7 @@ async function playDuelCue(
   // A Fusion Summon's own summon cue is skipped for this cut-in, so a legendary Fusion Monster (Blue-Eyes Ultimate
   // Dragon, every Fusion with 3000+ ATK: user, 2026-11-23) gets its legendary summon right after it.
   if (cue.kind === "fusion-summon") {
+    endHurry();
     duelSfx.cue(cue);
     await playFusionSummonAnimation(cue, field, owner);
     if (
