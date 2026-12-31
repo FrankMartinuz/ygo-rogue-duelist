@@ -16998,6 +16998,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
           content.cards,
           image,
           engine?.logCodes,
+          state.run?.first_player === 1 ? 1 : 0,
         ),
     );
     return;
