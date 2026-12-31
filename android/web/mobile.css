@@ -51782,3 +51782,503 @@ body.toss-animating .lesson-coach {
     display: none;
   }
 }
+/* ==== A boss's own screen and entrance (src/campaign/boss-scene.js, encounter-reveal.js) ====
+   data-boss-tone is the colour the boss's portrait has most of. Weights as in _53-route-lanes.scss. */
+[data-boss-tone],
+.boss-reel,
+.boss-page {
+  --boss: #f9b0b8;
+  --boss-deep: #7b4457;
+}
+
+[data-boss-tone=gold] {
+  --boss: #f7dfa0;
+  --boss-deep: #6b5a3d;
+}
+
+[data-boss-tone=green] {
+  --boss: #b2e5c4;
+  --boss-deep: #3c6555;
+}
+
+[data-boss-tone=blue] {
+  --boss: #a9cff9;
+  --boss-deep: #3f5684;
+}
+
+[data-boss-tone=purple] {
+  --boss: #cfbff7;
+  --boss-deep: #5a4d88;
+}
+
+.boss-beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.boss-beams .beams {
+  fill: var(--boss-deep);
+}
+.boss-beams .stone-lit {
+  fill: #868db0;
+}
+.boss-beams .stone {
+  fill: #4b5070;
+}
+.boss-beams .tip {
+  fill: #f7dfa0;
+}
+.boss-beams .floor {
+  fill: #272a3b;
+}
+
+/* ---- The screen ---- */
+.boss-page > header .header-extra {
+  display: none;
+}
+
+.boss-scene {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #1c1e2b;
+}
+.boss-scene > .boss-figure {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  max-width: 100%;
+  height: 94%;
+  object-fit: contain;
+  object-position: bottom;
+  transform: translateX(-50%);
+}
+.boss-scene > .boss-banner:not(#_) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  background: var(--boss);
+  border: 0;
+}
+.boss-scene > .boss-banner > h2:not(#_) {
+  padding: 9px 18px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1c1e2b;
+  text-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.boss-page .routes.route-lanes:not(#_#_) > .opponent {
+  grid-template: auto/minmax(0, 1fr) minmax(0, 1fr) !important;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .encounter-hero {
+  grid-area: auto/1/auto/-1 !important;
+  min-height: 0 !important;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .encounter-hero > img {
+  display: none;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .encounter-hero > h2 {
+  font-family: inherit;
+  font-size: 22px;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .opponent-curses {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .opponent-curses:empty {
+  display: none !important;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .opponent-curses {
+  order: 1;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .reward {
+  grid-area: auto/1/auto/-1 !important;
+  order: 2;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > :is(button[data-do=peek-deck], .boss-economy) {
+  order: 3;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > button.primary {
+  grid-area: auto/1/auto/-1 !important;
+  order: 4;
+}
+.boss-page .routes.route-lanes:not(#_#_) .curse-icon {
+  position: static;
+  display: flex;
+  flex: none;
+  gap: 7px;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  height: 36px;
+  min-height: 0;
+  padding: 0 11px 0 7px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f6f4fb;
+  background: var(--boss-deep);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.boss-page .routes.route-lanes:not(#_#_) .curse-icon > img {
+  width: 24px;
+  height: 24px;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > button[data-do=peek-deck] {
+  grid-area: auto/1 !important;
+  width: 100% !important;
+  height: 48px !important;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .boss-economy {
+  display: block;
+  grid-area: auto/2 !important;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.boss-page .routes.route-lanes:not(#_#_) > .opponent > .boss-economy > .boss-wallet {
+  display: none;
+}
+.boss-page .routes.route-lanes:not(#_#_) .start-swords {
+  display: block;
+}
+.boss-page .routes.route-lanes:not(#_#_) .boss-reroll-shop {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  min-height: 0;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c1e2b;
+  background: #cfbff7;
+  border: 0;
+  box-shadow: none;
+}
+.boss-page .routes.route-lanes:not(#_#_) .boss-reroll-shop:disabled {
+  color: #bcc2da;
+  background: #353950;
+  opacity: 1;
+}
+.boss-page .routes.route-lanes:not(#_#_) .boss-reroll-label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font: inherit;
+  color: inherit;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.boss-page .routes.route-lanes:not(#_#_) .boss-reroll-label > span {
+  font: inherit;
+}
+.boss-page .routes.route-lanes:not(#_#_) .boss-reroll-price {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+.boss-page .routes.route-lanes:not(#_#_) .boss-reroll-price strong {
+  font: inherit;
+  color: inherit;
+  text-shadow: none;
+}
+.boss-page .routes.route-lanes:not(#_#_) .boss-reroll-price img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Wide screens and phones on their side: the boss on the left, the rest on the right. */
+@media (min-width: 700px) and (orientation: landscape) {
+  .route-page.route-page.boss-page {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr)/minmax(0, 1fr) clamp(320px, 34vw, 520px);
+  }
+  .route-page.route-page.boss-page > :is(header, .run-strip) {
+    grid-column: 1/-1;
+  }
+  .route-page.route-page.boss-page > :is(.boss-scene, .routes) {
+    grid-row: 3;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) {
+    height: 100% !important;
+    padding: clamp(12px, 3vh, 32px) !important;
+    overflow: hidden auto;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent {
+    grid-template-rows: none !important;
+    align-content: start !important;
+    gap: 16px !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > .encounter-hero > h2 {
+    font-size: clamp(20px, 2.2vw, 32px);
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > .reward {
+    grid-area: auto/1/auto/-1 !important;
+    min-height: 64px !important;
+    padding: 9px 16px 9px 12px !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > .reward > img {
+    width: 40px !important;
+    height: 46px !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > .reward > span {
+    font-size: 17px;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > button[data-do=peek-deck] {
+    grid-area: auto/1 !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > button.primary {
+    grid-area: auto/1/auto/-1 !important;
+    height: 56px !important;
+    font-size: 18px;
+  }
+}
+@media (min-width: 700px) and (orientation: landscape) and (min-height: 501px) {
+  .boss-scene > .boss-banner > h2:not(#_) {
+    padding: 11px 20px;
+    font-size: 22px;
+  }
+  /* The buttons stand at the bottom. */
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent {
+    grid-template-rows: auto auto auto auto minmax(0, 1fr) auto !important;
+    align-content: stretch !important;
+    height: 100% !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > .encounter-hero {
+    grid-row: 1 !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > .opponent-curses {
+    grid-row: 2 !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > .shop-category {
+    grid-row: 3 !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > .encounter-pack {
+    grid-row: 4 !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > :is(button[data-do=peek-deck], .boss-economy) {
+    grid-row: 5 !important;
+    align-self: end !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > button.primary {
+    grid-row: 6 !important;
+  }
+}
+/* Phones on their side: the list scrolls under the button that starts the duel. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .boss-page .routes.route-lanes:not(#_#_) {
+    padding-bottom: 0 !important;
+  }
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent > button.primary {
+    position: sticky !important;
+    bottom: 8px;
+    z-index: 1;
+  }
+}
+/* ---- The entrance: faces run behind grey beams, then the boss's colour comes on and the boss steps in ---- */
+.boss-reel.encounter-cinematic:not(#_) {
+  --boss-deep: #353950;
+  justify-content: flex-start;
+  background: #1c1e2b;
+  cursor: pointer;
+}
+.boss-reel.encounter-cinematic:not(#_) > .cinematic-copy,
+.boss-reel.encounter-cinematic:not(#_) > .final-title {
+  position: absolute;
+  top: calc(18px + var(--safe-top, 0px));
+  right: auto;
+  left: 0;
+  z-index: 2;
+  padding: 9px 20px;
+  margin: 0;
+  background: #353950;
+}
+.boss-reel.encounter-cinematic:not(#_) > .cinematic-copy.final-title,
+.boss-reel.encounter-cinematic:not(#_) > .cinematic-copy h1,
+.boss-reel.encounter-cinematic:not(#_) > .final-title.final-title,
+.boss-reel.encounter-cinematic:not(#_) > .final-title h1 {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(17px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: none;
+  color: #f6f4fb;
+  letter-spacing: 0;
+}
+.boss-reel.encounter-cinematic:not(#_) > .cinematic-line,
+.boss-reel.encounter-cinematic:not(#_) > .encounter-aura {
+  display: none;
+}
+.boss-reel.encounter-cinematic:not(#_) > .cinematic-reels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  max-height: none;
+}
+.boss-reel.encounter-cinematic:not(#_) .cinematic-window {
+  flex: 1 1 0;
+  width: auto;
+  height: 100%;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.boss-reel.encounter-cinematic:not(#_) .cinematic-window > img,
+.boss-reel.encounter-cinematic:not(#_) .final-figure > img {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 82%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.boss-reel.encounter-cinematic:not(#_) .final-figure {
+  height: 100%;
+}
+.boss-reel.encounter-cinematic:not(#_) .final-figure::after {
+  display: none;
+}
+.boss-reel.encounter-cinematic:not(#_):not(.landed) .cinematic-window > img {
+  filter: brightness(0);
+  transform: none;
+}
+.boss-reel.encounter-cinematic:not(#_) .cinematic-window > strong,
+.boss-reel.encounter-cinematic:not(#_) > .final-name {
+  position: absolute;
+  right: 0;
+  bottom: 12%;
+  left: 0;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: clamp(24px, 4.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1c1e2b;
+  text-align: center;
+  text-shadow: none;
+  background: var(--boss);
+  opacity: 0;
+  transition: none;
+}
+.boss-reel.encounter-cinematic:not(#_).landed > .cinematic-copy,
+.boss-reel.encounter-cinematic:not(#_).landed > .final-title {
+  background: var(--boss);
+}
+.boss-reel.encounter-cinematic:not(#_).landed > .cinematic-copy.final-title,
+.boss-reel.encounter-cinematic:not(#_).landed > .cinematic-copy h1,
+.boss-reel.encounter-cinematic:not(#_).landed > .final-title.final-title,
+.boss-reel.encounter-cinematic:not(#_).landed > .final-title h1 {
+  color: #1c1e2b;
+}
+.boss-reel.encounter-cinematic:not(#_).landed .cinematic-window > strong,
+.boss-reel.encounter-cinematic:not(#_).landed > .final-name {
+  opacity: 1;
+}
+
+.boss-reel.landed.landed[data-boss-tone=red]:not(#_) {
+  --boss-deep: #7b4457;
+}
+
+.boss-reel.landed.landed[data-boss-tone=gold]:not(#_) {
+  --boss-deep: #6b5a3d;
+}
+
+.boss-reel.landed.landed[data-boss-tone=green]:not(#_) {
+  --boss-deep: #3c6555;
+}
+
+.boss-reel.landed.landed[data-boss-tone=blue]:not(#_) {
+  --boss-deep: #3f5684;
+}
+
+.boss-reel.landed.landed[data-boss-tone=purple]:not(#_) {
+  --boss-deep: #5a4d88;
+}
+
+/* Upright phones: one boss alone is larger than the screen is wide. */
+@media (orientation: portrait) {
+  .boss-reel.encounter-cinematic:not(#_) :is(.cinematic-window:only-child, .final-figure) > img {
+    left: -20%;
+    width: 140%;
+    max-width: none;
+    height: 76%;
+  }
+}
+/* Tag's two bosses stand one above the other there. */
+@media (orientation: portrait) {
+  .boss-reel.encounter-cinematic:not(#_) > .cinematic-reels:not(:has(.cinematic-window:only-child)) {
+    top: 72px;
+    flex-direction: column;
+  }
+  .boss-reel.encounter-cinematic:not(#_) .cinematic-window:not(:only-child) {
+    width: 100%;
+    min-height: 0;
+  }
+  .boss-reel.encounter-cinematic:not(#_) .cinematic-window:not(:only-child) > img {
+    height: 98%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boss-reel.landed:not(.still) .cinematic-window > img,
+  .boss-reel.landed:not(.still) .final-lit {
+    animation: boss-steps-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  .boss-reel.landed:not(.still) .cinematic-window > strong,
+  .boss-reel.landed:not(.still) > .final-name {
+    animation: boss-name-in 0.28s 0.12s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  .boss-reel.landed:not(.still) .boss-beams .beams {
+    transform-origin: 200px 190px;
+    animation: boss-beams-open 0.36s ease-out both;
+  }
+}
+@keyframes boss-steps-in {
+  from {
+    transform: translateY(10%) scale(1.18);
+  }
+}
+@keyframes boss-name-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes boss-beams-open {
+  from {
+    transform: scale(0.1) rotate(-20deg);
+  }
+}

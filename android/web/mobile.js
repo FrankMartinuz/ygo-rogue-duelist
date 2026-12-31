@@ -745,6 +745,7 @@ import {
   packFilterCount,
   parsePackFilter,
 } from "./src/packs/pack-summary.js";
+import { mountBossScene } from "./src/campaign/boss-scene.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
 import { mountShopTabs, refreshShopTabs } from "./src/shop/shop-tabs.js";
 import { mountHeaderMenu } from "./src/ui/header-menu.js";
@@ -6931,12 +6932,13 @@ function renderRoutes() {
   shell(
     `Loop ${(run.loop || 0) + 1} · Duel ${run.round + 1} / ${runLength(run)}${duelName(run) ? ` · ${esc(duelName(run))}` : ""}${boss ? '<span class="header-extra"> — BOSS ENCOUNTER</span>' : ""}`,
     `${boss ? bossBanner(run) : ""}<div class="routes">${run.routes.map((i) => encounterCard(content, run, i, { button: btn, curseIcons })).join("")}</div>${boss ? bossControls(run) : ""}`,
-    `<span class="route-stats"><span class="route-lp"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span>${!boss ? `<span class="route-coins"><img src="assets/ui/coins.png" alt="Coins"><b>${coinLabel(run.gold)}</b></span>` : ""}</span>${run.stage === "shop" && shopOpen(run) ? btn("Back to shop", "shop", "", "route-shop-back") : ""}${deckIconButton(run)}`,
+    `<span class="route-stats"><span class="route-lp"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span><span class="route-coins"><img src="assets/ui/coins.png" alt="Coins"><b>${coinLabel(run.gold)}</b></span></span>${run.stage === "shop" && shopOpen(run) ? btn("Back to shop", "shop", "", "route-shop-back") : ""}${deckIconButton(run)}`,
     `route-page${boss ? " boss" : ""}`,
   );
   if (hasRouteAddons()) drawRouteAddons(app.querySelector(".route-page"));
   mountRunStrip();
-  mountRouteLanes(app.querySelector(".route-page"));
+  if (!boss || !mountBossScene(app.querySelector(".route-page")))
+    mountRouteLanes(app.querySelector(".route-page"));
   mountHeaderMenu(app.querySelector(".route-page"));
   if (boss && !seenBossReveals.has(key)) {
     seenBossReveals.add(key);

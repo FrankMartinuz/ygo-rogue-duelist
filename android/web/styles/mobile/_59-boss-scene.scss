@@ -1,0 +1,518 @@
+/* ==== A boss's own screen and entrance (src/campaign/boss-scene.js, encounter-reveal.js) ====
+   data-boss-tone is the colour the boss's portrait has most of. Weights as in _53-route-lanes.scss. */
+@use "cut";
+@use "palette";
+
+[data-boss-tone],
+.boss-reel,
+.boss-page {
+  --boss: #{palette.$red};
+  --boss-deep: #{palette.$red-deep};
+}
+[data-boss-tone="gold"] {
+  --boss: #{palette.$gold};
+  --boss-deep: #{palette.$gold-deep};
+}
+[data-boss-tone="green"] {
+  --boss: #{palette.$green};
+  --boss-deep: #{palette.$green-deep};
+}
+[data-boss-tone="blue"] {
+  --boss: #{palette.$blue};
+  --boss-deep: #{palette.$blue-deep};
+}
+[data-boss-tone="purple"] {
+  --boss: #{palette.$purple};
+  --boss-deep: #{palette.$purple-deep};
+}
+
+.boss-beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  .beams {
+    fill: var(--boss-deep);
+  }
+  .stone-lit {
+    fill: palette.$edge;
+  }
+  .stone {
+    fill: palette.$line;
+  }
+  .tip {
+    fill: palette.$gold;
+  }
+  .floor {
+    fill: palette.$surface;
+  }
+}
+
+/* ---- The screen ---- */
+.boss-page > header .header-extra {
+  display: none;
+}
+.boss-scene {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: palette.$ink;
+
+  > .boss-figure {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    max-width: 100%;
+    height: 94%;
+    object-fit: contain;
+    object-position: bottom;
+    transform: translateX(-50%);
+  }
+  > .boss-banner:not(#_) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background: var(--boss);
+    border: 0;
+  }
+  > .boss-banner > h2:not(#_) {
+    padding: 9px 18px;
+    margin: 0;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: palette.$ink;
+    text-shadow: none;
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+}
+.boss-page .routes.route-lanes:not(#_#_) {
+  > .opponent {
+    grid-template: auto / minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  > .opponent > .encounter-hero {
+    grid-area: auto / 1 / auto / -1 !important;
+    min-height: 0 !important;
+
+    > img {
+      display: none;
+    }
+    > h2 {
+      font-family: inherit;
+      font-size: 22px;
+    }
+  }
+  > .opponent > .opponent-curses {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+    padding: 0;
+    background: none;
+    border: 0;
+
+    &:empty {
+      display: none !important;
+    }
+  }
+  > .opponent > .opponent-curses {
+    order: 1;
+  }
+  > .opponent > .reward {
+    grid-area: auto / 1 / auto / -1 !important;
+    order: 2;
+  }
+  > .opponent > :is(button[data-do="peek-deck"], .boss-economy) {
+    order: 3;
+  }
+  > .opponent > button.primary {
+    grid-area: auto / 1 / auto / -1 !important;
+    order: 4;
+  }
+  .curse-icon {
+    position: static;
+    display: flex;
+    flex: none;
+    gap: 7px;
+    align-items: center;
+    width: auto;
+    min-width: 0;
+    height: 36px;
+    min-height: 0;
+    padding: 0 11px 0 7px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: palette.$text;
+    background: var(--boss-deep);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    > img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  > .opponent > button[data-do="peek-deck"] {
+    grid-area: auto / 1 !important;
+    width: 100% !important;
+    height: 48px !important;
+  }
+  > .opponent > .boss-economy {
+    display: block;
+    grid-area: auto / 2 !important;
+    padding: 0;
+    background: none;
+    border: 0;
+
+    > .boss-wallet {
+      display: none;
+    }
+  }
+  .start-swords {
+    display: block;
+  }
+  .boss-reroll-shop {
+    @include cut.corners(10px);
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    min-height: 0;
+    padding: 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: palette.$ink;
+    background: palette.$purple;
+    border: 0;
+    box-shadow: none;
+
+    &:disabled {
+      color: palette.$muted;
+      background: palette.$raised;
+      opacity: 1;
+    }
+  }
+  .boss-reroll-label {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    font: inherit;
+    color: inherit;
+    letter-spacing: 0;
+    text-shadow: none;
+  }
+  .boss-reroll-label > span {
+    font: inherit;
+  }
+  .boss-reroll-price {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+
+    strong {
+      font: inherit;
+      color: inherit;
+      text-shadow: none;
+    }
+    img {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+/* Wide screens and phones on their side: the boss on the left, the rest on the right. */
+@media (min-width: 700px) and (orientation: landscape) {
+  .route-page.route-page.boss-page {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) clamp(
+        320px,
+        34vw,
+        520px
+      );
+
+    > :is(header, .run-strip) {
+      grid-column: 1 / -1;
+    }
+    > :is(.boss-scene, .routes) {
+      grid-row: 3;
+    }
+  }
+  .boss-page .routes.route-lanes:not(#_#_) {
+    height: 100% !important;
+    padding: clamp(12px, 3vh, 32px) !important;
+    overflow: hidden auto;
+
+    > .opponent {
+      grid-template-rows: none !important;
+      align-content: start !important;
+      gap: 16px !important;
+    }
+    > .opponent > .encounter-hero > h2 {
+      font-size: clamp(20px, 2.2vw, 32px);
+    }
+    > .opponent > .reward {
+      grid-area: auto / 1 / auto / -1 !important;
+      min-height: 64px !important;
+      padding: 9px 16px 9px 12px !important;
+    }
+    > .opponent > .reward > img {
+      width: 40px !important;
+      height: 46px !important;
+    }
+    > .opponent > .reward > span {
+      font-size: 17px;
+    }
+    > .opponent > button[data-do="peek-deck"] {
+      grid-area: auto / 1 !important;
+    }
+    > .opponent > button.primary {
+      grid-area: auto / 1 / auto / -1 !important;
+      height: 56px !important;
+      font-size: 18px;
+    }
+  }
+}
+@media (min-width: 700px) and (orientation: landscape) and (min-height: 501px) {
+  .boss-scene > .boss-banner > h2:not(#_) {
+    padding: 11px 20px;
+    font-size: 22px;
+  }
+  /* The buttons stand at the bottom. */
+  .boss-page .routes.route-lanes:not(#_#_) > .opponent {
+    grid-template-rows: auto auto auto auto minmax(0, 1fr) auto !important;
+    align-content: stretch !important;
+    height: 100% !important;
+
+    > .encounter-hero {
+      grid-row: 1 !important;
+    }
+    > .opponent-curses {
+      grid-row: 2 !important;
+    }
+    > .shop-category {
+      grid-row: 3 !important;
+    }
+    > .encounter-pack {
+      grid-row: 4 !important;
+    }
+    > :is(button[data-do="peek-deck"], .boss-economy) {
+      grid-row: 5 !important;
+      align-self: end !important;
+    }
+    > button.primary {
+      grid-row: 6 !important;
+    }
+  }
+}
+
+/* Phones on their side: the list scrolls under the button that starts the duel. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .boss-page .routes.route-lanes:not(#_#_) {
+    padding-bottom: 0 !important;
+
+    > .opponent > button.primary {
+      position: sticky !important;
+      bottom: 8px;
+      z-index: 1;
+    }
+  }
+}
+
+/* ---- The entrance: faces run behind grey beams, then the boss's colour comes on and the boss steps in ---- */
+.boss-reel.encounter-cinematic:not(#_) {
+  --boss-deep: #{palette.$raised};
+  justify-content: flex-start;
+  background: palette.$ink;
+  cursor: pointer;
+
+  > .cinematic-copy,
+  > .final-title {
+    position: absolute;
+    top: calc(18px + var(--safe-top, 0px));
+    right: auto;
+    left: 0;
+    z-index: 2;
+    padding: 9px 20px;
+    margin: 0;
+    background: palette.$raised;
+
+    &.final-title,
+    h1 {
+      margin: 0;
+      font-family: inherit;
+      font-size: clamp(17px, 2.4vw, 26px);
+      font-weight: 700;
+      line-height: 1.2;
+      text-shadow: none;
+      color: palette.$text;
+      letter-spacing: 0;
+    }
+  }
+  > .cinematic-line,
+  > .encounter-aura {
+    display: none;
+  }
+  > .cinematic-reels {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    max-height: none;
+  }
+  .cinematic-window {
+    flex: 1 1 0;
+    width: auto;
+    height: 100%;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .cinematic-window > img,
+  .final-figure > img {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 82%;
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .final-figure {
+    height: 100%;
+
+    &::after {
+      display: none;
+    }
+  }
+  &:not(.landed) .cinematic-window > img {
+    filter: brightness(0);
+    transform: none;
+  }
+  .cinematic-window > strong,
+  > .final-name {
+    position: absolute;
+    right: 0;
+    bottom: 12%;
+    left: 0;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: clamp(24px, 4.4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: palette.$ink;
+    text-align: center;
+    text-shadow: none;
+    background: var(--boss);
+    opacity: 0;
+    transition: none;
+  }
+  &.landed {
+    > .cinematic-copy,
+    > .final-title {
+      background: var(--boss);
+
+      &.final-title,
+      h1 {
+        color: palette.$ink;
+      }
+    }
+    .cinematic-window > strong,
+    > .final-name {
+      opacity: 1;
+    }
+  }
+}
+.boss-reel.landed.landed[data-boss-tone="red"]:not(#_) {
+  --boss-deep: #{palette.$red-deep};
+}
+.boss-reel.landed.landed[data-boss-tone="gold"]:not(#_) {
+  --boss-deep: #{palette.$gold-deep};
+}
+.boss-reel.landed.landed[data-boss-tone="green"]:not(#_) {
+  --boss-deep: #{palette.$green-deep};
+}
+.boss-reel.landed.landed[data-boss-tone="blue"]:not(#_) {
+  --boss-deep: #{palette.$blue-deep};
+}
+.boss-reel.landed.landed[data-boss-tone="purple"]:not(#_) {
+  --boss-deep: #{palette.$purple-deep};
+}
+/* Upright phones: one boss alone is larger than the screen is wide. */
+@media (orientation: portrait) {
+  .boss-reel.encounter-cinematic:not(#_)
+    :is(.cinematic-window:only-child, .final-figure)
+    > img {
+    left: -20%;
+    width: 140%;
+    max-width: none;
+    height: 76%;
+  }
+}
+/* Tag's two bosses stand one above the other there. */
+@media (orientation: portrait) {
+  .boss-reel.encounter-cinematic:not(#_) {
+    > .cinematic-reels:not(:has(.cinematic-window:only-child)) {
+      top: 72px;
+      flex-direction: column;
+    }
+    .cinematic-window:not(:only-child) {
+      width: 100%;
+      min-height: 0;
+    }
+    .cinematic-window:not(:only-child) > img {
+      height: 98%;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boss-reel.landed:not(.still) {
+    .cinematic-window > img,
+    .final-lit {
+      animation: boss-steps-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    }
+    .cinematic-window > strong,
+    > .final-name {
+      animation: boss-name-in 0.28s 0.12s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    }
+    .boss-beams .beams {
+      transform-origin: 200px 190px;
+      animation: boss-beams-open 0.36s ease-out both;
+    }
+  }
+}
+@keyframes boss-steps-in {
+  from {
+    transform: translateY(10%) scale(1.18);
+  }
+}
+@keyframes boss-name-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes boss-beams-open {
+  from {
+    transform: scale(0.1) rotate(-20deg);
+  }
+}
