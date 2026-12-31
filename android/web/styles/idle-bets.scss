@@ -5,36 +5,36 @@
    Colours come from --db-* variables set per Duel Look (html[data-duel-theme]). Reduced motion and html.db-perf stop animations. */
 /* Duel Bets (idle-bets.js). Colours follow the Duel Look picked in Cosmetics (html[data-duel-theme]).
    Static backgrounds only; animations are one-shot transforms/opacity started from JS. */
+@use "sass:meta";
+@use "mobile/palette";
+
 .duel-bets {
-  --db-bg: #06121a;
-  --db-bg2: #0b1f28;
-  --db-panel: #122934e8;
-  --db-line: #628994;
-  --db-accent: #bcdff6;
-  --db-accent-rgb: 188, 223, 246;
-  --db-active: #225e89;
-  --db-gold: #efca79;
-  --db-text: #e8f3f1;
-  --db-dim: #93b3ba;
-  --db-p0: #4fa8ff;
-  --db-p1: #ff6276;
-  --db-radius: 8px;
+  --db-bg: #{palette.$ink};
+  --db-bg2: #{palette.$surface};
+  --db-panel: #{palette.$surface};
+  --db-raised: #{palette.$raised};
+  --db-line: #{palette.$line};
+  --db-accent: #{palette.$action};
+  --db-accent-rgb: 255, 191, 159;
+  --db-active: #{palette.$blue-deep};
+  --db-gold: #{palette.$gold};
+  --db-text: #{palette.$text};
+  --db-dim: #{palette.$muted};
+  --db-p0: #{palette.$blue};
+  --db-p1: #{palette.$red};
+  --db-radius: 0;
   --db-font: inherit;
-  --db-slot: #ffffff10;
-  --db-spell: #2fae8a;
-  --db-trap: #c2477e;
-  --db-set: #7a5a3a;
-  --db-mon: #c98a3d;
+  --db-slot: #{palette.$surface};
+  --db-spell: #{palette.$green-deep};
+  --db-trap: #{palette.$purple-deep};
+  --db-set: #{palette.$gold-deep};
+  --db-mon: #{palette.$gold-deep};
   position: fixed;
   inset: 0;
   z-index: 5;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(
-    ellipse at 30% 20%,
-    var(--db-bg2),
-    var(--db-bg) 70%
-  );
+  background: var(--db-bg);
   color: var(--db-text);
   font-family: var(--db-font);
   overflow: hidden;
@@ -46,6 +46,7 @@
   --db-bg: #0a0e14;
   --db-bg2: #161a22;
   --db-panel: #1a1e26f0;
+  --db-raised: color-mix(in srgb, var(--db-line) 30%, var(--db-bg));
   --db-line: #6c6048;
   --db-accent: #bcdff6;
   --db-accent-rgb: 188, 223, 246;
@@ -59,6 +60,7 @@
   --db-bg: #0a0512;
   --db-bg2: #1b0c2e;
   --db-panel: #150a24f0;
+  --db-raised: color-mix(in srgb, var(--db-line) 30%, var(--db-bg));
   --db-line: #5a2fa8;
   --db-accent: #b77bff;
   --db-accent-rgb: 183, 123, 255;
@@ -71,6 +73,7 @@
   --db-bg: #0e1419;
   --db-bg2: #0e1419;
   --db-panel: #18212a;
+  --db-raised: color-mix(in srgb, var(--db-line) 30%, var(--db-bg));
   --db-line: #ffffff24;
   --db-accent: #2f7fd6;
   --db-accent-rgb: 47, 127, 214;
@@ -83,6 +86,7 @@
   --db-bg: #1a140c;
   --db-bg2: #2e2416;
   --db-panel: #3a3024f0;
+  --db-raised: color-mix(in srgb, var(--db-line) 30%, var(--db-bg));
   --db-line: #a68a56;
   --db-accent: #d9b45c;
   --db-accent-rgb: 217, 180, 92;
@@ -97,6 +101,7 @@
   --db-bg: #030c16;
   --db-bg2: #06203a;
   --db-panel: #061a2bdd;
+  --db-raised: color-mix(in srgb, var(--db-line) 30%, var(--db-bg));
   --db-line: #4fe1ff88;
   --db-accent: #4fe1ff;
   --db-accent-rgb: 79, 225, 255;
@@ -110,6 +115,7 @@
   --db-bg: #0d0f1f;
   --db-bg2: #0d0f1f;
   --db-panel: var(--pix-panel, #262b44);
+  --db-raised: color-mix(in srgb, var(--db-line) 30%, var(--db-bg));
   --db-line: var(--pix-hi, #8b9bb4);
   --db-accent: #73eff7;
   --db-accent-rgb: 115, 239, 247;
@@ -147,7 +153,6 @@
 }
 .db-money small {
   font-size: 11px;
-  letter-spacing: 0.12em;
   color: var(--db-dim);
 }
 .db-total {
@@ -208,10 +213,7 @@
   flex-direction: column;
   padding: 8px;
   gap: 6px;
-  background:
-    linear-gradient(#04101699, #040c12cc),
-    var(--db-table) center/cover no-repeat,
-    var(--db-bg);
+  background: #04101699;
 }
 /* The table behind the boards: a still from the duel backgrounds, matched to the Duel Look. */
 :root[data-duel-theme="shadow-realm"] .db-stage {
@@ -266,13 +268,13 @@
   padding: 4px;
   border: 1px solid var(--db-line);
   border-radius: var(--db-radius);
-  background: #0003;
+  background: var(--db-bg);
 }
 .db-item.drastic {
   border-color: color-mix(in srgb, transparent 55%, var(--db-line));
 }
 .db-item.opener {
-  background: color-mix(in srgb, var(--db-accent) 14%, #0004);
+  background: color-mix(in srgb, var(--db-accent) 14%, var(--db-bg));
 }
 .db-icon {
   position: relative;
@@ -280,7 +282,7 @@
   height: 42px;
   border-radius: var(--db-radius);
   overflow: hidden;
-  background: #0006;
+  background: var(--db-bg);
 }
 /* Only the artwork box of the card (a square 76% of the card's width, 12% in and 18% down), not the frame. */
 .db-icon img.relic {
@@ -288,7 +290,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 1px 2px #000a);
+  filter: none;
 }
 .db-icon:has(.relic) {
   background: none;
@@ -319,7 +321,7 @@
   line-height: 1.2;
 }
 .db-count {
-  color: #ffffff;
+  color: var(--db-text);
   font-weight: 700;
 }
 /* Price buttons; .poor and :disabled are the "cannot afford" look. */
@@ -328,7 +330,7 @@
   padding: 8px 6px;
   border-radius: var(--db-radius);
   background: var(--db-accent);
-  color: #111 !important;
+  color: palette.$action-text !important;
   border: 0;
   font-weight: 900;
   cursor: pointer;
@@ -336,7 +338,7 @@
 }
 .db-buy.poor,
 .db-buy:disabled {
-  background: #ffffff1c;
+  background: var(--db-raised);
   color: var(--db-dim) !important;
   cursor: default;
 }
@@ -393,11 +395,7 @@
   border: 2px solid hsl(var(--hue) 45% 42%);
   border-radius: var(--db-radius);
   overflow: hidden;
-  background: linear-gradient(
-    160deg,
-    hsl(var(--hue) 55% 20%),
-    hsl(calc(var(--hue) + 40) 45% 9%) 70%
-  );
+  background: var(--hue);
 }
 .db-board[data-slot="2"] {
   --hue: 280;
@@ -430,7 +428,7 @@
   gap: 6px;
   padding: 2px 6px;
   font-size: 11px;
-  background: #0006;
+  background: var(--db-bg);
   color: var(--db-dim);
   white-space: nowrap;
   overflow: hidden;
@@ -509,8 +507,8 @@
   width: var(--cw);
   height: var(--ch);
   border-radius: calc(var(--ch) * 0.05);
-  background: #ffffff0d;
-  border: 1px solid #ffffff1c;
+  background: var(--db-raised);
+  border: 1px solid var(--db-line);
   box-sizing: border-box;
 }
 .z img {
@@ -535,14 +533,14 @@
   font-weight: 900;
   font-size: max(7px, calc(var(--ch) * 0.2));
   line-height: 1.15;
-  color: #fff;
+  color: var(--db-text);
   text-shadow:
     0 1px 2px #000,
     0 0 3px #000;
   font-variant-numeric: tabular-nums;
 }
 .z.mz b {
-  background: #000a;
+  background: var(--db-bg);
   border-radius: 0 0 3px 3px;
 }
 .z.mz b:empty {
@@ -576,7 +574,7 @@
   text-shadow: 0 1px 2px #000;
 }
 .db-who.picked .db-name {
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-who.picked .db-name {
   text-decoration: underline;
@@ -584,7 +582,7 @@
   text-underline-offset: 2px;
 }
 .db-who.won .db-name {
-  color: #8dffad;
+  color: palette.$green;
 }
 .db-who.lost {
   opacity: 0.55;
@@ -596,20 +594,19 @@
   font-weight: 900;
   padding: 1px 4px;
   border-radius: 3px;
-  background: #ffffff33;
-  letter-spacing: 0.03em;
+  background: var(--db-raised);
 }
 .db-tier.tier1 {
-  background: #3c8f5a;
+  background: palette.$green-deep;
 }
 .db-tier.tier2 {
-  background: #2f6fb8;
+  background: palette.$blue-deep;
 }
 .db-tier.tier3 {
-  background: #8b3fbf;
+  background: palette.$purple-deep;
 }
 .db-tier.endless {
-  background: #b8432f;
+  background: palette.$red-deep;
 }
 /* Hands: card backs, overlapped. */
 .db-hand {
@@ -626,7 +623,7 @@
   margin-left: calc(var(--hh) * -0.12);
   border-radius: 2px;
   background: var(--db-sleeve, url(assets/card-back.jpg)) center/cover;
-  box-shadow: -1px 0 2px #0008;
+  box-shadow: none;
 } /* --db-sleeve: the side's card sleeve (BoardView.seats) */
 .db-hand b {
   margin-left: 4px;
@@ -654,19 +651,19 @@
   font-style: normal;
   padding: 1px 3px;
   border-radius: 3px;
-  background: #0008;
-  color: #ffffff70;
+  background: var(--db-bg);
+  color: var(--db-dim);
 }
 .db-phases i.on {
   background: var(--db-accent);
-  color: #111;
+  color: palette.$action-text;
 }
 .db-turn {
   font-size: max(8px, calc(var(--ch) * 0.17));
   padding: 1px 4px;
   border-radius: 3px;
   background: var(--db-p0);
-  color: #fff;
+  color: var(--db-text);
 }
 .db-turn.p1 {
   background: var(--db-p1);
@@ -682,7 +679,7 @@
   font-style: normal;
   font-weight: 900;
   font-size: max(11px, 9cqh);
-  color: #ff5a5a;
+  color: palette.$red;
   text-shadow:
     0 2px 3px #000,
     0 0 6px #000;
@@ -693,10 +690,10 @@
 }
 .db-dmg.big {
   font-size: max(14px, 13cqh);
-  color: #ff3030;
+  color: palette.$red;
 }
 .db-dmg.heal {
-  color: #6dff95;
+  color: palette.$green;
 }
 .db-overlay {
   position: absolute;
@@ -727,7 +724,7 @@
   align-items: flex-end;
   justify-content: center;
   padding: 0 4px 18%;
-  background: linear-gradient(transparent 55%, #000c);
+  background: transparent;
   border: 0;
   cursor: pointer;
   min-width: 0;
@@ -735,10 +732,7 @@
   transition: background 0.2s;
 }
 .db-pick:hover:not(:disabled) {
-  background: linear-gradient(
-    color-mix(in srgb, var(--db-accent) 18%, transparent),
-    #000c
-  );
+  background: transparent;
 }
 .db-pick:disabled {
   cursor: default;
@@ -767,7 +761,7 @@
   top: 42%;
   translate: -50% -50%;
   font-weight: 900;
-  color: #ffffff;
+  color: var(--db-text);
   font-size: clamp(14px, 9cqh, 34px);
   text-shadow: 0 2px 6px #000;
   pointer-events: none;
@@ -782,7 +776,7 @@
   text-align: center;
   padding: 4px;
   background: var(--db-accent);
-  color: #111;
+  color: palette.$action-text;
   font-weight: 900;
   border-radius: var(--db-radius);
   font-size: clamp(10px, 5cqh, 15px);
@@ -796,7 +790,7 @@
   gap: 8px;
   font-size: 13px;
   padding: 6px 12px;
-  background: #000b;
+  background: var(--db-bg);
   border-radius: var(--db-radius);
 }
 .db-fail {
@@ -817,8 +811,8 @@
 .db-fail button {
   font: inherit;
   color: var(--db-text);
-  background: #bcdff622;
-  border: 1px solid #bcdff6;
+  background: var(--db-accent);
+  border: 1px solid var(--db-accent);
   border-radius: var(--db-radius);
   padding: 4px 14px;
   cursor: pointer;
@@ -847,20 +841,20 @@
   gap: 2px;
   padding: 8px 14px;
   border-radius: var(--db-radius);
-  background: #000c;
+  background: var(--db-bg);
   border: 2px solid var(--db-line);
 }
 .db-result b {
   font-size: clamp(12px, 7cqh, 20px);
 }
 .db-result.good {
-  border-color: #5ee08a;
+  border-color: palette.$green;
 }
 .db-result.good small {
-  color: #8dffad;
+  color: palette.$green;
 }
 .db-result.bad small {
-  color: #ff8b8b;
+  color: palette.$red;
 }
 
 /* brackets */
@@ -913,7 +907,7 @@
 }
 .db-bk-bar {
   height: 6px;
-  background: #0007;
+  background: var(--db-bg);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -929,7 +923,7 @@
   font-size: 12px;
 }
 .db-bracket ol b {
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-bk-champ {
   color: var(--db-gold);
@@ -944,7 +938,7 @@
   padding: 6px;
   border-radius: var(--db-radius);
   background: var(--db-accent);
-  color: #111;
+  color: palette.$action-text;
   font-weight: 900;
 }
 /* Header bar of an opened bracket (back button and info line). */
@@ -965,7 +959,7 @@
 }
 .db-bk-head .db-bk-info button {
   background: var(--db-accent);
-  color: #111;
+  color: palette.$action-text;
   border: 0;
   font-weight: 900;
 }
@@ -996,10 +990,8 @@
 .db-pop.big,
 .db-pop.jackpot {
   font-size: 28px;
-  color: #fff3a8;
-  text-shadow:
-    0 2px 4px #000,
-    0 0 18px #ffb84d;
+  color: var(--db-gold);
+  text-shadow: 0 2px 4px #000;
 }
 /* A flying coin of the coin shower. */
 .db-coin {
@@ -1018,8 +1010,7 @@
   padding: 14px 28px;
   font-size: clamp(22px, 4vw, 44px);
   font-weight: 900;
-  letter-spacing: 0.04em;
-  color: #fff3a8;
+  color: var(--db-gold);
   background: color-mix(in srgb, var(--db-bg) 80%, transparent);
   border: 3px solid transparent;
   border-radius: var(--db-radius);
@@ -1039,7 +1030,7 @@
   font-family: var(--db-font);
 }
 .db-modal::backdrop {
-  background: #000a;
+  background: var(--db-bg);
 }
 /* The close button stays at the top right: the game's phone rule header{flex-wrap:wrap} dropped it under long titles, at the
    left (Discord, 2026-12-01: character pages had the X on the left for some characters). */
@@ -1094,9 +1085,9 @@
 .db-reset {
   padding: 8px 12px;
   border-radius: var(--db-radius);
-  background: #8a2232;
-  border: 1px solid #d87a7a;
-  color: #fff;
+  background: palette.$red-deep;
+  border: 1px solid palette.$red;
+  color: var(--db-text);
   cursor: pointer;
 }
 /* Older roster grid of portrait buttons (the Characters tab uses .db-roster-grid further down). */
@@ -1111,7 +1102,7 @@
   align-items: center;
   gap: 3px;
   padding: 6px;
-  background: #0005;
+  background: var(--db-bg);
   border: 2px solid var(--db-line);
   border-radius: var(--db-radius);
   cursor: pointer;
@@ -1140,25 +1131,24 @@
   pointer-events: none;
   font-style: normal;
   font-weight: 900;
-  letter-spacing: 0.06em;
   white-space: nowrap;
   font-size: max(16px, 16cqh);
   padding: 0.05em 0.35em;
   border: max(2px, 0.6cqh) solid currentColor;
   border-radius: 0.18em;
   text-shadow: 0 2px 6px #000;
-  background: #000a;
+  background: var(--db-bg);
   will-change: transform, opacity;
 }
 .db-stamp.duel {
-  color: #ffd76a;
+  color: var(--db-gold);
 }
 .db-stamp.good {
-  color: #7dffa0;
+  color: palette.$green;
   font-size: max(18px, 18cqh);
 }
 .db-stamp.bad {
-  color: #c7c7c7;
+  color: var(--db-dim);
   font-size: max(14px, 13cqh);
 }
 /* Full-board flash effect (JS removes it when it ends). */
@@ -1196,7 +1186,7 @@
   height: 12%;
   background: #ffb070;
   border-radius: 2px;
-  box-shadow: 0 0 4px #ff7a30;
+  box-shadow: none;
   pointer-events: none;
   z-index: 2;
   will-change: transform, opacity;
@@ -1208,15 +1198,15 @@
   width: min(26vw, 200px);
   translate: -50% -50%;
   border-radius: 8px;
-  border: 3px solid #ffcf5a;
+  border: 3px solid var(--db-gold);
   pointer-events: none;
   will-change: transform, opacity;
 }
 .db-result {
-  box-shadow: 0 0 22px #000c;
+  box-shadow: none;
 }
 .db-result.good {
-  box-shadow: 0 0 22px #5ee08a88;
+  box-shadow: none;
 }
 .db-board:has(.db-pick.s0:hover:not(:disabled)) .db-art.a0,
 .db-board:has(.db-pick.s1:hover:not(:disabled)) .db-art.a1 {
@@ -1226,10 +1216,7 @@
   transition: scale 0.25s;
 }
 .db-pick:active:not(:disabled) {
-  background: linear-gradient(
-    color-mix(in srgb, var(--db-accent) 35%, transparent),
-    #000c
-  );
+  background: transparent;
 }
 .db-buy:not(.poor):not(:disabled):active {
   scale: 0.92;
@@ -1258,24 +1245,14 @@
   right: 50%;
   top: 0;
   bottom: 0;
-  background: radial-gradient(
-    ellipse at 0% 50%,
-    #ff1a1acc,
-    #c0000066 45%,
-    transparent 80%
-  );
+  background: palette.$red;
 }
 .db-danger.p1 {
   left: 50%;
   right: 0;
   top: 0;
   bottom: 0;
-  background: radial-gradient(
-    ellipse at 100% 50%,
-    #ff1a1acc,
-    #c0000066 45%,
-    transparent 80%
-  );
+  background: palette.$red;
 }
 .db-danger.critical::after {
   content: "";
@@ -1302,9 +1279,9 @@
   max-width: min(340px, 90vw);
   padding: 8px 10px;
   border-radius: var(--db-radius);
-  background: color-mix(in srgb, var(--db-bg) 92%, #000);
+  background: var(--db-bg);
   border: 1px solid transparent;
-  box-shadow: 0 6px 20px #000c;
+  box-shadow: none;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.12s;
@@ -1316,7 +1293,7 @@
 }
 .db-tip b {
   display: block;
-  color: #ffffff;
+  color: var(--db-text);
   font-size: 13px;
   margin-bottom: 3px;
 }
@@ -1360,9 +1337,9 @@
   min-width: 44px;
   padding: 2px 5px;
   border-radius: 4px;
-  background: #000c;
-  border: 1px solid #ffffff40;
-  color: #fff;
+  background: var(--db-bg);
+  border: 1px solid var(--db-line);
+  color: var(--db-text);
   font-size: 14px;
   font-weight: 900;
   line-height: 16px;
@@ -1375,27 +1352,27 @@
   width: 14px;
   height: 90px;
   border-radius: 7px;
-  background: #000c;
-  border: 1px solid #ffffff40;
+  background: var(--db-bg);
+  border: 1px solid var(--db-line);
   overflow: hidden;
-  box-shadow: 0 2px 6px #000a;
+  box-shadow: none;
 }
 .db-gauge s {
   position: absolute;
   inset: 0;
   transform-origin: 50% 100%;
-  background: linear-gradient(90deg, #6fc0ff, var(--db-p0));
+  background: var(--db-p0);
   transition: transform 0.45s ease-out;
 }
 .db-gauge.p1 s {
-  background: linear-gradient(90deg, #ff9aa6, var(--db-p1));
+  background: var(--db-p1);
 }
 .db-gauge.low s {
-  background: linear-gradient(90deg, #ff6a5a, #b3131a);
+  background: #ff6a5a;
 }
 .db-gauge.low b {
-  color: #ffd0d0;
-  border-color: #ff5050;
+  color: palette.$red;
+  border-color: palette.$red;
 }
 
 /* Bracket standings table (Standings in idle-bets.js). Rows glide to their new rank after every duel. */
@@ -1451,7 +1428,7 @@
   will-change: transform;
 }
 .db-st-row:nth-child(even) {
-  background: #ffffff08;
+  background: var(--db-raised);
 }
 .db-st-row .rk {
   color: var(--db-dim);
@@ -1464,7 +1441,7 @@
   border-radius: 50%;
   object-fit: cover;
   object-position: 50% 15%;
-  background: #0006;
+  background: var(--db-bg);
 }
 .db-bk-side .db-st-row img {
   width: 20px;
@@ -1476,16 +1453,16 @@
   text-overflow: ellipsis;
 }
 .db-st-row .w {
-  color: #8dffad;
+  color: palette.$green;
 }
 .db-st-row .l {
-  color: #ff9a9a;
+  color: palette.$red;
 }
 .db-st-row small {
   color: var(--db-dim);
 }
 .db-st-row.top .rk {
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-st-row.mine {
   box-shadow: inset 3px 0 0 var(--db-accent);
@@ -1573,18 +1550,18 @@
   display: block;
 }
 .db-xt .hd {
-  background: #0008;
-  border: 1px solid #ffffff22;
+  background: var(--db-bg);
+  border: 1px solid var(--db-line);
 }
 .db-xt .hd.mine {
   border-color: var(--db-accent);
-  box-shadow: 0 0 4px var(--db-accent);
+  box-shadow: none;
 }
 .db-xt .x {
-  background: #ffffff10;
+  background: var(--db-raised);
 }
 .db-xt .c {
-  background: #00000066 no-repeat;
+  background: var(--db-bg) no-repeat;
   background-size:
     42% 100%,
     42% 100%;
@@ -1593,10 +1570,10 @@
     96% 15%;
 }
 .db-xt .c.win {
-  background-color: #2f9e5acc;
+  background-color: palette.$green-deep;
 }
 .db-xt .c.loss {
-  background-color: #b8333dcc;
+  background-color: palette.$red-deep;
 }
 .db-xt .c.draw {
   background-color: #777a;
@@ -1614,15 +1591,13 @@
   place-items: center;
   font-size: max(7px, 4cqh);
   font-weight: 900;
-  color: #fff;
+  color: var(--db-text);
   text-shadow: 0 1px 1px #000;
 }
 /* Each live duel in its board's colour, so its two cells (A vs B, B vs A) read as one pair. */
 .db-xt .c.live {
   background-color: hsl(var(--hue, 200) 65% 38%);
-  box-shadow:
-    inset 0 0 0 2px hsl(var(--hue, 200) 85% 62%),
-    0 0 5px hsl(var(--hue, 200) 85% 55%);
+  box-shadow: inset 0 0 0 2px hsl(var(--hue, 200) 85% 62%);
   z-index: 1;
 }
 .db-xt .c s {
@@ -1658,7 +1633,7 @@
 }
 .db-burger[aria-expanded="true"] {
   border-color: var(--db-accent) !important;
-  color: #ffffff;
+  color: var(--db-text);
 }
 /* While a board waits for a bet there are no LP gauges or danger glow. */
 .db-board.betting .db-gauge,
@@ -1700,9 +1675,9 @@
   padding: 12px 26px;
   border-radius: calc(var(--db-radius) + 4px);
   background: var(--db-accent);
-  color: #111;
+  color: palette.$action-text;
   cursor: pointer;
-  box-shadow: 0 6px 18px #000a;
+  box-shadow: none;
   text-align: center;
 }
 .db-champ-btn:hover {
@@ -1714,7 +1689,6 @@
 .db-champ-btn small {
   font-size: 12px;
   font-weight: 900;
-  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .db-champ-btn b {
@@ -1738,7 +1712,7 @@
   color: var(--db-dim);
   text-decoration: underline;
   cursor: pointer;
-  background: #000a;
+  background: var(--db-bg);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -1748,8 +1722,8 @@
   padding: 0 6px;
   border-radius: 3px;
   border: 1px solid transparent;
-  background: #000a;
-  color: #ffffff;
+  background: var(--db-bg);
+  color: var(--db-text);
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
@@ -1761,7 +1735,7 @@
 }
 .db-stakes .db-chip-bet:hover:not(:disabled) {
   background: var(--db-accent);
-  color: #111;
+  color: palette.$action-text;
 }
 .db-stakes .db-chip-bet:disabled {
   opacity: 0.4;
@@ -1782,9 +1756,8 @@
 .db-cat {
   margin: 6px 2px 0;
   font-size: 11px;
-  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--db-text);
   border-bottom: 1px solid var(--db-line);
   padding-bottom: 2px;
 }
@@ -1804,7 +1777,7 @@
   position: relative;
   padding: 4px 8px;
   border-radius: var(--db-radius);
-  background: #0005;
+  background: var(--db-bg);
   border: 1px solid var(--db-line);
   color: var(--db-dim);
   font-size: 11px;
@@ -1815,7 +1788,7 @@
 .db-shop-tabs button.on {
   background: var(--db-accent);
   border-color: var(--db-accent);
-  color: #111;
+  color: palette.$action-text;
 }
 .db-shop-tabs button i {
   display: none;
@@ -1825,8 +1798,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #5ee08a;
-  box-shadow: 0 0 4px #5ee08a;
+  background: palette.$green;
+  box-shadow: none;
 }
 .db-shop-tabs button.can:not(.on) i {
   display: block;
@@ -1835,8 +1808,8 @@
 /* ---- The game's own look (mobile.css): Bebas display type, Spectral card-name type, bronze primary buttons,
    teal panels with small radii, no neon glows. Theme colours (Duel Look) still come through --db-* ---- */
 .duel-bets {
-  --db-display: "YGO Display", Impact, "Arial Black", sans-serif;
-  --db-cardname: "YGO Card Name", Georgia, serif;
+  --db-display: "Inter", Arial, sans-serif;
+  --db-cardname: "Inter", Arial, sans-serif;
   --db-radius: 5px;
 }
 :root[data-duel-theme="pixel-art"] .duel-bets {
@@ -1849,22 +1822,20 @@
   --db-cardname: Arial, sans-serif;
 }
 .db-top {
-  background: #061018d9;
-  border-bottom: 1px solid #668290;
+  background: var(--db-bg);
+  border-bottom: 1px solid var(--db-line);
   min-height: 54px;
   padding: 6px 14px;
 }
 .db-money small {
   font-family: var(--db-display);
   font-size: 14px;
-  letter-spacing: 0.12em;
   color: var(--db-dim);
 }
 .db-total {
   font-family: var(--db-display);
   font-size: 34px;
   font-weight: 400;
-  letter-spacing: 0.03em;
   line-height: 0.95;
 }
 .db-sub {
@@ -1872,8 +1843,8 @@
 }
 .db-round {
   border-radius: 5px;
-  background: #183f50;
-  border: 1px solid #537e8b;
+  background: var(--db-raised);
+  border: 1px solid var(--db-line);
   width: 40px;
   height: 40px;
 }
@@ -1882,31 +1853,30 @@
 }
 /* shop */
 .db-shop {
-  background: #0b1d26f0;
-  border-left: 1px solid #668290;
+  background: var(--db-panel);
+  border-left: 1px solid var(--db-line);
 }
 .db-shop-tabs {
   gap: 0;
   padding: 0;
-  border-bottom: 1px solid #668290;
-  background: #061018d9;
+  border-bottom: 1px solid var(--db-line);
+  background: var(--db-bg);
 }
 .db-shop-tabs button {
   flex: 1 1 auto;
   border: 0;
-  border-right: 1px solid #2a4a56;
+  border-right: 1px solid var(--db-line);
   border-radius: 0;
   background: transparent;
   padding: 7px 8px 5px;
   font-family: var(--db-display);
   font-size: 15px;
   font-weight: 400;
-  letter-spacing: 0.05em;
-  color: #9fb9c0;
+  color: var(--db-dim);
 }
 .db-shop-tabs button.on {
-  background: #183f50;
-  color: #ffffff;
+  background: var(--db-raised);
+  color: var(--db-text);
   box-shadow: inset 0 -3px 0 var(--db-accent);
 }
 .db-shop-tabs button i {
@@ -1922,67 +1892,65 @@
 }
 .db-item {
   border: 0;
-  border-bottom: 1px solid #1e3a45;
+  border-bottom: 1px solid var(--db-line);
   border-radius: 0;
   background: transparent;
   padding: 6px 8px;
   min-height: 56px;
 }
 .db-item:hover {
-  background: #ffffff08;
+  background: var(--db-raised);
 }
 .db-item.drastic,
 .db-item.opener {
-  border-color: #1e3a45;
+  border-color: var(--db-line);
   background: transparent;
 }
 .db-item.opener .db-item-text b {
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-item-text b {
   font-family: var(--db-cardname);
   font-weight: 600;
   font-size: 14px;
-  letter-spacing: 0.01em;
 }
 .db-count {
   font-family: Arial, sans-serif;
   font-size: 11px;
   font-weight: 700;
-  color: #9fb9c0;
+  color: var(--db-dim);
 }
 .db-buy {
   min-width: 70px;
   border-radius: 5px;
   background: var(--db-active);
   border: 1px solid transparent;
-  color: #ffffff !important;
+  color: var(--db-text) !important;
   font-family: var(--db-display);
   font-size: 17px;
   font-weight: 400;
-  letter-spacing: 0.04em;
   padding: 5px 8px 3px;
 }
 .db-buy.poor,
 .db-buy:disabled {
-  background: #183f50;
-  border-color: #537e8b;
-  color: #86a1a8 !important;
+  background: var(--db-raised);
+  border-color: var(--db-line);
+  color: var(--db-dim) !important;
 }
 .db-icon {
   width: 44px;
   height: 44px;
 }
 .db-tip {
-  background: #102732f7;
+  background: var(--db-panel);
   border: 2px solid transparent;
   border-radius: 8px;
-  box-shadow: 0 6px 18px #000a;
+  box-shadow: none;
 }
 .db-tip b {
   font-family: var(--db-cardname);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--db-text);
 }
 /* boards */
 .db-board {
@@ -1990,13 +1958,12 @@
   border-radius: 5px;
 }
 .db-head {
-  background: #061018d9;
+  background: var(--db-bg);
 }
 .db-league {
   font-family: var(--db-display);
   font-size: 14px;
   font-weight: 400;
-  letter-spacing: 0.06em;
 }
 .db-stakes {
   font-weight: 700;
@@ -2005,16 +1972,15 @@
   font-family: var(--db-display);
   font-weight: 400;
   font-size: clamp(14px, 6cqh, 22px);
-  letter-spacing: 0.05em;
   background: var(--db-active);
   border: 1px solid transparent;
-  color: #ffffff;
+  color: var(--db-text);
   border-radius: 5px;
 }
 .db-vs {
   font-family: var(--db-display);
   font-weight: 400;
-  color: #ffffff;
+  color: var(--db-text);
   text-shadow:
     0 2px 0 #000,
     0 0 2px #000;
@@ -2025,42 +1991,40 @@
 }
 .db-result {
   border-radius: 5px;
-  background: #102732f2;
-  border: 2px solid #7798a2;
+  background: var(--db-panel);
+  border: 2px solid var(--db-line);
   box-shadow: none;
 }
 .db-result b {
   font-family: var(--db-display);
   font-weight: 400;
-  letter-spacing: 0.05em;
   font-size: clamp(16px, 9cqh, 28px);
 }
 .db-result.good {
-  border-color: #7fd69a;
+  border-color: palette.$green;
   box-shadow: none;
 }
 .db-result.bad {
-  border-color: #b85a5a;
+  border-color: palette.$red;
 }
 .db-wait {
   border-radius: 5px;
-  background: #102732e6;
-  border: 1px solid #537e8b;
+  background: var(--db-panel);
+  border: 1px solid var(--db-line);
 }
 .db-gauge b {
   border-radius: 3px;
-  background: #061018e6;
-  border-color: #537e8b;
+  background: var(--db-bg);
+  border-color: var(--db-line);
   font-family: var(--db-display);
   font-weight: 400;
   font-size: 17px;
-  letter-spacing: 0.04em;
   line-height: 17px;
   padding: 2px 6px 0;
 }
 .db-gauge i {
   border-radius: 3px;
-  border-color: #537e8b;
+  border-color: var(--db-line);
   box-shadow: none;
 }
 .db-phases i {
@@ -2074,7 +2038,6 @@
 .db-stamp {
   font-family: var(--db-display);
   font-weight: 400;
-  letter-spacing: 0.08em;
   border: 0;
   background: none;
   padding: 0;
@@ -2088,19 +2051,17 @@
 .db-banner {
   font-family: var(--db-display);
   font-weight: 400;
-  letter-spacing: 0.06em;
-  color: #f2cf83;
-  background: #102732f2;
-  border: 2px solid #7798a2;
+  color: var(--db-gold);
+  background: var(--db-panel);
+  border: 2px solid var(--db-line);
   border-radius: 6px;
   text-shadow: 0 2px 0 #000;
 }
 .db-pop {
   font-family: var(--db-display);
   font-weight: 400;
-  letter-spacing: 0.04em;
   font-size: 15px;
-  color: #f2cf83;
+  color: var(--db-gold);
   text-shadow:
     0 2px 0 #000,
     0 0 3px #000;
@@ -2111,7 +2072,7 @@
 .db-pop.big,
 .db-pop.jackpot {
   font-size: 30px;
-  color: #fff4d7;
+  color: var(--db-gold);
   text-shadow:
     0 2px 0 #000,
     0 0 3px #000;
@@ -2127,13 +2088,12 @@
 .db-bracket {
   border-width: 1px;
   border-radius: 5px;
-  background: #0b1d26f0;
+  background: var(--db-panel);
 }
 .db-bk-title {
   font-family: var(--db-display);
   font-size: 20px;
   font-weight: 400;
-  letter-spacing: 0.05em;
   color: var(--db-accent);
 }
 .db-bk-status {
@@ -2151,29 +2111,27 @@
   border: 2px solid var(--db-accent);
 }
 .db-champ-host:not(:empty) {
-  background: #06101899;
+  background: var(--db-bg);
 }
 .db-champ-btn {
   border-radius: 6px;
   background: var(--db-active);
   border: 2px solid transparent;
-  color: #ffffff;
-  box-shadow: 0 6px 18px #000a;
+  color: var(--db-text);
+  box-shadow: none;
 }
 .db-champ-btn small {
   font-family: var(--db-display);
   font-weight: 400;
   font-size: 16px;
-  letter-spacing: 0.1em;
   text-transform: none;
 }
 .db-champ-btn b {
   font-family: var(--db-display);
   font-weight: 400;
-  letter-spacing: 0.04em;
 }
 .db-champ-btn em {
-  color: #ffffff;
+  color: var(--db-text);
   opacity: 1;
 }
 .db-champ-skip {
@@ -2182,25 +2140,23 @@
 .db-bk-head button,
 .db-burger {
   border-radius: 5px;
-  background: #183f50;
-  border: 1px solid #537e8b;
+  background: var(--db-raised);
+  border: 1px solid var(--db-line);
 }
 .db-bk-head .db-bk-info b {
   font-family: var(--db-display);
   font-weight: 400;
   font-size: 18px;
-  letter-spacing: 0.05em;
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-bk-side {
   border-width: 1px;
   border-radius: 5px;
-  background: #0b1d26f0;
+  background: var(--db-panel);
 }
 .db-st-head {
   font-family: var(--db-display);
   font-size: 13px;
-  letter-spacing: 0.06em;
 }
 .db-st-row.mine {
   box-shadow: inset 3px 0 0 var(--db-accent);
@@ -2211,20 +2167,18 @@
 .db-modal {
   border-radius: 8px;
   border: 2px solid transparent;
-  background: #102732f7;
+  background: var(--db-panel);
 }
 .db-modal h2 {
   font-family: var(--db-display);
   font-weight: 400;
   font-size: 24px;
-  letter-spacing: 0.05em;
   color: var(--db-accent);
 }
 .db-modal h3 {
   font-family: var(--db-display);
   font-weight: 400;
   font-size: 17px;
-  letter-spacing: 0.06em;
 }
 
 /* CPU deck stats window */
@@ -2241,19 +2195,18 @@
 .db-stats th {
   position: sticky;
   top: 0;
-  background: #102732;
+  background: var(--db-panel);
   text-align: left;
   font-family: var(--db-display);
   font-weight: 400;
   font-size: 14px;
-  letter-spacing: 0.05em;
-  color: #ffffff;
+  color: var(--db-text);
   padding: 4px 6px;
-  border-bottom: 1px solid #537e8b;
+  border-bottom: 1px solid var(--db-line);
 }
 .db-stats td {
   padding: 2px 6px;
-  border-bottom: 1px solid #1e3a45;
+  border-bottom: 1px solid var(--db-line);
   white-space: nowrap;
 }
 .db-stats td:nth-child(n + 5) {
@@ -2277,7 +2230,7 @@
   opacity: 0.45;
 }
 .db-stats tbody tr:hover {
-  background: #ffffff0a;
+  background: var(--db-raised);
 }
 .db-modal:has(.db-stats) {
   max-width: min(820px, 96vw);
@@ -2293,7 +2246,7 @@
 }
 .db-icon:has(.face) {
   overflow: hidden;
-  background: #0006;
+  background: var(--db-bg);
 }
 .db-shop-tabs {
   flex-direction: column;
@@ -2303,17 +2256,17 @@
   display: flex;
 }
 .db-tabrow + .db-tabrow {
-  border-top: 1px solid #2a4a56;
+  border-top: 1px solid var(--db-line);
 }
 .db-buy.db-toggle {
-  background: #183f50;
-  border-color: #537e8b;
-  color: #86a1a8 !important;
+  background: var(--db-raised);
+  border-color: var(--db-line);
+  color: var(--db-dim) !important;
 }
 .db-buy.db-toggle.on {
-  background: #2f6b45;
-  border-color: #7fd69a;
-  color: #e8ffef !important;
+  background: palette.$green-deep;
+  border-color: palette.$green;
+  color: var(--db-text) !important;
 }
 .db-overlay:has(.db-pending) {
   background: none;
@@ -2325,11 +2278,11 @@
   display: block;
   padding: 3px;
   border-radius: 50%;
-  background: #061018cc;
+  background: var(--db-bg);
 }
 .db-pop.db-cost {
   font-size: 20px;
-  color: #ff8a7a;
+  color: palette.$red;
   text-shadow:
     0 2px 0 #000,
     0 0 3px #000;
@@ -2356,12 +2309,12 @@
   border-radius: 99px;
   pointer-events: none;
   z-index: 6;
-  background: linear-gradient(90deg, #ffffff00, #ffd98a 30%, #fff6d8);
-  box-shadow: 0 0 8px 2px #ffb84d99;
+  background: var(--db-raised);
+  box-shadow: none;
 }
 .db-atk.direct {
-  background: linear-gradient(90deg, #ffffff00, #ff8a6a 30%, #ffe2d8);
-  box-shadow: 0 0 10px 3px #ff503099;
+  background: var(--db-raised);
+  box-shadow: none;
 }
 .db-act {
   position: absolute;
@@ -2371,9 +2324,7 @@
   pointer-events: none;
   z-index: 7;
   border-radius: 4px;
-  box-shadow:
-    0 0 0 2px var(--c),
-    0 0 18px 6px var(--c);
+  box-shadow: 0 0 0 2px var(--c);
 }
 .db-act img {
   width: 100%;
@@ -2395,7 +2346,7 @@
   gap: 2px 12px;
   margin: 7px 0 0;
   padding-top: 6px;
-  border-top: 1px solid #ffffff22;
+  border-top: 1px solid var(--db-line);
 }
 .db-tip-stats dt {
   color: var(--db-dim);
@@ -2403,7 +2354,7 @@
 .db-tip-stats dd {
   margin: 0;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--db-text);
   font-variant-numeric: tabular-nums;
 }
 /* First-time guide (DuelBets.guide): the main game's pointing hand and coach bubble */
@@ -2420,7 +2371,7 @@
   position: absolute;
   width: 48px;
   height: 56px;
-  filter: drop-shadow(0 3px 4px #000a);
+  filter: none;
 }
 .db-guide-hand svg {
   display: block;
@@ -2442,9 +2393,9 @@
   padding: 8px 12px;
   border: 2px solid transparent;
   border-radius: 10px;
-  background: #0b222ef2;
-  color: #f2f7f6;
-  box-shadow: 0 6px 18px #000a;
+  background: var(--db-panel);
+  color: var(--db-text);
+  box-shadow: none;
   font-size: 14px;
   line-height: 1.35;
   pointer-events: auto;
@@ -2457,9 +2408,9 @@
   font-size: 12px;
   padding: 3px 10px;
   border-radius: 5px;
-  border: 1px solid #668290;
-  background: #102732;
-  color: #cfe3e8;
+  border: 1px solid var(--db-line);
+  background: var(--db-panel);
+  color: var(--db-text);
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2494,7 +2445,7 @@
     gap: 3px 8px;
     min-height: 0;
     padding: 6px 8px;
-    border-right: 1px solid #1e3a45;
+    border-right: 1px solid var(--db-line);
   }
   .db-item:nth-child(2n) {
     border-right: 0;
@@ -2545,7 +2496,7 @@
     align-items: center;
     gap: 6px 10px;
     padding: 9px 10px;
-    border-bottom: 1px solid #1e3a45;
+    border-bottom: 1px solid var(--db-line);
     min-height: 70px;
   }
   .db-item .db-icon {
@@ -2573,11 +2524,11 @@
   }
   .db-item,
   .db-item:nth-child(2n) {
-    border: 1px solid #1e3a45;
+    border: 1px solid var(--db-line);
     border-radius: 6px;
     padding: 8px 10px;
     min-height: 0;
-    background: #ffffff06;
+    background: var(--db-raised);
   }
 }
 /* Phone portrait: grid rows always fit their card (auto rows were squeezed to their minimum by the list's fixed
@@ -2730,15 +2681,15 @@
 }
 /* A board whose stake cannot be paid: grey bet buttons. */
 .db-board.poor .db-place {
-  background: #4a4a4a;
-  border-color: #888;
-  color: #ddd;
+  background: var(--db-raised);
+  border-color: var(--db-line);
+  color: var(--db-dim);
 }
 /* Prestige: the star button, Regress and the skill tree */
 .db-star {
   position: relative;
   font-size: 20px;
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-star-tw {
   width: 78%;
@@ -2747,9 +2698,7 @@
   pointer-events: none;
 }
 .db-star.ready {
-  box-shadow:
-    0 0 0 2px var(--db-accent),
-    0 0 12px rgba(var(--db-accent-rgb), 0.6);
+  box-shadow: 0 0 0 2px var(--db-accent);
 }
 .db-star b {
   position: absolute;
@@ -2759,7 +2708,7 @@
   padding: 0 3px;
   border-radius: 8px;
   background: var(--db-active);
-  color: #ffffff;
+  color: var(--db-text);
   font-size: 10px;
   line-height: 16px;
   font-family: Arial, sans-serif;
@@ -2778,7 +2727,7 @@
 }
 .db-stars b {
   font-size: 34px;
-  color: #ffffff;
+  color: var(--db-text);
   font-weight: 400;
 }
 .db-stars span {
@@ -2789,7 +2738,7 @@
   padding: 10px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: #ffffff06;
+  background: var(--db-raised);
 }
 .db-regress p {
   margin: 0 0 8px;
@@ -2803,7 +2752,7 @@
   user-select: none;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: radial-gradient(ellipse at 50% 100%, #1b3a46 0, #0b1d26 70%);
+  background: var(--db-bg);
 }
 .db-skill.dragging {
   cursor: grabbing;
@@ -2822,11 +2771,11 @@
   overflow: visible;
 }
 .db-skill line {
-  stroke: #2c4a55;
+  stroke: var(--db-line);
   stroke-width: 3;
 }
 .db-skill line.open {
-  stroke: #5f8794;
+  stroke: var(--db-line);
 }
 .db-skill line.own {
   stroke: var(--db-accent);
@@ -2838,8 +2787,7 @@
   white-space: nowrap;
   font-family: var(--db-display);
   font-size: 18px;
-  letter-spacing: 0.08em;
-  color: #ffffffcc;
+  color: var(--db-dim);
   pointer-events: none;
 }
 .db-skill-zoom {
@@ -2855,9 +2803,9 @@
   height: 30px;
   padding: 0;
   border-radius: 6px;
-  border: 1px solid #3d6270;
-  background: #0b1d26e6;
-  color: #ffffff;
+  border: 1px solid var(--db-line);
+  background: var(--db-panel);
+  color: var(--db-text);
   font-size: 18px;
   line-height: 1;
 }
@@ -2878,8 +2826,7 @@
   margin: 0;
   font-family: var(--db-display);
   font-size: 22px;
-  letter-spacing: 0.05em;
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-sk {
   position: absolute;
@@ -2887,9 +2834,9 @@
   width: calc(var(--u) * 0.86);
   aspect-ratio: 1;
   padding: 0;
-  border: 2px solid #3d6270;
+  border: 2px solid var(--db-line);
   border-radius: 50%;
-  background: #0b1d26;
+  background: var(--db-panel);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -2919,15 +2866,15 @@
 }
 .db-sk.max {
   border-color: var(--db-accent);
-  box-shadow: 0 0 10px rgba(var(--db-accent-rgb), 0.4);
+  box-shadow: none;
 }
 .db-sk.own small,
 .db-sk.max small {
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-sk.ready {
-  border-color: #7fd7a0;
-  box-shadow: 0 0 8px #7fd7a088;
+  border-color: palette.$green;
+  box-shadow: none;
 }
 .db-sk.sel {
   outline: 2px solid #fff;
@@ -2943,7 +2890,7 @@
   padding: 8px 10px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: #0b1d26;
+  background: var(--db-panel);
 }
 .db-sk-info > img {
   width: 44px;
@@ -2985,7 +2932,7 @@
   margin-bottom: 8px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: #0b1d26;
+  background: var(--db-panel);
 }
 .db-node b {
   font-family: var(--db-cardname);
@@ -3014,7 +2961,7 @@
 }
 .db-node-max {
   font-family: var(--db-display);
-  color: #ffffff;
+  color: var(--db-text);
 }
 /* Characters: roster of portraits and each character's page */
 .db-roster-grid {
@@ -3030,9 +2977,9 @@
   gap: 4px;
   justify-items: center;
   padding: 6px 4px;
-  border: 1px solid #1e3a45;
+  border: 1px solid var(--db-line);
   border-radius: 6px;
-  background: #ffffff06;
+  background: var(--db-raised);
   color: var(--db-text);
   cursor: pointer;
 }
@@ -3045,7 +2992,7 @@
   object-fit: cover;
   object-position: 50% 12%;
   border-radius: 6px;
-  background: #0006;
+  background: var(--db-bg);
 }
 .db-char span {
   max-width: 100%;
@@ -3064,7 +3011,7 @@
   padding: 0 5px;
   border-radius: 8px;
   background: var(--db-active);
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-char-modal {
   width: min(620px, 96vw);
@@ -3081,7 +3028,7 @@
   object-fit: cover;
   object-position: 50% 12%;
   border-radius: 8px;
-  border: 1px solid #2c4a55;
+  border: 1px solid var(--db-line);
 }
 .db-up {
   display: grid;
@@ -3089,7 +3036,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 0;
-  border-bottom: 1px solid #1e3a45;
+  border-bottom: 1px solid var(--db-line);
 }
 .db-up-text {
   display: grid;
@@ -3110,14 +3057,12 @@
 }
 .db-owned {
   font-family: var(--db-display);
-  color: #8dffad;
-  letter-spacing: 0.05em;
+  color: palette.$green;
 }
 .db-char-modal h3 {
   margin: 12px 0 2px;
   font-family: var(--db-display);
   font-weight: 400;
-  letter-spacing: 0.06em;
   color: var(--db-accent);
 }
 .db-up .db-buy {
@@ -3159,7 +3104,7 @@
   display: grid;
   place-items: center;
   pointer-events: all;
-  background: radial-gradient(circle, #3a2a5ecc 0, #05080ff2 70%);
+  background: #3a2a5ecc;
   animation: db-rw-bg 2.9s ease both;
 }
 .db-rewind > * {
@@ -3169,14 +3114,9 @@
   width: min(78vw, 78vh, 560px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 6px solid #f2cf83aa;
-  box-shadow:
-    0 0 40px #b78cff88,
-    inset 0 0 40px #b78cff55;
-  background: repeating-conic-gradient(
-    #f2cf8355 0 1deg,
-    transparent 1deg 30deg
-  );
+  border: 6px solid var(--db-gold);
+  box-shadow: none;
+  background: var(--db-gold);
   position: relative;
   animation: db-rw-clock 2.9s ease both;
 }
@@ -3187,7 +3127,7 @@
   width: 6px;
   margin-left: -3px;
   border-radius: 3px;
-  background: #f2cf83;
+  background: var(--db-gold);
   transform-origin: 50% 100%;
 }
 .db-rw-h {
@@ -3200,7 +3140,7 @@
 }
 .db-rewind img {
   width: min(52vw, 52vh, 360px);
-  filter: drop-shadow(0 0 24px #b78cff);
+  filter: none;
   animation: db-rw-wiz 2.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .db-rewind b {
@@ -3209,8 +3149,8 @@
   font-family: var(--db-display);
   font-weight: 400;
   font-size: clamp(36px, 9vw, 72px);
-  color: #f2cf83;
-  text-shadow: 0 0 18px #f2cf83aa;
+  color: var(--db-gold);
+  text-shadow: none;
   animation: db-rw-stars 2.9s ease both;
 }
 .db-rewind.fast,
@@ -3325,8 +3265,8 @@
   height: 40px;
   padding: 5px;
   box-sizing: border-box;
-  background: #49192bd9;
-  border: 1px solid #dc879a;
+  background: palette.$red-deep;
+  border: 1px solid palette.$red;
   border-radius: 8px;
 }
 .db-curse-art img {
@@ -3338,10 +3278,9 @@
   font-family: Arial, sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #d6a6ff;
-  border: 1px solid #8c5ccc;
+  color: palette.$purple;
+  border: 1px solid palette.$purple;
   border-radius: 4px;
   padding: 0 4px;
   white-space: nowrap;
@@ -3357,18 +3296,17 @@
   min-width: 0;
   padding: 2px 0;
   border-radius: 4px;
-  border: 1px solid #3d6270;
-  background: #0b1d26;
+  border: 1px solid var(--db-line);
+  background: var(--db-panel);
   color: var(--db-dim);
   font-family: var(--db-display);
   font-size: 13px;
-  letter-spacing: 0.04em;
   cursor: pointer;
 }
 .db-buy-amt button.on {
   border-color: var(--db-accent);
-  color: #ffffff;
-  background: #2a2412;
+  color: var(--db-text);
+  background: palette.$gold-deep;
 }
 .db-buy small {
   font-size: 0.75em;
@@ -3413,7 +3351,7 @@
   padding: 8px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: #0b1d26;
+  background: var(--db-panel);
 }
 .db-up-grid .db-up > :first-child {
   grid-row: 1/3;
@@ -3466,7 +3404,7 @@
   gap: 10px;
   padding: 14px;
   box-sizing: border-box;
-  background: radial-gradient(ellipse at 50% 40%, #3b1030f2 0, #07040cfa 70%);
+  background: var(--db-bg);
   animation: db-dd-bg 0.5s ease both;
 }
 .db-dd-title {
@@ -3478,15 +3416,11 @@
   display: block;
   font-weight: 400;
   font-size: clamp(40px, 10vw, 96px);
-  letter-spacing: 0.08em;
-  color: #ffffff;
-  text-shadow:
-    0 0 24px #ff5fa2,
-    0 0 4px #000;
+  color: var(--db-text);
+  text-shadow: 0 0 4px #000;
 }
 .db-dd-title span {
-  color: #e9c9ff;
-  letter-spacing: 0.12em;
+  color: palette.$purple;
   font-size: clamp(14px, 3vw, 20px);
 }
 .db-dd-stage {
@@ -3522,12 +3456,12 @@
   max-height: min(46vh, 420px);
   max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 18px #ff5fa288);
+  filter: none;
 }
 .db-dd-side b {
   font-family: var(--db-cardname);
   font-size: clamp(16px, 3.4vw, 26px);
-  color: #fff;
+  color: var(--db-text);
   text-align: center;
 }
 .db-dd-side.p0 {
@@ -3539,7 +3473,7 @@
 .db-dd-vs {
   font-family: var(--db-display);
   font-size: clamp(30px, 7vw, 64px);
-  color: #ffffff;
+  color: var(--db-text);
   animation: db-dd-bg 0.4s 1.5s both;
 }
 .db-dd-bet {
@@ -3554,7 +3488,7 @@
 }
 .db-dd-bet p {
   margin: 0 0 8px;
-  color: #f3e7ff;
+  color: palette.$purple;
 }
 .db-dd-picks {
   display: flex;
@@ -3567,16 +3501,15 @@
   padding: 12px 16px;
   border-radius: 8px;
   border: 2px solid transparent;
-  background: #10283a;
-  color: #ffffff;
+  background: var(--db-panel);
+  color: var(--db-text);
   font-family: var(--db-display);
   font-size: clamp(16px, 3.6vw, 24px);
-  letter-spacing: 0.05em;
   cursor: pointer;
 }
 .db-dd-picks button:hover {
   background: var(--db-accent);
-  color: #1a1208;
+  color: palette.$action-text;
 }
 .db-dd-tut {
   position: absolute;
@@ -3587,8 +3520,8 @@
   padding: 14px 16px;
   border-radius: 10px;
   border: 2px solid transparent;
-  background: #140b1cf5;
-  box-shadow: 0 10px 40px #000c;
+  background: var(--db-panel);
+  box-shadow: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s;
@@ -3598,7 +3531,7 @@
   pointer-events: auto;
 }
 .db-dd-tut b {
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-dd-tut p {
   margin: 8px 0;
@@ -3611,7 +3544,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   background: var(--db-active);
-  color: #ffffff;
+  color: var(--db-text);
   font-weight: 700;
   cursor: pointer;
 }
@@ -3673,13 +3606,12 @@
   outline: none;
 }
 .db-destiny.ready .db-dd-side:hover img {
-  filter: drop-shadow(0 0 26px var(--db-accent));
+  filter: none;
 }
 .db-dd-hint {
   margin: 0;
   font-family: var(--db-display);
-  letter-spacing: 0.06em;
-  color: #ffffff;
+  color: var(--db-text);
   animation: db-dd-pulse 1.4s ease-in-out infinite;
 }
 @keyframes db-dd-pulse {
@@ -3707,12 +3639,9 @@
   flex: none;
   font-family: var(--db-display);
   font-size: clamp(16px, 2.6vw, 40px);
-  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #f2cf83;
-  text-shadow:
-    0 0 14px #f2cf83aa,
-    0 2px 4px #000;
+  color: var(--db-gold);
+  text-shadow: 0 2px 4px #000;
 }
 .db-winner img {
   flex: 0 1 auto;
@@ -3721,13 +3650,13 @@
   max-width: 90%;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 0 18px #f2cf8388);
+  filter: none;
 }
 .db-winner b {
   flex: none;
   font-family: var(--db-cardname);
   font-size: clamp(13px, 2.2vw, 32px);
-  color: #fff;
+  color: var(--db-text);
   text-shadow: 0 2px 4px #000;
   text-align: center;
 }
@@ -3748,8 +3677,8 @@
 .db-sk small {
   font-size: 17px;
   font-weight: 900;
-  color: #e8f3f1;
-  -webkit-text-stroke: 3px #05080f;
+  color: var(--db-text);
+  -webkit-text-stroke: 3px var(--db-bg);
   paint-order: stroke fill;
   text-shadow:
     0 0 6px #000,
@@ -3758,7 +3687,7 @@
 }
 .db-sk.own small,
 .db-sk.max small {
-  color: #ffffff;
+  color: var(--db-text);
 }
 /* Fused Relic: the three relic icons overlapping. Character-page buy amounts sit above the upgrades. */
 .db-fused-art {
@@ -3772,7 +3701,7 @@
   width: 26px;
   height: 26px;
   object-fit: contain;
-  filter: drop-shadow(0 0 4px #b78cff);
+  filter: none;
 }
 .db-fused-art img:nth-child(1) {
   left: 0;
@@ -3805,18 +3734,17 @@
   flex: 1;
   padding: 5px 0;
   border-radius: 5px;
-  border: 1px solid #3d6270;
-  background: #0b1d26;
+  border: 1px solid var(--db-line);
+  background: var(--db-panel);
   color: var(--db-dim);
   font-family: var(--db-display);
-  letter-spacing: 0.05em;
   font-size: 14px;
   cursor: pointer;
 }
 .db-roster-tiers button.on {
   border-color: var(--db-accent);
-  color: #ffffff;
-  background: #2a2412;
+  color: var(--db-text);
+  background: palette.$gold-deep;
 }
 .db-roster-tiers small {
   opacity: 0.7;
@@ -3826,7 +3754,7 @@
   justify-content: center;
   align-content: center;
   min-height: 110px;
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-slot b {
   font-size: 30px;
@@ -3849,7 +3777,7 @@
   min-height: 0;
   overflow: auto;
   text-align: center;
-  color: #f3e7ff;
+  color: palette.$purple;
 }
 .db-dd-choose > p {
   margin: 4px 0;
@@ -3877,18 +3805,17 @@
 .db-stats-tabs button {
   padding: 6px 12px;
   border-radius: 5px;
-  border: 1px solid #3d6270;
-  background: #0b1d26;
+  border: 1px solid var(--db-line);
+  background: var(--db-panel);
   color: var(--db-dim);
   font-family: var(--db-display);
-  letter-spacing: 0.04em;
   font-size: 14px;
   cursor: pointer;
 }
 .db-stats-tabs button.on {
   border-color: var(--db-accent);
   background: var(--db-active);
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-stats-search {
   width: 100%;
@@ -3896,8 +3823,8 @@
   margin: 0 0 8px;
   padding: 7px 10px;
   border-radius: 6px;
-  border: 1px solid #3d6270;
-  background: #06121a;
+  border: 1px solid var(--db-line);
+  background: var(--db-bg);
   color: var(--db-text);
   font: inherit;
 }
@@ -3912,7 +3839,7 @@
 .db-stats-wrap .db-stats th,
 .db-stats-wrap .db-stats td {
   padding: 5px 8px;
-  border-bottom: 1px solid #1e3a45;
+  border-bottom: 1px solid var(--db-line);
   text-align: right;
   white-space: nowrap;
 }
@@ -3923,15 +3850,14 @@
 .db-stats-wrap .db-stats thead th {
   position: sticky;
   top: 0;
-  background: #102732;
+  background: var(--db-panel);
   z-index: 1;
 }
 .db-stats-wrap .db-stats thead button {
   all: unset;
   cursor: pointer;
-  color: #ffffff;
+  color: var(--db-text);
   font-family: var(--db-display);
-  letter-spacing: 0.04em;
   font-size: 13px;
 }
 .db-stats-wrap .db-stats thead button.on {
@@ -3952,22 +3878,21 @@
 }
 .db-stats-rate {
   font-weight: 700;
-  color: #fff;
+  color: var(--db-text);
 }
 .db-fused-tag {
   font-family: Arial, sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--db-text);
   border: 1px solid transparent;
   border-radius: 4px;
   padding: 0 4px;
   white-space: nowrap;
 }
 .db-fused-glow {
-  filter: drop-shadow(0 0 6px #f2cf83);
+  filter: none;
 }
 .db-links {
   display: flex;
@@ -3981,7 +3906,7 @@
   padding: 8px 14px;
   border-radius: 6px;
   border: 1px solid transparent;
-  background: #10283a;
+  background: var(--db-panel);
   color: var(--db-accent);
   font:
     700 14px Arial,
@@ -3991,7 +3916,7 @@
 }
 .db-link:hover {
   background: var(--db-accent);
-  color: #1a1208;
+  color: palette.$action-text;
 }
 /* Cheer bar (user, 2026-11-28) */
 .db-cheer {
@@ -4000,8 +3925,8 @@
   height: 10px;
   margin: 6px 8px 0;
   border-radius: 5px;
-  border: 1px solid #3d6270;
-  background: #0b1d26;
+  border: 1px solid var(--db-line);
+  background: var(--db-panel);
   overflow: hidden;
 }
 .db-cheer i {
@@ -4009,17 +3934,10 @@
   inset: 0;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #d65cff, #ff5fa2, #f2cf83);
+  background: #d65cff;
 }
 .db-cheer.on i {
-  background: linear-gradient(
-    90deg,
-    #ff3b3b,
-    #ffd93b,
-    #3bff7a,
-    #3bc8ff,
-    #b03bff
-  );
+  background: #ff3b3b;
   background-size: 200% 100%;
   animation: db-rgb-slide 1.2s steps(24) infinite;
 }
@@ -4047,7 +3965,7 @@
     )
     1;
   animation: db-rgb-hue 2s linear infinite;
-  box-shadow: inset 0 0 30px #ff5fa255;
+  box-shadow: none;
 }
 .db-frenzy::after {
   content: "";
@@ -4055,9 +3973,7 @@
   inset: -20%;
   z-index: 39;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 18% 60% at 30% 0%, #fff6c933, transparent 70%),
-    radial-gradient(ellipse 18% 60% at 70% 0%, #c9e8ff33, transparent 70%);
+  background: #fff6c933;
   animation: db-spot 3s ease-in-out infinite alternate;
 }
 @keyframes db-rgb-hue {
@@ -4091,7 +4007,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  filter: drop-shadow(0 0 6px #fff8) drop-shadow(0 2px 2px #000);
+  filter: none;
   animation: db-cheat-pop 4s ease both;
 }
 .db-cheat svg {
@@ -4100,13 +4016,13 @@
   display: block;
 }
 .db-cheat.heal {
-  filter: drop-shadow(0 0 7px #2ecc71) drop-shadow(0 2px 2px #000);
+  filter: none;
 }
 .db-cheat.fire {
-  filter: drop-shadow(0 0 7px #ff7a1a) drop-shadow(0 2px 2px #000);
+  filter: none;
 }
 .db-cheat.draw {
-  filter: drop-shadow(0 0 7px #f2cf83) drop-shadow(0 2px 2px #000);
+  filter: none;
 }
 .db-cheat.stay {
   animation:
@@ -4156,9 +4072,9 @@
   translate: -50% -50%;
   padding: 4px 10px;
   border-radius: 6px;
-  background: #140b1ce6;
+  background: var(--db-panel);
   border: 1px solid transparent;
-  color: #ffffff;
+  color: var(--db-text);
   font:
     700 13px Arial,
     sans-serif;
@@ -4194,15 +4110,14 @@
   padding: 12px 14px;
   border-radius: 10px;
   border: 2px solid transparent;
-  background: #102732f5;
-  box-shadow: 0 8px 30px #000c;
+  background: var(--db-panel);
+  box-shadow: none;
   color: var(--db-text);
   font-size: 14px;
 }
 .db-tier-tip b {
-  color: #ffffff;
+  color: var(--db-text);
   font-family: var(--db-display);
-  letter-spacing: 0.06em;
   font-weight: 400;
   font-size: 18px;
 }
@@ -4214,7 +4129,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   background: var(--db-active);
-  color: #ffffff;
+  color: var(--db-text);
   font-weight: 700;
   cursor: pointer;
 }
@@ -4227,8 +4142,7 @@
 }
 /* Cheer bar feedback (user, 2026-11-28): a soft glow that grows as it fills, a flash on every tap, a pop where you tapped */
 .db-cheer {
-  box-shadow: 0 0 calc(4px + 14px * var(--g, 0)) calc(2px * var(--g, 0))
-    #ff5fa299;
+  box-shadow: none;
   transition: box-shadow 0.3s;
 }
 .db-cheer.tap {
@@ -4236,12 +4150,12 @@
 }
 @keyframes db-cheer-tap {
   0% {
-    box-shadow: 0 0 16px 3px #ff5fa2cc;
-    border-color: #ffd0f0;
+    box-shadow: none;
+    border-color: palette.$purple;
   }
 }
 .db-cheer.on {
-  box-shadow: 0 0 14px 3px #fff6;
+  box-shadow: none;
   border-color: #fff;
 }
 .db-cheer-pop {
@@ -4253,10 +4167,8 @@
     900 15px/1 Arial,
     sans-serif;
   font-style: normal;
-  color: #ffd0f0;
-  text-shadow:
-    0 0 6px #ff5fa2,
-    0 1px 2px #000;
+  color: palette.$purple;
+  text-shadow: 0 1px 2px #000;
   animation: db-cheer-pop 0.7s ease-out forwards;
 }
 @keyframes db-cheer-pop {
@@ -4302,21 +4214,20 @@
   flex-direction: column;
 }
 .db-tip p b {
-  color: #ffffff;
+  color: var(--db-text);
   font-family: inherit;
   font-size: inherit;
-  letter-spacing: 0;
 }
 /* Text popups are white, not yellow; cheat icons have no button outline or tap flash (user, 2026-11-29) */
 .db-cheat-toast {
-  color: #fff;
-  border-color: #ffffff55;
+  color: var(--db-text);
+  border-color: var(--db-line);
 }
 .db-cheer-pop {
-  color: #fff;
+  color: var(--db-text);
 }
 .db-tip p b {
-  color: #fff;
+  color: var(--db-text);
 }
 .db-cheat {
   outline: none;
@@ -4450,7 +4361,6 @@
   font:
     900 clamp(34px, 7vw, 74px)/1 Georgia,
     serif;
-  letter-spacing: 0.06em;
   color: #fff2c4;
   white-space: nowrap;
   text-align: center;
@@ -4481,7 +4391,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  letter-spacing: inherit;
 }
 .db-cheer-banner .word::before {
   color: rgba(60, 220, 255, 0.5);
@@ -4497,7 +4406,6 @@
   font:
     800 0.38em/1 Arial,
     sans-serif;
-  letter-spacing: 0.24em;
   color: #ffd2a8;
   text-shadow:
     0 0 8px #ff3b1a,
@@ -4535,7 +4443,7 @@
   height: 36px;
   animation-duration: 0.9s;
   font-size: 0;
-  filter: drop-shadow(0 0 6px #ff5fa2) drop-shadow(0 1px 1px #000);
+  filter: none;
 }
 .db-cheer-pop svg {
   width: 100%;
@@ -4547,12 +4455,10 @@
   position: relative;
   border-radius: 12px;
   background: rgba(var(--db-accent-rgb), 0.12);
-  box-shadow:
-    0 0 0 3px var(--db-accent),
-    0 0 26px rgba(var(--db-accent-rgb), 0.6);
+  box-shadow: 0 0 0 3px var(--db-accent);
 }
 .db-dd-side.chosen img {
-  filter: drop-shadow(0 0 26px var(--db-accent));
+  filter: none;
 }
 .db-dd-pickmark {
   position: absolute;
@@ -4563,12 +4469,11 @@
   padding: 3px 10px;
   border-radius: 99px;
   background: var(--db-accent);
-  color: #1a1208;
+  color: palette.$action-text;
   font:
     700 12px/1.2 Arial,
     sans-serif;
   font-style: normal;
-  letter-spacing: 0.1em;
   white-space: nowrap;
 }
 .db-roster-grid.locked .db-char {
@@ -4579,9 +4484,7 @@
   filter: grayscale(1);
 }
 .db-roster-grid.locked .db-char.picked {
-  box-shadow:
-    0 0 0 3px var(--db-accent),
-    0 0 22px rgba(var(--db-accent-rgb), 0.67);
+  box-shadow: 0 0 0 3px var(--db-accent);
 }
 /* Mobile performance (user, 2026-11-29): the new effects animate only transform and opacity (GPU-composited, no repaints) */
 .db-cheer.on i {
@@ -4763,7 +4666,7 @@ section.duel-bets.game-vector-host {
 }
 .db-langs .db-link.on {
   background: var(--db-accent);
-  color: #1a1208;
+  color: palette.$action-text;
 }
 /* Language picker (user, 2026-12-01): flags only, on one line; the name shows on hover and to screen readers. */
 .db-links.db-langs {
@@ -4778,7 +4681,7 @@ section.duel-bets.game-vector-host {
   max-width: 48px;
   padding: 5px 2px;
   border: 2px solid transparent;
-  background: #10283a;
+  background: var(--db-panel);
   justify-content: center;
 }
 .db-langs .db-flag img {
@@ -4791,7 +4694,7 @@ section.duel-bets.game-vector-host {
 }
 .db-langs .db-link.db-flag.on {
   border-color: var(--db-accent);
-  background: #10283a;
+  background: var(--db-panel);
   box-shadow: 0 0 0 1px var(--db-accent);
 }
 /* Cloud save (standalone Settings, 2026-11-29) */
@@ -4801,7 +4704,6 @@ section.duel-bets.game-vector-host {
 }
 .db-cloud-code {
   font-family: ui-monospace, Consolas, monospace;
-  letter-spacing: 0.08em;
   user-select: all;
   -webkit-user-select: all;
 }
@@ -4833,8 +4735,8 @@ section.duel-bets.game-vector-host {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #ff4d5e;
-  box-shadow: 0 0 0 2px #0b1622;
+  background: palette.$red;
+  box-shadow: 0 0 0 2px var(--db-panel);
 }
 .db-bell .db-dot[hidden] {
   display: none;
@@ -4911,21 +4813,15 @@ section.duel-bets.game-vector-host {
   filter: saturate(0.6);
 }
 .db-destiny .z.can {
-  box-shadow:
-    0 0 0 2px #7dffb0,
-    0 0 12px 2px #7dffb088;
+  box-shadow: 0 0 0 2px palette.$green;
   border-radius: 4px;
 }
 .db-destiny .z.pick {
-  box-shadow:
-    0 0 0 2px var(--db-accent),
-    0 0 12px 2px rgba(var(--db-accent-rgb), 0.53);
+  box-shadow: 0 0 0 2px var(--db-accent);
   border-radius: 4px;
 }
 .db-destiny .z.picked {
-  box-shadow:
-    0 0 0 3px #ff7ab8,
-    0 0 16px 4px #ff7ab8aa;
+  box-shadow: 0 0 0 3px palette.$purple;
 }
 /* Your hand under the board in a Destiny Duel you play; cards that can be used glow. */
 .db-pl-hand {
@@ -4949,7 +4845,7 @@ section.duel-bets.game-vector-host {
   padding: 0;
   border: 0;
   border-radius: 4px;
-  background: #000;
+  background: var(--db-bg);
   cursor: pointer;
   transition: translate 0.12s;
 }
@@ -4961,16 +4857,14 @@ section.duel-bets.game-vector-host {
   display: block;
 }
 .db-pl-hand button.can {
-  box-shadow:
-    0 0 0 2px #7dffb0,
-    0 0 12px 2px #7dffb088;
+  box-shadow: 0 0 0 2px palette.$green;
   translate: 0 -4px;
 }
 .db-pl-hand button.pick {
   box-shadow: 0 0 0 2px var(--db-accent);
 }
 .db-pl-hand button.picked {
-  box-shadow: 0 0 0 3px #ff7ab8;
+  box-shadow: 0 0 0 3px palette.$purple;
   translate: 0 -6px;
 }
 .db-pl-bar {
@@ -4980,7 +4874,7 @@ section.duel-bets.game-vector-host {
   padding: 8px 10px;
   border-radius: 10px;
   border: 2px solid transparent;
-  background: #0b1f29ee;
+  background: var(--db-panel);
   color: var(--db-text);
   font-size: 14px;
   display: flex;
@@ -4989,9 +4883,8 @@ section.duel-bets.game-vector-host {
   gap: 4px 10px;
 }
 .db-pl-bar > b {
-  color: #ffffff;
+  color: var(--db-text);
   font-family: var(--db-display);
-  letter-spacing: 0.06em;
   font-weight: 400;
   font-size: 17px;
 }
@@ -5017,9 +4910,9 @@ section.duel-bets.game-vector-host {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 6px;
-  border: 1px solid #668290;
-  background: #102732;
-  color: #e8f3f5;
+  border: 1px solid var(--db-line);
+  background: var(--db-panel);
+  color: var(--db-text);
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -5029,7 +4922,7 @@ section.duel-bets.game-vector-host {
 .db-pl-btns button.go {
   border-color: transparent;
   background: var(--db-active);
-  color: #ffffff;
+  color: var(--db-text);
 }
 .db-pl-btns button:disabled {
   opacity: 0.45;
@@ -5043,7 +4936,7 @@ section.duel-bets.game-vector-host {
   display: block;
   font-weight: 400;
   font-size: 11px;
-  color: #cfe3e8;
+  color: var(--db-text);
   max-width: 46ch;
 }
 .db-pl-btns button span + small {
@@ -5061,9 +4954,9 @@ section.duel-bets.game-vector-host {
   width: 78px;
   padding: 3px;
   border-radius: 6px;
-  border: 2px solid #334d58;
-  background: #0d2530;
-  color: #e8f3f5;
+  border: 2px solid var(--db-line);
+  background: var(--db-panel);
+  color: var(--db-text);
   cursor: pointer;
   font-size: 11px;
   display: flex;
@@ -5087,15 +4980,15 @@ section.duel-bets.game-vector-host {
   font-size: 10px;
 }
 .db-pl-pick button.on {
-  border-color: #ff7ab8;
-  background: #3a1630;
+  border-color: palette.$purple;
+  background: palette.$purple-deep;
 }
 .db-pl-find {
   font: inherit;
   padding: 5px 8px;
   border-radius: 6px;
-  border: 1px solid #668290;
-  background: #00000055;
+  border: 1px solid var(--db-line);
+  background: var(--db-bg);
   color: inherit;
   min-width: 220px;
   user-select: text;
@@ -5107,7 +5000,7 @@ section.duel-bets.game-vector-host {
   z-index: 6;
   display: grid;
   place-items: center;
-  background: #000a;
+  background: var(--db-bg);
   padding: 10px;
 }
 .db-pl-card {
@@ -5119,7 +5012,7 @@ section.duel-bets.game-vector-host {
   padding: 12px;
   border-radius: 10px;
   border: 2px solid transparent;
-  background: #0b1f29f7;
+  background: var(--db-panel);
   color: var(--db-text);
 }
 .db-pl-card > img {
@@ -5138,7 +5031,7 @@ section.duel-bets.game-vector-host {
   font-size: 13px;
 }
 .db-pl-stats b {
-  color: #e8f3f5;
+  color: var(--db-text);
 }
 .db-pl-text {
   margin: 0 0 10px;
@@ -5183,12 +5076,12 @@ section.duel-bets.game-vector-host {
   padding: 10px 18px;
   border-radius: 8px;
   border: 2px solid transparent;
-  background: #10283a;
-  color: #ffffff;
+  background: var(--db-panel);
+  color: var(--db-text);
   font:
     700 14px Arial,
     sans-serif;
-  box-shadow: 0 6px 24px #000c;
+  box-shadow: none;
   cursor: pointer;
 }
 .sb-note {
@@ -5234,7 +5127,7 @@ section.duel-bets.game-vector-host {
   padding: 4px 12px 10px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #0003;
+  background: var(--db-bg);
 }
 .db-set-sec h3 {
   margin: 6px 0 8px;
@@ -5290,16 +5183,12 @@ section.duel-bets.game-vector-host {
   font-weight: 400;
   font-size: 24px;
   line-height: 1;
-  color: #ffd0d4;
-  text-shadow:
-    0 0 6px #ff3048,
-    0 2px 2px #000;
+  color: palette.$red;
+  text-shadow: 0 2px 2px #000;
 }
 .db-dd-btn:not(.off) {
-  border-color: #ff5a6a;
-  box-shadow:
-    0 0 0 1px #ff5a6a,
-    0 0 12px #ff304888;
+  border-color: palette.$red;
+  box-shadow: 0 0 0 1px palette.$red;
 }
 .db-dd-btn.off {
   opacity: 0.45;
@@ -5307,7 +5196,7 @@ section.duel-bets.game-vector-host {
   cursor: default;
 }
 .db-dd-btn.off:hover {
-  border-color: #537e8b;
+  border-color: var(--db-line);
 }
 .db-dd-btn .db-dot {
   position: absolute;
@@ -5316,8 +5205,8 @@ section.duel-bets.game-vector-host {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #ff4d5e;
-  box-shadow: 0 0 0 2px #0b1622;
+  background: palette.$red;
+  box-shadow: 0 0 0 2px var(--db-panel);
   animation: db-dd-dot 1.4s ease-in-out infinite;
 }
 .db-dd-btn .db-dot[hidden] {
@@ -5338,18 +5227,9 @@ section.duel-bets.game-vector-host {
   display: flex;
   justify-content: center;
   padding: 18px 12px;
-  background: linear-gradient(
-    90deg,
-    #5a0610e6,
-    #b3121ff5 20%,
-    #c8162af7 50%,
-    #b3121ff5 80%,
-    #5a0610e6
-  );
-  border-block: 3px solid #ffb3ba;
-  box-shadow:
-    0 0 40px #ff203cbb,
-    0 10px 40px #000c;
+  background: palette.$red-deep;
+  border-block: 3px solid palette.$red;
+  box-shadow: none;
   animation: db-ready-in 0.35s ease-out both;
 }
 .db-ready-in {
@@ -5364,12 +5244,9 @@ section.duel-bets.game-vector-host {
   font-family: var(--db-display, Impact, sans-serif);
   font-weight: 400;
   font-size: clamp(24px, 4.6vw, 46px);
-  letter-spacing: 0.04em;
-  color: #fff;
+  color: var(--db-text);
   text-align: center;
-  text-shadow:
-    0 3px 0 #4a0008,
-    0 0 18px #ff8a96;
+  text-shadow: none;
 }
 .db-ready-btns {
   display: flex;
@@ -5381,19 +5258,18 @@ section.duel-bets.game-vector-host {
   padding: 8px 22px;
   border-radius: 8px;
   font: 400 22px/1 var(--db-display, Impact, sans-serif);
-  letter-spacing: 0.06em;
   cursor: pointer;
   transition: opacity 0.2s;
 }
 .db-ready .yes {
   background: var(--db-accent);
   border: 2px solid var(--db-accent);
-  color: #3a0008;
+  color: palette.$action-text;
 }
 .db-ready .no {
-  background: #3a0810;
-  border: 2px solid #ffb3ba;
-  color: #ffe3e6;
+  background: palette.$red-deep;
+  border: 2px solid palette.$red;
+  color: palette.$red;
 }
 .db-ready.wait button {
   opacity: 0.45;
@@ -5414,9 +5290,9 @@ section.duel-bets.game-vector-host {
   height: 58px;
   padding: 9px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #14344a, #06171d);
+  background: var(--db-raised);
   border: 2px solid transparent;
-  box-shadow: 0 4px 16px #000b;
+  box-shadow: none;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -5435,12 +5311,10 @@ section.duel-bets.game-vector-host {
   vertical-align: middle;
 }
 .db-shop-toggle.on {
-  box-shadow:
-    0 0 0 2px rgba(var(--db-accent-rgb), 0.4),
-    0 4px 16px #000b;
+  box-shadow: 0 0 0 2px rgba(var(--db-accent-rgb), 0.4);
 }
 .db-shop-toggle:hover {
-  background: radial-gradient(circle at 35% 30%, #1c4a6a, #0a1b28);
+  background: var(--db-accent);
 }
 .duel-bets .db-shop-list {
   padding-bottom: 76px;
@@ -5473,14 +5347,14 @@ section.duel-bets.game-vector-host {
   place-items: center;
   border-radius: 50%;
   border: 2px solid transparent;
-  background: #2a1a08;
+  background: palette.$gold-deep;
   padding: 4px;
   box-sizing: border-box;
 }
 .db-tut-icon.dd {
   border-radius: 5px;
-  border-color: #ff5a6a;
-  background: #183f50;
+  border-color: palette.$red;
+  background: var(--db-raised);
 }
 .db-tut-icon.dd .db-dd-d {
   font-size: 20px;
@@ -5584,9 +5458,9 @@ html.db-perf .db-cheat.exodia .ex-spark {
   align-items: center;
   gap: 8px;
   padding: 4px 10px 4px 4px;
-  border: 1px solid #2c4a55;
+  border: 1px solid var(--db-line);
   border-radius: 6px;
-  background: #ffffff08;
+  background: var(--db-raised);
   color: var(--db-text);
   cursor: pointer;
   text-align: left;
@@ -5599,7 +5473,7 @@ html.db-perf .db-cheat.exodia .ex-spark {
   height: 43px;
   object-fit: cover;
   border-radius: 3px;
-  background: #0006;
+  background: var(--db-bg);
 }
 .db-sheet-sleeve span {
   display: grid;
@@ -5613,7 +5487,7 @@ html.db-perf .db-cheat.exodia .ex-spark {
 }
 .db-sheet-sleeve small {
   font-size: 12px;
-  color: #fff;
+  color: var(--db-text);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -5641,10 +5515,10 @@ html.db-perf .db-cheat.exodia .ex-spark {
   justify-items: center;
   align-content: start;
   padding: 4px 3px;
-  border: 1px solid #1e3a45;
+  border: 1px solid var(--db-line);
   border-radius: 6px;
-  background: #ffffff06;
-  color: #fff;
+  background: var(--db-raised);
+  color: var(--db-text);
   cursor: pointer;
   min-width: 0;
 }
@@ -5653,7 +5527,7 @@ html.db-perf .db-cheat.exodia .ex-spark {
   aspect-ratio: 214/307;
   object-fit: cover;
   border-radius: 3px;
-  background: #0006;
+  background: var(--db-bg);
 }
 .db-sl-name {
   max-width: 100%;
@@ -5694,7 +5568,7 @@ html.db-perf .db-cheat.exodia .ex-spark {
   background: rgba(var(--db-accent-rgb), 0.14);
 }
 .db-sl:not(.on):hover {
-  border-color: #628994;
+  border-color: var(--db-line);
 }
 @media (max-width: 520px) {
   .db-sheet-sleeve {
@@ -5711,3 +5585,5 @@ html.db-perf .db-cheat.exodia .ex-spark {
     font-size: 11px;
   }
 }
+/* The look and the layout of the pages (mockup 68), after everything above. */
+@include meta.load-css("idle-bets/look");

@@ -8333,5 +8333,8 @@
  "Best of three Duels.": "三戰兩勝。",
  "Your collection lives on.": "你的收藏得以延續。",
  "Free Duels don't unlock achievements, except in Tournament mode.": "自由決鬥不會解鎖成就，錦標賽模式除外。",
- "Skip to the end": "跳到結尾"
+ "Skip to the end": "跳到結尾",
+ "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "{0}號桌每次猜中多得{1}枚硬幣；每級比上一級多15%。",
+ "Regress for {0} ★": "回溯換取{0} ★",
+ "Next ★ at {0} coins earned.": "獲得{0}枚硬幣後得到下一顆★。"
 }

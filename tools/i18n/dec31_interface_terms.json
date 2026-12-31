@@ -122,7 +122,10 @@
   "Best of three Duels.": "الأفضل من ثلاث مبارزات.",
   "Your collection lives on.": "مجموعتك مستمرة.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "المبارزات الحرة لا تفتح الإنجازات، إلا في وضع البطولة.",
-  "Skip to the end": "الانتقال إلى النهاية"
+  "Skip to the end": "الانتقال إلى النهاية",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "كل توقع صحيح على الطاولة {0} يدفع {1} عملات إضافية؛ وكل مستوى يضيف 15% أكثر من السابق.",
+  "Regress for {0} ★": "تراجع مقابل {0} ★",
+  "Next ★ at {0} coins earned.": "★ التالية عند كسب {0} عملة."
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -247,7 +250,10 @@
   "Best of three Duels.": "Best of Three.",
   "Your collection lives on.": "Deine Sammlung lebt weiter.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "Freie Duelle schalten keine Erfolge frei, außer im Turniermodus.",
-  "Skip to the end": "Zum Ende springen"
+  "Skip to the end": "Zum Ende springen",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Jeder richtige Tipp an Tisch {0} zahlt {1} Münzen mehr; jede Stufe bringt 15 % mehr als die vorige.",
+  "Regress for {0} ★": "Zurücksetzen für {0} ★",
+  "Next ★ at {0} coins earned.": "Nächster ★ bei {0} verdienten Münzen."
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -372,7 +378,10 @@
   "Best of three Duels.": "Al mejor de tres Duelos.",
   "Your collection lives on.": "Tu colección sigue viva.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "Los duelos libres no desbloquean logros, salvo en el modo Torneo.",
-  "Skip to the end": "Saltar al final"
+  "Skip to the end": "Saltar al final",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Cada acierto en la mesa {0} paga {1} monedas más; cada nivel suma un 15 % más que el anterior.",
+  "Regress for {0} ★": "Retroceder por {0} ★",
+  "Next ★ at {0} coins earned.": "Próxima ★ al ganar {0} monedas."
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -497,7 +506,10 @@
   "Best of three Duels.": "Au meilleur des trois Duels.",
   "Your collection lives on.": "Ta collection continue.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "Les duels libres ne débloquent pas de succès, sauf en mode Tournoi.",
-  "Skip to the end": "Aller à la fin"
+  "Skip to the end": "Aller à la fin",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Chaque bon pronostic à la table {0} rapporte {1} pièces de plus ; chaque niveau ajoute 15 % de plus que le précédent.",
+  "Regress for {0} ★": "Régresser pour {0} ★",
+  "Next ★ at {0} coins earned.": "Prochaine ★ à {0} pièces gagnées."
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -622,7 +634,10 @@
   "Best of three Duels.": "Terbaik dari tiga Duel.",
   "Your collection lives on.": "Koleksimu tetap bertahan.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "Duel Bebas tidak membuka pencapaian, kecuali dalam mode Turnamen.",
-  "Skip to the end": "Lompat ke akhir"
+  "Skip to the end": "Lompat ke akhir",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Setiap tebakan benar di Meja {0} memberi {1} koin lebih banyak; tiap level menambah 15% dari level sebelumnya.",
+  "Regress for {0} ★": "Mundur untuk {0} ★",
+  "Next ★ at {0} coins earned.": "★ berikutnya saat {0} koin diperoleh."
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -747,7 +762,10 @@
   "Best of three Duels.": "Al meglio dei tre Duelli.",
   "Your collection lives on.": "La tua collezione continua.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "I Duelli liberi non sbloccano obiettivi, tranne in modalità Torneo.",
-  "Skip to the end": "Vai alla fine"
+  "Skip to the end": "Vai alla fine",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Ogni pronostico giusto al Tavolo {0} paga {1} monete in più; ogni livello aggiunge il 15% in più del precedente.",
+  "Regress for {0} ★": "Regredisci per {0} ★",
+  "Next ★ at {0} coins earned.": "Prossima ★ a {0} monete guadagnate."
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -872,7 +890,10 @@
   "Best of three Duels.": "デュエル3本勝負。",
   "Your collection lives on.": "あなたのコレクションは続きます。",
   "Free Duels don't unlock achievements, except in Tournament mode.": "フリーデュエルでは実績は解除されません（トーナメントモードを除く）。",
-  "Skip to the end": "最後まで進む"
+  "Skip to the end": "最後まで進む",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "テーブル{0}で予想が当たるたびにコインが{1}枚多くもらえます。レベルごとに前より15%増えます。",
+  "Regress for {0} ★": "{0} ★でやり直す",
+  "Next ★ at {0} coins earned.": "次の★は獲得コイン{0}枚で。"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -997,7 +1018,10 @@
   "Best of three Duels.": "3판 2선승제.",
   "Your collection lives on.": "당신의 컬렉션은 계속됩니다.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "자유 듀얼에서는 업적이 해제되지 않습니다(토너먼트 모드 제외).",
-  "Skip to the end": "끝으로 이동"
+  "Skip to the end": "끝으로 이동",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "테이블 {0}에서 예상이 맞을 때마다 코인을 {1}개 더 받습니다. 레벨마다 이전보다 15% 늘어납니다.",
+  "Regress for {0} ★": "{0} ★ 받고 되돌리기",
+  "Next ★ at {0} coins earned.": "다음 ★: 코인 {0}개 획득 시."
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1122,7 +1146,10 @@
   "Best of three Duels.": "Melhor de três Duelos.",
   "Your collection lives on.": "Sua coleção continua.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "Os duelos livres não desbloqueiam conquistas, exceto no modo Torneio.",
-  "Skip to the end": "Ir para o fim"
+  "Skip to the end": "Ir para o fim",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Cada palpite certo na Mesa {0} paga {1} moedas a mais; cada nível acrescenta 15% a mais que o anterior.",
+  "Regress for {0} ★": "Regredir por {0} ★",
+  "Next ★ at {0} coins earned.": "Próxima ★ com {0} moedas ganhas."
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1247,7 +1274,10 @@
   "Best of three Duels.": "Üç Düellonun en iyisi.",
   "Your collection lives on.": "Koleksiyonun yaşamaya devam ediyor.",
   "Free Duels don't unlock achievements, except in Tournament mode.": "Serbest Düellolar, Turnuva modu dışında başarım açmaz.",
-  "Skip to the end": "Sona atla"
+  "Skip to the end": "Sona atla",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "{0}. Masadaki her doğru tahmin {1} jeton fazla öder; her seviye bir öncekinden %15 fazla ekler.",
+  "Regress for {0} ★": "{0} ★ için geri dön",
+  "Next ★ at {0} coins earned.": "Sonraki ★: {0} jeton kazanınca."
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1372,7 +1402,10 @@
   "Best of three Duels.": "三局两胜。",
   "Your collection lives on.": "你的收藏得以延续。",
   "Free Duels don't unlock achievements, except in Tournament mode.": "自由决斗不会解锁成就，锦标赛模式除外。",
-  "Skip to the end": "跳到结尾"
+  "Skip to the end": "跳到结尾",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "{0}号桌每次猜中多得{1}枚硬币；每级比上一级多15%。",
+  "Regress for {0} ★": "回溯换取{0} ★",
+  "Next ★ at {0} coins earned.": "获得{0}枚硬币后得到下一颗★。"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1497,6 +1530,9 @@
   "Best of three Duels.": "三戰兩勝。",
   "Your collection lives on.": "你的收藏得以延續。",
   "Free Duels don't unlock achievements, except in Tournament mode.": "自由決鬥不會解鎖成就，錦標賽模式除外。",
-  "Skip to the end": "跳到結尾"
+  "Skip to the end": "跳到結尾",
+  "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "{0}號桌每次猜中多得{1}枚硬幣；每級比上一級多15%。",
+  "Regress for {0} ★": "回溯換取{0} ★",
+  "Next ★ at {0} coins earned.": "獲得{0}枚硬幣後得到下一顆★。"
  }
 }

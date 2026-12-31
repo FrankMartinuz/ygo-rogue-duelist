@@ -8236,5 +8236,8 @@
  "Best of three Duels.": "Terbaik dari tiga Duel.",
  "Your collection lives on.": "Koleksimu tetap bertahan.",
  "Free Duels don't unlock achievements, except in Tournament mode.": "Duel Bebas tidak membuka pencapaian, kecuali dalam mode Turnamen.",
- "Skip to the end": "Lompat ke akhir"
+ "Skip to the end": "Lompat ke akhir",
+ "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Setiap tebakan benar di Meja {0} memberi {1} koin lebih banyak; tiap level menambah 15% dari level sebelumnya.",
+ "Regress for {0} ★": "Mundur untuk {0} ★",
+ "Next ★ at {0} coins earned.": "★ berikutnya saat {0} koin diperoleh."
 }

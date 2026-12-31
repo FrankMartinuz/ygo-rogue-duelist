@@ -8256,5 +8256,8 @@
  "Best of three Duels.": "Melhor de três Duelos.",
  "Your collection lives on.": "Sua coleção continua.",
  "Free Duels don't unlock achievements, except in Tournament mode.": "Os duelos livres não desbloqueiam conquistas, exceto no modo Torneio.",
- "Skip to the end": "Ir para o fim"
+ "Skip to the end": "Ir para o fim",
+ "Each correct call on Board {0} pays {1} more coins; every level adds 15% more than the last.": "Cada palpite certo na Mesa {0} paga {1} moedas a mais; cada nível acrescenta 15% a mais que o anterior.",
+ "Regress for {0} ★": "Regredir por {0} ★",
+ "Next ★ at {0} coins earned.": "Próxima ★ com {0} moedas ganhas."
 }
