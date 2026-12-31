@@ -1,0 +1,238 @@
+/* ==== The opponent screen as a night road (src/campaign/route-lanes.js) ==== */
+.route-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#0a0b1e, #241640 42%, #0d1117 43%);
+}
+.road {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* A skyline of lit towers on the horizon. */
+.road::before {
+  content: "";
+  position: absolute;
+  inset: 24% 0 58%;
+  background:
+    linear-gradient(#3a2a63, #1a1436) 4% 100% / 13% 62% no-repeat,
+    linear-gradient(#33265a, #1a1436) 19% 100% / 9% 88% no-repeat,
+    linear-gradient(#41306e, #1a1436) 32% 100% / 15% 48% no-repeat,
+    linear-gradient(#33265a, #1a1436) 66% 100% / 12% 72% no-repeat,
+    linear-gradient(#41306e, #1a1436) 82% 100% / 8% 96% no-repeat,
+    linear-gradient(#3a2a63, #1a1436) 98% 100% / 14% 56% no-repeat;
+}
+.road-glow {
+  position: absolute;
+  top: 42%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ff9a5c;
+  box-shadow: 0 0 60px 18px #ff6f5c99;
+}
+.road-plane {
+  position: absolute;
+  inset: 42% -60% 0;
+  perspective: 260px;
+  perspective-origin: 50% 0;
+}
+.road-plane > i {
+  position: absolute;
+  inset: 0 0 -120%;
+  transform: rotateX(62deg);
+  transform-origin: 50% 0;
+  background:
+    repeating-linear-gradient(#ffffff2e 0 46px, transparent 46px 110px) 50% 0 /
+      6px 110px repeat-y,
+    linear-gradient(
+      90deg,
+      transparent 30%,
+      #5ce1ff 30% 30.5%,
+      #161b2b 30.5% 69.5%,
+      #ff5ca8 69.5% 70%,
+      transparent 70%
+    );
+  animation: road-rush 0.5s linear infinite;
+}
+.road-rider {
+  position: absolute;
+  bottom: max(4px, var(--safe-bottom));
+  left: 50%;
+  width: 116px;
+  margin-left: -58px;
+  animation: rider-sway 3.4s ease-in-out infinite alternate;
+}
+.rider-body {
+  fill: #38465c;
+}
+.rider-machine {
+  fill: #10151f;
+  stroke: #5ce1ff;
+  stroke-width: 2;
+}
+.rider-light {
+  fill: #ff5c5c;
+}
+.rider-trail {
+  fill: #ff9a5c;
+  opacity: 0.7;
+}
+@keyframes road-rush {
+  to {
+    background-position:
+      50% 110px,
+      0 0;
+  }
+}
+@keyframes rider-sway {
+  from {
+    transform: translateX(-14px) rotate(-5deg);
+  }
+  to {
+    transform: translateX(14px) rotate(5deg);
+  }
+}
+.performance-mode .road *,
+.compatibility-mode .road * {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .road * {
+    animation: none;
+  }
+}
+
+/* Upright phones: lanes lie across the road, one above the other. The class is repeated to win over the older
+   layouts of this screen; places and sizes need !important because those layouts set them so. */
+@media (max-width: 650px) and (orientation: portrait) {
+  .route-page .routes.route-lanes.route-lanes.route-lanes {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 14px 14px calc(140px + var(--safe-bottom));
+    overflow: hidden auto;
+
+    > .opponent {
+      position: relative;
+      display: grid !important;
+      grid-template: auto / 104px minmax(0, 1fr) !important;
+      flex: none;
+      gap: 0 12px;
+      align-items: center;
+      width: auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 12px 0 0 !important;
+      overflow: hidden;
+      background: #171d27f0;
+      border: 0;
+      border-left: 5px solid #5ce1ff;
+      border-radius: 6px 20px;
+      animation: lane-in 0.35s calc(var(--lane) * 60ms) ease-out backwards;
+    }
+    > .opponent > .encounter-hero {
+      position: relative !important;
+      grid-area: 1 / 1 !important;
+      align-self: stretch !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 76px !important;
+      margin: 0 !important;
+      border: 0;
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+    }
+    > .opponent > .encounter-hero > img {
+      position: absolute !important;
+      inset: 0;
+      height: 100% !important;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    > .opponent > .encounter-hero h2 {
+      padding: 18px 24px 6px 8px;
+      font-size: 12px;
+      line-height: 1.1;
+    }
+    > .opponent > .reward.shop-category {
+      grid-area: 1 / 2 !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 6px 0;
+      background: none;
+      border: 0;
+    }
+    > .opponent:not(.picked-lane) > :not(.encounter-hero, .shop-category),
+    > .opponent:not(.picked-lane) .reveal-cost {
+      display: none;
+    }
+    > .picked-lane {
+      padding-bottom: 12px !important;
+      background: #222b38f7;
+      border-left-color: var(--look-action);
+      box-shadow: inset 0 0 0 2px var(--look-action);
+    }
+    > .picked-lane > .encounter-hero {
+      min-height: 112px !important;
+    }
+    > .picked-lane > .encounter-pack > img {
+      width: 34px;
+      height: auto;
+      max-height: 56px;
+    }
+    > .picked-lane > :not(.encounter-hero, .shop-category) {
+      position: static !important;
+      grid-area: auto / 1 / auto / -1 !important;
+      width: auto !important;
+      height: auto !important;
+      min-height: var(--look-touch) !important;
+      max-height: none !important;
+      margin: 10px 0 0 12px !important;
+    }
+    > .picked-lane > .encounter-pack {
+      min-height: 68px !important;
+      background: #ffffff12;
+      border: 0;
+      border-radius: 12px;
+    }
+    > .picked-lane > button[data-do="peek-deck"] {
+      background: #ffffff12;
+      border: 0;
+      border-radius: 12px;
+    }
+    > .picked-lane > button.primary {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px !important;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--look-action-text);
+      background: var(--look-action);
+      border: 0;
+      border-radius: 6px 16px;
+    }
+    > .picked-lane > button.primary .start-label {
+      display: inline;
+    }
+    > .picked-lane > button.primary svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+  }
+}
+@keyframes lane-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px) skewX(-8deg);
+  }
+}
