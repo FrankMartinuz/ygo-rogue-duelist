@@ -47092,5 +47092,11 @@
   "en": "Take {0}",
   "kind": "pattern",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "{0} defeated you",
+  "kind": "pattern",
+  "ctx": "interface"
  }
 ]

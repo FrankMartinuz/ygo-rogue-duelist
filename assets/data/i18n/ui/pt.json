@@ -8189,5 +8189,6 @@
  "Boss marks: {0}": "Marcas de chefe: {0}",
  "Coins earned": "Moedas ganhas",
  "Total": "Total",
- "Take {0}": "Pegar {0}"
+ "Take {0}": "Pegar {0}",
+ "{0} defeated you": "{0} derrotou você"
 }

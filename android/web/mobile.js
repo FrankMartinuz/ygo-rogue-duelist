@@ -466,6 +466,7 @@ import {
   mountRunCard,
   copyRunCard,
   saveRunCard,
+  runCardData,
   runCardName,
   runCardDeckButton,
   offerRunCardDeck,
@@ -485,6 +486,7 @@ import {
   explainNetworkError,
 } from "./src/multiplayer/online-status.js";
 import { mountRunProgress } from "./src/campaign/run-progress.js";
+import { mountRunEnd } from "./src/campaign/run-end-scene.js";
 import { mountShadowChoice } from "./src/relics/shadow-choice.js";
 import { tallyMarkup } from "./src/rewards/reward-tally.js";
 import { runSlotsMarkup } from "./src/campaign/run-slots.js";
@@ -9877,7 +9879,7 @@ function mountEndingCard(run) {
   viewedRun = null;
   const canvas = app.querySelector(".run-card-canvas");
   if (!canvas) return;
-  mountRunCard(canvas, run, {
+  const deps = {
     content,
     character: character(),
     card,
@@ -9885,7 +9887,15 @@ function mountEndingCard(run) {
     relicImage,
     assetURL,
     finalChallengeName,
-  })
+  };
+  mountHeaderMenu(app.querySelector(".page"));
+  mountRunEnd(app.querySelector(".page"), runCardData(run, deps), {
+    marks: run.marks_earned,
+    held: state.marks,
+    tr,
+    esc,
+  });
+  mountRunCard(canvas, run, deps)
     .then(() => {
       if (canvas.isConnected) {
         app

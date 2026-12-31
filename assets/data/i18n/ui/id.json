@@ -8169,5 +8169,6 @@
  "Boss marks: {0}": "Tanda bos: {0}",
  "Coins earned": "Koin didapat",
  "Total": "Total",
- "Take {0}": "Ambil {0}"
+ "Take {0}": "Ambil {0}",
+ "{0} defeated you": "{0} mengalahkanmu"
 }

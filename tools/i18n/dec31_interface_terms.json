@@ -52,7 +52,8 @@
   "Boss marks: {0}": "علامات الزعماء: {0}",
   "Coins earned": "العملات المكتسبة",
   "Total": "المجموع",
-  "Take {0}": "خذ {0}"
+  "Take {0}": "خذ {0}",
+  "{0} defeated you": "هزمك {0}"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -107,7 +108,8 @@
   "Boss marks: {0}": "Boss-Marken: {0}",
   "Coins earned": "Verdiente Münzen",
   "Total": "Gesamt",
-  "Take {0}": "{0} nehmen"
+  "Take {0}": "{0} nehmen",
+  "{0} defeated you": "{0} hat dich besiegt"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -162,7 +164,8 @@
   "Boss marks: {0}": "Marcas de jefe: {0}",
   "Coins earned": "Monedas ganadas",
   "Total": "Total",
-  "Take {0}": "Tomar {0}"
+  "Take {0}": "Tomar {0}",
+  "{0} defeated you": "{0} te ha derrotado"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -217,7 +220,8 @@
   "Boss marks: {0}": "Marques de boss : {0}",
   "Coins earned": "Pièces gagnées",
   "Total": "Total",
-  "Take {0}": "Prendre {0}"
+  "Take {0}": "Prendre {0}",
+  "{0} defeated you": "{0} vous a battu"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -272,7 +276,8 @@
   "Boss marks: {0}": "Tanda bos: {0}",
   "Coins earned": "Koin didapat",
   "Total": "Total",
-  "Take {0}": "Ambil {0}"
+  "Take {0}": "Ambil {0}",
+  "{0} defeated you": "{0} mengalahkanmu"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -327,7 +332,8 @@
   "Boss marks: {0}": "Marchi dei Boss: {0}",
   "Coins earned": "Monete guadagnate",
   "Total": "Totale",
-  "Take {0}": "Prendi {0}"
+  "Take {0}": "Prendi {0}",
+  "{0} defeated you": "{0} ti ha battuto"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -382,7 +388,8 @@
   "Boss marks: {0}": "ボスの印：{0}",
   "Coins earned": "獲得コイン",
   "Total": "合計",
-  "Take {0}": "{0}を選ぶ"
+  "Take {0}": "{0}を選ぶ",
+  "{0} defeated you": "{0}に敗れた"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -437,7 +444,8 @@
   "Boss marks: {0}": "보스 표식: {0}",
   "Coins earned": "획득한 코인",
   "Total": "합계",
-  "Take {0}": "{0} 선택"
+  "Take {0}": "{0} 선택",
+  "{0} defeated you": "{0}에게 패배했습니다"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -492,7 +500,8 @@
   "Boss marks: {0}": "Marcas de chefe: {0}",
   "Coins earned": "Moedas ganhas",
   "Total": "Total",
-  "Take {0}": "Pegar {0}"
+  "Take {0}": "Pegar {0}",
+  "{0} defeated you": "{0} derrotou você"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -547,7 +556,8 @@
   "Boss marks: {0}": "Boss nişanları: {0}",
   "Coins earned": "Kazanılan altın",
   "Total": "Toplam",
-  "Take {0}": "{0} al"
+  "Take {0}": "{0} al",
+  "{0} defeated you": "{0} seni yendi"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -602,7 +612,8 @@
   "Boss marks: {0}": "首领印记：{0}",
   "Coins earned": "获得的金币",
   "Total": "总计",
-  "Take {0}": "选择{0}"
+  "Take {0}": "选择{0}",
+  "{0} defeated you": "你被{0}击败了"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -657,6 +668,7 @@
   "Boss marks: {0}": "首領印記：{0}",
   "Coins earned": "獲得的金幣",
   "Total": "總計",
-  "Take {0}": "選擇{0}"
+  "Take {0}": "選擇{0}",
+  "{0} defeated you": "你被{0}擊敗了"
  }
 }

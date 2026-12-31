@@ -8192,5 +8192,6 @@
  "Boss marks: {0}": "Marques de boss : {0}",
  "Coins earned": "Pièces gagnées",
  "Total": "Total",
- "Take {0}": "Prendre {0}"
+ "Take {0}": "Prendre {0}",
+ "{0} defeated you": "{0} vous a battu"
 }

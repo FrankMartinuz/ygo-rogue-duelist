@@ -8165,5 +8165,6 @@
  "Boss marks: {0}": "Boss nişanları: {0}",
  "Coins earned": "Kazanılan altın",
  "Total": "Toplam",
- "Take {0}": "{0} al"
+ "Take {0}": "{0} al",
+ "{0} defeated you": "{0} seni yendi"
 }
