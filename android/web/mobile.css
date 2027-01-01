@@ -10773,36 +10773,6 @@ dialog:has(.coin-bonuses)::backdrop {
   .shop-compact .shop-stock .shelf:has(> .shop-product:nth-child(6)) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .shop-compact .shop-layout > aside > .relics:has(> .shop-product:nth-child(4)) {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  /* 5+ relic offers stay one full-height row you swipe sideways (user, 2026-12-27); two rows made each tile
-    too small to tap past its lock and banish buttons (Discord, Dec 14). */
-  .shop-compact .shop-layout > aside > .relics:has(> .shop-product:nth-child(5)) {
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-template-rows: minmax(0, 1fr);
-    grid-auto-rows: minmax(0, 1fr);
-    grid-auto-columns: calc((100% - 16px) / 4.4);
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-  }
-  /* Shop items allow only vertical panning ([data-shop-item] pan-y). A browser pans only the directions every element
-    from the finger up to the scroller allows, so the relic art and everything in it must allow sideways panning too,
-    or a swipe that starts on a relic does nothing (Discord Dec 16; user, 2026-12-27). Scrolling already cancels a tap
-    or hold in shop-gestures.js. */
-  .shop-compact .shop-layout > aside > .relics:has(> .shop-product:nth-child(5)) > .shop-product {
-    scroll-snap-align: start;
-  }
-  .shop-compact .shop-layout > aside > .relics:has(> .shop-product:nth-child(5)) > .shop-product,
-  .shop-compact .shop-layout > aside > .relics:has(> .shop-product:nth-child(5)) > .shop-product * {
-    touch-action: pan-x pan-y;
-  }
 }
 /* Live level changes, including Waning Star, stay visible on the affected copy. */
 .duel .hand > button {
