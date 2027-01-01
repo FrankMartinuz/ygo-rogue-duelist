@@ -366,12 +366,13 @@ describe("Set Spells under Spell Sanctuary", () => {
   it.each([
     ["Necrovalley", ["theirs: normal draw", "theirs: end phase"]],
     ["Wave-Motion Cannon", ["theirs: normal draw", "theirs: end phase"]],
-    [
-      "Swords of Revealing Light",
-      ["theirs: normal draw", "theirs: battle starts"],
-    ],
+    ["Swords of Revealing Light", ["theirs: normal draw"]],
     ["Pot of Greed", ["theirs: end phase"]],
     ["Raigeki", ["theirs: end phase"]],
+    ["Hinotama", ["theirs: end phase"]],
+    ["Messenger of Peace", []],
+    ["Axe of Despair", []],
+    ["Ancient Telescope", []],
     ["Change of Heart", []],
     ["Checkmate", []],
   ])("%s asks in these quiet moments", (name, moments) => {
@@ -389,10 +390,10 @@ describe("Set Spells under Spell Sanctuary", () => {
     expect(asks("Raigeki", { ...attack, turn: ME })).toBe(false);
   });
 
-  it("asks for Equip Spells in battle and with your own effects", () => {
+  it("asks for Equip Spells when attacked and with your own effects", () => {
     const name = "Axe of Despair";
     expect(asks(name, attack)).toBe(true);
-    expect(asks(name, { ...attack, turn: ME })).toBe(true);
+    expect(asks(name, { ...attack, turn: ME })).toBe(false);
     const own = [link("Pot of Greed", ME)];
     expect(asks(name, { ...ownMain, chain: own })).toBe(true);
     expect(asks(name, { chain: [link("Pot of Greed", OPPONENT)] })).toBe(false);
@@ -403,13 +404,25 @@ describe("Set Spells under Spell Sanctuary", () => {
       expect(asks(name, attack), name).toBe(true);
   });
 
-  it("asks for burn whenever it wins the duel", () => {
+  it("asks for burn after the opponent's draw only when it wins the duel", () => {
+    const draw = { phase: DRAW, timing: Timing.DRAW };
+    expect(asks("Hinotama", draw)).toBe(false);
+    expect(asks("Hinotama", { ...draw, enemyLp: 500 })).toBe(true);
+    expect(asks("Hinotama", { ...draw, enemyLp: 501 })).toBe(false);
+    expect(asks("Raimei", { ...draw, enemyLp: 300 })).toBe(true);
+    expect(asks("Hinotama", { ...draw, enemyLp: undefined })).toBe(false);
     const standby = { phase: STANDBY, timing: Timing.STANDBY_PHASE };
-    expect(asks("Hinotama", standby)).toBe(false);
-    expect(asks("Hinotama", { ...standby, enemyLp: 500 })).toBe(true);
-    expect(asks("Hinotama", { ...standby, enemyLp: 501 })).toBe(false);
-    expect(asks("Raimei", { ...standby, enemyLp: 300 })).toBe(true);
-    expect(asks("Hinotama", { ...standby, enemyLp: undefined })).toBe(false);
+    expect(asks("Hinotama", { ...standby, enemyLp: 500 })).toBe(false);
+  });
+
+  it("does not ask in a chain for cards players keep there", () => {
+    const theirs = { chain: [link("Pot of Greed", OPPONENT)] };
+    for (const name of [
+      "Change of Heart",
+      "Snatch Steal",
+      "Swords of Revealing Light",
+    ])
+      expect(asks(name, theirs), name).toBe(false);
   });
 
   it("asks about every Spell that is about to be destroyed", () => {

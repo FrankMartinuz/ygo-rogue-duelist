@@ -444,7 +444,7 @@
     },
     {
       "why": "Continuous Spells that pay off over several turns: at the start of the opponent's turn, or at the next good moment.",
-      "activate": "draw:theirs enemy_summon attack:theirs reply end_phase:theirs",
+      "activate": "draw:theirs enemy_summon attack:theirs reply:theirs threat end_phase:theirs",
       "cards": [
         "7",
         "Archfiend's Oath",
@@ -502,16 +502,16 @@
       ]
     },
     {
-      "why": "Stop attacks for a few turns: at the start of the opponent's turn, when they Summon, or as their Battle Phase begins.",
-      "activate": "draw:theirs enemy_summon battle_begin:theirs attack:theirs reply",
+      "why": "Stop attacks for a few turns: at the start of the opponent's turn, when they Summon, or when they attack.",
+      "activate": "draw:theirs enemy_summon attack:theirs threat",
       "cards": [
         "Swords of Concealing Light",
         "Swords of Revealing Light"
       ]
     },
     {
-      "why": "Hinder attacks or Summons for as long as they stay: at the start of the opponent's turn, or when they make a move.",
-      "activate": "draw:theirs enemy_summon attack:theirs reply",
+      "why": "Hinder attacks or Summons for as long as they stay: when the opponent makes a move.",
+      "activate": "enemy_summon attack:theirs reply:theirs threat",
       "cards": [
         "D.D. Borderline",
         "Ground Collapse",
@@ -529,7 +529,7 @@
     },
     {
       "why": "Draw cards: in answer to something, or before the opponent's turn ends.",
-      "activate": "enemy_summon attack:theirs reply end_phase:theirs",
+      "activate": "enemy_summon attack:theirs reply:theirs threat end_phase:theirs",
       "cards": [
         "Card Destruction",
         "Card of Demise",
@@ -582,8 +582,8 @@
       ]
     },
     {
-      "why": "Start a countdown: the earlier the better.",
-      "activate": "draw:theirs summon attack:theirs reply end_phase:theirs",
+      "why": "Start a countdown: with the other moves of the turn, or before the opponent's turn ends.",
+      "activate": "summon attack:theirs reply end_phase:theirs",
       "cards": [
         "Different Dimension Capsule",
         "Final Countdown",
@@ -591,8 +591,8 @@
       ]
     },
     {
-      "why": "Damage: at the first chance, and whenever it wins the duel.",
-      "activate": "draw:theirs summon attack:theirs reply end_phase:theirs wins",
+      "why": "Damage: with the other moves of the turn, and at the start of the opponent's turn when it wins the duel.",
+      "activate": "summon attack:theirs reply end_phase:theirs wins",
       "cards": [
         "Final Flame",
         "Goblin Thief",
@@ -655,7 +655,7 @@
     },
     {
       "why": "Destroy a single Spell or Trap: also at the start of the opponent's turn and after they Set a card.",
-      "activate": "draw:theirs set:theirs summon attack:theirs reply end_phase:theirs",
+      "activate": "draw:theirs set:theirs summon:mine attack:theirs reply",
       "cards": [
         "Bait Doll",
         "De-Spell",
@@ -678,7 +678,7 @@
     },
     {
       "why": "Borrow a monster until the End Phase: take the attacker, or Tribute it in your own turn.",
-      "activate": "summon attack:theirs reply",
+      "activate": "summon:mine attack:theirs threat",
       "cards": [
         "Brain Control",
         "Change of Heart",
@@ -687,7 +687,7 @@
     },
     {
       "why": "Trade or return monsters for good.",
-      "activate": "summon attack:theirs reply",
+      "activate": "summon:theirs attack:theirs reply:theirs threat",
       "cards": [
         "Creature Swap",
         "Owner's Seal",
@@ -696,7 +696,7 @@
     },
     {
       "why": "Revive a monster: as a blocker, for your own Summons, or before the opponent's turn ends.",
-      "activate": "summon attack:theirs reply end_phase:theirs",
+      "activate": "summon attack:theirs reply:theirs threat end_phase:theirs",
       "cards": [
         "Autonomous Action Unit",
         "Battery Charger",
@@ -713,7 +713,7 @@
     },
     {
       "why": "Equip Spells that revive a monster.",
-      "activate": "draw:theirs summon attack:theirs reply end_phase:theirs",
+      "activate": "draw:theirs summon attack:theirs threat",
       "cards": [
         "Fulfillment of the Contract",
         "Premature Burial",
@@ -787,8 +787,8 @@
       ]
     },
     {
-      "why": "The opponent's hand: after their draw, or while they play it.",
-      "activate": "draw:theirs enemy_summon attack:theirs reply end_phase:theirs",
+      "why": "The opponent's hand: while they play it, or before their turn ends.",
+      "activate": "enemy_summon attack:theirs reply end_phase:theirs",
       "cards": [
         "Ante",
         "Confiscation",
@@ -804,8 +804,8 @@
       ]
     },
     {
-      "why": "Look at cards: before the opponent's turn ends, or when the card would be lost.",
-      "activate": "threat end_phase:theirs",
+      "why": "Look at cards: clicked in your own turn; otherwise only worth it when the card would be lost.",
+      "activate": "threat",
       "cards": [
         "Abyssal Designator",
         "Ancient Telescope",
@@ -933,8 +933,8 @@
       ]
     },
     {
-      "why": "Equip Spells that raise ATK or DEF: after a Summon, in battle, with your own effects, or before they are lost.",
-      "activate": "summon attack own_chain threat end_phase:theirs",
+      "why": "Equip Spells that raise ATK or DEF: after a Summon, when attacked, with your own effects, or before they are lost.",
+      "activate": "summon attack:theirs own_chain threat",
       "cards": [
         "7 Completed",
         "Axe of Despair",
@@ -993,14 +993,14 @@
     },
     {
       "why": "Pays Life Points back when it leaves the field, so answering an effect with it is worth it too.",
-      "activate": "summon attack chain end_phase:theirs",
+      "activate": "summon attack:theirs chain end_phase:theirs",
       "cards": [
         "Magic Formula"
       ]
     },
     {
       "why": "Equip Spells for your own attacks.",
-      "activate": "summon:mine attack own_chain threat",
+      "activate": "summon:mine attack:theirs own_chain threat",
       "cards": [
         "Cyclon Laser",
         "Fairy Meteor Crush",
@@ -1015,7 +1015,7 @@
     },
     {
       "why": "Equip Spells that protect or change a monster.",
-      "activate": "summon attack:theirs reply end_phase:theirs",
+      "activate": "summon attack:theirs reply:theirs threat",
       "cards": [
         "Amplifier",
         "Demotion",
@@ -1031,7 +1031,7 @@
     },
     {
       "why": "Equip Spells that stop or weaken an opponent's monster: before it can attack.",
-      "activate": "draw:theirs enemy_summon attack:theirs reply",
+      "activate": "draw:theirs enemy_summon attack:theirs reply:theirs threat",
       "cards": [
         "Ekibyo Drakmord",
         "Flint",
@@ -1042,7 +1042,7 @@
     },
     {
       "why": "Equip Spells that take control of a monster.",
-      "activate": "summon attack:theirs reply",
+      "activate": "summon attack:theirs threat",
       "cards": [
         "Comic Hand",
         "Falling Down",

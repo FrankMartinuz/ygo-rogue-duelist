@@ -93,8 +93,9 @@ const GAME_MOMENTS = {
   own_chain: ({ chain, prompt }) =>
     chain.length > 0 &&
     chain.every((link) => (link.controller ?? link.player) === prompt.player),
-  // The damage this card states would win the duel.
-  wins: ({ context }, choice) => {
+  // The opponent has just drawn, and the damage this card states would win the duel.
+  wins: ({ timing, mine, context }, choice) => {
+    if (mine || !(timing & Timing.DRAW)) return false;
     const stated = BURN_DAMAGE.exec(context.card?.(choice.code)?.desc || "");
     return !!stated && Number(stated[1]) >= context.enemyLp;
   },
