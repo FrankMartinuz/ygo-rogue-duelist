@@ -9,6 +9,7 @@ import { FakeContext } from "../../android/net_test_harness.mjs";
 import {
   tournamentRules,
   autoDraftDeck,
+  randomBlock,
   validateDraftDeck,
   DECK_TIME_GRACE,
   PICK_TIME_GRACE,
@@ -231,6 +232,7 @@ test("Quick Match rooms run the pick and deck timers; hosted rooms keep the host
     r = await room(reg, call, { quick: true });
   assert.equal(r.deckTime, 600000);
   assert.equal(r.pickTime, 120000);
+  assert.equal(r.timeoutDuel, true);
   const left = r.draftUntil - Date.now();
   assert(left > 590000 && left <= 600000, "the first deck-building phase runs");
   // Nobody readies: the Worker starts the duel for them.
@@ -254,15 +256,106 @@ test("Quick Match rooms run the pick and deck timers; hosted rooms keep the host
   assert.equal(hosted.pickTime, undefined);
 });
 
-test("deck time: a deck the pool cannot make legal loses the match", async () => {
+test("deck time: a pool too small for a legal deck repeats its cards, and the duel still starts", async () => {
   const reg = await registry(),
     call = caller(reg),
-    r = await room(reg, call, { deckTime: 300000 });
-  reg.data.players.p1.pool = reg.data.players.p1.pool.slice(0, 3);
+    r = await room(reg, call, { deckTime: 300000 }),
+    p1 = reg.data.players.p1;
+  p1.pool = p1.pool.slice(0, 3);
   reg.expire(r.draftUntil + DECK_TIME_GRACE);
-  assert.equal(r.phase, "complete");
-  assert.equal(r.winner, 0);
-  assert.equal(r.reason, "Deck building time ran out");
+  assert.equal(r.phase, "duel");
+  assert.equal(p1.deck.main.length, 20);
+  assert(p1.deck.main.every((id) => p1.pool.includes(id)));
+});
+
+test("deck time: randomized cards the Worker has no data for are repeated; an empty pool and deck get random cards", async () => {
+  const randomized = randomBlock(1, 0);
+  for (const main of [[randomized], []]) {
+    const reg = await registry(),
+      call = caller(reg),
+      r = await room(reg, call, { deckTime: 300000 }),
+      p1 = reg.data.players.p1;
+    Object.assign(p1, {
+      pool: [],
+      randomBoosters: [1],
+      deck: { main, side: [], extra: [] },
+    });
+    reg.expire(r.draftUntil + DECK_TIME_GRACE);
+    assert.equal(r.phase, "duel");
+    assert.equal(p1.deck.main.length, 20);
+    if (main.length) assert(p1.deck.main.every((id) => id === randomized));
+    else assert(p1.deck.main.every((id) => byId.has(id)));
+  }
+});
+
+test("autoDraftDeck fills with random cards of the pool", () => {
+  const pool = cards.filter((c) => !(c.data.type & 64)).map((c) => c.id),
+    fill = (random) => autoDraftDeck(null, pool, cards, 20, null, random).main;
+  assert.deepEqual(
+    fill(() => 0),
+    pool.slice(0, 20),
+  );
+  assert.deepEqual(
+    fill(() => 0.999999),
+    pool.slice(-20).reverse(),
+  );
+});
+
+// User, 2027-01-01: out of turn time loses the duel; the match only when the timer had to finish that player's deck too.
+test("Quick Match turn timer: loses the duel, or the match after a deck that was not finished in time", async () => {
+  const timeout = (reg, r, seat) =>
+    reg.fetch(
+      new Request("https://test/hub-report", {
+        method: "POST",
+        headers: { "X-Hub-Report": "1" },
+        body: JSON.stringify({
+          type: "timeout",
+          seat,
+          code: r.code,
+          game: r.game,
+          turns: 1,
+        }),
+      }),
+    );
+  const start = async () => {
+    const reg = await registry(),
+      call = caller(reg, 9),
+      r = await room(reg, call, { quick: true });
+    for (let i = 0; i < 2; i++)
+      await call(i, "deck", {
+        deck: deckOf(reg.data.players["p" + i].pool, 20),
+      });
+    await call(0, "ready");
+    return { reg, call, r };
+  };
+  // Both in time: the match goes on.
+  const a = await start();
+  await a.call(1, "ready");
+  await timeout(a.reg, a.r, 1);
+  assert.equal(a.r.phase, "picking");
+  assert.deepEqual(a.r.score, [1, 0]);
+  // The game readied seat 1 at 0:00 (a ready after the deadline), or the Worker did: seat 1 is away.
+  for (const late of ["client", "worker"]) {
+    const b = await start();
+    if (late === "client") {
+      b.r.draftUntil = Date.now() - 1;
+      await b.call(1, "ready");
+    } else b.reg.expire(b.r.draftUntil + DECK_TIME_GRACE);
+    assert.equal(b.r.phase, "duel");
+    assert.deepEqual(b.r.lateDecks, [1]);
+    const other = structuredClone(b.r);
+    await timeout(b.reg, b.r, 1);
+    assert.equal(b.r.phase, "complete", late);
+    assert.equal(b.r.winner, 0);
+    // The player who was in time only loses the duel.
+    b.reg.data.rooms[other.code] = other;
+    await timeout(b.reg, other, 0);
+    assert.equal(other.phase, "picking");
+    // A new deck-building phase forgets it.
+    other.phase = "drafting";
+    b.reg.deckClock(other);
+    assert.equal(other.lateDecks, undefined);
+  }
 });
 
 test("autoDraftDeck keeps legal cards, drops others, keeps the copy limit and the Fusion Deck apart", () => {

@@ -58,6 +58,7 @@ import {
   COLLECTOR_SEASON_OPEN,
   SEASON_CLOSED_TEXT,
 } from "../../android/web/src/collector/collector-roster.js";
+import { isExtraDeckCard } from "../../android/web/src/engine/extra-deck.js";
 import cards from "./collector-cards.json" with { type: "json" };
 import {
   isDuelAdmin,
@@ -140,12 +141,29 @@ const gameVersion = (body) =>
 const draftProtocol = (body) => (Number.isInteger(body.draft) ? body.draft : 0);
 // The rules of every Draft Quick Match room. allowance: a player who drops has 3 minutes to come back instead of 5 (user,
 // 2026-12-29). pickTime, deckTime (user, 2027-01-01): 2 minutes for each relic and pack pick, 10 minutes for each
-// deck-building phase. Hosted rooms keep the host's own settings.
+// deck-building phase. timeoutDuel (same day): running out of turn time loses that duel only, unless that player did not
+// finish the deck in time either (room.lateDecks): then they are away and lose the match. Hosted rooms keep the host's own
+// settings.
 const QUICK_RULES = Object.freeze({
   allowance: QUICK_ALLOWANCE,
   pickTime: 120000,
   deckTime: 600000,
+  timeoutDuel: true,
 });
+const MAIN_DECK_CARDS = new Set(
+  cards.filter((card) => !isExtraDeckCard(card)).map((card) => card.id),
+);
+// A deck that is still short after autoDraftDeck gets random further copies of the player's own cards, past the copy limit,
+// so the duel always starts (user, 2027-01-01). The Worker has no data for randomized cards, so for those it repeats the
+// ones already in the deck; a player with no known card at all gets random cards of the game.
+function topUpDeck(deck, pool, minimum, random = Math.random) {
+  if (deck.main.length >= minimum) return deck;
+  const own = [...pool.filter((id) => MAIN_DECK_CARDS.has(id)), ...deck.main],
+    source = own.length ? own : [...MAIN_DECK_CARDS];
+  while (deck.main.length < minimum)
+    deck.main.push(source[Math.floor(random() * source.length)]);
+  return deck;
+}
 // Leaving before the first duel (user, 2026-12-22: "a leaving player should have 5 minutes to reconnect before the room
 // closes"; "if this happens before the draft ... it should just make his spot vacant again"). Rooms hosted by protocol 8
 // clients carry room.rejoin. In the lobby, a player other than the host who leaves, or whose hub reconnect time runs
@@ -829,7 +847,11 @@ export class CollectorRegistry {
       report.seat >= 0 &&
       report.seat < roomSize(room)
     ) {
-      if (this.draftMode && room.timeoutDuel) {
+      if (
+        this.draftMode &&
+        room.timeoutDuel &&
+        !room.lateDecks?.includes(report.seat)
+      ) {
         if (room.phase === "duel" && report.game === room.game) {
           room.turn = report.turns;
           this.finishDuel(
@@ -1361,6 +1383,13 @@ export class CollectorRegistry {
             if (errors.length) throw Error(errors.join(" "));
             const n = roomSize(room);
             room.ready ??= Array(n).fill(false);
+            // At 0:00 the game readies its player by itself (draft-ui.js autoReady), so a ready after the deadline is late.
+            if (
+              !room.ready[seat] &&
+              room.draftUntil &&
+              Date.now() >= room.draftUntil
+            )
+              this.markLate(room, seat);
             room.ready[seat] = true;
             if (
               room.players.length === n &&
@@ -1902,11 +1931,16 @@ export class DraftRegistry extends CollectorRegistry {
   // Deck-building time (tournament rule deckTime, 2026-12-19). Each deck-building phase ends at room.draftUntil. At 0:00
   // the client readies itself with its deck, filled up from its pool if it is short (draft-ui.js). DECK_TIME_GRACE later
   // the Worker does the same for anyone still not ready (a closed tab, a frozen client): the saved deck, filled from the
-  // pool (autoDraftDeck). A deck that still is not legal then loses the match for that player's team.
+  // pool (autoDraftDeck, topUpDeck), so the duel always starts.
   deckClock(room, now = Date.now()) {
+    delete room.lateDecks;
     if (room.deckTime && room.phase === "drafting")
       room.draftUntil = now + room.deckTime;
     else delete room.draftUntil;
+  }
+  // Quick Match: the seats whose deck was finished by the timer before this duel (QUICK_RULES timeoutDuel).
+  markLate(room, seat) {
+    if (room.quick) (room.lateDecks ??= []).push(seat);
   }
   deckTimeUp(room, now = Date.now()) {
     if (
@@ -1922,18 +1956,16 @@ export class DraftRegistry extends CollectorRegistry {
       if (room.ready[seat]) continue;
       const p = this.data.players[room.players[seat]];
       if (!p) continue;
-      const deck = autoDraftDeck(
-        p.deck,
-        p.pool,
-        cards,
-        room.loop ? room.minDeck : 40,
-        randomAllowance(seat, (p.randomBoosters || []).length),
-      );
-      if (this.deckErrors(deck, p, room).length) {
-        this.finish(room, teamOf(room, seat), "Deck building time ran out");
-        return true;
-      }
-      p.deck = deck;
+      const minimum = room.loop ? room.minDeck : 40,
+        deck = autoDraftDeck(
+          p.deck,
+          p.pool,
+          cards,
+          minimum,
+          randomAllowance(seat, (p.randomBoosters || []).length),
+        );
+      p.deck = topUpDeck(deck, p.pool, minimum);
+      this.markLate(room, seat);
       room.ready[seat] = true;
     }
     this.beginDuel(room);
