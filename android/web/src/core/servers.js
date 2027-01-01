@@ -5,8 +5,12 @@
 import { officialBuild, servers } from "../generated/official-build.js";
 export { servers };
 
-const hosts = new Set(Object.values(servers).map((url) => new URL(url).host));
-// Returns the URL with the build id and signature added, or null when the host is not one of the official servers (or is not https/wss).
+// Host and path, because a private copy (hosting/gate.mjs) keeps its servers under the game's own address.
+const bases = Object.values(servers).map((url) => {
+  const { host, pathname } = new URL(url);
+  return host + pathname.replace(/\/?$/, "/");
+});
+// Returns the URL with the build id and signature added, or null when it is not one of this build's servers (or is not https/wss).
 export function signedURL(url) {
   let target;
   try {
@@ -14,7 +18,11 @@ export function signedURL(url) {
   } catch {
     return null;
   }
-  if (!hosts.has(target.host) || !/^(https|wss):$/.test(target.protocol))
+  const address = target.host + target.pathname;
+  if (
+    !bases.some((base) => address.startsWith(base)) ||
+    !/^(https|wss):$/.test(target.protocol)
+  )
     return null;
   if (!target.searchParams.has("b")) {
     target.searchParams.set("b", officialBuild.id);

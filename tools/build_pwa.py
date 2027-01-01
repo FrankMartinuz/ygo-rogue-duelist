@@ -1,6 +1,6 @@
 """Build the installable web edition without changing native Android/desktop files.
 
-Usage: python tools/build_pwa.py --output <directory> [--bundle-artwork]
+Usage: python tools/build_pwa.py --output <directory> [--bundle-artwork] [--site https://...]
 Run tools/build_android.py --sync-only first when campaign/assets have changed.
 
 Copies the shipped files of android/web (mobile_bundle + package_assets) to an empty folder, splits the card scripts,
@@ -72,7 +72,48 @@ def route_saves_through_web_storage(text):
     return text
 
 
-def build(root, out, templates, bundle_artwork=False):
+def point_at_site(out, site):
+    """Sends the online calls of the build in `out` to the servers under `site`/online/ (hosting/gate.mjs)."""
+    site = site.rstrip("/")
+    assert re.fullmatch(r"https?://[\w.:-]+", site), f"Not a site address: {site}"
+    rooms, replays, stats = (
+        f"{site}/online/{name}" for name in ("rooms", "replays", "stats")
+    )
+    (out / "multiplayer-config.json").write_text(
+        json.dumps(dict(signalingUrl=rooms, replaysUrl=replays, statsUrl=stats)),
+        encoding="utf8",
+    )
+    servers = out / "src/generated/official-build.js"
+    servers.write_text(
+        patch(
+            r"export const servers=\{[^}]*\};",
+            "export const servers="
+            + json.dumps(dict(rooms=rooms, replays=replays, stats=stats))
+            + ";",
+            servers.read_text(encoding="utf8"),
+            "official-build.js servers",
+        ),
+        encoding="utf8",
+    )
+    page = out / "index.html"
+    socket = re.sub("^http", "ws", site)
+    text = patch(
+        r"(?<=connect-src 'self' blob:)[^;\"]*?(?= https://api\.github\.com)",
+        f" {site} {socket}",
+        page.read_text(encoding="utf8"),
+        "index.html connect-src",
+    )
+    # A browser asks for the manifest without cookies unless told otherwise, and the site answers nothing without one.
+    text = patch(
+        r'<link rel="manifest"',
+        '<link rel="manifest" crossorigin="use-credentials"',
+        text,
+        "index.html manifest",
+    )
+    page.write_text(text, encoding="utf8")
+
+
+def build(root, out, templates, bundle_artwork=False, site=None):
     """Builds the web edition of `root` into the empty folder `out`; `templates` is tools/pwa."""
     sys.path.insert(0, str(root / "tools"))
     from mobile_bundle import web_files
@@ -192,6 +233,8 @@ def build(root, out, templates, bundle_artwork=False):
         .replace("</body>", '<script type="module" src="pwa.js"></script></body>')
     )
     page.write_text(text, encoding="utf8")
+    if site:
+        point_at_site(out, site)
     (out / "_headers").write_text(
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/sw.js\n  Cache-Control: no-cache\n/live-version.json\n  Cache-Control: no-store\n/index.html\n  Cache-Control: no-cache\n/manifest.webmanifest\n  Content-Type: application/manifest+json\n/*.wasm\n  Content-Type: application/wasm\n/*.mjs\n  Content-Type: text/javascript\n",
         encoding="utf8",
@@ -344,5 +387,9 @@ if __name__ == "__main__":
         action="store_true",
         help="Lossless artwork bundles for itch.io (under 1000 files)",
     )
+    parser.add_argument(
+        "--site",
+        help="Address of a private copy that also serves the online servers (tools/publish_private.mjs)",
+    )
     args = parser.parse_args()
-    build(args.root, args.output, args.templates, args.bundle_artwork)
+    build(args.root, args.output, args.templates, args.bundle_artwork, args.site)
