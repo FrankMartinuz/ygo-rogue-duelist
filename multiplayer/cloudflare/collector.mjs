@@ -14,8 +14,7 @@
 // because they change often), 'draftprune:budget'. Writes are saved only when the text changed, to spare the daily row allowance.
 import {
   RANKED_KEY,
-  countDuel,
-  countSet,
+  countMatch,
   rankedReport,
   rankedStats,
 } from "./ranked-stats.mjs";
@@ -1750,16 +1749,13 @@ export class DraftRegistry extends CollectorRegistry {
     this.rankedChanged = false;
     await this.ctx.storage.put(RANKED_KEY, this.ranked);
   }
-  // Ranked totals (ranked-stats.mjs): a finished duel of a Quick Match, and its set the first time it is decided; duels
-  // played on after that change no rating (android/web/src/draft/draft-rating.js).
-  countRanked(room, { winner, decided = false, duel = true }) {
-    if (!room.quick || room.players.length !== 2 || room.rankedSet) return;
+  // Ranked totals (ranked-stats.mjs): a Quick Match, the first time it is decided. Duels played on after that change no
+  // rating (android/web/src/draft/draft-rating.js).
+  countRanked(room) {
+    if (!room.quick || room.players.length !== 2 || room.rankedMatch) return;
     const players = room.players.map((id) => this.data.players[id]);
-    if (duel) countDuel(this.ranked, players, winner);
-    if (decided) {
-      countSet(this.ranked, players, winner);
-      room.rankedSet = true;
-    }
+    countMatch(this.ranked, players, room.winner);
+    room.rankedMatch = true;
     this.rankedChanged = true;
   }
   // Random Pack cards are checked against the seat's booster blocks (collector-rules.js randomAllowance).
@@ -2130,11 +2126,8 @@ export class DraftRegistry extends CollectorRegistry {
       room.votes = {};
       this.teamWin(room, winner);
       this.record(room);
-      this.countRanked(room, { winner, decided: true });
-    } else {
-      this.countRanked(room, { winner });
-      this.startPicking(room, winner);
-    }
+      this.countRanked(room);
+    } else this.startPicking(room, winner);
   }
   // Adds the decided match to each player's history (newest HISTORY_MATCHES matches kept, last HISTORY_GAMES games each).
   record(room) {
@@ -2279,16 +2272,14 @@ export class DraftRegistry extends CollectorRegistry {
       return;
     }
     if (room.loop) {
-      const duel = room.phase === "duel";
       room.phase = "complete";
       room.winner = 1 - loser;
       room.reason = reason;
       room.claimed = true;
       this.teamWin(room, room.winner);
       this.record(room);
-      // Leaving loses the set, and the duel being played. Before the first duel nothing counts.
-      if (room.game > 0)
-        this.countRanked(room, { winner: room.winner, decided: true, duel });
+      // Leaving loses the match, unless no duel was started yet.
+      if (room.game > 0) this.countRanked(room);
       return;
     }
     room.phase = "complete";

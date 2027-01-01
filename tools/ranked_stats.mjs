@@ -1,5 +1,6 @@
-// Prints the totals of ranked play (Draft Duels from Quick Match): duels in the last 24 hours, the highest believable
-// rating, the average one and every character's wins. The server keeps sums only, never who played (multiplayer/cloudflare/ranked-stats.mjs).
+// Prints the totals of ranked play (Draft Duels from Quick Match): matches in the last 24 hours, the highest believable
+// rating, the average one and every character's wins. Full matches, not single duels. The server keeps totals only, never
+// who played (multiplayer/cloudflare/ranked-stats.mjs).
 //   runtime/ai/node.exe tools/ranked_stats.mjs
 // The maintainer's token is read from multiplayer/cloudflare/.admin-token (not in git).
 import { readFile } from "node:fs/promises";
@@ -25,32 +26,25 @@ async function fetchReport() {
   return report;
 }
 
-const percent = ({ won, lost }) =>
-  won + lost ? `${Math.round((100 * won) / (won + lost))}%` : "-";
-
 function print(report, names) {
   const { rating } = report;
   console.log(`Ranked play since ${new Date(report.since).toLocaleString()}`);
-  console.log(`Duels in the last 24 hours: ${report.last24h}`);
-  console.log(
-    `Since the start: ${report.duels} duels, ${report.draws} draws, ${report.sets} matches`,
-  );
+  console.log(`Matches in the last 24 hours: ${report.last24h}`);
+  console.log(`Matches since the start: ${report.matches}`);
   console.log(`Highest rating: ${rating.highest ?? "none yet"}`);
   console.log(
-    `Average rating: ${rating.average ?? "none yet"} (last ${rating.duels} duels)`,
+    `Average rating: ${rating.average ?? "none yet"} (last ${rating.matches} matches)`,
   );
   if (rating.ignored.length)
     console.log(`Left out as not believable: ${rating.ignored.join(", ")}`);
   console.table(
     Object.entries(report.characters)
-      .sort(([, a], [, b]) => b.duels.won - a.duels.won)
-      .map(([id, { duels, sets }]) => ({
+      .sort(([, a], [, b]) => b.won - a.won)
+      .map(([id, { won, lost }]) => ({
         character: names[id]?.name || `#${id}`,
-        "duels won": duels.won,
-        "duels lost": duels.lost,
-        "win rate": percent(duels),
-        "matches won": sets.won,
-        "matches lost": sets.lost,
+        won,
+        lost,
+        "win rate": `${Math.round((100 * won) / (won + lost))}%`,
       })),
   );
 }

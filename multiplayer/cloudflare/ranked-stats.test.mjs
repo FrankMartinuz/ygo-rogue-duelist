@@ -5,8 +5,7 @@ import { DraftRegistry } from "./collector.mjs";
 import { adminRoute } from "./admin.mjs";
 import {
   RANKED_KEY,
-  countDuel,
-  countSet,
+  countMatch,
   highestRating,
   rankedReport,
   rankedStats,
@@ -63,40 +62,36 @@ const nextDuel = (draft, match, winner) => {
   draft.finishDuel(match, winner);
 };
 
-test("counts every duel, and the set once", async () => {
+test("counts a match once, when it is decided, and never its single duels", async () => {
   const { draft, match } = await table();
-  for (const winner of [0, 2, 1, 0]) nextDuel(draft, match, winner);
-  const report = rankedReport(draft.ranked);
+  for (const winner of [0, 2, 1]) nextDuel(draft, match, winner);
+  assert.equal(rankedReport(draft.ranked).last24h, 0);
+  nextDuel(draft, match, 0);
   assert.equal(match.phase, "decided");
-  assert.equal(report.duels, 3);
-  assert.equal(report.draws, 1);
-  assert.equal(report.sets, 1);
-  assert.equal(report.last24h, 4);
-  assert.deepEqual(report.characters, {
-    0: { duels: { won: 2, lost: 1 }, sets: { won: 1, lost: 0 } },
-    1: { duels: { won: 1, lost: 2 }, sets: { won: 0, lost: 1 } },
-  });
-  // Duels played on after the set change no rating, and leaving then decides nothing.
+  // Duels played on after that change no rating, and leaving then decides nothing.
   nextDuel(draft, match, 1);
   draft.finish(match, 0, "Left the match");
-  assert.equal(draft.ranked.duels, 3);
-  assert.equal(draft.ranked.sets, 1);
+  const report = rankedReport(draft.ranked);
+  assert.equal(report.matches, 1);
+  assert.equal(report.last24h, 1);
+  assert.deepEqual(report.characters, {
+    0: { won: 1, lost: 0 },
+    1: { won: 0, lost: 1 },
+  });
 });
 
-test("leaving loses the set, and the duel only while one is played", async () => {
-  const during = await table();
-  during.draft.finish(during.match, 0, "Left the match");
-  assert.deepEqual(during.draft.ranked.characters[1], {
-    duels: { won: 1, lost: 0 },
-    sets: { won: 1, lost: 0 },
-  });
-  const between = await table({ phase: "picking" });
-  between.draft.finish(between.match, 0, "Left the match");
-  assert.equal(between.draft.ranked.duels, 0);
-  assert.equal(between.draft.ranked.sets, 1);
-  const before = await table({ phase: "drafting", game: 0 });
-  before.draft.finish(before.match, 0, "Left the match");
-  assert.equal(before.draft.ranked.sets, 0);
+test("leaving loses the match once a duel was started", async () => {
+  for (const [phase, game, matches] of [
+    ["duel", 1, 1],
+    ["picking", 1, 1],
+    ["drafting", 0, 0],
+  ]) {
+    const { draft, match } = await table({ phase, game });
+    draft.finish(match, 0, "Left the match");
+    assert.equal(draft.ranked.matches, matches);
+    if (matches)
+      assert.deepEqual(draft.ranked.characters[1], { won: 1, lost: 0 });
+  }
 });
 
 test("private rooms do not count", async () => {
@@ -107,47 +102,46 @@ test("private rooms do not count", async () => {
   assert.deepEqual(draft.ranked.characters, {});
 });
 
-test("the last 24 hours forget older duels", () => {
+test("the last 24 hours forget older matches", () => {
   const start = 1000 * HOUR,
     stats = rankedStats(null, start);
-  countDuel(stats, [YUGI, KAIBA], 0, start);
-  countDuel(stats, [YUGI, KAIBA], 0, start + 12 * HOUR);
+  countMatch(stats, [YUGI, KAIBA], 0, start);
+  countMatch(stats, [YUGI, KAIBA], 0, start + 12 * HOUR);
   assert.equal(rankedReport(stats, start + 23 * HOUR).last24h, 2);
   assert.equal(rankedReport(stats, start + 24 * HOUR).last24h, 1);
-  countDuel(stats, [YUGI, KAIBA], 1, start + 40 * HOUR);
+  countMatch(stats, [YUGI, KAIBA], 1, start + 40 * HOUR);
   assert.equal(Object.keys(stats.blocks).length, 1);
-  assert.equal(stats.duels, 3);
+  assert.equal(stats.matches, 3);
 });
 
 test("a rating far above every other one is not believed", () => {
   const stats = rankedStats();
   assert.equal(rankedReport(stats).rating.highest, null);
   for (const elo of [1000, 1180, 1400, 1650, 1900, 2000, 4000, 3990])
-    countSet(stats, [{ character: 0, elo }, KAIBA], 0);
+    countMatch(stats, [{ character: 0, elo }, KAIBA], 0);
   const { highest, ignored } = rankedReport(stats).rating;
   assert.deepEqual([highest, ignored], [2000, [3990, 4000]]);
   assert.deepEqual(highestRating({ 1: 1290 }).highest, 1290);
   assert.deepEqual(highestRating({ 1: 1301 }).highest, null);
 });
 
-test("the average covers the last 1,000 duels without cheated ratings", () => {
+test("the average covers the last 1,000 matches without cheated ratings", () => {
   const stats = rankedStats();
   assert.equal(rankedReport(stats).rating.average, null);
   const pair = (one, other) => [
     { character: 0, elo: one },
     { character: 1, elo: other },
   ];
-  countDuel(stats, pair(1300, 1300), 0);
-  for (let i = 0; i < 999; i++) countDuel(stats, pair(1000, 1100), 0);
+  countMatch(stats, pair(1300, 1300), 0);
+  for (let i = 0; i < 999; i++) countMatch(stats, pair(1000, 1100), 0);
   assert.equal(rankedReport(stats).rating.average, 1050);
-  countDuel(stats, pair(1000, 1100), 2); // the 1300s are now the 1,001st newest duel
+  countMatch(stats, pair(1000, 1100), 1); // the 1300s are now the 1,001st newest match
   assert.equal(stats.recent.length, 1000);
   assert.deepEqual(stats.recent[0], [1000, 1100]);
-  for (let i = 0; i < 500; i++) countDuel(stats, pair(4000, 1100), 0);
-  countSet(stats, pair(4000, 1100), 0);
-  const { average, duels } = rankedReport(stats).rating;
+  for (let i = 0; i < 500; i++) countMatch(stats, pair(4000, 1100), 0);
+  const { average, matches } = rankedReport(stats).rating;
   assert.equal(average, Math.round((500 * 1000 + 1000 * 1100) / 1500));
-  assert.equal(duels, 1000);
+  assert.equal(matches, 1000);
   assert.ok(JSON.stringify(stats).length < 20000); // one small row
 });
 
@@ -158,11 +152,11 @@ test("saved without anything about the players", async () => {
   assert.equal(values.has(RANKED_KEY), false); // nothing played, nothing written
   draft.data.players = (await table()).draft.data.players;
   draft.startPicking = (open) => (open.phase = "picking");
-  nextDuel(draft, room(), 0);
+  nextDuel(draft, room({ target: 1 }), 0);
   await draft.persist();
   const saved = JSON.stringify(values.get(RANKED_KEY));
   assert.doesNotMatch(saved, /secret|Anna|Ben|ABCDE|p0|p1/);
-  assert.equal((await registry(values)).ranked.duels, 1);
+  assert.equal((await registry(values)).ranked.matches, 1);
 });
 
 test("only the maintainer's token reads the totals", async () => {
