@@ -11,6 +11,7 @@ import {
   autoDraftDeck,
   validateDraftDeck,
   DECK_TIME_GRACE,
+  PICK_TIME_GRACE,
   turnLimitWinner,
 } from "../../android/web/src/collector/collector-rules.js";
 const { MatchHub, TURN_TIME, DISCONNECT_ALLOWANCE } = await import("./hub.mjs");
@@ -221,6 +222,36 @@ test("deck time: after the grace the Worker readies everyone, filling a short de
     "the saved cards stay",
   );
   assert.deepEqual(validateDraftDeck(p1.deck, p1.pool, cards, 20), []);
+});
+
+// User, 2027-01-01: Quick Match has 2 minutes per relic and pack pick and 10 minutes per deck-building phase.
+test("Quick Match rooms run the pick and deck timers; hosted rooms keep the host's settings", async () => {
+  const reg = await registry(),
+    call = caller(reg, 9),
+    r = await room(reg, call, { quick: true });
+  assert.equal(r.deckTime, 600000);
+  assert.equal(r.pickTime, 120000);
+  const left = r.draftUntil - Date.now();
+  assert(left > 590000 && left <= 600000, "the first deck-building phase runs");
+  // Nobody readies: the Worker starts the duel for them.
+  reg.expire(r.draftUntil + DECK_TIME_GRACE);
+  assert.equal(r.phase, "duel");
+  // The Draft Screen after a duel: each pick has its own 2 minutes, then the Worker picks.
+  reg.startPicking(r, 0);
+  const first = r.pickOrder[0];
+  assert(Math.abs(r.pickUntil - Date.now() - 120000) < 5000);
+  reg.expire(r.pickUntil + PICK_TIME_GRACE);
+  assert(r.picks[first].auto, "a relic and pack were picked for them");
+  assert(r.offer.relics[r.picks[first].relic], "the relic is one of the offer");
+  assert(r.pickUntil > Date.now() + 110000, "the other player's time starts");
+  reg.expire(r.pickUntil + PICK_TIME_GRACE);
+  assert.equal(r.phase, "drafting");
+  assert(r.draftUntil > Date.now() + 590000, "the next deck gets 10 minutes");
+
+  const other = await registry(),
+    hosted = await room(other, caller(other, 9));
+  assert.equal(hosted.deckTime, undefined);
+  assert.equal(hosted.pickTime, undefined);
 });
 
 test("deck time: a deck the pool cannot make legal loses the match", async () => {

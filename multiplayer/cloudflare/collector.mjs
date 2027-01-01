@@ -138,6 +138,14 @@ const gameVersion = (body) =>
 // clients send none. 9 = also advanced settings (wins, relicOffer, packOffer, boosters, pickTime, lp, noFusions, relicRounds;
 // collector-rules.js advancedRules, 2026-12-23).
 const draftProtocol = (body) => (Number.isInteger(body.draft) ? body.draft : 0);
+// The rules of every Draft Quick Match room. allowance: a player who drops has 3 minutes to come back instead of 5 (user,
+// 2026-12-29). pickTime, deckTime (user, 2027-01-01): 2 minutes for each relic and pack pick, 10 minutes for each
+// deck-building phase. Hosted rooms keep the host's own settings.
+const QUICK_RULES = Object.freeze({
+  allowance: QUICK_ALLOWANCE,
+  pickTime: 120000,
+  deckTime: 600000,
+});
 // Leaving before the first duel (user, 2026-12-22: "a leaving player should have 5 minutes to reconnect before the room
 // closes"; "if this happens before the draft ... it should just make his spot vacant again"). Rooms hosted by protocol 8
 // clients carry room.rejoin. In the lobby, a player other than the host who leaves, or whose hub reconnect time runs
@@ -1185,11 +1193,11 @@ export class CollectorRegistry {
               draftProtocol(v) >= 9
                 ? advancedRules(v, v.size === 4 ? 4 : 2)
                 : {}),
-              // Quick Match (user, 2026-12-29): a player who drops has 3 minutes to come back instead of 5.
+              // Quick Match: its own reconnect time and draft timers (QUICK_RULES).
               // Only Quick Match rooms count for the Draft rating (draft-rating.js; user, 2026-12-30).
               ...(this.draftMode && v.quick === true ? { quick: true } : {}),
               ...(this.draftMode && v.quick === true && draftProtocol(v) >= 9
-                ? { allowance: QUICK_ALLOWANCE }
+                ? QUICK_RULES
                 : {}),
               ...(this.draftMode && v.net === 3 && draftProtocol(v) >= 8
                 ? { rejoin: true }
