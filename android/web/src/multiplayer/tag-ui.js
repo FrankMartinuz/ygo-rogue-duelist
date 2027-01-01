@@ -212,6 +212,12 @@ import {
   packStarMark,
 } from "../cards/card-marks.js";
 import { searchMarks } from "../cards/card-search.js";
+import {
+  sharedCollection,
+  partnerCardMarkup,
+  requestCountMarkup,
+  PARTNER_STACK,
+} from "./partner-cards.js";
 import { isExtraDeckCard } from "../engine/extra-deck.js";
 import { mountShadowChoice } from "../relics/shadow-choice.js";
 import { t } from "../core/i18n.js";
@@ -381,8 +387,12 @@ export class TagUI {
     randomCards = null,
     onRunMark = () => {},
     onSpectate = () => {},
+    // The deck picked per duelist, shared with the New Run screen: Tag used to open on every duelist's first deck, whatever
+    // was picked there (No Yesman, Discord 2026-12-30).
+    variants = {},
   }) {
     Object.assign(this, {
+      variants,
       askCopycat,
       spinOff,
       sound,
@@ -444,7 +454,7 @@ export class TagUI {
       this.origin = [e.clientX, e.clientY];
       this.dragged = false;
       const el = e.target.closest(
-        '[data-tag="trade-card"], [data-tag="trade-request"], [data-tag="card"]',
+        '[data-tag="trade-card"], [data-tag="trade-request"], [data-tag="partner-card"], [data-tag="card"]',
       );
       if (el && root.contains(el) && !el.disabled && e.button === 0)
         this.tradeHold = setTimeout(() => {
@@ -489,7 +499,7 @@ export class TagUI {
 
     this.context = (e) => {
       const el = e.target.closest(
-        '[data-tag="trade-card"], [data-tag="card"], [data-tag="pack"]',
+        '[data-tag="trade-card"], [data-tag="partner-card"], [data-tag="card"], [data-tag="pack"]',
       );
       if (!el || !this.alive) return;
       e.preventDefault();
@@ -964,13 +974,31 @@ export class TagUI {
 
     // ★ in the search window keeps this player's cards marked Yes (user, 2026-11-20).
     searchMarks("tag-deck", () => this.view?.run);
+    // The teammate's cards follow this player's own while cards can be traded; `collection` holds both.
+    const shared = sharedCollection(view, this.partnerRequests),
+      collection = shared?.run || run,
+      requested = new Set(shared?.requested),
+      partnerTile = (i) =>
+        deckCardMarkup(
+          partnerCardMarkup({
+            id: collection.pool[i],
+            index: i,
+            name: lookup(collection.pool[i])?.name,
+            image: this.image(collection.pool[i]),
+            requested: requested.has(i),
+          }),
+          lookup(collection.pool[i]),
+          collection,
+          i,
+          this.content.artifactInfo,
+        );
     // Shared with Draft Duels (deck-editor-view.js); the order holds still while cards are tapped.
     openDeskPane(this);
     const order = deckOrder(this, {
-        pool: run.pool,
+        pool: collection.pool,
         selected: run.selected,
         lookup,
-        run: run,
+        run: collection,
         info: this.content.artifactInfo,
         searchKey: "tag-deck",
       }),
@@ -978,7 +1006,7 @@ export class TagUI {
       name = (i) => lookup(run.pool[i])?.name || "";
 
     // Pool card i as a deck editor tile (selected and golden-card marks).
-    const cardMarkup = (i) =>
+    const ownTile = (i) =>
         markTile(
           deckCardMarkup(
             `<button class="cardbtn ${run.selected.includes(i) ? "selected" : ""} ${[...(run.golden_cards || []), run.golden_card].includes(run.pool[i]) ? "golden-card" : ""}" data-tag="card" data-index="${i}" data-id="${run.pool[i]}"><img src="${this.image(run.pool[i])}" draggable="false"><span>${esc(name(i))}</span>${[...(run.golden_cards || []), run.golden_card].includes(run.pool[i]) ? '<span class="golden-sleeve-mark" title="Golden Sleeve">★</span>' : ""}</button>`,
@@ -990,10 +1018,13 @@ export class TagUI {
           run,
           run.pool[i],
         ),
+      cardMarkup = (i) => (i < run.pool.length ? ownTile(i) : partnerTile(i)),
       cards = deckCardsArea(this, order, run.selected, cardMarkup, {
-        run: run,
+        run: collection,
         attr: "data-index",
         extra: 'data-tag="card"',
+        requested: shared?.requested,
+        partner: PARTNER_STACK,
         locked: !!fixed,
         limit: run.artifacts?.includes("broken_limiter")
           ? null
@@ -1047,7 +1078,7 @@ export class TagUI {
         ? button(
             view.trade?.status === "received"
               ? "Cards received"
-              : `Trade ${view.trade?.votes.filter(Boolean).length || 0}/2${view.trade?.votes[view.seat] ? " ✓" : ""}`,
+              : `Trade ${view.trade?.votes.filter(Boolean).length || 0}/2${view.trade?.votes[view.seat] ? " ✓" : ""}${requestCountMarkup(view.trade)}`,
             view.trade?.status === "received" ? "trade-receipt" : "trade-vote",
             `class="tag-trade-vote" ${waiting || this.working ? "disabled" : ""}`,
           )
@@ -1130,14 +1161,16 @@ export class TagUI {
 
     wireDeckToolbar(this.root, this, {
       searchKey: "tag-deck",
-      cards: () => run.pool.map(lookup),
+      cards: () => collection.pool.map(lookup),
       idPrefix: "tag",
       render: () => this.render(),
     });
     if (this.tab === "deck")
       mountSharedDesk(this.root, this, {
         key: "tag",
-        run,
+        // With the teammate's cards behind this player's own (partner-cards.js).
+        run: collection,
+        outside: () => run.pool.length - run.selected.length,
         locked: !!fixed || !tagDeckEditable(view),
         heading: fixed ? "View deck" : "Edit deck",
         labels: inShop
@@ -1340,7 +1373,7 @@ export class TagUI {
     const room = savedRoom();
     if (!room || this.session) return;
     this.character = room.character;
-    (this.variants ??= {})[room.character] = room.variant || 0;
+    this.variants[room.character] = room.variant || 0;
     this.level = room.level;
     this.easy = !!room.easy;
     this.mode = room.mode || "";
@@ -1446,7 +1479,7 @@ export class TagUI {
   // The loadout the player picked, or 0 when it is locked or not valid for that character.
   chosenVariant() {
     const base = this.content.characters[this.character],
-      variant = this.variants?.[this.character] || 0;
+      variant = this.variants[this.character] || 0;
     return variant === 1 && base?.alternate?.randomized
       ? 0
       : loadoutUnlocked(this.profile, this.character, variant, base)
@@ -2066,7 +2099,7 @@ export class TagUI {
       partnerSent = trade.sent[1 - view.seat],
       asked = new Set(trade.requestedMine || []),
       partnerDeck = new Set(partner?.deck || []),
-      partnerMods = new Set(partner?.mods || []);
+      partnerMods = new Set(Object.keys(partner?.card_mods || {}).map(Number));
     const rows = received
       ? trade.received.map((id, i) => ({ id, i }))
       : (theirs ? partner.pool : run.pool).map((id, i) => ({ id, i }));
@@ -2481,7 +2514,7 @@ export class TagUI {
     }
     if (action === "variant") {
       if (this.session) return;
-      (this.variants ??= {})[this.character] = id;
+      this.variants[this.character] = id;
       this.render();
       return;
     }
@@ -3153,6 +3186,8 @@ export class TagUI {
       return;
     }
 
+    if (action === "partner-card") return this.requestPartnerCard(el);
+
     if (action === "card") {
       if (
         fixedDeck(
@@ -3330,6 +3365,27 @@ export class TagUI {
       this.error(error);
     } finally {
       this.marking = false;
+    }
+  }
+  // A tap on one of the teammate's cards in the deck editor (partner-cards.js): asks for the copy or takes the request
+  // back. No deck edit, so it works while locked in. Quick taps build on the list still on its way to the host.
+  async requestPartnerCard(el) {
+    const view = this.view,
+      shared = view && sharedCollection(view, this.partnerRequests);
+    if (!shared || view.paused || !this.session?.connected) return;
+    const tap = steadyTap(shared.run, tapIntent(el, "index")),
+      { selected } = applyTaps(shared.run, shared.requested, [tap]),
+      cards = selected.map((index) => index - shared.run.partner_from);
+    this.partnerRequests = cards;
+    playUISound("deck-select");
+    this.renderSoon();
+    try {
+      await this.session.request("trade-request", { id: view.trade.id, cards });
+    } finally {
+      if (this.partnerRequests === cards) {
+        this.partnerRequests = null;
+        this.renderSoon();
+      }
     }
   }
   // The saved deck slots window for this run's deck.

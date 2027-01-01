@@ -3,6 +3,8 @@
 // or takes it out. The solo editor (mobile.js) and the Tag, Draft and Collector ones (shared-desk.js) draw their page as
 // before and call mountDeckDesk, which gathers its parts, so ids and classes stay for mods; refreshDeckDesk follows a
 // change of the deck. Placed by styles/mobile/_58-deck-desk.scss.
+import { isPartnerCopy } from "./deck-stacks.js";
+
 const line = (path) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
 // Glyphs from Lucide (ISC, assets/CREDITS.md).
@@ -46,7 +48,10 @@ export function deskCopies(run, index) {
     chosen = new Set(run.selected);
   let inDeck = 0,
     outside = 0;
+  // A Tag teammate's card can't be moved, only asked for with a tap on its tile (partner-cards.js).
+  if (isPartnerCopy(run, index)) return { inDeck, outside };
   run.pool.forEach((other, i) => {
+    if (isPartnerCopy(run, i)) return;
     if (other !== id || (odd(index) || odd(i) ? i !== index : false)) return;
     if (chosen.has(i)) inDeck++;
     else outside++;
@@ -241,9 +246,11 @@ export function refreshDeckDesk(page, desk) {
     panel.querySelector(".desk-facts").innerHTML = desk.facts(index);
     panel.querySelector(".desk-facts").scrollTop = 0;
   }
-  panel.querySelector(".desk-copies").textContent = desk.copies
-    ? `${copies.inDeck} / ${copies.inDeck + copies.outside} in deck`
-    : `${copies.inDeck + copies.outside} owned · ${copies.inDeck} ${desk.labels?.held || "in deck"}`;
+  panel.querySelector(".desk-copies").textContent = isPartnerCopy(run, index)
+    ? "Partner’s Card"
+    : desk.copies
+      ? `${copies.inDeck} / ${copies.inDeck + copies.outside} in deck`
+      : `${copies.inDeck + copies.outside} owned · ${copies.inDeck} ${desk.labels?.held || "in deck"}`;
   const button = panel.querySelector(".desk-move");
   button.hidden = !op;
   if (op && button.dataset.op !== op) {

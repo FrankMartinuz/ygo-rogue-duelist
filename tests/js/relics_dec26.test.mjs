@@ -301,28 +301,21 @@ describe("Dec 26 wish shadow relics in the core", () => {
     expect(Number(duel.finished?.reason)).toBe(SACRIFICE_WIN);
   });
 
-  it("Sacrifices Must Be Made: the empty first turn does not count when the opponent starts", () => {
-    // Turn 1 is the player's skipped turn, turn 2 the opponent's first and turn 3 the player's first.
+  it("Sacrifices Must Be Made: the skipped turn 1 of a player who goes second costs nothing (Discord, Dec 30)", () => {
     play("sacrificesSecond", { turns: 1 });
     expect(duel.finished).toBeFalsy();
-    expect(duel.turn).toBe(2);
-    // The opponent ends its own first turn with an empty field, so the rule is still on for it.
+    // The opponent's own first End Phase still counts, and then the player's.
     play("sacrificesSecond", { turns: 2 });
     expect(duel.finished?.player).toBe(0);
-    expect(Number(duel.finished?.reason)).toBe(SACRIFICE_WIN);
-    // With monsters on the opponent's field, the player pays at the end of their first real turn.
-    play("sacrificesSecond", {
-      setup: `${toField(KURIBOH, 1)} ${toField(KURIBOH, 1)} ${toField(KURIBOH, 0)}`,
-      turns: 3,
-    });
-    expect(duel.finished).toBeFalsy();
+    play("sacrificesSecond", { setup: toField(KURIBOH, 1), turns: 3 });
     expect(count(KURIBOH, 1, L.GRAVE)).toBe(1);
-    expect(count(KURIBOH, 0, L.GRAVE)).toBe(1);
+    expect(duel.finished?.player).toBe(1);
   });
 
   it("Sacrifices Must Be Made: the CPU Sets a card instead of ending with an empty field", () => {
     const stub = {
       aiModifiers: { activeRelics: [[], [SACRIFICE_RELIC]] },
+      data: {},
       query: () => [],
     };
     const idle = {

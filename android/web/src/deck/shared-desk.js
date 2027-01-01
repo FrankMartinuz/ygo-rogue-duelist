@@ -11,6 +11,7 @@ import {
   displayCardText,
   addedArchetypeLines,
 } from "../cards/card-inspection.js";
+import { isPartnerCopy } from "./deck-stacks.js";
 import { deckStats, modifiedCard } from "../relics/feedback-ui.js";
 
 const esc = (value) =>
@@ -51,7 +52,10 @@ export function deskCopy(run, index, op) {
   if (right(index) || run.card_mods?.[index] !== undefined) return index;
   return run.pool.findIndex(
     (id, i) =>
-      id === run.pool[index] && right(i) && run.card_mods?.[i] === undefined,
+      id === run.pool[index] &&
+      right(i) &&
+      isPartnerCopy(run, i) === isPartnerCopy(run, index) &&
+      run.card_mods?.[i] === undefined,
   );
 }
 

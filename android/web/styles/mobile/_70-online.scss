@@ -1350,3 +1350,23 @@
     }
   }
 }
+
+/* ---- The nickname, the rating and the starter relic of Draft Duels (0.2.74), in the flat palette ---- */
+.draft-nickname:not(#_#_) {
+  color: palette.$text;
+  background: palette.$surface;
+  border: 1px solid palette.$edge;
+  border-radius: 0;
+}
+.draft-nickname:not(#_#_)::placeholder,
+.draft-starting-relic:not(#_#_) small {
+  color: palette.$muted;
+}
+.draft-elo:not(#_#_) {
+  border-radius: 0;
+  background: palette.$raised;
+  font-family: inherit;
+}
+.draft-elo-change:not(#_#_) {
+  font-family: inherit;
+}

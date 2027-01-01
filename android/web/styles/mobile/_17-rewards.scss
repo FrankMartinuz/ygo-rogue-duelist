@@ -1075,6 +1075,27 @@ $banner-ink: palette.$gold-deep;
   gap: 8px;
   flex: none;
 }
+.draft-nickname {
+  grid-column: 1 / -1;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 16px;
+  text-align: center;
+  box-sizing: border-box;
+  color: #ffffff;
+  background: palette.$surface;
+  border: 1px solid palette.$muted;
+}
+.draft-nickname::placeholder {
+  color: palette.$muted;
+}
+.draft-starting-relic {
+  flex: none;
+}
+.draft-starting-relic small {
+  color: palette.$muted;
+}
 .draft-connect-actions > .start-run {
   min-width: 0;
   width: 100%;

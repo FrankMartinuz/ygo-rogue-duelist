@@ -88,6 +88,13 @@ import {
   STARTER_RANDOM_POOL,
 } from "./draft-starters.js";
 import { QuickMatch } from "../multiplayer/quick-match.js";
+import { draftName, playerLabel } from "./draft-nickname.js";
+import {
+  draftRating,
+  noteDraftSet,
+  ratingBadge,
+  ratingChange,
+} from "./draft-rating.js";
 import { playRelicFusion } from "../relics/relic-fusion-fx.js";
 import { playUISound } from "../audio/ui-sounds.js";
 // The deck editor works like solo and Tag (Discord 2026-11-13): same sorts, Deck status, split view and ATK/DEF.
@@ -908,6 +915,14 @@ export class DraftUI extends CollectorUI {
         : [...(room.relics?.[1 - this.seat] || [])]
       : [];
   }
+  // Also counts the set for the Elo rating; its result screen is drawn again once the new rating is saved.
+  hydrate(result) {
+    super.hydrate(result);
+    noteDraftSet(result, () => {
+      if (this.alive && ["decided", "result"].includes(this.mode))
+        this.render();
+    });
+  }
   // Handles every Worker answer { room, seat, record, now }: stores the room, links the hub, and shows the screen that fits room.phase.
   // result.now is the Worker clock, used (serverOffset) to judge who is connected.
   async accept(result) {
@@ -1422,7 +1437,7 @@ export class DraftUI extends CollectorUI {
       ...this.matchSides(),
       title: won ? "Match won!" : "Match lost",
       cls: `draft-decided ${won ? "won" : "lost"}`,
-      text: `<p>${won ? (team ? "Your team" : "You") : team ? "The other team" : "Your opponent"} reached ${room.target} wins first.</p><p>Keep playing? If ${team ? "all four" : "you both"} agree, the goal becomes ${goal} wins and the drafts go on.</p>`,
+      text: `${team ? "" : ratingChange(this)}<p>${won ? (team ? "Your team" : "You") : team ? "The other team" : "Your opponent"} reached ${room.target} wins first.</p><p>Keep playing? If ${team ? "all four" : "you both"} agree, the goal becomes ${goal} wins and the drafts go on.</p>${!team && room.quick ? "<p>Further duels don’t change your rating.</p>" : ""}`,
       status,
       buttons: `${button("End match", "end-match")}${button(voted ? "Waiting…" : `Continue to ${goal} wins`, "continue-match", `class="start-run" ${voted || !this.paired() ? "disabled" : ""}`)}`,
     });
@@ -1472,6 +1487,10 @@ export class DraftUI extends CollectorUI {
         {
           variant: this.variantFor(this.selectedCharacter),
           unlocked: alternateUnlocked(this.profile, this.selectedCharacter),
+          starter: this.starterKey(
+            this.selectedCharacter,
+            this.variantFor(this.selectedCharacter),
+          ),
         },
       );
       return;
@@ -1540,7 +1559,7 @@ export class DraftUI extends CollectorUI {
                       characterInfo = player
                         ? this.content.characters[player.character]
                         : null;
-                    return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong>${player ? this.seatState(room, i, drafting) : "<small></small>"}${room.loop && room.game > 0 ? `<span class="draft-relic-set">${this.relicIcons(i)}</span>` : this.starterSet(room, i)}</div>`;
+                    return `<div class="tag-player-portrait ${player ? "" : "tag-empty"}">${characterInfo ? `<img src="assets/${esc(characterInfo.sprite)}" alt="${esc(characterInfo.name)}">` : ""}<strong>${player ? esc(player.name) : "Waiting for opponent"}</strong>${player ? this.seatState(room, i, drafting) + (room.quick ? ratingBadge(player.elo) : "") : "<small></small>"}${room.loop && room.game > 0 ? `<span class="draft-relic-set">${this.relicIcons(i)}</span>` : this.starterSet(room, i)}</div>`;
                   })
                   .join("")}</div>`,
           side:
@@ -1588,7 +1607,7 @@ export class DraftUI extends CollectorUI {
                 ? "Match won!"
                 : "Match lost",
           cls: room.winner == null ? "" : won ? "won" : "lost",
-          text: `<p>${esc(loop && room.ended && room.ended !== "Match ended" ? room.ended : room.reason)}</p>`,
+          text: `${ratingChange(this)}<p>${esc(loop && room.ended && room.ended !== "Match ended" ? room.ended : room.reason)}</p>`,
           buttons: `${button("Return to menu", "exit-now")}${button("New draft", "new-draft", 'class="start-run"')}`,
         }),
       );
@@ -1650,7 +1669,8 @@ export class DraftUI extends CollectorUI {
               token: crypto.randomUUID() + crypto.randomUUID(),
               character,
               variant: this.variantFor(character),
-              name: this.content.characters[character].name,
+              name: draftName(this.content.characters[character]),
+              elo: draftRating(),
               pool: [],
               deck: { main: [], side: [], extra: [] },
             };
@@ -1667,11 +1687,12 @@ export class DraftUI extends CollectorUI {
             size: 2,
             noRelics: false,
             starterRelics: false,
+            // The queue pairs close ratings first (queue.mjs).
+            elo: draftRating(),
             version: roomVersion(replayVersion),
           };
         }),
-      nameOf: (player) =>
-        this.content.characters[player.character]?.name || player.name || "",
+      nameOf: (player) => playerLabel(player, this.content),
       portrait: (player) => {
         const characterInfo = this.content.characters[player.character];
         return characterInfo
@@ -1704,8 +1725,11 @@ export class DraftUI extends CollectorUI {
         this.queued(async () => {
           if (this.room?.phase === "waiting")
             await this.api("leave", { close: true });
-          ready = null;
+          // The search goes on with the same ticket, so its next match needs the registered duelist (found 2026-12-30:
+          // "Cannot read properties of null (reading 'id')" once a player had left).
+          const registered = this.duelist;
           this.resetSelection();
+          this.duelist = ready = registered;
         }),
     });
     this.quick.start();
@@ -2146,7 +2170,8 @@ export class DraftUI extends CollectorUI {
         token: crypto.randomUUID() + crypto.randomUUID(),
         character,
         variant: this.variantFor(character),
-        name: this.content.characters[character].name,
+        name: draftName(this.content.characters[character]),
+        elo: draftRating(),
         pool: [],
         deck: { main: [], side: [], extra: [] },
       };

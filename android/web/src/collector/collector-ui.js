@@ -121,6 +121,7 @@ import {
 } from "../multiplayer/room-list.js";
 import { noteRoomResults } from "../multiplayer/online-record.js";
 import { QuickMatch } from "../multiplayer/quick-match.js";
+import { playerLabel } from "../draft/draft-nickname.js";
 // With the room hub open, polls only guard against a missed nudge.
 // Same sorts as Draft Duels; the saved Sort and Deck status are shared with solo and Tag (deck-sort-preference.js).
 const COLLECTOR_DECK_SORTS = [
@@ -1247,10 +1248,10 @@ export class CollectorUI {
         mode: map.team ? "team" : "pvp",
         rules: 2,
         names: order.map((seats) =>
-          seats.map(
-            (seat) =>
-              this.content.characters[room.players[seat].character].name,
-          ),
+          seats.map((seat) => playerLabel(room.players[seat], this.content)),
+        ),
+        faces: order.map((seats) =>
+          seats.map((seat) => room.players[seat].character),
         ),
         ...setup,
       });
