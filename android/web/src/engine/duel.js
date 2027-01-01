@@ -5,6 +5,7 @@ import { tributeSelection } from "../ai/cpu-card-plans.js";
 import { trackEffectTargets } from "../duel/selection-feedback.js";
 import { trapResolved, turnEnded } from "../duel/lasting-traps.js";
 import { forcedSourceCode, battleLockState } from "./prompt-sources.js";
+import { coreAnswer } from "./last-step.js";
 import { attackLine, battleCause } from "./log-lines.js";
 import { relicGrants } from "../duel/effect-chooser.js";
 import { dnaSurgeryRace } from "../ai/dna-surgery-policy.js";
@@ -582,7 +583,10 @@ export class MobileDuel extends DuelEngine {
       this.lp?.[this.pending.player] > 0;
       i++
     ) {
-      this.core.duelSetResponse(this.h, this.auto(this.pending));
+      this.core.duelSetResponse(
+        this.h,
+        coreAnswer(this.pending, this.auto(this.pending)),
+      );
       result = super.advance();
     }
     return result;

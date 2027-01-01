@@ -150,6 +150,9 @@ STRAIGHT_STEP = 100  # ATK/DEF per Level
 # The win reasons Straight Field and Sacrifices Must Be Made use (no EDOPro card uses them; Gun has 0x70).
 STRAIGHT_WIN_REASON = 0x71
 SACRIFICE_WIN_REASON = 0x72
+# Description of a relic step that waits until nothing else is left in the End Phase (the client's src/engine/last-step.js).
+LAST_STEP_DESC = 1960020000
+HAND_LIMIT = 6  # the rules' hand size limit, when no effect changes it
 CALL_OF_THE_HAUNTED = 97077563
 SKULL_SERVANT = 32274490
 NICE_DRAW = 2  # cards drawn on Heads
@@ -280,17 +283,28 @@ def sacrifices() -> str:
     they control none. Both players' End Phases, once per Duel however many copies there are. The turn's end counts only
     after a real End Phase: when the opponent goes first, the player's turn 1 has every phase skipped but still ends, and
     the empty field lost the Duel at once (Discord, 2026-12-30).
+    The card is sent while the End Phase still runs, so its own effect can trigger (Skull-Mark Ladybug, Sangan; user,
+    2027-01-01): the core offers End Phase steps to the turn player first, so the step is registered for the other player
+    and waits for the hand size discard; last-step.js lets it come after that player's own cards. If the step never came
+    (the phase was cut short), the turn's end still does it.
     """
     return _once(
         "SR_SACRIFICES",
-        f"""local ending=false
+        f"""local ending,done=false,false
+local function in_limit(p) local all={{Duel.GetPlayerEffect(p,EFFECT_HAND_LIMIT)}} local last=all[#all]
+ local limit=last and last:GetValue() or {HAND_LIMIT} if type(limit)=="function" then limit=limit(last,p) end
+ return Duel.GetFieldGroupCount(p,LOCATION_HAND,0)<=limit end
+local function sacrifice() done=true local p=Duel.GetTurnPlayer() local g=Duel.GetFieldGroup(p,LOCATION_ONFIELD,0) --[[relic-hint]]
+ if #g==0 then Duel.Win(1-p,{SACRIFICE_WIN_REASON},"none") return end
+ Duel.Hint(HINT_SELECTMSG,p,HINTMSG_TOGRAVE) local s=g:Select(p,1,1,nil) Duel.SendtoGrave(s,REASON_RULE) end
 local s=Effect.GlobalEffect() s:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS) s:SetCode(EVENT_PHASE_START|PHASE_END)
-s:SetOperation(function() ending=true end) Duel.RegisterEffect(s,0)
+s:SetOperation(function() ending,done=true,false end) Duel.RegisterEffect(s,0)
+for other=0,1 do local q=Effect.GlobalEffect() q:SetDescription({LAST_STEP_DESC}) q:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS) q:SetCode(EVENT_PHASE|PHASE_END)
+ q:SetCondition(function() return ending and not done and Duel.GetTurnPlayer()==1-other and in_limit(1-other) end)
+ q:SetOperation(sacrifice) Duel.RegisterEffect(q,other) end
 local e=Effect.GlobalEffect() e:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS) e:SetCode(EVENT_TURN_END)
 e:SetCondition(function() return ending end)
-e:SetOperation(function() ending=false local p=Duel.GetTurnPlayer() local g=Duel.GetFieldGroup(p,LOCATION_ONFIELD,0) --[[relic-hint]]
- if #g==0 then Duel.Win(1-p,{SACRIFICE_WIN_REASON},"none") return end
- Duel.Hint(HINT_SELECTMSG,p,HINTMSG_TOGRAVE) local s=g:Select(p,1,1,nil) Duel.SendtoGrave(s,REASON_RULE) end)
+e:SetOperation(function() ending=false if not done then sacrifice() end end)
 Duel.RegisterEffect(e,0)""",
     )
 
