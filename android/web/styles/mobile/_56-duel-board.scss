@@ -562,6 +562,9 @@ $ratio: 1.447;
 
 /* ---- Upright ---- */
 @media (orientation: portrait) {
+  :where(.duel:not(.cpu-watch) > .duel-main > *) {
+    pointer-events: auto;
+  }
   body:has(> .action-pop.docked) #{$duel} > .inspection > .card-text {
     visibility: hidden;
   }
@@ -590,11 +593,13 @@ $ratio: 1.447;
     );
 
     &:has(> .portrait-relics button) {
-      --relics: 34px;
+      --relics: clamp(34px, 5.2cqh, 44px);
     }
     > .duel-main {
       position: absolute;
       inset: 0;
+      /* It lies over the relics and the card panel: only its own parts take taps (the :where() below), not the room between. */
+      pointer-events: none;
     }
     .field-wrap {
       padding-bottom: var(--order);
@@ -699,6 +704,17 @@ $ratio: 1.447;
       align-items: center;
       justify-content: center;
       overflow: auto hidden;
+
+      > .active-curse-strip {
+        max-width: calc(4.4 * var(--relics));
+      }
+      > .active-relic-strip > button,
+      > .active-curse-strip > button {
+        flex: 0 0 calc(var(--relics) - 4px);
+        width: calc(var(--relics) - 4px);
+        height: calc(var(--relics) - 4px);
+        min-height: 0;
+      }
     }
     > .inspection {
       @include cut.corners(13px);

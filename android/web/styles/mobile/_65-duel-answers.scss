@@ -51,6 +51,15 @@ $duel: ".duel:not(.cpu-watch):not(#_):not(#_#_)";
       font-size: 12px;
       color: palette.$text;
     }
+    .pick-count {
+      padding: 1px 7px;
+      color: palette.$ink;
+      background: palette.$action;
+
+      &.enough {
+        background: palette.$blue;
+      }
+    }
     b,
     strong {
       font-size: 14px;
@@ -314,6 +323,57 @@ $duel: ".duel:not(.cpu-watch):not(#_):not(#_#_)";
     .zone:is(.target-picked, .reaction-picked) {
       background: palette.$action;
       box-shadow: 0 0 0 3px palette.$action;
+    }
+    /* A chosen card of several: another colour than the ones still to choose, and a tick. */
+    .zone.selectable.target-picked {
+      background: palette.$blue;
+      border-color: palette.$blue;
+      outline: 0;
+      box-shadow: 0 0 0 3px palette.$blue;
+
+      &::after {
+        content: "✓";
+        position: absolute;
+        inset: 0 0 auto auto;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: max(20px, calc(var(--card-w) * 0.4));
+        height: max(20px, calc(var(--card-w) * 0.4));
+        font-size: max(14px, calc(var(--card-w) * 0.28));
+        font-weight: 700;
+        line-height: 1;
+        color: palette.$ink;
+        background: palette.$blue;
+        border: 0;
+        animation: none;
+      }
+    }
+  }
+  /* The same two states in the hand. */
+  .hand button.selectable {
+    outline: 3px solid palette.$action !important;
+    outline-offset: -3px;
+    box-shadow: none !important;
+
+    &.target-picked {
+      outline-color: palette.$blue !important;
+
+      &::after {
+        content: "✓";
+        position: absolute;
+        inset: 0 0 auto auto;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1;
+        color: palette.$ink;
+        background: palette.$blue;
+      }
     }
   }
   &:has(.field-reaction, .answer-row) .duel-turn-buttons {

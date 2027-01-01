@@ -48534,6 +48534,9 @@ dialog:has(.reward-tally)::backdrop,
 
 /* ---- Upright ---- */
 @media (orientation: portrait) {
+  :where(.duel:not(.cpu-watch) > .duel-main > *) {
+    pointer-events: auto;
+  }
   body:has(> .action-pop.docked) .duel:not(.cpu-watch, #_) > .inspection > .card-text {
     visibility: hidden;
   }
@@ -48562,11 +48565,13 @@ dialog:has(.reward-tally)::backdrop,
     );
   }
   .duel:not(.cpu-watch, #_):has(> .portrait-relics button) {
-    --relics: 34px;
+    --relics: clamp(34px, 5.2cqh, 44px);
   }
   .duel:not(.cpu-watch, #_) > .duel-main {
     position: absolute;
     inset: 0;
+    /* It lies over the relics and the card panel: only its own parts take taps (the :where() below), not the room between. */
+    pointer-events: none;
   }
   .duel:not(.cpu-watch, #_) .field-wrap {
     padding-bottom: var(--order);
@@ -48672,6 +48677,16 @@ dialog:has(.reward-tally)::backdrop,
     align-items: center;
     justify-content: center;
     overflow: auto hidden;
+  }
+  .duel:not(.cpu-watch, #_) > .portrait-relics > .active-curse-strip {
+    max-width: calc(4.4 * var(--relics));
+  }
+  .duel:not(.cpu-watch, #_) > .portrait-relics > .active-relic-strip > button,
+  .duel:not(.cpu-watch, #_) > .portrait-relics > .active-curse-strip > button {
+    flex: 0 0 calc(var(--relics) - 4px);
+    width: calc(var(--relics) - 4px);
+    height: calc(var(--relics) - 4px);
+    min-height: 0;
   }
   .duel:not(.cpu-watch, #_) > .inspection {
     border-radius: 0;
@@ -54587,6 +54602,16 @@ body.toss-animating .lesson-coach {
   font-size: 12px;
   color: #f6f4fb;
 }
+.duel:not(.cpu-watch):not(#_):not(#_#_) .reaction-context .pick-count,
+.duel:not(.cpu-watch):not(#_):not(#_#_) .duel-main > .field-selection.field-hint > .field-selection-panel .pick-count {
+  padding: 1px 7px;
+  color: #1c1e2b;
+  background: #ffbf9f;
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_) .reaction-context .pick-count.enough,
+.duel:not(.cpu-watch):not(#_):not(#_#_) .duel-main > .field-selection.field-hint > .field-selection-panel .pick-count.enough {
+  background: #a9cff9;
+}
 .duel:not(.cpu-watch):not(#_):not(#_#_) .reaction-context b,
 .duel:not(.cpu-watch):not(#_):not(#_#_) .reaction-context strong,
 .duel:not(.cpu-watch):not(#_):not(#_#_) .duel-main > .field-selection.field-hint > .field-selection-panel b,
@@ -54852,6 +54877,58 @@ body.toss-animating .lesson-coach {
 .duel:not(.cpu-watch):not(#_):not(#_#_):has(.field-reaction, .answer-row) .mat .zone:is(.target-picked, .reaction-picked) {
   background: #ffbf9f;
   box-shadow: 0 0 0 3px #ffbf9f;
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_):has(.field-reaction, .answer-row) .mat {
+  /* A chosen card of several: another colour than the ones still to choose, and a tick. */
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_):has(.field-reaction, .answer-row) .mat .zone.selectable.target-picked {
+  background: #a9cff9;
+  border-color: #a9cff9;
+  outline: 0;
+  box-shadow: 0 0 0 3px #a9cff9;
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_):has(.field-reaction, .answer-row) .mat .zone.selectable.target-picked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: max(20px, var(--card-w) * 0.4);
+  height: max(20px, var(--card-w) * 0.4);
+  font-size: max(14px, var(--card-w) * 0.28);
+  font-weight: 700;
+  line-height: 1;
+  color: #1c1e2b;
+  background: #a9cff9;
+  border: 0;
+  animation: none;
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_) {
+  /* The same two states in the hand. */
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_) .hand button.selectable {
+  outline: 3px solid #ffbf9f !important;
+  outline-offset: -3px;
+  box-shadow: none !important;
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_) .hand button.selectable.target-picked {
+  outline-color: #a9cff9 !important;
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_) .hand button.selectable.target-picked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1c1e2b;
+  background: #a9cff9;
 }
 .duel:not(.cpu-watch):not(#_):not(#_#_):has(.field-reaction, .answer-row) .duel-turn-buttons {
   visibility: hidden;

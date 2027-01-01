@@ -11824,6 +11824,29 @@ function dragTribute(m) {
   return t?.complete ? { type: R.SELECT_TRIBUTE, indicies: [t.index] } : null;
 }
 
+// True for a choice made on the board that only Confirm answers: Tributes and picks of more than one card. On a touch
+// screen a single target too: the first tap is also the only way to read the card there.
+function picksWait(pending) {
+  return (
+    (pending.type === M.SELECT_TRIBUTE ||
+      (pending.type === M.SELECT_CARD &&
+        (pending.max > 1 || matchMedia("(pointer: coarse)").matches))) &&
+    pending.selects.every(boardEntry)
+  );
+}
+// How many of the cards such a choice needs are picked, "1/2"; a monster may count as two Tributes.
+function pickCount(pending) {
+  if (!picksWait(pending)) return "";
+  const picked = [...pickSet].reduce(
+      (total, i) => total + (pending.selects[i].release_param || 1),
+      0,
+    ),
+    range =
+      pending.type === M.SELECT_TRIBUTE || pending.min === pending.max
+        ? pending.min
+        : `${pending.min}–${pending.max}`;
+  return `<b class="pick-count${picked >= pending.min ? " enough" : ""}" data-no-i18n>${picked}/${range}</b>`;
+}
 // Double tap on a card just picked in a "choose up to N" selection confirms it when valid (PlaNow, Dec 20; see stageChoice).
 let lastPick = null;
 // Answers a selection prompt by toggling or confirming the card with index n.
@@ -11857,8 +11880,12 @@ function chooseTarget(index, direct = false) {
       entry,
     );
 
+  // Tributes, and any choice of several cards on the board, wait for Confirm, so a slip of the finger can be taken back
+  // (user, 2027-01-01). On a touch screen a quick second tap takes the card back too, instead of confirming.
+  const waits = picksWait(pending);
   if (pickSet.has(index)) {
     if (
+      !(waits && matchMedia("(pointer: coarse)").matches) &&
       lastPick &&
       lastPick.n === index &&
       lastPick.key === promptKey() &&
@@ -11879,6 +11906,7 @@ function chooseTarget(index, direct = false) {
   }
 
   if (
+    !waits &&
     pickSet.size === pending.max &&
     materialStatus(pending, pickSet, engine, M).valid
   )
@@ -14989,7 +15017,8 @@ function promptMarkup(pending) {
   const entries = selectionEntries(pending),
     onField = entries.filter((x) => fieldEntry(x.c));
 
-  if (normalTributeSelection(pending)) return "";
+  if (normalTributeSelection(pending))
+    return `<div class="field-selection field-hint"><div class="field-selection-panel" role="status"><strong>Choose tributes</strong>${pickCount(pending)}</div></div>`;
 
   // On-field picks show the card's own hint when it has one, e.g. Riryoku's "Select the monster to halve its ATK".
   // Field and own-hand cards are picked where they are (user, 2026-11-15). A window opens only when some choices are
@@ -15013,14 +15042,14 @@ function promptMarkup(pending) {
       const tag = relicTag(pending);
       // Ritual materials always show the running Level total, also when none is in the hand (Discord Dec 28, TimeLord).
       if (!fromHand && pending.type !== M.SELECT_SUM)
-        return hint || tag
-          ? `<div class="field-selection field-hint"><div class="field-selection-panel">${tag}${hint ? `<strong>${esc(hint)}</strong>` : ""}</div></div>`
+        return hint || tag || picksWait(pending)
+          ? `<div class="field-selection field-hint"><div class="field-selection-panel" role="status">${tag}${hint || picksWait(pending) ? `<strong>${esc(label)}</strong>` : ""}${pickCount(pending)}</div></div>`
           : "";
       const status = materialStatus(pending, pickSet, engine, M).text,
         top = onBoard.some((x) => fieldEntry(x.c) && x.c.controller !== 0)
           ? ""
           : " hand-pick";
-      return `<div class="field-selection field-hint${top}"><div class="field-selection-panel" role="status">${tag}<strong>${esc(label)}${pickSet.size ? " · " + pickSet.size + " selected" : ""}</strong>${status ? `<small class="selection-status">${esc(status)}</small>` : ""}</div></div>`;
+      return `<div class="field-selection field-hint${top}"><div class="field-selection-panel" role="status">${tag}<strong>${esc(label)}${!picksWait(pending) && pickSet.size ? " · " + pickSet.size + " selected" : ""}</strong>${pickCount(pending)}${status && !picksWait(pending) ? `<small class="selection-status">${esc(status)}</small>` : ""}</div></div>`;
     }
     return `<div class="field-selection"><div class="field-selection-panel">${relicTag(pending)}<strong>${esc(label)}${pickSet.size ? " · " + pickSet.size + " selected" : ""}</strong><div class="off-field-options">${entries.map(({ c: entry, i }) => (targetKnown(entry) ? cardButton(entry.code, `data-target="${i}"`, pickSet.has(i)).replace(/<img[^>]*>/, (tag) => tag + placeBadge(entry)) : `<button class="cardbtn ${pickSet.has(i) ? "selected" : ""}" data-target="${i}"><img src="assets/card-back.jpg">${placeBadge(entry)}<span>Hidden card</span></button>`)).join("")}</div></div><div class="selection-actions">${selectionControls(pending)}</div></div>`;
   }
