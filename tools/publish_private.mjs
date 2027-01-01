@@ -345,7 +345,10 @@ async function main() {
   if (!has("--prepare")) await publish(data);
 }
 
-main().catch((error) => {
-  console.error("\n" + (error.message || error));
-  process.exitCode = 1;
-});
+// Ends the process itself: on Windows, connections left open by the checks kept it running.
+main()
+  .then(() => process.exit(0))
+  .catch((error) => {
+    console.error("\n" + (error.message || error));
+    process.exit(1);
+  });
