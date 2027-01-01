@@ -149,6 +149,7 @@ import {
   clearSearch,
   DECK_STATUS_OPTIONS,
   deselectIcon,
+  deckPartsMarkup,
   deckSearchButtons,
   splitDeckMarkup,
   saveDeckScroll,
@@ -3258,7 +3259,18 @@ export class TagUI {
         const ids = await this.session.request("peek-deck", id);
         this.dialog(
           "Opponent deck",
-          `<div class="cardgrid opponent-deck-grid">${ids.map((id) => `<button class="cardbtn" data-tag="inspect" data-id="${id}"><img src="${this.image(id)}"></button>`).join("")}</div>`,
+          deckPartsMarkup(
+            ids,
+            (id) => isExtraDeckCard(this.cardById(id)),
+            (list) =>
+              list
+                .map(
+                  (id) =>
+                    `<button class="cardbtn" data-tag="inspect" data-id="${id}"><img src="${this.image(id)}"></button>`,
+                )
+                .join(""),
+            { grid: "cardgrid opponent-deck-grid" },
+          ),
         );
       } else if (action === "choose") {
         this.view.run.opponent = id;

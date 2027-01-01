@@ -1,5 +1,6 @@
 // The deck editors' card panel (src/deck/deck-desk.js): which copies it counts and what its button does.
 import { test, expect } from "vitest";
+import { deckPartsMarkup } from "../../android/web/src/cards/card-search.js";
 import { deskCopies, deskMove } from "../../android/web/src/deck/deck-desk.js";
 import { deskCopy } from "../../android/web/src/deck/shared-desk.js";
 
@@ -25,4 +26,14 @@ test("a move takes a copy from the right side, whichever copy is in the panel", 
   expect(deskCopy(run, 0, "add")).toBe(2);
   expect(deskCopy(run, 1, "add")).toBe(-1);
   expect(deskCopy(run, 3, "add")).toBe(3);
+});
+
+test("a deck shows its Extra Deck apart, each part with its own count", () => {
+  const draw = (cards) => cards.join(" "),
+    isExtra = (card) => card > 100;
+  const text = (html) => html.replace(/<[^>]*>/g, "|").replace(/\|+/g, "|");
+  expect(text(deckPartsMarkup([1, 101, 2, 3], isExtra, draw))).toBe(
+    "|Main Deck |3|1 2 3|Extra Deck |1|101|",
+  );
+  expect(text(deckPartsMarkup([1, 2], isExtra, draw))).toBe("|1 2|");
 });

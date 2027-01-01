@@ -129,17 +129,6 @@ $wide: "(min-width: 700px) and (orientation: landscape)";
     text-align: center;
     background: palette.$blue;
   }
-  .cde-deck-head {
-    margin: 16px 0 8px;
-    font-size: 17px;
-    font-weight: 700;
-    text-align: left;
-
-    span {
-      font-weight: 400;
-      color: palette.$muted;
-    }
-  }
 }
 @media #{$phone} {
   .page.deck-desk:not(#_#_) > header {
@@ -225,6 +214,26 @@ $wide: "(min-width: 700px) and (orientation: landscape)";
 @media (orientation: landscape) and (max-height: 500px) {
   .page.deck-desk:not(#_#_) .tools > span:not(.online-chat-slot) {
     display: none;
+  }
+}
+
+/* ---- The Main Deck and the Extra Deck apart in one column (card-search.js deckPartsMarkup) ---- */
+.deck-part-head.deck-part-head {
+  margin: 18px 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: palette.$text;
+  text-align: left;
+  letter-spacing: 0;
+  text-transform: none;
+
+  &:first-child {
+    margin-top: 2px;
+  }
+  > span {
+    font-weight: 400;
+    color: palette.$muted;
   }
 }
 

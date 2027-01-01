@@ -219,7 +219,10 @@ export function refreshDeckDesk(page, desk) {
   const run = desk.run();
   const count = (pane) =>
     page.querySelector(`.desk-tabs [data-pane="${pane}"] b`);
-  count("In").textContent = run.selected.length;
+  // The Extra Deck has its own count, over its cards.
+  count("In").textContent = desk.isExtra
+    ? run.selected.filter((index) => !desk.isExtra(index)).length
+    : run.selected.length;
   count("Out").textContent =
     desk.outside?.() ?? run.pool.length - run.selected.length;
   // A new run, or a card that left the pool: start from the first card on the page.

@@ -3,7 +3,7 @@
 `tools/publish_private.mjs` puts the installable game and its online servers (cloud saves, rooms, replays, statistics) on
 your own Cloudflare account, free plan, behind a password.
 
-- **One public address.** `gate.mjs` answers only the sign-in form until the password is right. Every file goes through
+- **One public address.** `gate.mjs` answers only the sign-in form and the app's icon until the password is right. Every file goes through
   it (`run_worker_first`), preview addresses are off, and without the password secret it refuses everything.
 - **Servers without an address.** The three server Workers can be reached only through the gate, at `/online/rooms`,
   `/online/replays` and `/online/stats`. Being on the game's own address, the sign-in covers them too.

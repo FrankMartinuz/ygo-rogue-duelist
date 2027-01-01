@@ -1030,6 +1030,7 @@ import {
   deckSplitColumns,
   splitStyle,
   isExtraDeckCard,
+  deckPartsMarkup,
   splitCounts,
 } from "./src/cards/card-search.js";
 
@@ -1562,11 +1563,11 @@ function runCardsMarkup(
       .map((i) => card(r.pool?.[i]))
       .filter(Boolean)
       .sort(frameLevelName),
-    main = cards.filter((c) => !isExtraDeckCard(c)),
-    extra = cards.filter((c) => isExtraDeckCard(c));
-  const grid = (list) =>
-    `<div class="cardgrid pile-inspection">${list.map((c) => `<div>${cardMarkup(c.id)}</div>`).join("")}</div>`;
-  return grid(main) + (extra.length ? `<h3>Extra Deck</h3>${grid(extra)}` : "");
+    tiles = (list) =>
+      list.map((c) => `<div>${cardMarkup(c.id)}</div>`).join("");
+  return deckPartsMarkup(cards, isExtraDeckCard, tiles, {
+    grid: "cardgrid pile-inspection",
+  });
 }
 const showRunDeckList = (r) => dialog("Your deck", runCardsMarkup(r));
 // A relic's choice window with View deck at its top right (choice-peek.js), and View collection where asked for (codey,
@@ -6240,11 +6241,9 @@ function renderDraft() {
     notes =
       (readOnly ? `<p class="deck-read-only">${readOnly}</p>` : "") +
       bossCurseNote(run, curseIconFile);
-  const extraView =
-    draftTab === "Extra" || soleFilter(deckSearches.draft?.frame) === "fusion";
   shell(
     "Build your deck",
-    `<div class="scroll draft-scroll">${modDeckSections("top", esc)}${inlineQuickTypes ? "" : quickTypes}<div class="draft-tabs deck-filter-row deck-sort-row${draftSplit ? " split" : ""}" ${draftSplit ? splitStyle(draftSplit).replace(/ data-split-deck="\d+"/, "") : ""}>${markAllMarkup()}<select data-draft-deck aria-label="Deck status">${DECK_STATUS_OPTIONS.map(([value, label]) => `<option value="${value}" ${value === draftDeck ? "selected" : ""}>${label}</option>`).join("")}</select><select data-draft-sort aria-label="Sort">${DRAFT_SORTS.map((sort) => `<option value="${sort}" ${sort === draftSort ? "selected" : ""}>${sort === "Default" ? "Card frame" : sort}</option>`).join("")}${modDeckSorts(draftSort, esc)}</select>${inlineQuickTypes ? quickTypes + deckBarInRow("draft", deckBarFiltered("draft") || draftFiltered()) : ""}${modDeckButtons(esc)}<button class="deck-deselect" data-do="deselect-all" aria-label="Deselect all" title="Deselect all" ${copy ? "disabled" : ""}>${deselectIcon}</button><span class="deck-traits-line">${draftTraitsMarkup(run)}</span></div>${notes ? `<div class="deck-notes">${notes}</div>` : ""}${bountyBanner(run)}${draftSplit ? `<div class="draft-card-scroll deck-split" ${splitStyle(draftSplit)}>${splitDeckPanes(run)}</div>` : `<div class="draft-card-scroll"><div class="cardgrid">${draftGridCards(run) || (extraView ? '<p class="muted">No Extra Deck cards yet. Fusion Monsters you get will appear here.</p>' : "")}</div></div>`}${modDeckSections("bottom", esc)}</div>`,
+    `<div class="scroll draft-scroll">${modDeckSections("top", esc)}${inlineQuickTypes ? "" : quickTypes}<div class="draft-tabs deck-filter-row deck-sort-row${draftSplit ? " split" : ""}" ${draftSplit ? splitStyle(draftSplit).replace(/ data-split-deck="\d+"/, "") : ""}>${markAllMarkup()}<select data-draft-deck aria-label="Deck status">${DECK_STATUS_OPTIONS.map(([value, label]) => `<option value="${value}" ${value === draftDeck ? "selected" : ""}>${label}</option>`).join("")}</select><select data-draft-sort aria-label="Sort">${DRAFT_SORTS.map((sort) => `<option value="${sort}" ${sort === draftSort ? "selected" : ""}>${sort === "Default" ? "Card frame" : sort}</option>`).join("")}${modDeckSorts(draftSort, esc)}</select>${inlineQuickTypes ? quickTypes + deckBarInRow("draft", deckBarFiltered("draft") || draftFiltered()) : ""}${modDeckButtons(esc)}<button class="deck-deselect" data-do="deselect-all" aria-label="Deselect all" title="Deselect all" ${copy ? "disabled" : ""}>${deselectIcon}</button><span class="deck-traits-line">${draftTraitsMarkup(run)}</span></div>${notes ? `<div class="deck-notes">${notes}</div>` : ""}${bountyBanner(run)}${draftSplit ? `<div class="draft-card-scroll deck-split" ${splitStyle(draftSplit)}>${splitDeckPanes(run)}</div>` : `<div class="draft-card-scroll">${draftGrid(run)}</div>`}${modDeckSections("bottom", esc)}</div>`,
     `<span class="route-lp deck-lp" title="Life Points"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span>${rewardDeckReturn ? btn("Back to rewards", "reward-return") : run.stage === "shop" ? deckShopButton() : ""}`,
     "deck-rework" + (inlineQuickTypes ? " deck-bar-in-row" : ""),
   );
@@ -6311,31 +6310,60 @@ const draftPage = (run) => ({
 // the finger). A full redraw (renderDraft: a tab, filter or sort change) lays the grid out again.
 let draftLayout = null;
 // Markup of the deck editor's card grid for the current page; keepLayout keeps the order while the player edits.
-function draftGridCards(run, keepLayout = false) {
+function draftGrid(run, keepLayout = false) {
   if (!keepLayout || !draftLayout) draftLayout = [...run.selected];
   const order = draftOrder(run.pool, draftLayout),
-    page = draftPage(run);
-  if (!stacksOn())
+    page = draftPage(run),
+    locked = !!fixedDeck(run, character());
+  const draw = (list, part) => {
+    const id = part === "extra" ? `${page.id}-extra` : page.id;
+    if (!stacksOn())
+      return pagedGrid(
+        id,
+        page.key,
+        list,
+        (i) => draftCard(run, i),
+        page.after,
+      );
+    const stacks = groupStacks(list, run, run.selected, stackLimit(run, card));
     return pagedGrid(
-      page.id,
+      id,
       page.key,
-      order,
-      (i) => draftCard(run, i),
+      stacks.order,
+      (i) =>
+        stackButton(draftCard(run, i), stacks.stack(i), {
+          attr: "data-pick",
+          locked,
+        }),
       page.after,
     );
-  const stacks = groupStacks(order, run, run.selected, stackLimit(run, card)),
-    locked = !!fixedDeck(run, character());
-  return pagedGrid(
-    page.id,
-    page.key,
-    stacks.order,
-    (i) =>
-      stackButton(draftCard(run, i), stacks.stack(i), {
-        attr: "data-pick",
-        locked,
-      }),
-    page.after,
+  };
+  return deckPartsMarkup(
+    order,
+    (i) => isExtraDeckCard(card(run.pool[i])),
+    draw,
+    {
+      count: draftPartCount(run, order),
+      empty:
+        draftTab === "Extra" ||
+        soleFilter(deckSearches.draft?.frame) === "fusion"
+          ? '<p class="muted">No Extra Deck cards yet. Fusion Monsters you get will appear here.</p>'
+          : "",
+    },
   );
+}
+// How many cards of each part (deckPartsMarkup) the open tab really holds: a card just moved keeps its tile until the
+// next full redraw, and no longer counts.
+function draftPartCount(run, order) {
+  const inDeck = new Set(run.selected);
+  return (part) =>
+    order.filter(
+      (i) =>
+        isExtraDeckCard(card(run.pool[i])) === (part === "extra") &&
+        (draftDeck === "In"
+          ? inDeck.has(i)
+          : draftDeck !== "Out" || !inDeck.has(i)),
+    ).length;
 }
 // A mod's Forbidden/Limited/Semi-Limited cards (deck-rules.json) wear the Ultimate Collector's limit icon.
 const withBanMark = (html, run, id) => {
@@ -6597,11 +6625,11 @@ function updateSplitPanes(run, scrolls) {
 
 // Stacks (deck-stacks.js) change shape on every tap, so the grid is rebuilt; every scroll position is put back.
 function updateStackedGrid(run) {
-  const grid = app.querySelector(".draft-card-scroll .cardgrid"),
+  const grid = app.querySelector(".draft-card-scroll"),
     scrollers = [...app.querySelectorAll(".draft-card-scroll,.draft-scroll")],
     tops = scrollers.map((scroller) => scroller.scrollTop);
   if (!grid) return;
-  redrawKeepingImages(grid, draftGridCards(run, true));
+  redrawKeepingImages(grid, draftGrid(run, true));
   scrollers.forEach((scroller, index) => (scroller.scrollTop = tops[index]));
   markGoldenCards(app, run);
 }
@@ -6633,12 +6661,19 @@ function updateDraft() {
   drawModDeckSections(app);
   if (draftSplit) updateSplitPanes(run, scrolls);
   else if (stacksOn()) updateStackedGrid(run);
-  else
+  else {
     document.querySelectorAll("[data-pick]").forEach((el) => {
       const active = run.selected.includes(+el.dataset.pick);
       el.classList.toggle("selected", active);
       el.setAttribute("aria-pressed", String(active));
     });
+    const count = draftPartCount(
+      run,
+      draftOrder(run.pool, draftLayout || run.selected),
+    );
+    for (const el of app.querySelectorAll("[data-deck-part]"))
+      el.textContent = count(el.dataset.deckPart);
+  }
   refreshDeckDesk(app.querySelector(".deck-desk"), deckDesk());
 }
 
@@ -18928,7 +18963,13 @@ async function action(a, el = { dataset: {} }, silent = false) {
     const cards = await command("peek-deck", +el.dataset.opponent);
     dialog(
       "Opponent deck",
-      `<div class="cardgrid opponent-deck-grid">${cards.map((id) => cardButton(id, `data-inspect="${id}"`)).join("")}</div>`,
+      deckPartsMarkup(
+        cards,
+        (id) => isExtraDeckCard(card(id)),
+        (list) =>
+          list.map((id) => cardButton(id, `data-inspect="${id}"`)).join(""),
+        { grid: "cardgrid opponent-deck-grid" },
+      ),
     );
     return;
   }

@@ -443,6 +443,30 @@ export function splitDeckMarkup(
 }
 // Fusion, Synchro, Xyz and Link: the cards the split's Extra Deck pane holds (extra-deck.js, the game's one rule).
 export { EXTRA_DECK_TYPES, isExtraDeckCard } from "../engine/extra-deck.js";
+// A list of cards with the Main Deck and the Extra Deck apart, each under its own title and count, as one column shows
+// them; without Extra Deck cards it is one plain grid. draw(list, part) gives the tiles of "main" or "extra"; count(part)
+// replaces the length of a part's list; `empty` fills a list without cards.
+export function deckPartsMarkup(
+  list,
+  isExtra,
+  draw,
+  { count = null, empty = "", grid = "cardgrid" } = {},
+) {
+  const extra = list.filter(isExtra);
+  if (!extra.length)
+    return `<div class="${grid}">${draw(list, "main") || empty}</div>`;
+  const part = (kind, title, cards) =>
+    cards.length
+      ? `<h3 class="deck-part-head">${title} <span data-deck-part="${kind}">${count?.(kind) ?? cards.length}</span></h3><div class="${grid}">${draw(cards, kind)}</div>`
+      : "";
+  return (
+    part(
+      "main",
+      "Main Deck",
+      list.filter((card) => !isExtra(card)),
+    ) + part("extra", "Extra Deck", extra)
+  );
+}
 // Real counts per pane when stacks fold copies into one tile; `deck` and `rest` are the unfolded lists.
 export function splitCounts(deck, rest, isExtra) {
   let extraCount = 0;

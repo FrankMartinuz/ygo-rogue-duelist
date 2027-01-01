@@ -25,6 +25,7 @@ import {
   splitStyle,
   deckSplitColumns,
   isExtraDeckCard,
+  deckPartsMarkup,
   splitCounts,
 } from "../cards/card-search.js";
 import {
@@ -293,17 +294,33 @@ export function deckCardsArea(ed, order, selected, cardMarkup, stack = null) {
     }
     return `<div class="draft-card-scroll deck-split" ${splitStyle(ed.deckSplit)}>${splitDeckMarkup(deckSide, rest, markup, ed.deckFilter === "Extra" || !!ed.deckExtraView, page, counts, isExtra)}</div>`;
   }
-  let cards;
-  if (stacking) {
-    const stacks = groupStacks(order, stack.run, chosen, stack.limit);
-    cards = pagedGrid(page.id, page.key, stacks.order, (i) =>
+  const draw = (list, part) => {
+    const id = part === "extra" ? `${page.id}-extra` : page.id;
+    if (!stacking) return pagedGrid(id, page.key, list, cardMarkup);
+    const stacks = groupStacks(list, stack.run, chosen, stack.limit);
+    return pagedGrid(id, page.key, stacks.order, (i) =>
       stackButton(cardMarkup(i), stacks.stack(i), {
         ...stack,
         ...(isPartners(i) ? stack.partner : null),
       }),
     );
-  } else cards = pagedGrid(page.id, page.key, order, cardMarkup);
-  return `<div class="draft-card-scroll"><div class="cardgrid">${cards || (ed.deckFilter === "Extra" || ed.deckExtraView ? '<p class="muted">No Extra Deck cards yet. Fusion Monsters you get will appear here.</p>' : "")}</div></div>`;
+  };
+  const isExtra = ed.deckIsExtra || (() => false);
+  return `<div class="draft-card-scroll">${deckPartsMarkup(
+    order,
+    isExtra,
+    draw,
+    {
+      // A Tag teammate's cards are shown, not owned.
+      count: (part) =>
+        order.filter((i) => !isPartners(i) && isExtra(i) === (part === "extra"))
+          .length,
+      empty:
+        ed.deckFilter === "Extra" || ed.deckExtraView
+          ? '<p class="muted">No Extra Deck cards yet. Fusion Monsters you get will appear here.</p>'
+          : "",
+    },
+  )}</div>`;
 }
 
 // One card button with its ATK/DEF (relic-aware, like solo) and NEW marker. `attrs` carries the host's tap action.

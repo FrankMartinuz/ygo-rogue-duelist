@@ -12,6 +12,7 @@ import {
   addedArchetypeLines,
 } from "../cards/card-inspection.js";
 import { isPartnerCopy } from "./deck-stacks.js";
+import { isExtraDeckCard } from "../engine/extra-deck.js";
 import { deckStats, modifiedCard } from "../relics/feedback-ui.js";
 
 const esc = (value) =>
@@ -28,6 +29,7 @@ export function deskCards({ run, lookup, image, info }) {
   const at = (index) =>
     modifiedCard(lookup(run().pool[index]), run(), index) || {};
   return {
+    isExtra: (index) => isExtraDeckCard(lookup(run().pool[index])),
     picture: (index) => image(run().pool[index]),
     title: (index) => at(index).name || "",
     brief: (index) => {

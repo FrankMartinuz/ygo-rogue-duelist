@@ -199,12 +199,17 @@ def build(root, out, templates, bundle_artwork=False, site=None):
         '<button id="retry-startup">Retry loading</button><button data-web-install>Save backups and offline settings</button>',
     )
     mobile.write_text(text, encoding="utf8")
-    # Export dedicated icons; the original game artwork is preserved.
-    with Image.open(root / "assets/img/zgo rogue iconArtboard 1.png") as source:
-        for size in [180, 192, 512]:
-            source.convert("RGBA").resize((size, size), Image.Resampling.LANCZOS).save(
-                out / f"icon-{size}.png"
-            )
+    # The installed app's own icon, drawn in tools/pwa/icon.svg; the game's artwork keeps its files.
+    with Image.open(templates / "icon.png") as source:
+        drawing = source.convert("RGB")
+    for size in [180, 192, 512]:
+        drawing.resize((size, size), Image.Resampling.LANCZOS).save(
+            out / f"icon-{size}.png"
+        )
+    # Android cuts a maskable icon to its own shape: the drawing stays inside the middle 80%.
+    masked = Image.new("RGB", (512, 512), drawing.getpixel((0, 0)))
+    masked.paste(drawing.resize((400, 400), Image.Resampling.LANCZOS), (56, 56))
+    masked.save(out / "icon-maskable-512.png")
     manifest = dict(
         id="./",
         name="Yu-Gi-Oh: Rogue Duelist",
@@ -218,6 +223,14 @@ def build(root, out, templates, bundle_artwork=False, site=None):
         icons=[
             dict(src=f"icon-{s}.png", sizes=f"{s}x{s}", type="image/png", purpose="any")
             for s in [192, 512]
+        ]
+        + [
+            dict(
+                src="icon-maskable-512.png",
+                sizes="512x512",
+                type="image/png",
+                purpose="maskable",
+            )
         ],
     )
     (out / "manifest.webmanifest").write_text(
@@ -225,7 +238,12 @@ def build(root, out, templates, bundle_artwork=False, site=None):
     )
     page = out / "index.html"
     text = (
-        page.read_text(encoding="utf8")
+        patch(
+            r'<link rel="icon" href="textures/AppIcon\.png" />',
+            '<link rel="icon" href="icon-192.png" />',
+            page.read_text(encoding="utf8"),
+            "index.html icon",
+        )
         .replace(
             "</head>",
             '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1c1e2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YGO Rogue"><link rel="stylesheet" href="pwa.css"></head>',

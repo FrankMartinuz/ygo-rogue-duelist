@@ -627,10 +627,11 @@ export class CPUDeckEditor {
         checks.length &&
           `<details class="${issues.errors.length ? "cde-checks-bad" : "cde-checks-ok"}"><summary>${issues.errors.length ? issues.errors.length + " deck checks" : "Deck size and copies OK"} · ${issues.warnings.length} UC restrictions</summary>${checks.map((message) => `<p>${esc(message)}</p>`).join("")}</details>`,
       ].filter(Boolean);
-    const extra = this.deck.extra.length
-        ? `<h3 class="cde-deck-head">Extra Deck <span>${this.deck.extra.length}</span></h3><div class="cardgrid">${this.deckTiles("extra")}</div>`
-        : "",
-      deckCards = `<div class="cardgrid">${this.deckTiles("main") || '<p class="muted">Add cards from All cards.</p>'}</div>${extra}`,
+    const part = (title, zone) =>
+        `<h3 class="deck-part-head">${title} <span>${this.deck[zone].length}</span></h3><div class="cardgrid">${this.deckTiles(zone)}</div>`,
+      deckCards = this.deck.extra.length
+        ? part("Main Deck", "main") + part("Extra Deck", "extra")
+        : `<div class="cardgrid">${this.deckTiles("main") || '<p class="muted">Add cards from All cards.</p>'}</div>`,
       poolCards =
         '<i data-list-end="start"></i><div class="cardgrid cde-library"></div><i data-list-end="end"></i>';
     const area = split

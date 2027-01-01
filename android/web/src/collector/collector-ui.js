@@ -1829,7 +1829,7 @@ export class CollectorUI {
             {
               key: "deck",
               label: "Deck",
-              count: deck.main.length + deck.extra.length,
+              count: deck.main.length,
               active: !side,
             },
             {

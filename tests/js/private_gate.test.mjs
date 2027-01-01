@@ -1,6 +1,7 @@
 // The private copy's gate (hosting/gate.mjs): nothing without a password, everything with it.
 import { expect, test } from "vitest";
 import gate from "../../hosting/gate.mjs";
+import { ICONS } from "../../hosting/icons.mjs";
 
 const SITE = "https://sala.example.workers.dev",
   OWNER = "owner-password-for-tests",
@@ -41,6 +42,31 @@ test("refuses files and servers without a valid cookie", async () => {
       expect(response.status).toBe(401);
       expect(await response.text()).not.toContain("file");
     }
+});
+
+test("gives the app's icon, and only that, to a phone without the cookie", async () => {
+  for (const path of ICONS) {
+    expect(await (await get(path)).text()).toBe("file " + path);
+    expect(
+      (
+        await get(
+          path,
+          {},
+          environment({ ACCESS_PASSWORD: "", FRIEND_PASSWORD: "" }),
+        )
+      ).status,
+    ).toBe(503);
+  }
+  for (const path of [
+    "/icon.png",
+    "/textures/AppIcon.png",
+    "/icon-180.png/../index.html",
+    "/icon-180.png%2f..%2findex.html",
+  ])
+    expect((await get(path)).status).toBe(401);
+  expect(await (await get("/", { Accept: "text/html" })).text()).toContain(
+    'rel="apple-touch-icon" href="/icon-180.png"',
+  );
 });
 
 test("stays closed without a password secret or with a short one", async () => {

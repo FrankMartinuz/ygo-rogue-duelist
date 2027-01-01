@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#1c1e2b"/>
+  <g transform="translate(512 512) scale(1.28) translate(-512 -512)">
+  <g stroke="#1c1e2b" stroke-width="20" stroke-linejoin="round">
+    <path transform="rotate(-17 512 860)" d="M340 236H632L692 296V730H400L340 670Z" fill="#a9cff9"/>
+    <path transform="rotate(17 512 860)" d="M332 236H624L684 296V730H392L332 670Z" fill="#cfbff7"/>
+  </g>
+  <path d="M308 204H644L716 276V820H380L308 748Z" fill="#f7dfa0" stroke="#1c1e2b" stroke-width="24" stroke-linejoin="round"/>
+  <clipPath id="c"><path d="M344 240H629L680 291V784H395L344 733Z"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect x="300" y="200" width="424" height="640" fill="#3f5684"/>
+    <circle cx="512" cy="430" r="104" fill="#ffbf9f"/>
+    <path d="M300 530L420 400L512 500L604 400L724 530V840H300Z" fill="#272a3b"/>
+    <path d="M300 530H724V840H300Z" fill="#353950"/>
+    <path d="M486 530H538L664 800H360Z" fill="#f6f4fb"/>
+    <path d="M507 560H517L520 610H504ZM502 640H522L527 704H497ZM494 736H530L537 800H487Z" fill="#7a4c46"/>
+  </g>
+  </g>
+</svg>

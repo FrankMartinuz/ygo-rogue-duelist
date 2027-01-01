@@ -19,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
+import { ICONS } from "../hosting/icons.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
   HOME = path.join(ROOT, "local/private-site"),
@@ -39,7 +40,7 @@ const FILES = [
   "/sw.js",
   "/manifest.webmanifest",
   "/multiplayer-config.json",
-  "/icon-180.png",
+  "/live-version.json",
 ];
 const args = process.argv.slice(2),
   has = (flag) => args.includes(flag),
@@ -186,7 +187,7 @@ function build(site) {
 }
 
 // Asks `site` for each path without a password, with a wrong one and with the right one. Returns what is wrong.
-async function problems(site, password, paths) {
+async function problems(site, password, paths, open = []) {
   const wrong = [],
     get = (url, headers = {}) =>
       fetch(site + url, { redirect: "manual", headers });
@@ -206,6 +207,10 @@ async function problems(site, password, paths) {
       const { status } = await get(url, headers);
       if (status !== 401) wrong.push(`${url} without a password: ${status}`);
     }
+  for (const url of open) {
+    const { status } = await get(url);
+    if (status !== 200) wrong.push(`${url}, the app's icon: ${status}`);
+  }
   const refused = await signIn("wrong-password-for-a-test");
   if (refused.status !== 401 || refused.headers.get("set-cookie"))
     wrong.push("a wrong password is not refused");
@@ -220,10 +225,10 @@ async function problems(site, password, paths) {
   return wrong;
 }
 // A new address and new secrets take a little while to reach every server.
-async function check(site, password, paths) {
+async function check(site, password, paths, open) {
   let wrong = [];
   for (let attempt = 0; attempt < 12; attempt++) {
-    wrong = await problems(site, password, paths).catch((error) => [
+    wrong = await problems(site, password, paths, open).catch((error) => [
       String(error.cause?.message || error.message),
     ]);
     if (!wrong.length) return;
@@ -277,7 +282,7 @@ async function publish(data) {
     }
     say("The game");
     deploy(BUILD);
-    await check(data.site, data.owner, FILES);
+    await check(data.site, data.owner, FILES, ICONS);
     await check(data.site, data.friend, ["/index.html"]);
   } catch (error) {
     // An update that failed for another reason leaves the protected copy as it is.
@@ -312,7 +317,7 @@ async function main() {
     return;
   }
   if (has("--check")) {
-    await check(value("--site") || data.site, data.owner, FILES);
+    await check(value("--site") || data.site, data.owner, FILES, ICONS);
     console.log("Closed without the password, open with it.");
     return;
   }
