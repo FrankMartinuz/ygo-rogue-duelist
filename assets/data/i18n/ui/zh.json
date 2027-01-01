@@ -8198,5 +8198,6 @@
  "Used Autobattle: cannot be imported": "已使用自动战斗：无法导入",
  "AFK? Change a card or press Ready · {0} left": "挂机了吗？请更换卡片或点击准备 · 剩余{0}",
  "AFK limit {0} min": "挂机限制 {0} 分钟",
- "AFK while building the deck": "构筑卡组时挂机"
+ "AFK while building the deck": "构筑卡组时挂机",
+ "Victory by the effect of \"Gun\"": "因「枪」的效果胜利"
 }

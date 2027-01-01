@@ -351,7 +351,7 @@ import { installVectorBackgrounds } from "./src/cosmetics/vector-backgrounds.js"
 import { installAmbientClock } from "./src/audio/ambient-clock.js";
 
 import { play3DToss, tossPair, diceOwners } from "./src/duel/toss-3d.js";
-import { summonShare } from "./src/duel/summon-pace.js";
+import { discardShare, summonShare } from "./src/duel/summon-pace.js";
 import {
   playWheelSpin,
   coinCallLabel,
@@ -1267,6 +1267,7 @@ import {
   archetypeNames,
   visibleInspection,
 } from "./src/dual-screen/dual-screen-model.js";
+import { createThumbnails } from "./src/dual-screen/card-thumbnails.js";
 import {
   installDualScreen,
   showSnapshotExport,
@@ -10760,7 +10761,9 @@ async function startDuel(resume = false, opponent = null) {
     await card.ready();
     screen = "duel";
     duelEnding = false;
-    preview = state.run.pool[0];
+    // A card in your hand, never just the first one you own (itch.io, 2026-12-31: a card nobody had drawn was shown).
+    preview = snapshot.players[0].hand[0]?.code ?? 0;
+    previewLocation = null;
     if (resume) {
       engine.visuals = [];
       render();
@@ -13123,6 +13126,7 @@ async function playDuelCues(playerAction = false, answered = false) {
         quick,
         owner: presentationOwner,
         legendaryShown,
+        previous: cues.slice(0, index),
         next: cues.slice(index + 1),
         merged,
       }))
@@ -13202,6 +13206,7 @@ async function playDuelCue(
     quick = false,
     owner,
     legendaryShown,
+    previous = [],
     next = [],
     merged = new Set(),
   },
@@ -13531,7 +13536,7 @@ async function playDuelCue(
     quick,
     owner,
     motion,
-    share: summonShare(cue, next, engine.pending),
+    share: summonShare(cue, next, engine.pending) * discardShare(cue, previous),
   });
 }
 
@@ -25015,7 +25020,19 @@ function dualRunData(r, ch) {
   dualRunCache = { owner: r, stamp, data };
   return data;
 }
+const dualThumbnail = createThumbnails();
+// The second screen's data, with a small picture for a selected card whose own one it cannot read (a mod's card).
 function readDualSnapshot(full = false) {
+  const c = collectDualSnapshot(full);
+  if (!c.selected?.name) return c;
+  const small = dualThumbnail(
+    c.selected.id
+      ? standardImage(c.selected.id)
+      : app.querySelector(".duel > .inspection img")?.getAttribute("src"),
+  );
+  return small ? { ...c, selected: { ...c.selected, art: small } } : c;
+}
+function collectDualSnapshot(full) {
   const c = { screen };
   // Online/Tag/Hotseat: a card reader only, using the original player-visible inspection.
   // No online engine state, deck/hand inventory, graveyard or copy export flows through the companion.

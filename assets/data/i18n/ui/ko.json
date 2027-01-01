@@ -8198,5 +8198,6 @@
  "Used Autobattle: cannot be imported": "자동 전투 사용됨: 가져올 수 없음",
  "AFK? Change a card or press Ready · {0} left": "자리 비움? 카드를 바꾸거나 준비를 누르세요 · {0} 남음",
  "AFK limit {0} min": "자리 비움 제한 {0}분",
- "AFK while building the deck": "덱 구성 중 자리 비움"
+ "AFK while building the deck": "덱 구성 중 자리 비움",
+ "Victory by the effect of \"Gun\"": "\"총\"의 효과에 의한 승리"
 }

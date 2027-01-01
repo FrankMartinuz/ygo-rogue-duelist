@@ -8202,5 +8202,6 @@
  "Used Autobattle: cannot be imported": "オートバトル使用済み：インポートできません",
  "AFK? Change a card or press Ready · {0} left": "離席中？カードを変更するか準備完了を押してください · 残り{0}",
  "AFK limit {0} min": "離席制限 {0}分",
- "AFK while building the deck": "デッキ構築中に離席"
+ "AFK while building the deck": "デッキ構築中に離席",
+ "Victory by the effect of \"Gun\"": "「銃」の効果による勝利"
 }

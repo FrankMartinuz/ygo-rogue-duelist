@@ -8117,5 +8117,6 @@
  "Used Autobattle: cannot be imported": "Otomatik Savaş kullanıldı: içe aktarılamaz",
  "AFK? Change a card or press Ready · {0} left": "AFK mısın? Bir kart değiştir veya Hazır'a bas · {0} kaldı",
  "AFK limit {0} min": "AFK sınırı {0} dk",
- "AFK while building the deck": "Deste kurarken AFK"
+ "AFK while building the deck": "Deste kurarken AFK",
+ "Victory by the effect of \"Gun\"": "\"Silah\" etkisiyle zafer"
 }

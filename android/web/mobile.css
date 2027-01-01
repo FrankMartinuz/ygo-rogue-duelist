@@ -17680,7 +17680,7 @@ dialog:has(> .reward-tally) {
   max-height: calc(var(--modal-viewport-height, 100vh) - 24px);
   max-height: calc(var(--modal-viewport-height, 100dvh) - 24px);
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: hidden auto;
 }
 
 .reward-tally {
@@ -17706,7 +17706,12 @@ dialog:has(> .reward-tally) {
   min-height: 0;
 }
 
+/* Personal bests and notices can make the window taller than a phone in landscape: it scrolls, and Continue stays at its
+   bottom edge. It used to be cut off there, and the run could not go on (Discord, 2027-01-01). */
 .reward-tally > button {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   flex-shrink: 0;
   min-height: 44px;
   font-size: 20px;

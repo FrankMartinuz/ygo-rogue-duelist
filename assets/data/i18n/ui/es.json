@@ -8166,5 +8166,6 @@
  "Used Autobattle: cannot be imported": "Usó el combate automático: no se puede importar",
  "AFK? Change a card or press Ready · {0} left": "¿Ausente? Cambia una carta o pulsa Listo · quedan {0}",
  "AFK limit {0} min": "Límite de ausencia {0} min",
- "AFK while building the deck": "Ausente durante la construcción del Deck"
+ "AFK while building the deck": "Ausente durante la construcción del Deck",
+ "Victory by the effect of \"Gun\"": "Victoria por el efecto de \"Pistola\""
 }

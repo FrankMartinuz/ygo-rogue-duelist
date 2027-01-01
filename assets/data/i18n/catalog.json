@@ -46804,5 +46804,11 @@
   "en": "AFK while building the deck",
   "kind": "exact",
   "ctx": "Draft Quick Match AFK check (2027-01-01)"
+ },
+ {
+  "group": "ui",
+  "en": "Victory by the effect of \"Gun\"",
+  "kind": "exact",
+  "ctx": "The defeat text when Gun wins the Duel (2027-01-01)"
  }
 ]

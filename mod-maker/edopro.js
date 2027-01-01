@@ -254,9 +254,16 @@ export function edoproCard(row) {
       attribute: row.attribute,
       setcodes: row.setcodes || [],
       ...(row.alias ? { alias: row.alias } : {}),
-      ...(monster ? numbers.data : {}),
+      ...(monster ? numbers.data : trapMonsterNumbers(row)),
     },
   };
+}
+// A Trap that becomes a monster (Embodiment of Apophis) keeps its monster numbers for the duel engine, as the game's own
+// cards do; without them it was Summoned with 0 ATK/DEF (Farn Magi on Discord, 2027-01-01).
+function trapMonsterNumbers(row) {
+  return row.race
+    ? { level: row.level, attack: row.atk, defense: row.def }
+    : {};
 }
 
 // Real cards in the mod that have no archetypes get their official set codes (Makiki Maki on Discord, Dec 26): those of

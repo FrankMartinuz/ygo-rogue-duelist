@@ -52,6 +52,8 @@ def test_doppelganger_copies_5_deck_cards(run):
     given = g.acquire_relic(run, "doppelganger", random.Random(1))
     copies = [cid for cid in given if cid in deck]
     assert len(set(copies)) == relics_dec24b.DOPPELGANGER_CARDS
+    # Used up like Card Picker, so it cannot be sold afterwards (Sigma on Discord; user, 2026-12-31).
+    assert "doppelganger" not in run["artifacts"]
 
 
 def test_doppelganger_copies_the_previous_duels_deck(run):
