@@ -41461,7 +41461,7 @@
  },
  {
   "group": "relic",
-  "en": "Each time a card or effect resolves, apply its effect twice in a row. Costs are paid only once, and the second application uses the same targets. This applies to both players' cards and effects.",
+  "en": "Each time a card or effect resolves, apply its effect twice in a row. Costs are paid only once, and the second application uses the same targets. This applies to both players' cards and effects. Relic effects that do not start a Chain are not affected.",
   "kind": "exact",
   "ctx": "relic (relics_dec25)"
  },
@@ -41503,7 +41503,7 @@
  },
  {
   "group": "relic",
-  "en": "Each time a card or effect you control resolves, apply its effect twice in a row (costs are paid only once).",
+  "en": "Each time a card or effect you control resolves, apply its effect twice in a row (costs are paid only once). Relic effects that do not start a Chain are not affected.",
   "kind": "exact",
   "ctx": "relic (relics_dec25)"
  },
