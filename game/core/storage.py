@@ -394,6 +394,12 @@ def settings(saved=None):
         # Dec 23c: kept, or the next save of any setting turned Online chat back on.
         onlineChat=bool(saved.get("onlineChat", True)),
         spinEffects=bool(saved.get("spinEffects", True)),
+        # Duel phases on wide screens: the right column, between the fields, or both (src/duel/duel-panel.js).
+        phasePlace=(
+            saved.get("phasePlace")
+            if saved.get("phasePlace") in ("center", "both")
+            else "side"
+        ),
         orientation=(
             saved.get("orientation")
             if saved.get("orientation") in ("portrait", "landscape")

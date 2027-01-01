@@ -8275,5 +8275,10 @@
  "Request one copy fewer": "Minta satu salinan lebih sedikit",
  "{0} of {1} copies requested": "{0} dari {1} salinan diminta",
  "Partner’s Card": "Kartu Rekan Tim",
- "Card Requested": "Kartu Diminta"
+ "Card Requested": "Kartu Diminta",
+ "Duel Phases": "Fase Duel",
+ "Where the phases and the Battle and End turn buttons are.": "Letak fase serta tombol Battle dan Akhiri giliran.",
+ "On the right": "Di kanan",
+ "In the center": "Di tengah",
+ "Both": "Keduanya"
 }

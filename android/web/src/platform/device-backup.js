@@ -190,6 +190,7 @@ export const DEVICE_SETTINGS = [
   "notchSpace",
   "compatibilityMode",
   "orientation",
+  "phasePlace",
   "resolution",
   "fullscreen",
 ];

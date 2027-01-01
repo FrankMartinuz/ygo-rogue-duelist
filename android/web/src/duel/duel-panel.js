@@ -55,6 +55,36 @@ export function turnButtonsMarkup(open) {
   return `<div class="duel-turn-buttons">${second ? button(256, "Main Phase 2", "duel-battle") : button(8, "Battle", "duel-battle")}${button(512, "End turn", "duel-end")}</div>`;
 }
 
+// Where a wide screen shows the phases (Settings > Display): the column on the right, between the two fields, or both.
+export const PHASE_PLACES = [
+  ["side", "On the right"],
+  ["center", "In the center"],
+  ["both", "Both"],
+];
+export const phasePlace = (settings) =>
+  PHASE_PLACES.some(([place]) => place === settings?.phasePlace)
+    ? settings.phasePlace
+    : "side";
+
+/**
+ * The phase strip, once for each place it is shown in. `phases` lists [phase, short name, full name]; `lit` tells which
+ * one the duel is in. The strip between the fields ends with Battle and, apart from it, End turn. Upright screens always
+ * show the first strip alone, without those buttons (_56-duel-board.scss).
+ */
+export function phaseStripsMarkup(phases, lit, open, place) {
+  const strip = phases
+      .map(
+        ([phase, label, name]) =>
+          `<button data-phase="${phase}" class="${lit(phase) ? "active" : ""}" ${open(phase) ? "" : "disabled"}><span class="phase-short">${label}</span><span class="phase-full">${name}</span></button>`,
+      )
+      .join(""),
+    center = `<div class="phases center-phases">${strip}${turnButtonsMarkup(open)}</div>`;
+  return (
+    (place === "center" ? "" : `<div class="phases">${strip}</div>`) +
+    (place === "side" ? "" : center)
+  );
+}
+
 /** Puts a board card's action buttons in the card panel. False when the panel is not on screen. */
 export function dockActions(pop, source) {
   const panel = source.closest(".duel:not(.cpu-watch)")

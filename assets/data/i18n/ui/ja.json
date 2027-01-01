@@ -8356,5 +8356,10 @@
  "Request one copy fewer": "リクエストを1枚減らす",
  "{0} of {1} copies requested": "{1}枚中{0}枚をリクエスト中",
  "Partner’s Card": "チームメイトのカード",
- "Card Requested": "リクエスト済み"
+ "Card Requested": "リクエスト済み",
+ "Duel Phases": "デュエルのフェイズ表示",
+ "Where the phases and the Battle and End turn buttons are.": "フェイズと、バトル・ターン終了ボタンの位置。",
+ "On the right": "右側",
+ "In the center": "中央",
+ "Both": "両方"
 }

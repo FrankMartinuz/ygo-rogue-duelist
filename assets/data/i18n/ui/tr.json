@@ -8271,5 +8271,10 @@
  "Request one copy fewer": "Bir kopya eksik iste",
  "{0} of {1} copies requested": "{0} / {1} kopya istendi",
  "Partner’s Card": "Ortağın kartı",
- "Card Requested": "Kart istendi"
+ "Card Requested": "Kart istendi",
+ "Duel Phases": "Düello Aşamaları",
+ "Where the phases and the Battle and End turn buttons are.": "Aşamaların, Savaş ve Turu bitir düğmelerinin yeri.",
+ "On the right": "Sağda",
+ "In the center": "Ortada",
+ "Both": "İkisi de"
 }

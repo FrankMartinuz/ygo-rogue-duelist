@@ -8286,5 +8286,10 @@
  "Request one copy fewer": "اطلب نسخة أقل",
  "{0} of {1} copies requested": "النسخ المطلوبة: {0} من {1}",
  "Partner’s Card": "بطاقة زميلك",
- "Card Requested": "البطاقة مطلوبة"
+ "Card Requested": "البطاقة مطلوبة",
+ "Duel Phases": "مراحل المبارزة",
+ "Where the phases and the Battle and End turn buttons are.": "مكان المراحل وزري المعركة وإنهاء الدور.",
+ "On the right": "على اليمين",
+ "In the center": "في الوسط",
+ "Both": "كلاهما"
 }

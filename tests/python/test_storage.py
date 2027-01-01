@@ -105,3 +105,10 @@ def test_slot_summary_of_a_mod_timeline_keeps_its_bosses_only(save_dir):
     summary = storage.run_slots()[0]["run"]
     assert summary["length"] == 2
     assert summary["journey"] == {"duels": [{"boss": False}, {"boss": True}]}
+
+
+def test_settings_keep_a_known_place_for_the_duel_phases(save_dir):
+    for saved, kept in (("both", "both"), ("center", "center"), ("top", "side")):
+        storage.write(save_dir / "settings.json", {"phasePlace": saved})
+        assert storage.settings()["phasePlace"] == kept
+    assert storage.default_settings()["phasePlace"] == "side"

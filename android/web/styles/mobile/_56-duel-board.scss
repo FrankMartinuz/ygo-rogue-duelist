@@ -305,6 +305,11 @@ $ratio: 1.447;
       filter: none;
     }
   }
+  /* Battle and End turn stand in the strip only on wide screens that show it between the fields. */
+  .center-phases > .duel-turn-buttons,
+  .phases + .center-phases {
+    display: none;
+  }
   .hand {
     position: absolute;
     padding: 0;
@@ -971,6 +976,71 @@ $ratio: 1.447;
   }
   .action-pop.docked > button:not(#_) {
     min-height: clamp(38px, 6.2vh, 56px);
+  }
+}
+
+/* ---- Wide, with the phases between the two fields (Settings > Display > Duel Phases) ---- */
+@media (orientation: landscape) and (min-height: 560px) {
+  #{$duel}:is(.phases-center, .phases-both) {
+    --middle: clamp(30px, 4.6cqh, 44px);
+
+    .phases.center-phases {
+      position: static;
+      display: flex;
+      grid-area: 3 / 1 / 4 / -1;
+      flex-direction: row;
+      align-items: stretch;
+      width: auto;
+      gap: 5px;
+
+      > button {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        height: 100%;
+      }
+      /* End turn, kept apart, stands for it: next to Battle a slip of the hand would end the turn. */
+      > [data-phase="512"] {
+        display: none;
+      }
+      .phase-full {
+        display: none;
+      }
+      .phase-short {
+        display: inline;
+      }
+      > .duel-turn-buttons {
+        display: flex;
+        flex: none;
+        flex-direction: row;
+        gap: 5px;
+        width: auto;
+
+        > button {
+          width: auto;
+          flex: none;
+          min-width: 92px;
+          height: 100%;
+          padding: 0 12px;
+          font-size: clamp(11px, 1.8cqh, 16px);
+          font-weight: 600;
+          letter-spacing: 0;
+          text-shadow: none;
+          white-space: nowrap;
+        }
+        > .duel-end {
+          margin-left: 32px;
+        }
+      }
+    }
+  }
+  #{$duel}.phases-center {
+    .duel-tools-right > .duel-turn-buttons {
+      display: none;
+    }
+    .duel-tools-right > .duel-options-button {
+      margin-bottom: calc(100cqh - 2 * var(--pad) - 2 * var(--square) - 8px);
+    }
   }
 }
 

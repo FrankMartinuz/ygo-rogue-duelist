@@ -8352,5 +8352,10 @@
  "Request one copy fewer": "少请求一张",
  "{0} of {1} copies requested": "已请求{1}张中的{0}张",
  "Partner’s Card": "队友的卡片",
- "Card Requested": "已请求卡片"
+ "Card Requested": "已请求卡片",
+ "Duel Phases": "决斗阶段位置",
+ "Where the phases and the Battle and End turn buttons are.": "阶段以及战斗和结束回合按钮的位置。",
+ "On the right": "右侧",
+ "In the center": "中央",
+ "Both": "两者"
 }

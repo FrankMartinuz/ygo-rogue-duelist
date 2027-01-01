@@ -38,6 +38,7 @@ export const SETTINGS_RESET_KEYS = {
   ],
   display: [
     "orientation",
+    "phasePlace",
     "notchSpace",
     "textSize",
     "uiScale",

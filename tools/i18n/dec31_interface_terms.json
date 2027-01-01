@@ -143,7 +143,12 @@
   "{0} ms · direct": "{0} مللي ثانية · مباشر",
   "Room code {0}": "رمز الغرفة {0}",
   "Teammate lost connection. Waiting for them to return": "انقطع اتصال زميلك. في انتظار عودته",
-  "Opponent lost connection. Waiting for them to return": "انقطع اتصال خصمك. في انتظار عودته"
+  "Opponent lost connection. Waiting for them to return": "انقطع اتصال خصمك. في انتظار عودته",
+  "Duel Phases": "مراحل المبارزة",
+  "Where the phases and the Battle and End turn buttons are.": "مكان المراحل وزري المعركة وإنهاء الدور.",
+  "On the right": "على اليمين",
+  "In the center": "في الوسط",
+  "Both": "كلاهما"
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -289,7 +294,12 @@
   "{0} ms · direct": "{0} ms · direkt",
   "Room code {0}": "Raumcode {0}",
   "Teammate lost connection. Waiting for them to return": "Verbindung zum Teampartner verloren. Warte auf Rückkehr",
-  "Opponent lost connection. Waiting for them to return": "Verbindung zum Gegner verloren. Warte auf Rückkehr"
+  "Opponent lost connection. Waiting for them to return": "Verbindung zum Gegner verloren. Warte auf Rückkehr",
+  "Duel Phases": "Duellphasen",
+  "Where the phases and the Battle and End turn buttons are.": "Wo die Phasen und die Tasten für Battle und Zugende stehen.",
+  "On the right": "Rechts",
+  "In the center": "In der Mitte",
+  "Both": "Beides"
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -435,7 +445,12 @@
   "{0} ms · direct": "{0} ms · directa",
   "Room code {0}": "Código de sala {0}",
   "Teammate lost connection. Waiting for them to return": "Tu compañero perdió la conexión. Esperando a que vuelva",
-  "Opponent lost connection. Waiting for them to return": "Tu oponente perdió la conexión. Esperando a que vuelva"
+  "Opponent lost connection. Waiting for them to return": "Tu oponente perdió la conexión. Esperando a que vuelva",
+  "Duel Phases": "Fases del Duelo",
+  "Where the phases and the Battle and End turn buttons are.": "Dónde están las fases y los botones de Batalla y Terminar turno.",
+  "On the right": "A la derecha",
+  "In the center": "En el centro",
+  "Both": "Ambos"
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -581,7 +596,12 @@
   "{0} ms · direct": "{0} ms · directe",
   "Room code {0}": "Code de la salle {0}",
   "Teammate lost connection. Waiting for them to return": "Ton coéquipier a perdu la connexion. En attente de son retour",
-  "Opponent lost connection. Waiting for them to return": "Ton adversaire a perdu la connexion. En attente de son retour"
+  "Opponent lost connection. Waiting for them to return": "Ton adversaire a perdu la connexion. En attente de son retour",
+  "Duel Phases": "Phases du Duel",
+  "Where the phases and the Battle and End turn buttons are.": "Où se trouvent les phases et les boutons Battle et Fin du tour.",
+  "On the right": "À droite",
+  "In the center": "Au centre",
+  "Both": "Les deux"
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -727,7 +747,12 @@
   "{0} ms · direct": "{0} ms · langsung",
   "Room code {0}": "Kode ruang {0}",
   "Teammate lost connection. Waiting for them to return": "Koneksi rekan setim terputus. Menunggu kembali",
-  "Opponent lost connection. Waiting for them to return": "Koneksi lawan terputus. Menunggu kembali"
+  "Opponent lost connection. Waiting for them to return": "Koneksi lawan terputus. Menunggu kembali",
+  "Duel Phases": "Fase Duel",
+  "Where the phases and the Battle and End turn buttons are.": "Letak fase serta tombol Battle dan Akhiri giliran.",
+  "On the right": "Di kanan",
+  "In the center": "Di tengah",
+  "Both": "Keduanya"
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -873,7 +898,12 @@
   "{0} ms · direct": "{0} ms · diretta",
   "Room code {0}": "Codice della stanza {0}",
   "Teammate lost connection. Waiting for them to return": "Il compagno di squadra ha perso la connessione. In attesa del suo ritorno",
-  "Opponent lost connection. Waiting for them to return": "L'avversario ha perso la connessione. In attesa del suo ritorno"
+  "Opponent lost connection. Waiting for them to return": "L'avversario ha perso la connessione. In attesa del suo ritorno",
+  "Duel Phases": "Fasi del Duello",
+  "Where the phases and the Battle and End turn buttons are.": "Dove stanno le fasi e i pulsanti Battaglia e Termina il turno.",
+  "On the right": "A destra",
+  "In the center": "Al centro",
+  "Both": "Entrambe"
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -1019,7 +1049,12 @@
   "{0} ms · direct": "{0} ms · 直接接続",
   "Room code {0}": "ルームコード {0}",
   "Teammate lost connection. Waiting for them to return": "チームメイトの接続が切れました。復帰を待っています",
-  "Opponent lost connection. Waiting for them to return": "相手の接続が切れました。復帰を待っています"
+  "Opponent lost connection. Waiting for them to return": "相手の接続が切れました。復帰を待っています",
+  "Duel Phases": "デュエルのフェイズ表示",
+  "Where the phases and the Battle and End turn buttons are.": "フェイズと、バトル・ターン終了ボタンの位置。",
+  "On the right": "右側",
+  "In the center": "中央",
+  "Both": "両方"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -1165,7 +1200,12 @@
   "{0} ms · direct": "{0} ms · 직접 연결",
   "Room code {0}": "방 코드 {0}",
   "Teammate lost connection. Waiting for them to return": "팀원의 연결이 끊겼습니다. 돌아오기를 기다리는 중",
-  "Opponent lost connection. Waiting for them to return": "상대의 연결이 끊겼습니다. 돌아오기를 기다리는 중"
+  "Opponent lost connection. Waiting for them to return": "상대의 연결이 끊겼습니다. 돌아오기를 기다리는 중",
+  "Duel Phases": "듀얼 페이즈 위치",
+  "Where the phases and the Battle and End turn buttons are.": "페이즈와 배틀, 턴 종료 버튼의 위치입니다.",
+  "On the right": "오른쪽",
+  "In the center": "가운데",
+  "Both": "둘 다"
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1311,7 +1351,12 @@
   "{0} ms · direct": "{0} ms · direta",
   "Room code {0}": "Código da sala {0}",
   "Teammate lost connection. Waiting for them to return": "Seu parceiro perdeu a conexão. Aguardando o retorno",
-  "Opponent lost connection. Waiting for them to return": "Seu oponente perdeu a conexão. Aguardando o retorno"
+  "Opponent lost connection. Waiting for them to return": "Seu oponente perdeu a conexão. Aguardando o retorno",
+  "Duel Phases": "Fases do Duelo",
+  "Where the phases and the Battle and End turn buttons are.": "Onde ficam as fases e os botões Batalha e Encerrar turno.",
+  "On the right": "À direita",
+  "In the center": "No centro",
+  "Both": "Ambos"
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1457,7 +1502,12 @@
   "{0} ms · direct": "{0} ms · doğrudan",
   "Room code {0}": "Oda kodu {0}",
   "Teammate lost connection. Waiting for them to return": "Takım arkadaşının bağlantısı koptu. Dönmesi bekleniyor",
-  "Opponent lost connection. Waiting for them to return": "Rakibinin bağlantısı koptu. Dönmesi bekleniyor"
+  "Opponent lost connection. Waiting for them to return": "Rakibinin bağlantısı koptu. Dönmesi bekleniyor",
+  "Duel Phases": "Düello Aşamaları",
+  "Where the phases and the Battle and End turn buttons are.": "Aşamaların, Savaş ve Turu bitir düğmelerinin yeri.",
+  "On the right": "Sağda",
+  "In the center": "Ortada",
+  "Both": "İkisi de"
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1603,7 +1653,12 @@
   "{0} ms · direct": "{0} ms · 直连",
   "Room code {0}": "房间代码 {0}",
   "Teammate lost connection. Waiting for them to return": "队友已断线。正在等待其返回",
-  "Opponent lost connection. Waiting for them to return": "对手已断线。正在等待其返回"
+  "Opponent lost connection. Waiting for them to return": "对手已断线。正在等待其返回",
+  "Duel Phases": "决斗阶段位置",
+  "Where the phases and the Battle and End turn buttons are.": "阶段以及战斗和结束回合按钮的位置。",
+  "On the right": "右侧",
+  "In the center": "中央",
+  "Both": "两者"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1749,6 +1804,11 @@
   "{0} ms · direct": "{0} ms · 直連",
   "Room code {0}": "房間代碼 {0}",
   "Teammate lost connection. Waiting for them to return": "隊友已斷線。正在等待其返回",
-  "Opponent lost connection. Waiting for them to return": "對手已斷線。正在等待其返回"
+  "Opponent lost connection. Waiting for them to return": "對手已斷線。正在等待其返回",
+  "Duel Phases": "決鬥階段位置",
+  "Where the phases and the Battle and End turn buttons are.": "階段以及戰鬥和結束回合按鈕的位置。",
+  "On the right": "右側",
+  "In the center": "中央",
+  "Both": "兩者"
  }
 }

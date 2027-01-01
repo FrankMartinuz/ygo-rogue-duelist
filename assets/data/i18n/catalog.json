@@ -47728,5 +47728,35 @@
   "en": "Card Requested",
   "kind": "exact",
   "ctx": "partner-cards.js"
+ },
+ {
+  "group": "ui",
+  "en": "Duel Phases",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Where the phases and the Battle and End turn buttons are.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "On the right",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "In the center",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Both",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

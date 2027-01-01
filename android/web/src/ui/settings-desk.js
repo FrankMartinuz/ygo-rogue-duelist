@@ -146,6 +146,7 @@ const GROUPS = {
       "[data-japanese-names]",
     ],
     [
+      "[data-phase-place]",
       "[data-orientation]",
       "[data-notch-space]",
       "[data-fullscreen]",

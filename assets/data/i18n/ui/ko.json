@@ -8352,5 +8352,10 @@
  "Request one copy fewer": "요청을 1장 줄이기",
  "{0} of {1} copies requested": "{1}장 중 {0}장 요청함",
  "Partner’s Card": "팀원의 카드",
- "Card Requested": "카드 요청됨"
+ "Card Requested": "카드 요청됨",
+ "Duel Phases": "듀얼 페이즈 위치",
+ "Where the phases and the Battle and End turn buttons are.": "페이즈와 배틀, 턴 종료 버튼의 위치입니다.",
+ "On the right": "오른쪽",
+ "In the center": "가운데",
+ "Both": "둘 다"
 }

@@ -29,6 +29,7 @@ const SAVED_CONTROLS = {
   "#manual-response-window": "manualResponseWindow",
   "#cpu-delay": "cpuDelay",
   "[data-orientation]": "orientation",
+  "[data-phase-place]": "phasePlace",
   "[data-notch-space]": "notchSpace",
   "#text-size": "textSize",
   "#ui-scale": "uiScale",

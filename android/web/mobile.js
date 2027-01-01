@@ -610,6 +610,9 @@ import {
   panelExtras,
   syncHandCounts,
   turnButtonsMarkup,
+  PHASE_PLACES,
+  phasePlace,
+  phaseStripsMarkup,
 } from "./src/duel/duel-panel.js";
 import { lowerHandCard, raiseHandCard } from "./src/duel/hand-raise.js";
 import {
@@ -8999,9 +9002,23 @@ document.addEventListener("change", async (e) => {
   applyOrientation();
   await command("settings", state.settings);
 });
+// Duel phases on wide screens (a friend of the user, 2027-01-01): at the right, between the fields, or both. Phones always
+// have them between the fields, so the row stays away there.
+const WIDE_DUEL = "(orientation: landscape) and (min-height: 560px)";
+const phasePlaceSetting = () =>
+  matchMedia(WIDE_DUEL).matches
+    ? `<div class="set-row"><span class="set-text"><b>Duel Phases</b><small>Where the phases and the Battle and End turn buttons are.</small></span><select data-phase-place aria-label="Duel Phases">${PHASE_PLACES.map(([place, label]) => `<option value="${place}" ${phasePlace(state.settings) === place ? "selected" : ""}>${label}</option>`).join("")}</select></div>`
+    : "";
+document.addEventListener("change", async (e) => {
+  if (!e.target.matches("[data-phase-place]")) return;
+  state.settings.phasePlace = e.target.value;
+  if (screen === "duel") renderDuel();
+  await command("settings", state.settings);
+});
 // The display options group of the settings screen.
 const displaySettings = () =>
   orientationSetting() +
+  phasePlaceSetting() +
   settingToggle(
     "Notch Space",
     "Keep buttons clear of a phone notch or camera cutout.",
@@ -9238,6 +9255,7 @@ function duelSettingsMarkup() {
   const panes = {
     look:
       duelThemeSetting() +
+      phasePlaceSetting() +
       sizeSettings() +
       settingToggle(
         "Reduce Motion",
@@ -12720,14 +12738,22 @@ function renderDuel() {
   );
 
   rows.push(
-    `<div class="phases">${phases.map(([phase, label, name]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}><span class="phase-short">${label}</span><span class="phase-full">${name}</span></button>`).join("")}</div>`,
+    phaseStripsMarkup(
+      phases,
+      (phase) =>
+        phase === PHASE_BATTLE_START
+          ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2
+          : board.phase === phase,
+      phaseOpen,
+      phasePlace(state.settings),
+    ),
   );
 
   // patchHand's stand-in hand cards are not the template's, so the reconciler (duel-dom.js) would keep them for good.
   app.querySelectorAll(".hand-temp").forEach((node) => node.remove());
   renderDuelDOM(
     app,
-    `<div class="duel${table ? ` tag-table own-${table.active[0]} enemy-${table.active[1]}` : ""}"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.playerName || own.name)}${waitingName(table, 0)}</span>${handCountMarkup(handCount)}</div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.playerName || opponent.name)}${waitingName(table, 1)}</span><strong>${lpText(board.lp[1])}</strong>${handCountMarkup(board.players[1].hand.length)}</div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}">${waitingPortrait(table, 1)}${waitingPortrait(table, 0)}${turnOrderMarkup(table)}<div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}${boardAnswers(pending)}<div class="hand"${handStyle}>${board.players[0].hand
+    `<div class="duel${phasePlace(state.settings) === "side" ? "" : ` phases-${phasePlace(state.settings)}`}${table ? ` tag-table own-${table.active[0]} enemy-${table.active[1]}` : ""}"><aside class="inspection">${/* Bounty List: the current Bounty above the card details (real birb on Discord, Dec 16; user, Dec 19) */ bountyBanner(run).replace('class="bounty-banner"', 'class="bounty-banner duel-bounty"')}${previewMarkup()}</aside><div class="portrait-relics">${duelRelicRail()}</div><section class="duel-main"><div class="duel-particles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37 + 7) % 100}%;--y:${(i * 19 + 3) % 100}%;--delay:-${(i * 1.7).toFixed(2)}s;--duration:${10 + (i % 6)}s;--mote-steps:${2 * (10 + (i % 6))}"></i>`).join("")}</div><div class="lpbar"><div class="life"><strong>${lpText(board.lp[0])}</strong><span>${esc(own.playerName || own.name)}${waitingName(table, 0)}</span>${handCountMarkup(handCount)}</div><div class="turn">TURN<b>${displayTurn}</b>${tagUI?.room?.turnLimit ? `<small class="turn-limit" title="Turn limit">/${tagUI.room.turnLimit}</small>` : ""}</div>${finalCountdownChips()}<div class="life enemy"><span>${run.encore_active && !angryGrandpa(run) ? "World Champion" : esc(opponent.playerName || opponent.name)}${waitingName(table, 1)}</span><strong>${lpText(board.lp[1])}</strong>${handCountMarkup(board.players[1].hand.length)}</div></div><div class="field-wrap"><div class="enemy-hand">${board.players[1].hand.map((entry, i) => (engine.handRevealed?.(0, entry) ? `<button data-inspect="${entry.code}" data-preview="${entry.code}" data-location="1,${L.HAND},${i}" aria-label="Inspect revealed card"><img src="${image(entry.code)}" alt="${esc(engine.name(entry.code))}"></button>` : `<img src="${enemyBack}" alt="Hidden card">`)).join("")}</div><img class="field-character" src="assets/${opponent.sprite}">${run.fallen_routes?.[run.opponent] ? '<span class="uc-opponent-tag uc-field-tag" title="Ultimate Collector opponent">UC</span>' : ""}<img class="field-character own" data-do="duel-emotes" role="button" tabindex="0" aria-label="Send an emote" src="assets/${own.sprite}">${waitingPortrait(table, 1)}${waitingPortrait(table, 0)}${turnOrderMarkup(table)}<div class="mat">${rows.join("")}</div></div>${promptMarkup(pending)}${boardAnswers(pending)}<div class="hand"${handStyle}>${board.players[0].hand
       .map((entry, i) => {
         if (!entry) return "";
         if (!entry.code)

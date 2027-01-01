@@ -8265,5 +8265,10 @@
  "Request one copy fewer": "Eine Kopie weniger anfragen",
  "{0} of {1} copies requested": "{0} von {1} Kopien angefragt",
  "Partner’s Card": "Partnerkarte",
- "Card Requested": "Karte angefragt"
+ "Card Requested": "Karte angefragt",
+ "Duel Phases": "Duellphasen",
+ "Where the phases and the Battle and End turn buttons are.": "Wo die Phasen und die Tasten für Battle und Zugende stehen.",
+ "On the right": "Rechts",
+ "In the center": "In der Mitte",
+ "Both": "Beides"
 }

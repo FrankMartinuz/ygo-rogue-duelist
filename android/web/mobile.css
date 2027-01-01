@@ -48241,6 +48241,13 @@ dialog:has(.reward-tally)::backdrop,
   opacity: 1;
   filter: none;
 }
+.duel:not(.cpu-watch, #_) {
+  /* Battle and End turn stand in the strip only on wide screens that show it between the fields. */
+}
+.duel:not(.cpu-watch, #_) .center-phases > .duel-turn-buttons,
+.duel:not(.cpu-watch, #_) .phases + .center-phases {
+  display: none;
+}
 .duel:not(.cpu-watch, #_) .hand {
   position: absolute;
   padding: 0;
@@ -48933,6 +48940,67 @@ dialog:has(.reward-tally)::backdrop,
   }
   .action-pop.docked > button:not(#_) {
     min-height: clamp(38px, 6.2vh, 56px);
+  }
+}
+/* ---- Wide, with the phases between the two fields (Settings > Display > Duel Phases) ---- */
+@media (orientation: landscape) and (min-height: 560px) {
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) {
+    --middle: clamp(30px, 4.6cqh, 44px);
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases {
+    position: static;
+    display: flex;
+    grid-area: 3/1/4/-1;
+    flex-direction: row;
+    align-items: stretch;
+    width: auto;
+    gap: 5px;
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases > button {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases {
+    /* End turn, kept apart, stands for it: next to Battle a slip of the hand would end the turn. */
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases > [data-phase="512"] {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases .phase-full {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases .phase-short {
+    display: inline;
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases > .duel-turn-buttons {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    gap: 5px;
+    width: auto;
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases > .duel-turn-buttons > button {
+    width: auto;
+    flex: none;
+    min-width: 92px;
+    height: 100%;
+    padding: 0 12px;
+    font-size: clamp(11px, 1.8cqh, 16px);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-shadow: none;
+    white-space: nowrap;
+  }
+  .duel:not(.cpu-watch, #_):is(.phases-center, .phases-both) .phases.center-phases > .duel-turn-buttons > .duel-end {
+    margin-left: 32px;
+  }
+  .duel:not(.cpu-watch, #_).phases-center .duel-tools-right > .duel-turn-buttons {
+    display: none;
+  }
+  .duel:not(.cpu-watch, #_).phases-center .duel-tools-right > .duel-options-button {
+    margin-bottom: calc(100cqh - 2 * var(--pad) - 2 * var(--square) - 8px);
   }
 }
 /* ---- Chain prompts: a button like its neighbours; its colour tells the mode ---- */

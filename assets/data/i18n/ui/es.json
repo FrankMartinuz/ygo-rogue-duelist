@@ -8320,5 +8320,10 @@
  "Request one copy fewer": "Pedir una copia menos",
  "{0} of {1} copies requested": "{0} de {1} copias pedidas",
  "Partner’s Card": "Carta del compañero",
- "Card Requested": "Carta pedida"
+ "Card Requested": "Carta pedida",
+ "Duel Phases": "Fases del Duelo",
+ "Where the phases and the Battle and End turn buttons are.": "Dónde están las fases y los botones de Batalla y Terminar turno.",
+ "On the right": "A la derecha",
+ "In the center": "En el centro",
+ "Both": "Ambos"
 }

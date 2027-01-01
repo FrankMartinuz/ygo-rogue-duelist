@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   handCountMarkup,
   panelExtras,
+  phasePlace,
+  phaseStripsMarkup,
   turnButtonsMarkup,
 } from "../../android/web/src/duel/duel-panel.js";
 
@@ -22,6 +24,25 @@ describe("Battle and End turn buttons", () => {
   });
   it("are greyed when it is not the player's move", () => {
     expect(phases().match(/disabled/g)).toHaveLength(2);
+  });
+});
+
+describe("phase strips", () => {
+  const strips = (place) =>
+    phaseStripsMarkup(
+      [
+        [4, "MP1", "Main Phase 1"],
+        [8, "BP", "Battle Phase"],
+      ],
+      (phase) => phase === 4,
+      () => true,
+      place,
+    ).match(/class="phases[^"]*"/g);
+  it("stand where the setting says, at the right without one", () => {
+    expect(strips(phasePlace({}))).toEqual(['class="phases"']);
+    expect(strips("center")).toEqual(['class="phases center-phases"']);
+    expect(strips("both")).toHaveLength(2);
+    expect(phasePlace({ phasePlace: "elsewhere" })).toBe("side");
   });
 });
 
