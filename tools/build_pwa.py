@@ -137,18 +137,17 @@ def build(root, out, templates, bundle_artwork=False):
         "Web updates keep your saves. Export a backup before clearing browser data.",
     )
     text = patch(
-        r"""(?=\$\{btn\(\s*["']Credits["']\s*,\s*["']credits["']\s*\)\})""",
-        '<button id="web-app-options">Install, offline play &amp; save backups</button>',
+        r"""(?=deskRow\(\{\s*icon:\s*["']credits["'])""",
+        'deskRow({icon:"update",title:"Download the app",action:"web-app"})+',
         text,
-        "Settings › About buttons",
+        "Settings › About rows",
     )
-    marker = '<small style="padding-bottom:8px">Fan Experiment'
-    assert marker in text
-    text = text.replace(
-        marker,
-        '<button class="web-install-menu" data-web-install>Download the app</button>'
-        + marker,
-        1,
+    # Over the menu's scene, where styles/mobile/_57-title-menu.scss places it.
+    text = patch(
+        r"""(?=<div class="title-side">)""",
+        '<button class="web-install-menu" data-web-install>Download the app</button>',
+        text,
+        "main menu install button",
     )
     text = text.replace(
         "esc(e.message)",
@@ -172,8 +171,8 @@ def build(root, out, templates, bundle_artwork=False):
         start_url="./",
         scope="./",
         display="standalone",
-        background_color="#081923",
-        theme_color="#102936",
+        background_color="#1c1e2b",
+        theme_color="#1c1e2b",
         orientation="any",
         icons=[
             dict(src=f"icon-{s}.png", sizes=f"{s}x{s}", type="image/png", purpose="any")
@@ -188,7 +187,7 @@ def build(root, out, templates, bundle_artwork=False):
         page.read_text(encoding="utf8")
         .replace(
             "</head>",
-            '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#102936"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YGO Rogue"><link rel="stylesheet" href="pwa.css"></head>',
+            '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1c1e2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YGO Rogue"><link rel="stylesheet" href="pwa.css"></head>',
         )
         .replace("</body>", '<script type="module" src="pwa.js"></script></body>')
     )

@@ -369,7 +369,9 @@ $title: ".title:has(> .title-stage):not(#_)";
       grid-area: 3 / 2;
     }
     > .web-install-menu {
-      bottom: calc(100cqh - 100%);
+      position: relative;
+      grid-area: 1 / 1;
+      place-self: end start;
     }
   }
 }

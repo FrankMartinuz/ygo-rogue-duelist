@@ -90,7 +90,7 @@ const fs = require("node:fs");
         await shadowTest.command("new", { character: 0, slot });
       shadowTest.go("settings");
     });
-    await page.locator("#web-app-options").click();
+    await page.locator("[data-do=web-app]").click();
     await page.screenshot({ path: `pwa-${kind}-settings.png` });
     const downloadPromise = page.waitForEvent("download");
     await page.locator("#web-export").click();

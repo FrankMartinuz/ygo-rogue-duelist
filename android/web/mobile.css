@@ -49429,7 +49429,9 @@ body.toss-animating .lesson-coach {
     grid-area: 3/2;
   }
   .title:has(> .title-stage):not(#_) > .web-install-menu {
-    bottom: calc(100cqh - 100%);
+    position: relative;
+    grid-area: 1/1;
+    place-self: end start;
   }
 }
 @media (orientation: landscape) {

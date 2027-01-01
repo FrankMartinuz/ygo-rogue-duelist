@@ -17,9 +17,10 @@ const STORE = "ygo-offline-files",
 // Space always left free for saves; offline files give way to progress.
 const HEADROOM = 64 * 1024 * 1024;
 const root = new URL("./", self.location.href);
-const hashes = new Map(
-  FILES.map((path) => [new URL(path, root).href, HASHES[path]]),
-);
+// A file name can hold characters that mean something else in an address ("Anime Rule #2.png").
+const fileUrl = (path) =>
+  new URL(path.replace(/[%#?]/g, encodeURIComponent), root).href;
+const hashes = new Map(FILES.map((path) => [fileUrl(path), HASHES[path]]));
 const entry = (href, hash) => href + "?h=" + hash,
   metaKey = (name) => new URL("offline-meta/" + name, root).href;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -84,7 +85,7 @@ async function prune(keep) {
     needed = new Set();
   for (const manifest of keep)
     for (const path in manifest.hashes)
-      needed.add(entry(new URL(path, root).href, manifest.hashes[path]));
+      needed.add(entry(fileUrl(path), manifest.hashes[path]));
   for (const manifest of await manifests())
     if (!versions.has(manifest.version))
       await meta.delete(metaKey("manifest/" + manifest.version));
@@ -176,7 +177,7 @@ async function fill(source, added) {
       while (!failure && next < FILES.length) {
         const path = FILES[next++],
           hash = HASHES[path],
-          href = new URL(path, root).href,
+          href = fileUrl(path),
           id = entry(href, hash);
         try {
           if (!(await store.match(id))) {

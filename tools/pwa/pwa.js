@@ -1,9 +1,9 @@
 // Web build only (tools/build_pwa.py copies it next to mobile.js and loads it as a module after the game): the
-// "Download the app" window (app downloads, offline download, save backup export/import, update restart), the
+// "Download the app" window (home screen, offline download, save backup export/import, update restart), the
 // main-menu "Update ready" button, and the one-time offline and Brave warnings. It talks to the offline service
 // worker (pwa-sw.js, or bundle-sw.js in the itch.io build) with postMessage: it sends OFFLINE_STATUS, DOWNLOAD_OFFLINE
 // and SKIP_WAITING and listens for CACHE_PROGRESS, CACHE_READY, CACHE_ERROR and UPDATE_BLOCKED.
-// The buttons that open the window (#web-app-options, [data-web-install], .web-install-menu) are added to mobile.js
+// The buttons that open the window ([data-do="web-app"], [data-web-install], .web-install-menu) are added to mobile.js
 // by build_pwa.py; pwa.css styles the ids and classes made here.
 import { webStorage, validateSave, storageError } from "./pwa-storage.js";
 let registration,
@@ -30,14 +30,15 @@ const desktopApp =
   location.origin === "https://game.shadowrun.invalid";
 // itch.io Dec 11: the main menu's "Download the app" button showed inside the Windows app itself; pwa.css hides it there.
 if (desktopApp) document.documentElement.dataset.desktopApp = "true";
-panel.innerHTML = `<h2>Download the app</h2><p class="web-downloads"><a class="web-android-download" href="https://github.com/Thronior/ygo-rogue-duelist/releases/latest/download/YGO-Rogue-Android.apk" target="_blank" rel="noopener noreferrer">Download for Android (APK)</a>${desktopApp ? "" : '<a class="web-android-download" href="https://github.com/Thronior/ygo-rogue-duelist/releases/latest/download/YGO-Rogue-Windows-Setup.exe" rel="noopener noreferrer">Download for Windows</a><a class="web-android-download" href="https://github.com/Thronior/ygo-rogue-duelist/releases/latest/download/YGO-Rogue-Linux-x86_64.tar.gz" rel="noopener noreferrer">Download for Linux</a>'}</p>${desktopApp ? "" : '<p class="web-windows-note">The Windows download is large (about 240 MB) and appears in your browser’s downloads list. If the browser says the file isn’t commonly downloaded, choose Keep. If Windows warns when you open it, choose More info, then Run anyway.</p><p class="web-windows-note">Linux (64-bit): extract the download and open ygo-rogue-duelist. The first start downloads the game (about 240 MB). It needs WebKitGTK 4.1, adds itself to your app menu and updates itself.</p>'}<p>On iPhone: open this page in Safari, tap Share, then Add to Home Screen and enable Open as Web App.</p><p id="web-status" role="status"></p><progress id="web-progress" hidden></progress><div class="web-actions"><button id="web-restart" hidden>Restart to update</button><button id="web-offline">Download / update offline game</button><button id="web-export">Export save backup</button><button id="web-import">Import save backup</button><button id="web-close">Close</button></div><input id="web-file" type="file" accept=".json,application/json" hidden><p>Keep a backup before clearing browser data or moving devices. Multiplayer needs an internet connection. Updates download in the background and apply when you restart the game.</p>`;
+// No links to the original game's apps: they hold another version of the game, without this one's save.
+panel.innerHTML = `<h2>Download the app</h2><p>On iPhone: open this page in Safari, tap Share, then Add to Home Screen and enable Open as Web App.</p><p id="web-status" role="status"></p><progress id="web-progress" hidden></progress><div class="web-actions"><button id="web-restart" hidden>Restart to update</button><button id="web-offline">Download / update offline game</button><button id="web-export">Export save backup</button><button id="web-import">Import save backup</button><button id="web-close">Close</button></div><input id="web-file" type="file" accept=".json,application/json" hidden><p>Keep a backup before clearing browser data or moving devices. Multiplayer needs an internet connection. Updates download in the background and apply when you restart the game.</p>`;
 document.body.append(panel);
 const report = (text) => {
   status = text;
   panel.querySelector("#web-status").textContent = text;
 };
 document.addEventListener("click", (event) => {
-  if (event.target.closest("#web-app-options,[data-web-install]")) {
+  if (event.target.closest('[data-do="web-app"],[data-web-install]')) {
     report(status);
     panel.showModal();
   }
@@ -69,7 +70,7 @@ function placeUpdateButton() {
   if (menu && !menu.parentElement.querySelector(".web-update-ready"))
     menu.insertAdjacentHTML(
       "afterend",
-      '<button class="web-update-ready" data-web-update>Update ready · Restart</button>',
+      '<button class="web-install-menu web-update-ready" data-web-update>Update ready · Restart</button>',
     );
 }
 // The game failed to start (2026-11-14: v0.2.33 kept crashing on load after its fix had shipped, because the cached
