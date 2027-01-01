@@ -82,6 +82,10 @@ _EVENT_CODES_BY = {
             "effect": ["EVENT_DAMAGE"],
         },
     ),
+    "card_is_set": (
+        "card",
+        {"monster": ["EVENT_MSET"], "st": ["EVENT_SSET"]},
+    ),
 }
 _MONSTER = {"kind": "monster"}
 _ST = {"kind": "st"}

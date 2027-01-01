@@ -14422,6 +14422,8 @@ local function target(rand)
 			act_targets[cid]={own=own,tact=tact,players=players,player=player,param=param}
 		end
 		if limit(rand,'no_response') then Duel.SetChainLimit(function(_,rp_,tp_) return tp_==rp_ end) end
+		local unanswered=limit(rand,'no_response_by')
+		if unanswered then Duel.SetChainLimit(R.ChainLimitFor(unanswered.reply)) end
 	end,tact~=nil or held
 end
 
@@ -14638,6 +14640,8 @@ local function activated(c,id,rand)
 	local soft=clones and function() e:SetCountLimit(1,0,EFFECT_COUNT_CODE_SINGLE) end or function() e:SetCountLimit(1) end
 	if limit(rand,'opt') then soft()
 	elseif limit(rand,'hopt') then e:SetCountLimit(1,id,(ONE_SHOT[slot] or equips_self) and EFFECT_COUNT_CODE_OATH or 0)
+	--one count for every effect of this card's name that has this block
+	elseif limit(rand,'one_effect_per_turn') then e:SetCountLimit(1,id,EFFECT_COUNT_CODE_OATH)
 	elseif limit(rand,'opt_chain') then e:SetCountLimit(1,0,EFFECT_COUNT_CODE_CHAIN)
 	elseif limit(rand,'opt_faceup') then e:SetCountLimit(1) e:SetProperty(e:GetProperty()|EFFECT_FLAG_NO_TURN_RESET)
 	elseif limit(rand,'opt_n') then

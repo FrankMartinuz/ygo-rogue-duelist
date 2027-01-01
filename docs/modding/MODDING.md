@@ -353,10 +353,34 @@ Member`) and Fusion materials by archetype follow the code by themselves; card e
   your GY" works inside it while the card stays in the GY), `do_after_paying` (`costs`, `acts`: "you can ..., and if you do, ...") and `reveal_top_card`.
   `"link": "if_done"` on an action writes "and if you do" before it instead of "then", and it only happens when the
   action before it did something.
+- **Those cards:** after an action that moves, Summons or destroys cards, the next ones can be about the same cards:
+  `move_those` (`to`: `destroy`, `banish`, `hand`, `deck`, `grave`, `summon`), `stats_of_those`, `negate_those`,
+  `those_cannot` (`what`: `attack`, `effects`, `position`, `tribute`, `battle`, `destroy`), `lp_by_those`, `per_those`
+  (`what`: `damage`, `gain`, `draw`) and `those_leave_later`. The condition `those_are`, used in `do_if`, asks what
+  they are: "if any of those cards is a Dragon monster, ...".
+- **Locks and changes for a time:** `player_cannot` and the always-on `players_cannot` (`who`: `you`, `opp`, `both`;
+  `what`: `search`, `draw`, `extra`, `gy_summon`, `deck_summon`, `banish`, `tribute`, `gy_effects`, `hand_effects`,
+  `set`), `damage_changes` (`change`: `half`, `none`, `double`), `protect_all`, `negate_all`, `hand_stays_revealed`,
+  `all_become_attribute`, `all_become_type`, `switch_all_stats` and `multiply_stats` take the `duration` above.
+  `each_time` runs its `acts` every time its `event` happens: "each time your opponent Special Summons a monster until
+  the end of this turn, draw 1 card".
+- **Cards from the hand, and by themselves:** the always-on `from_hand_if` activates a Spell/Trap from the hand when its
+  `conds` are true, and `summon_self_if` Special Summons the monster by itself (`zone`: `hand` or `gy`, with `conds`
+  and `costs`). The limits `one_effect_per_turn` and `no_response_by` (`reply`: `monster`, `spell`, `trap`) go on any
+  activated effect.
+- **Union Monsters:** the always-on `union_stats` (`amount`, `stat`), `union_ability` (`ability`: `twice`, `all`,
+  `direct`, `pierce`, `double`, `banish`, `battle`, `effect`, `target`, `spells`, `traps`, `monsters`) and `union_when`
+  (`when`: `destroys`, `damage`, `attack`, `attacked`, `main`, with its `acts`) are what the monster equipped with it
+  gains. `equip_union_from` equips a Union from your hand, Deck or GY, and `summon_equipped` Special Summons your
+  equipped Monster Cards.
 - **One block per kind of effect:** the block editor lists one block for "Destroy", "Draw cards", "Discard" and so on.
   The menus on top of the block choose which effect it is, and the other settings follow. Mods made before this open as
   the same blocks and save the same way. A new card or relic starts with an Effect block: only what is inside one is
   saved, and the editor says when a block is outside.
+- **Blocks with menus or small blocks:** the two buttons beside the search box choose what the lists show. "Small
+  blocks" has one block for each thing an effect can do, in a list for each kind of effect, to chain under each other.
+  Both save the same, so you can change at any time. Ready-made effects that copy one real card stay under "Blocks with
+  menus"; the search finds them in both.
 - **Split a big block:** the block editor's "Split into smaller blocks" button rebuilds a block that does several things
   from smaller ones you can change one by one. The old blocks keep working as they are.
 - **Effects with code:** `cards/scripts/c<id>.lua`, an EDOPro card script. Lua is code: players are asked to trust

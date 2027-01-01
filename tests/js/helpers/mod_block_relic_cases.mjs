@@ -812,7 +812,208 @@ const FROM_DISCORD = [
   ),
 ];
 
+// The blocks added on Jan 1, 2027 after later cards (mod_block_jan1b_cases.mjs plays them on cards).
+const THEIR_WARRIOR = { opponent: { monsters: [CELTIC] } };
+const destroyTheirs = {
+  k: "c:move_select",
+  to: "destroy",
+  side: "opp",
+  zone: "mzone",
+  n: 1,
+};
+const reviveOne = { k: "c:summon_ignoring", zone: "gy", n: 1 };
+// Used at the start of each of your Main Phases, so an effect for "this turn" is there when the board is looked at.
+const eachTurn = (action, rest) => ({
+  name: `${action.k}, each turn`,
+  relic: [{ when: MAIN, do: [action] }],
+  ...rest,
+});
+const LATER_CARDS = [
+  ...moment(
+    "c:card_is_set",
+    { k: "c:card_is_set", who: "you" },
+    `Duel.SSet(0,${at(0, "LOCATION_HAND", POT)})`,
+    "Duel.Draw(0,1,REASON_EFFECT)",
+    { you: { hand: [POT] } },
+  ),
+  ...[
+    [[CELTIC, KURIBOH], START + GAIN.n],
+    [[CELTIC, CELTIC], START],
+  ].map(([gy, left]) =>
+    once(`c:no_duplicates, ${left}`, GAIN, {
+      if: [{ k: "c:no_duplicates", zone: "gy" }],
+      you: { gy },
+      expect: lp(left),
+    }),
+  ),
+  ...["banish_facedown_cost", "give_hand_or_field"].map((cost) =>
+    once(`c:${cost}`, GAIN, {
+      if: [YOU_MAY, { k: `c:${cost}`, n: 1 }],
+      you: { hand: [POT] },
+      expect: ({ after }) =>
+        after.you.lp === START + GAIN.n &&
+        after.you.gy.length + after.you.banished.length === 1,
+    }),
+  ),
+  once(
+    "c:lp_by_those and c:move_those",
+    [destroyTheirs, { k: "c:lp_by_those" }],
+    { ...THEIR_WARRIOR, expect: ({ after }) => after.opp.lp === START - 1400 },
+  ),
+  once("c:move_those", [destroyTheirs, { k: "c:move_those", to: "banish" }], {
+    ...THEIR_WARRIOR,
+    expect: ({ after }) => has(after.opp.banished, CELTIC),
+  }),
+  once("c:per_those", [destroyTheirs, { k: "c:per_those", n: 400 }], {
+    ...THEIR_WARRIOR,
+    expect: ({ after }) => after.opp.lp === START - 400,
+  }),
+  once(
+    "c:stats_of_those",
+    [reviveOne, { k: "c:stats_of_those", duration: "permanent" }],
+    {
+      you: { gy: [CELTIC] },
+      expect: ({ after }) => after.you.monsters[0]?.attack === 1900,
+    },
+  ),
+  once(
+    "c:banish_until",
+    { k: "c:banish_until" },
+    {
+      ...THEIR_WARRIOR,
+      expect: ({ after }) => has(after.opp.banished, CELTIC),
+    },
+  ),
+  once(
+    "c:banish_facedown",
+    { k: "c:banish_facedown" },
+    {
+      ...THEIR_WARRIOR,
+      expect: ({ after }) => after.opp.banished.length === 1,
+    },
+  ),
+  once(
+    "c:opponent_keeps",
+    { k: "c:opponent_keeps", n: 1 },
+    {
+      opponent: { monsters: [CELTIC, CELTIC] },
+      expect: ({ after }) => after.opp.monsters.length === 1,
+    },
+  ),
+  once(
+    "c:opponent_gives_up",
+    { k: "c:opponent_gives_up" },
+    {
+      ...THEIR_WARRIOR,
+      expect: ({ after }) => has(after.opp.gy, CELTIC),
+    },
+  ),
+  once(
+    "c:silence_name",
+    { k: "c:silence_name" },
+    {
+      opponent: { gy: [CELTIC] },
+      expect: ({ after }) => has(after.opp.banished, CELTIC),
+    },
+  ),
+  once(
+    "c:discard_to_draw",
+    { k: "c:discard_to_draw", n: 1, extra: 1 },
+    {
+      you: { hand: [POT] },
+      expect: ({ after }) =>
+        has(after.you.gy, POT) && after.you.hand.length >= 2,
+    },
+  ),
+  once(
+    "c:reveal_and_pick",
+    { k: "c:reveal_and_pick", kind: "monster" },
+    {
+      you: { deck: [CELTIC, KURIBOH, BLUE_EYES] },
+      // the card of the Draw Phase and the picked one
+      expect: ({ after }) => after.you.hand.length === 2,
+    },
+  ),
+  eachTurn(
+    { k: "c:multiply_stats" },
+    {
+      ...THEIR_WARRIOR,
+      expect: ({ after }) => after.opp.monsters[0].attack === 700,
+    },
+  ),
+  eachTurn(
+    { k: "c:switch_all_stats" },
+    {
+      ...THEIR_WARRIOR,
+      expect: ({ after }) => after.opp.monsters[0].attack === 1200,
+    },
+  ),
+  once(
+    "c:move_up_to_count",
+    { k: "c:move_up_to_count", zone: "mzone" },
+    {
+      you: { monsters: [KURIBOH] },
+      ...THEIR_WARRIOR,
+      expect: ({ after }) => has(after.opp.gy, CELTIC),
+    },
+  ),
+  eachTurn(
+    { k: "c:player_cannot", who: "you", what: "draw" },
+    {
+      event: "Duel.Draw(0,1,REASON_EFFECT)",
+      expect: ({ before, after }) =>
+        after.you.deck.length === before.you.deck.length,
+    },
+  ),
+  eachTurn(
+    { k: "c:damage_changes" },
+    {
+      event: "Duel.Damage(0,1000,REASON_EFFECT)",
+      expect: lp(START - 500),
+    },
+  ),
+  eachTurn(
+    { k: "c:each_time", event: "damage", acts: [{ k: "draw", n: 1 }] },
+    {
+      event: "Duel.Damage(0,1000,REASON_EFFECT)",
+      expect: ({ before, after }) =>
+        after.you.deck.length === before.you.deck.length - 1,
+    },
+  ),
+  eachTurn(
+    { k: "c:protect_all" },
+    {
+      you: { monsters: [CELTIC] },
+      event: destroy(0, CELTIC),
+      expect: ({ after }) => has(after.you.monsters, CELTIC),
+    },
+  ),
+  // always on
+  {
+    name: "c:players_cannot draw, the Draw Phase still draws",
+    relic: [{ do: [{ k: "c:players_cannot", who: "both", what: "draw" }] }],
+    event: "Duel.Draw(0,1,REASON_EFFECT)",
+    expect: ({ before, after }) =>
+      after.you.deck.length === before.you.deck.length,
+  },
+  {
+    name: "c:first_destruction_saved",
+    relic: [{ do: [{ k: "c:first_destruction_saved" }] }],
+    you: { monsters: [CELTIC] },
+    event: destroy(0, CELTIC),
+    expect: ({ after }) => has(after.you.monsters, CELTIC),
+  },
+  {
+    name: "c:also_type",
+    relic: [{ do: [{ k: "c:also_type", new_race: "Fairy" }] }],
+    you: { monsters: [CELTIC] },
+    event: `if ${at(0, "LOCATION_MZONE", CELTIC)}:IsRace(RACE_FAIRY) then Duel.Recover(0,1000,REASON_EFFECT) end`,
+    expect: lp(START + 1000),
+  },
+];
+
 export const RELIC_CASES = [
+  ...LATER_CARDS,
   ...FROM_DISCORD,
   ...MOMENTS,
   ...ACTIONS,

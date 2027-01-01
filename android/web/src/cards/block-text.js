@@ -39,6 +39,14 @@ const WORD_SLOTS = [
   "who",
   "counter",
   "phase",
+  "origin",
+  "deed",
+  "feat",
+  "event",
+  "tally",
+  "kind",
+  "hit",
+  "ability",
 ];
 const SHAPES = {
   cards: `\\d+ ${CARD}`,
@@ -110,8 +118,12 @@ const normal = (text) =>
       "Special Summon 2 times per turn",
     )
     .replace(
-      /^(your opponent|a player) (takes|pays|gains|activates|draws(?= a card)) /i,
+      /^(your opponent|a player) (takes|pays|gains|activates|sets|draws(?= a card)) /i,
       (_, who, verb) => `${who} ${verb.slice(0, -1)} `,
+    )
+    .replace(
+      /(damage (?:your opponent|each player)) takes (?=is |becomes )/i,
+      "$1 take ",
     )
     // the language files have one sentence for every place, and a plain number of turns
     .replace(
@@ -327,9 +339,9 @@ class Translator {
       if (!found) continue;
       const values = {};
       const person =
-        slots.includes("who") && !/^you$/i.test(found[slots.indexOf("who") + 1])
-          ? 1
-          : 0;
+        slots.includes("who") && /^you$/i.test(found[slots.indexOf("who") + 1])
+          ? 0
+          : 1;
       const about = slots.findIndex((slot) =>
         ["a_card", "cards", "card", "all_cards"].includes(slot),
       );
@@ -341,18 +353,23 @@ class Translator {
         .replace(/\[([^[\]|]*)\|([^[\]]*)\]/g, (_, can, alone) =>
           verb ? alone : can,
         )
-        .replace(/«([^«»|]*)\|([^«»]*)»/g, (_, you, other) =>
-          person ? other : you,
-        )
-        .replace(/\{(\w+)(:object)?\}/g, (_, slot, object) => {
+        .replace(/\{(\w+)(?::(object|alone))?\}/g, (_, slot, mark) => {
           // the words before "(but ...)" keep the "you can" of the whole clause
           const word =
             slot === "before"
-              ? this.sentence(values[slot], verb, depth + 1)
-              : this.slot(slot, values[slot], object ? 1 : 0, depth);
+              ? this.sentence(
+                  values[slot],
+                  mark === "alone" ? 1 : verb,
+                  depth + 1,
+                )
+              : this.slot(slot, values[slot], mark === "object" ? 1 : 0, depth);
           if (word === undefined) missing = true;
           return word ?? "";
-        });
+        })
+        // after the slots: a word may change with the player too
+        .replace(/«([^«»|]*)\|([^«»]*)»/g, (_, you, other) =>
+          person ? other : you,
+        );
       if (missing) continue;
       return about < 0
         ? filled
@@ -393,7 +410,7 @@ class Translator {
     if (later) return this.framed(frames.otherwise, null, later[1], depth);
     // "if ..., ...": the state may hold commas itself, so every comma is tried
     const lead = /^(if|when|while) (.+)$/i.exec(text);
-    if (!lead) return undefined;
+    if (!lead) return this.listed(text, depth);
     for (
       let at = lead[2].indexOf(", ");
       at > 0;
@@ -410,6 +427,16 @@ class Translator {
       if (local !== undefined) return local;
     }
     return this.framed(frames[lead[1].toLowerCase()], lead[2], null, depth);
+  }
+  // Two actions of an effect with three or more: "destroy 1 card, draw 1 card" (", then ..." follows).
+  listed(text, depth) {
+    for (let at = text.indexOf(", "); at > 0; at = text.indexOf(", ", at + 1)) {
+      const first = this.clause(text.slice(0, at), depth + 1);
+      const second = first && this.clause(text.slice(at + 2), depth + 1);
+      if (second)
+        return this.blocks.ends[","].replace("{clause}", first) + " " + second;
+    }
+    return undefined;
   }
   framed(frame, state, clause, depth) {
     const words = {

@@ -23,7 +23,7 @@ import { renderCard, renderCardJPEG, swapCardArt } from "./card-art.js";
 import { gameURL } from "./test-in-game.js";
 import { tokenText } from "./tokens.js";
 import {
-  NO_VERB_FIRST,
+  startsWithoutVerb,
   isModBlock,
   joinSteps,
   say,
@@ -800,16 +800,18 @@ export function effectText(effects, card) {
             ? per("turn")
             : limit.k === "once_duel"
               ? per("Duel")
-              : tokenText(
-                  fillBlock(
-                    String(blockDef("limits", limit.k)?.text || "").replace(
-                      "{what}",
-                      what,
+              : isModBlock(limit.k)
+                ? fill("limits", { ...limit, what }).replace(/\.$/, "")
+                : tokenText(
+                    fillBlock(
+                      String(blockDef("limits", limit.k)?.text || "").replace(
+                        "{what}",
+                        what,
+                      ),
+                      limit,
                     ),
                     limit,
-                  ),
-                  limit,
-                ).replace(/\.$/, ""),
+                  ).replace(/\.$/, ""),
         )
         .filter(Boolean);
       // A timing opens the sentence ("When ...:"); a condition follows it ("..., if ...:"), or stands alone before the
@@ -896,7 +898,7 @@ export function effectText(effects, card) {
             "after",
             "until",
           ].includes(first) ||
-            (isModBlock(steps[0]?.k) && NO_VERB_FIRST.includes(first)) ||
+            startsWithoutVerb(steps[0]?.k, first) ||
             /^\d/.test(first))
         )
           body = "activate this effect; " + effects;
@@ -941,7 +943,22 @@ export function effectText(effects, card) {
     })
     .filter(Boolean)
     .join("\n");
-  return withEquipLine(card, effects, text);
+  return withEquipLine(card, effects, saidOnce(text));
+}
+// A sentence two effects both bring is written once, as the game does (randomizer: "written once").
+function saidOnce(text) {
+  const said = new Set();
+  const isNew = (sentence) => !said.has(sentence) && said.add(sentence);
+  return text
+    .split("\n")
+    .map((line) =>
+      line
+        .split(/(?<=\.) (?=[A-Z"])/)
+        .filter(isNew)
+        .join(" "),
+    )
+    .filter(Boolean)
+    .join("\n");
 }
 
 // ---- What the card looks like ----------------------------------------------------------------------------------------

@@ -22,6 +22,15 @@ CHANGED = {
 DURATIONS = DATA["durations"]
 LOAD_LUA = 'if not Randomizer.mod_blocks then Duel.LoadScript("mod-blocks.lua") end\n'
 HELD_KINDS = ("acts", "conds", "costs")
+
+
+def starts_without_verb(key, first_word) -> bool:
+    """Whether "You can" cannot come right before a block's text."""
+    return key in BLOCKS and (
+        first_word in NO_VERB_FIRST or bool(BLOCKS[key].get("no_verb"))
+    )
+
+
 # How the CPU rates a branch of the "or" block: a card moved or drawn counts CARD_SCORE, an amount (LP, ATK) counts by
 # AMOUNT_PER_POINT, and one action never counts more than ACTION_SCORE_MAX.
 CARD_SCORE = 10
@@ -30,7 +39,8 @@ SMALLEST_AMOUNT = 50
 ACTION_SCORE_MAX = 40
 FEWEST_BRANCHES = 2
 MOST_BRANCHES = 5
-# An action whose text starts with one of these needs "You can activate this effect; ..." before it.
+# An action whose text starts with one of these needs "You can activate this effect; ..." before it. So does one that
+# starts with the cards it is about ("no_verb" in mod-blocks.json).
 NO_VERB_FIRST = ("if", "during", "at", "randomly")
 ALL_IN_SEQUENCE = "Activate all of these effects, in sequence"
 _STYPES = {

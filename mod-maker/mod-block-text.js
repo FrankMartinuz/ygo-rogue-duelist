@@ -11,8 +11,9 @@ const AMOUNT_PER_POINT = 100;
 const SMALLEST_AMOUNT = 50;
 const ACTION_SCORE_MAX = 40;
 const ALL_IN_SEQUENCE = "Activate all of these effects, in sequence";
-// An action whose text starts with one of these needs "You can activate this effect; ..." before it.
-export const NO_VERB_FIRST = ["if", "during", "at", "randomly"];
+// An action whose text starts with one of these needs "You can activate this effect; ..." before it. So does one that
+// starts with the cards it is about ("no_verb" in mod-blocks.json).
+const NO_VERB_FIRST = ["if", "during", "at", "randomly"];
 // Older blocks whose amount was a setting before: an amount alone does not make them "changed".
 const OLD_AMOUNT = ["banish_gy"];
 const STYPES = {
@@ -98,6 +99,10 @@ function changed(piece) {
 export const specOf = (piece) =>
   data ? blocks[piece?.k] || changed(piece) : null;
 export const isModBlock = (key) => key in blocks;
+// Whether "You can" cannot come right before a block's text.
+export const startsWithoutVerb = (key, firstWord) =>
+  isModBlock(key) &&
+  (NO_VERB_FIRST.includes(firstWord) || Boolean(blocks[key].no_verb));
 // The settings a block shows in the editor: {params, sel} of a new block, or those an older block gained.
 export const editorSpec = (key) => blocks[key] || changedBlocks[key] || null;
 
@@ -317,17 +322,18 @@ export function fromWords(piece) {
     return whereWords(piece);
   return data.from[piece.zone] || "";
 }
-// Actions in order: ", then" between steps, ", and if you do," before one that needs the one before it.
-export const joinSteps = (list, texts) =>
-  texts.reduce(
-    (out, text, i) =>
-      i
-        ? out +
-          (list[i].link === "if_done" ? ", and if you do, " : ", then ") +
-          text
-        : text,
-    "",
-  );
+// Actions in order ("a, b, then c"), with ", and if you do," before one that needs the one before it
+// (randomizer._chain).
+export function joinSteps(list, texts) {
+  const needsBefore = (i) => list[i].link === "if_done";
+  const someNeed = texts.some((_, i) => i > 0 && needsBefore(i));
+  return texts.reduce((out, text, i) => {
+    if (i === 0) return text;
+    if (someNeed)
+      return out + (needsBefore(i) ? ", and if you do, " : ", then ") + text;
+    return out + (i < texts.length - 1 ? ", " : ", then ") + text;
+  }, "");
+}
 // Held blocks in words. A held action picks its card as it resolves, so it reads "choose", not "target".
 function heldText(category, pieces) {
   if (category === "acts")
@@ -342,7 +348,10 @@ function heldText(category, pieces) {
 function actionText(piece, verb = "target") {
   const target = helpers.words("acts", piece, "tclause"),
     text = helpers.words("acts", piece, "text");
-  return target ? target.replace(/^target\b/, verb) + "; " + text : text;
+  // A chosen move ("destroy 1 monster") is one text for both.
+  return target && target !== text
+    ? target.replace(/^target\b/, verb) + "; " + text
+    : text;
 }
 // A block of a relic in words: an action names its target first ("target 1 monster you control; destroy it").
 export const pieceWords = (category, piece) =>
