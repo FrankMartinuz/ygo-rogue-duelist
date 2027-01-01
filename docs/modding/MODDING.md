@@ -328,9 +328,11 @@ Member`) and Fusion materials by archetype follow the code by themselves; card e
   `battle_phase`, `your_standby` (until your next Standby Phase), `your_next_turn` or `permanent`.
 - **Which cards:** the newer blocks (`count_cards`, `banish_cards`, `target_negate`...; the full list with every setting
   is `data/mod-blocks.json`) take the same filter, every part optional: `kind` (`monster`, `spell`, `trap`, `st`),
-  `frame` (`normal`, `effect`, `fusion`, `ritual`, `flip`, `spirit`, `toon`, `union`), `stype` (`quick`, `continuous`,
+  `frame` (`normal`, `effect`, `fusion`, `ritual`, `flip`, `spirit`, `toon`, `union`,
+  `gemini`, `tuner`, `synchro`, `xyz`, `pendulum`, `link`), `stype` (`quick`, `continuous`,
   `equip`, `field`, `counter`...), `attr`, `race`, `setcode`, `names`, `level_eq`/`level_min`/`level_max`,
-  `atk_min`/`atk_max`, `def_min`/`def_max`, `pos`, `faceup`. `{"k": "banish_cards", "n": 2, "race": "Zombie",
+  `atk_eq`/`atk_min`/`atk_max`, `def_eq`/`def_min`/`def_max`, `mentions` (a card ID its text names, with the name in
+  `mentions_name`), `pos`, `faceup`. `{"k": "banish_cards", "n": 2, "race": "Zombie",
 "level_max": 4}` is "banish 2 Level 4 or lower Zombie monsters from your GY".
 - **You can activate 1 of these effects:** the action `choose_effect` holds 2 to 5 `branches`, each a small effect of its
   own with `conds`, `costs` and `acts`: `{"k": "choose_effect", "branches": [{"acts": [{"k": "draw", "n": 1}]}, {"costs":
@@ -339,7 +341,9 @@ Member`) and Fusion materials by archetype follow the code by themselves; card e
   or `both_if` with `both_conds` ("or if ..., you can activate all of them, in sequence"). `who`: `you`, `opp` (your
   opponent chooses) or `random`.
 - **Actions inside an effect:** `do_if` (`conds`, `acts`, `else_acts`: "if ..., ... Otherwise, ..."), `do_later`
-  (`when`, `acts`), `do_after_paying` (`costs`, `acts`: "you can ..., and if you do, ...") and `reveal_top_card`.
+  (`when`, `acts`; `when` is `end_phase`, `your_standby`, `next_standby`, `opp_standby`, `your_turn`, `opp_turn`,
+  `your_end`, `opp_end` or `turns_later` with `turns`: 1 is the next turn's End Phase. "Special Summon this card from
+  your GY" works inside it while the card stays in the GY), `do_after_paying` (`costs`, `acts`: "you can ..., and if you do, ...") and `reveal_top_card`.
   `"link": "if_done"` on an action writes "and if you do" before it instead of "then", and it only happens when the
   action before it did something.
 - **One block per kind of effect:** the block editor lists one block for "Destroy", "Draw cards", "Discard" and so on.
@@ -2389,6 +2393,7 @@ curses}`. A hidden opponent's name is given too: show it only when `revealed` is
   and `mod`. A part that throws shows one message and the screen goes on without it. Styles in `ui/*.css` change the
   screen's look too (`.route-page`, `.routes`, `.opponent`).
 
+- `code/cpu.js`: your own CPU, see [Your own CPU](#your-own-cpu-codecpujs-experimental) below.
 - Run timelines: `api.on('stop', s => ...)` in `code/main.js` hears of every stop of the run's timeline (see Run
   timelines: "Code at any stop").
 - `code/python/hooks.py`: functions `on_content_loaded(content)` and `on_cards_installed(game)`, and
@@ -2412,6 +2417,64 @@ value)` calls `dispatch(name, value, save)` there and resolves to what it return
 - Locks from Python (`mod_unlocks`): `register(kind, key, name, unlock, mod)`, `available(kind, key, profile)` and
   `lock_text(kind, key)`. In the page, `profile.mod_locks["<kind>:<key>"]` is `{id, text, done}` (`modLocked` and
   `modLockText` in `mod-unlocks.js`).
+
+### Your own CPU: code/cpu.js (experimental)
+
+Your own code can pick the CPU's moves in duels. Try CPU hints (`cpu.json`) first: they need no code and are enough for
+most cards. This is new, so details may still change; fields will be added, and the ones below should keep their names.
+A working mod to copy from is [examples/cpu-sample](examples/cpu-sample).
+
+```js
+export default function (cpu) {
+  cpu.add({
+    id: "my-cpu",
+    plays: (duel) => duel.cpu.name === "Aria",
+    choose(question, memory, duel) {
+      if (question.kind !== "battle") return; // the game's CPU decides
+      return question.moves.find((move) => move.does === "attack")?.index;
+    },
+  });
+}
+```
+
+- **`plays(duel)`** (optional): which duels this CPU plays; left out, all of them. `duel` is `{mode, cpu: {id, name},
+  opponent: {id, name}, boss}`. `mode` is `campaign`, `free`, `tag`, `watch` (Watch CPU Duel, where it can play both
+  sides) or `deck_test` (`name` is then the deck's name). In `tag` and `deck_test` there is no `id`, and `boss` is only ever true in `campaign`.
+- **`choose(question, memory, duel)`** runs for every decision. Return a move's `index`, or, for the kinds `cards` and
+  `tribute`, a list of card indexes such as `[0, 2]`. Return nothing and the game's CPU decides, so you can write code
+  for one card or one situation only. It must answer at once: no `async`.
+- **`memory`** is an empty object of your own, kept for the whole duel (one per side).
+- With several CPUs, the one added last is asked first; the next one is asked when it returns nothing.
+
+`question` holds:
+
+- `kind`: `main` (Main Phase), `battle`, `chain` (activate something in response?), `effect` and `yes_no`, `option`,
+  `position`, `zone`, `number`, `pick` (cards one by one), `cards` and `tribute`. Other decisions (cards that must add
+  up to a Level, counters, sorting, naming a card) stay with the game's CPU and are not asked.
+- `moves`: the legal moves, `[{index, does, text, card}]`. `does` is `summon`, `special_summon`, `set_monster`,
+  `set_spell_trap`, `activate`, `change_position`, `battle_phase`, `main_phase_2`, `end_turn`, `attack`, `pass`, `yes`,
+  `no`, `attack`/`defense`/`face_down_defense` (for `position`), `select`/`unselect`/`finish` (for `pick`) or
+  `choose`. A `zone` move has `side`, `zone` and `slot`.
+- `cards`, `min` and `max` for `cards` and `tribute` (`moves` is empty then): the cards to choose from, each with its
+  `index`; a Tribute's `worth` is how many Tributes it counts for. `hint` is EDOPro's HINTMSG number (500 Tribute, 501
+  discard, 502 destroy...) or null.
+- `gameMove`: what the game's CPU would do, in the same form (null when that is not one of the moves).
+- `me` and `opponent`: `{lp, hand, monsters, spells, graveyard, banished, deck, extra}`; `deck` and `extra` are counts.
+- `turn`, `phase` (`draw`, `standby`, `main1`, `battle`, `main2`, `end`), `myTurn`, `text` (the question, when it has
+  one), `source` (`{id, name}`, the card whose effect is asking, or null) and `chain` (`[{id, name, side}]`).
+
+A card is `{id, name, side ("me" or "opponent"), zone, slot, faceUp, attackPosition, type, race, attribute, level, atk,
+def, negated, attacks}`; `atk` and `def` are the current ones. **The CPU does not cheat:** a card it cannot see, such as
+your hand or a Set card, has `id` 0 and no name, and a Set monster's ATK and DEF are the game's usual guess.
+
+Everything you get is a copy, so changing it changes nothing in the duel. Code that throws, returns something that is
+not legal, or takes over 250 ms three times is switched off for the rest of that duel: the game's CPU takes over and
+the Mods window says why. After 200 answers in one turn the game's CPU finishes the turn. Code that never returns
+freezes the game, so keep loops short; phones are several times slower than a PC.
+
+It plays the CPU's side in the campaign, Free Duels, Tag, Watch CPU Duel and the Mod Maker's "Test against…", where it
+plays only the tested deck, so the win rate compares it with the game's CPU. It does not play in Draft Duels, Shadow
+Betting, the tutorial, or for the player (Autobattle, Millennium Puzzlebox).
 
 ## Mods made with the Mod Studio
 

@@ -54,6 +54,7 @@ import {
   startCodeMods,
   deckBuilderCode,
   routeScreenCode,
+  cpuCode,
   addModProblems,
   bootFinished,
   modEvents,
@@ -61,6 +62,11 @@ import {
   cloudSlot,
   modAssetURL,
 } from "./src/mods/mod-loader.js";
+import {
+  cpuAnswer,
+  setCpuCodeReport,
+  startCpuCode,
+} from "./src/mods/mod-cpu-code.js";
 // Full-screen pages and duels for code mods (mod-pages.js, user 2026-12-11).
 import {
   registerPage,
@@ -2151,7 +2157,31 @@ async function modStartup() {
   });
   await startDeckBuilderCode();
   await startRouteScreenCode();
+  await startModCpus();
   modEvents.emit("ready", { screen });
+}
+// Mods' code/cpu.js (mod-cpu-code.js): a mod's own CPU for the opponent's side.
+async function startModCpus() {
+  setCpuCodeReport((text) => {
+    addModProblems([text]);
+    toast(text);
+  });
+  addModProblems(await startCpuCode(cpuCode()));
+}
+// Who a mod's CPU plays for in this solo Duel.
+function cpuDuelFacts() {
+  const run = state.run,
+    duelist = (id) => ({
+      id,
+      name:
+        (content.characters[id] || content.cpuWatchOpponents?.[id])?.name || "",
+    });
+  return {
+    mode: sandbox ? "free" : "campaign",
+    cpu: duelist(run?.duel?.opponent ?? run?.opponent),
+    opponent: duelist(run?.character),
+    boss: !sandbox && isBossRound(run),
+  };
 }
 // Mods' code/deck-builder.js (mod-deck-builder.js, user Dec 12): the solo deck builder is the one screen code can change.
 // The card a mod sees: plain values, the ATK/DEF the player sees (relics included).
@@ -15632,8 +15662,12 @@ function scheduleAI() {
     markCpuDue(pending);
     aiTimer = setTimeout(() => {
       try {
+        // Mods' CPUs stay out of the tutorial, and of Destiny Duels, which pay out by their result (Shadow Betting).
         const started = performance.now(),
-          response = engine.auto(),
+          response =
+            lesson || sandbox?.setup?.destiny
+              ? engine.auto()
+              : cpuAnswer(engine, cpuDuelFacts()),
           took = performance.now() - started;
         if (took > SLOW_MS) cpuDecisionSlow(pending, response, took);
         const pass = pending.type === M.SELECT_CHAIN && response.index == null;

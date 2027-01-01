@@ -1041,6 +1041,7 @@ EXAMPLES = [
     ("roster-sample", "a new playable duelist with her pack and relics"),
     ("rules-sample", "run rules, a boss, challenges and achievements"),
     ("events-sample", "a welcome banner, sounds and events"),
+    ("cpu-sample", "a CPU of your own: code that picks the CPU's moves"),
     (
         "everything-sample",
         "the full example: one thing for every page of the Mod Maker",

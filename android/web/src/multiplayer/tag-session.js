@@ -24,6 +24,7 @@ import { M } from "../engine/duel.js";
 import { replayVersion } from "../generated/replay-version.js";
 import { findDuelist } from "../replays/replay-files.js";
 import { modsInfo } from "../mods/mod-loader.js";
+import { cpuAnswer, tagDuelFacts } from "../mods/mod-cpu-code.js";
 import { isDuelAdmin, isRunAdmin, showAdminText } from "./room-admin.js";
 import {
   CHAT_HISTORY,
@@ -1201,7 +1202,7 @@ export class TagSession {
               )
                 return;
               const before = { turn: owner.turn, phase: owner.phase },
-                response = owner.auto();
+                response = cpuAnswer(owner, tagDuelFacts(owner));
               owner.respond(response);
               await this.commit(
                 { seat: null, response: encode(response) },
