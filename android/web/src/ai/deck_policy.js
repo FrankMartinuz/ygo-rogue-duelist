@@ -3389,10 +3389,10 @@ export function deckPolicy(x) {
           : rexes >= 2 && (e.phase === 4 || (e.phase === 8 && !e.inDamageStep))
             ? 90
             : -1;
-      // Same notes: activated in their End Phase, the monsters stay (the script's banish runs at the start of the End Phase,
-      // before this window). Only from 3000 LP or less, where paying half costs little, with a Giant Rex or 2000 ATK to keep.
-      if (e.phase === 0x200 && e.lp[p] <= 3000 && (rexes || damage >= 2000))
-        return 100;
+      // Same notes: in their End Phase the monsters are banished again at once, and a banished Giant Rex then returns by its own
+      // effect. Without one it only pays half our LP (flag Jan 1, 2b55988e: twice in one End Phase). Only from 3000 LP or less,
+      // where that costs little.
+      if (e.phase === 0x200 && e.lp[p] <= 3000 && rexes) return 100;
       if (
         rexes >= 2 &&
         chain &&

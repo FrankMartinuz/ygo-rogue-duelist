@@ -147,6 +147,14 @@ const GUARDIAN_TRYCE_KEEP = 5000;
 const EQUIP_ATTACK_GAIN = /(?:gains|increases? its ATK by) (\d+)/i;
 // targetScore: a card that must never be picked, below every hard veto.
 const NEVER_TARGET = -1000000000;
+// targetScore: an Equip Spell on a monster whose battles it does not change; above the cards it is wasted on.
+const IDLE_EQUIP_TARGET = -800000000;
+// Cards that destroy every monster on the field, a Trap Monster just Summoned to it included.
+const FIELD_WIPES = new Set([
+  "Dark Hole",
+  "Torrential Tribute",
+  "Final Destiny",
+]);
 // Burn trap thresholds (cpu-decks forum review Dec 24, g3, Neku): Cemetary Bomb fires once it deals this much, and Skull
 // Invitation goes up with this LP lead, or with any lead once their LP is at most SKULL_INVITATION_FINISH.
 const CEMETARY_BOMB_MIN_BURN = 1200;
@@ -7170,6 +7178,24 @@ export function smartContext(e, p, L, prompt = null) {
       attackOpportunity(target, 400)
     );
   }
+  // flags Jan 1 (three reports): Beast Fangs and Power of Kaishin went on a Lamb Token and on a wall in Defense Position that
+  // would not attack and still lost to everything. A monster in Attack Position, or one we can still turn and attack with,
+  // uses the ATK. Any other uses the DEF, and only when it then holds an attacker that beat it.
+  function equipChangesBattle(source, target) {
+    if (target.position & POS_FACEUP_ATTACK) return true;
+    if (
+      e.phase < PHASE_BATTLE_START &&
+      atk(target) > 0 &&
+      (idleNow()?.pos_changes || []).some((x) => same(x, target))
+    )
+      return true;
+    const text = e.cards.get(source.code)?.desc || "";
+    const gain = /ATK (?:and|or) DEF/.test(text)
+      ? Number(/\d{3,}/.exec(text)?.[0] || 0)
+      : 0;
+    const wall = def(target);
+    return enemy.some((x) => face(x) && atk(x) >= wall && atk(x) < wall + gain);
+  }
   // Gearfried the Iron Knight (or any monster that destroys Equip Cards put on it) breaks equip steals and boosts.
   // equipBreaker(c): the monster destroys Equip Cards put on it.
   function equipBreaker(c) {
@@ -9817,6 +9843,15 @@ export function smartContext(e, p, L, prompt = null) {
         !grave.some((x) => (data(x).type & TYPE_NORMAL_MONSTER) === 0x11)
       )
         return -1;
+      // flag Jan 1: it was chained to our own Call of the Haunted on the same monster. One revival at a time.
+      const revivals = ["Call of the Haunted", cardName];
+      if (
+        (e.activeChain || []).some(
+          (x) =>
+            !x.inactive && x.player === p && revivals.includes(e.name(x.code)),
+        )
+      )
+        return -1;
       const direct =
         e.attackCard?.controller === 1 - p &&
         !e.attackTarget &&
@@ -11087,6 +11122,11 @@ export function smartContext(e, p, L, prompt = null) {
       )
     )
       return -1;
+    if (
+      (equipRaces[cardName] || equipAttributes[cardName]) &&
+      !own.some((x) => face(x) && equipUseful(c, x) && equipChangesBattle(c, x))
+    )
+      return -1;
     // Fish Force deck review round 2, 2026-11-30b (Nazz): Steel Shell, Power of Kaishin and Stim-Pack from the hand in our Main
     // Phase 1 wait for a monster whose bonus wins a battle it would not win without it (or attacks an empty field): Power of
     // Kaishin and Steel Shell both went on a Kappa Avenger that destroyed a Set Rogue Doll (1000 DEF) anyway, Steel Shell and
@@ -12291,6 +12331,19 @@ export function smartContext(e, p, L, prompt = null) {
       const room = Math.min(5, kaiser ? enemy.length : 5) - own.length;
       if (pending && pending >= room) return -1;
     }
+    // flags Jan 1: our Tiki Peace was chained to our own Dark Hole (Tiki Soul too) and died to it. No Trap Monster comes into a
+    // card already in the chain, theirs or ours, that destroys every monster.
+    if (
+      chain &&
+      trapMonster(c) &&
+      (e.activeChain || []).some(
+        (x) => !x.inactive && FIELD_WIPES.has(e.name(x.code)),
+      )
+    )
+      return -1;
+    // flags Jan 1: Pandemonium went over our own The Sanctuary in the Sky, and The Agent of Force - Mars fell from 6000 to
+    // 300 ATK. Asked here because the deck rules answer for Pandemonium before the Field Spell rules further down.
+    if (cardName === "Pandemonium" && ownFieldEffectLost(c)) return -1;
     // Resolved protection survives CHAIN_END; do not spend another pure battle stopper.
     if (
       chain &&
@@ -15565,6 +15618,9 @@ export function smartContext(e, p, L, prompt = null) {
       )
         return gain >= e.lp[1 - p] ? 140 : 75;
     }
+    // flag Jan 1: as the only card in our hand it gives us nothing and the opponent a fresh hand.
+    if (cardName === "Card Destruction" && !hand.some((x) => !same(x, c)))
+      return -1;
     if (necross && cardName === "Card Destruction") {
       const rest = hand.filter((x) => !same(x, c));
       return rest.length && rest.every((x) => exodiaPieces.has(x.code))
@@ -27257,6 +27313,12 @@ export function smartContext(e, p, L, prompt = null) {
       if (cand.controller !== p) return NEVER_TARGET;
       if (doomed(cand) || equipBreaker(cand) || !equipUseful(equipSource, cand))
         return -900000000;
+      // Only behind every monster the Equip Spell does something for (flags Jan 1: Beast Fangs on a Lamb Token).
+      if (
+        (equipRaces[effectName] || equipAttributes[effectName]) &&
+        !equipChangesBattle(equipSource, cand)
+      )
+        return IDLE_EQUIP_TARGET;
       const fixed = {
         "Axe of Despair": 1000,
         "Malevolent Nuzzler": 700,
