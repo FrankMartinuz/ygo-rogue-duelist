@@ -420,6 +420,7 @@ import {
   forcedSourceArt,
 } from "./src/duel/selection-feedback.js";
 import { compactLifeBursts } from "./src/duel/lp-cue-burst.js";
+import { attacksSpent } from "./src/duel/phase-hint.js";
 
 import {
   configureCounterAudio,
@@ -12431,7 +12432,7 @@ function renderDuel() {
   );
 
   rows.push(
-    `<div class="phases">${phases.map(([phase, label]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}>${label}</button>`).join("")}${selectionEntries(pending).length && !attackTargetSelection(pending) && selectionEntries(pending).every((x) => boardEntry(x.c)) ? fieldSelectionControls(pending) : ""}${attackTargetSelection(pending) && pending.can_cancel && !attackDrag.owesTarget ? duelCancel("Cancel attack", "cancel-target") : ""}</div>`,
+    `<div class="phases${attacksSpent(pending, M) ? " attacks-spent" : ""}">${phases.map(([phase, label]) => `<button data-phase="${phase}" class="${(phase === PHASE_BATTLE_START ? board.phase >= PHASE_BATTLE_START && board.phase < PHASE_MAIN2 : board.phase === phase) ? "active" : ""}" ${phaseOpen(phase) ? "" : "disabled"}>${label}</button>`).join("")}${selectionEntries(pending).length && !attackTargetSelection(pending) && selectionEntries(pending).every((x) => boardEntry(x.c)) ? fieldSelectionControls(pending) : ""}${attackTargetSelection(pending) && pending.can_cancel && !attackDrag.owesTarget ? duelCancel("Cancel attack", "cancel-target") : ""}</div>`,
   );
 
   // patchHand's stand-in hand cards are not the template's, so the reconciler (duel-dom.js) would keep them for good.
