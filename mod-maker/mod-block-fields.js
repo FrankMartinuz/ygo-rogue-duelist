@@ -14,6 +14,7 @@ import {
 } from "./mod-block-text.js";
 
 const FILTER_FIELD = "field_which_cards";
+const LEGACY_MENU_FIELD = "field_legacy_menu";
 const HELD = ["acts", "conds", "costs"];
 const BRANCH_LISTS = [...HELD, "limits"];
 const BRANCH_LABELS = {
@@ -184,6 +185,7 @@ export function registerFilterField({ box, races, attributes }) {
     }
   }
   blockly().fieldRegistry.register(FILTER_FIELD, CardFilterField);
+  registerLegacyMenu();
 }
 // An older block says which cards in its own "filter" box: a new pick in the window writes the box again.
 function updateFilterText(block) {
@@ -225,6 +227,34 @@ const filterField = (name, monster, skip = [], empty = undefined) => ({
   skip,
   empty,
 });
+// A menu with choices only older mods have ("legacy" in mod-blocks.json): a block that has one keeps and shows it, and
+// no other block offers it.
+function registerLegacyMenu() {
+  const { FieldDropdown, fieldRegistry } = blockly();
+  class LegacyMenuField extends FieldDropdown {
+    constructor(options, legacy) {
+      super(function () {
+        const own = this.getValue?.();
+        return options.filter(
+          ([, value]) => value === own || !legacy.includes(value),
+        );
+      });
+      this.legacy = legacy;
+    }
+    static fromJson({ options, legacy }) {
+      return new LegacyMenuField(options, legacy);
+    }
+    getOptions() {
+      return super.getOptions(false);
+    }
+    doClassValidation_(value) {
+      return this.legacy?.includes(value)
+        ? value
+        : super.doClassValidation_(value);
+    }
+  }
+  fieldRegistry.register(LEGACY_MENU_FIELD, LegacyMenuField);
+}
 // The Blockly field of one setting. optional: a setting an older block gained, which can stay empty.
 function settingField(name, setting, optional) {
   const field = { name: "P_" + name };
@@ -260,7 +290,9 @@ function settingField(name, setting, optional) {
       ([, a], [, b]) =>
         (b === String(setting.default)) - (a === String(setting.default)),
     );
-  return { ...field, type: "field_dropdown", options };
+  return setting.legacy
+    ? { ...field, type: LEGACY_MENU_FIELD, options, legacy: setting.legacy }
+    : { ...field, type: "field_dropdown", options };
 }
 const isHolder = (setting) =>
   HELD.includes(setting.type) || setting.type === "branches";

@@ -348,9 +348,10 @@ Member`) and Fusion materials by archetype follow the code by themselves; card e
   or `both_if` with `both_conds` ("or if ..., you can activate all of them, in sequence"). `who`: `you`, `opp` (your
   opponent chooses) or `random`.
 - **Actions inside an effect:** `do_if` (`conds`, `acts`, `else_acts`: "if ..., ... Otherwise, ..."), `do_later`
-  (`when`, `acts`; `when` is `end_phase`, `your_standby`, `next_standby`, `opp_standby`, `your_turn`, `opp_turn`,
+  (`when`, `acts`; `when` is `end_phase`, `your_next_standby`, `next_standby`, `opp_standby`, `your_turn`, `opp_turn`,
   `your_end`, `opp_end` or `turns_later` with `turns`: 1 is the next turn's End Phase. "Special Summon this card from
-  your GY" works inside it while the card stays in the GY), `do_after_paying` (`costs`, `acts`: "you can ..., and if you do, ...") and `reveal_top_card`.
+  your GY" works inside it while the card stays in the GY. Older mods have `your_standby`, which still works as before: made
+  in your Standby Phase, it happens in that same one), `do_after_paying` (`costs`, `acts`: "you can ..., and if you do, ...") and `reveal_top_card`.
   `"link": "if_done"` on an action writes "and if you do" before it instead of "then", and it only happens when the
   action before it did something.
 - **Those cards:** after an action that moves, Summons or destroys cards, the next ones can be about the same cards:

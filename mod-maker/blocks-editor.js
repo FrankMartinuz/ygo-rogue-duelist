@@ -1227,10 +1227,10 @@ function blockArgs(type) {
         if (!field.name) continue;
         names.push(field.name);
         if (field instanceof blockly().FieldDropdown)
-          choices.set(
-            field.name,
-            field.getOptions(false).map((option) => String(option[1])),
-          );
+          choices.set(field.name, [
+            ...field.getOptions(false).map((option) => String(option[1])),
+            ...(field.legacy || []), // not on a new block's menu (mod-block-fields.js)
+          ]);
       }
     workspace.dispose();
     argCache.set(type, names);

@@ -1993,9 +1993,11 @@
             "type": "choice",
             "label": "when",
             "default": "end_phase",
+            "legacy": ["your_standby"],
             "options": [
               ["end_phase", "End Phase of this turn", "during the End Phase of this turn"],
-              ["your_standby", "your next Standby Phase", "during your next Standby Phase"],
+              ["your_next_standby", "your next Standby Phase", "during your next Standby Phase"],
+              ["your_standby", "your next Standby Phase (old timing: can be this one)", "during your next Standby Phase"],
               ["opp_turn", "your opponent's next turn", "at the start of your opponent's next turn"],
               ["your_turn", "the start of your next turn", "at the start of your next turn"],
               ["next_standby", "the next Standby Phase", "during the next Standby Phase"],

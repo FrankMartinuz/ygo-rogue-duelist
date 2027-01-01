@@ -81,6 +81,29 @@ describe("block families", () => {
     }
   });
 
+  it("offer an older choice only to the mod that has it", () => {
+    const laterBlock = (when) => ({
+      type: "ygo_acts__do_later",
+      fields: { P_when: when },
+      inputs: { H_acts: { block: plainEntry("acts", "draw") } },
+    });
+    const menu = (workspace, when) =>
+      open(workspace, "acts", laterBlock(when)).getField("P_when");
+    const values = (field) => field.getOptions(false).map(([, id]) => id);
+    const workspace = new blockly.Workspace();
+    const old = menu(workspace, "your_standby");
+    expect(old.getValue()).toBe("your_standby");
+    expect(saved("acts", workspace)).toContain('"when":"your_standby"');
+    expect(values(old)).toContain("your_standby");
+    expect(old.getText()).toContain("old timing");
+    old.setValue("your_next_standby");
+    expect(saved("acts", workspace)).toContain('"when":"your_next_standby"');
+    expect(values(old)).not.toContain("your_standby");
+    const fresh = menu(new blockly.Workspace(), "end_phase");
+    expect(values(fresh)).not.toContain("your_standby");
+    expect(values(fresh)).toContain("your_next_standby");
+  });
+
   it("leave a short list", () => {
     const shown = Object.keys(SLOTS).flatMap((category) =>
       familyEntries(category, rowsOf(category), (row) => row).filter(

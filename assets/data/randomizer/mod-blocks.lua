@@ -952,7 +952,9 @@ R.Act.do_after_paying={cat=0,catf=function(p) return category(p.acts) end,
 		return run(p.acts,nil,e,tp,eg,ep,ev,re,r,rp)
 	end}
 --When do_later runs its actions: the phase, and whose turn (nil: any turn's). `next`: not in the phase it is made in.
+--your_standby is what mods made before Jan 2 2027 saved: it can be the Standby Phase it is made in, and stays so for them.
 local LATER={end_phase={code=EVENT_PHASE+PHASE_END},
+	your_next_standby={code=EVENT_PHASE+PHASE_STANDBY,player=function(tp) return tp end,next=true},
 	your_standby={code=EVENT_PHASE+PHASE_STANDBY,player=function(tp) return tp end},
 	opp_turn={code=EVENT_PHASE_START+PHASE_DRAW,player=function(tp) return 1-tp end},
 	your_turn={code=EVENT_PHASE_START+PHASE_DRAW,player=function(tp) return tp end,next=true},

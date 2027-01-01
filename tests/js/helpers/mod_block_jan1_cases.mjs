@@ -39,11 +39,30 @@ const leavesAndReturns = `local e=Effect.GlobalEffect() e:SetType(EFFECT_TYPE_FI
 const becomes = (type) => `local c=${at(0, "LOCATION_MZONE", CELTIC)}
   local e=Effect.CreateEffect(c) e:SetType(EFFECT_TYPE_SINGLE) e:SetCode(EFFECT_ADD_TYPE) e:SetValue(${type}) c:RegisterEffect(e)`;
 
+// Uses the test card's effect when the game offers it.
+const useThis = (e, prompt) => {
+  if (prompt.type !== M.SELECT_CHAIN || prompt.player !== 0) return null;
+  const index = prompt.selects.findIndex((card) => card.code === TEST_CARD);
+  return index < 0 ? null : { type: R.SELECT_CHAIN, index };
+};
+
 // "Do this later" used on turn 3, your turn: the LP must have risen when `turn` first asks something, and not before.
 // An End Phase asks nothing, so it is seen on the turn after it.
 const later = (when, turn, more = {}) => ({
   name: `do_later [when=${when}]`,
   effect: { acts: [{ k: "do_later", when, acts: [GAIN], ...more }] },
+  you: { hand: HAND },
+  until: (e) => e.lp[0] > START || e.turn > turn,
+  expect: ({ after }) => after.you.lp > START && after.turn === turn,
+});
+// The same, made in your Standby Phase of turn 5 by a Continuous Spell.
+const madeInStandby = (when, turn) => ({
+  name: `do_later [when=${when}], made in your Standby Phase`,
+  slot: "s_cont",
+  effect: {
+    conds: [{ k: "standby_mandatory" }],
+    acts: [{ k: "do_later", when, acts: [GAIN] }],
+  },
   you: { hand: HAND },
   until: (e) => e.lp[0] > START || e.turn > turn,
   expect: ({ after }) => after.you.lp > START && after.turn === turn,
@@ -65,11 +84,7 @@ const phoenix = (name, event, expect) => ({
   you: { monsters: [TEST_CARD] },
   opponent: { spells: [MIRROR_FORCE] },
   event,
-  answer: (e, prompt) => {
-    if (prompt.type !== M.SELECT_CHAIN || prompt.player !== 0) return null;
-    const index = prompt.selects.findIndex((card) => card.code === TEST_CARD);
-    return index < 0 ? null : { type: R.SELECT_CHAIN, index };
-  },
+  answer: useThis,
   until: (e) => e.turn >= 5 && e.pending?.type === M.SELECT_IDLECMD,
   expect,
 });
@@ -136,6 +151,11 @@ export const discordCases = ({ condition, act, always }) => [
     you: { hand: HAND, deck: [TYPHOON, BLACK_LUSTER_RITUAL, MIRROR_FORCE] },
     expect: ({ after }) => has(after.you.spells, BLACK_LUSTER_RITUAL),
   },
+  later("your_next_standby", 5),
+  madeInStandby("your_next_standby", 7),
+  // Mods made before Jan 2, 2027 saved "your_standby": it stays the phase it is made in.
+  later("your_standby", 5),
+  madeInStandby("your_standby", 5),
   later("next_standby", 4),
   later("opp_standby", 4),
   later("your_turn", 5),
