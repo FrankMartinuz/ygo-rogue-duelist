@@ -1003,6 +1003,9 @@ THEME_DAMPEN = {"level:4": 0.3, "normal": 0.5, "attr:DARK+attr:LIGHT": 0.3}
 # chance (45% for a Deck of one Type) with no archetype cards, falling to the plain chance as an archetype reaches half of
 # the monsters. Archetype themes still reach further (THEME_TOP).
 THEME_TYPE_BONUS = 0.8
+# The strength of a theme whose cards are the whole Deck. A Name Changer pick gives it to the picked archetype's theme, as
+# every monster counts for it then (user, Discord 2027-01-01).
+WHOLE_DECK_STRENGTH = 2.0
 TYPE_TAG = "race:"
 
 
@@ -1246,6 +1249,7 @@ def mod_theme_test(key: str):
 def theme_chances(run: Run):
     """{theme id: (chance, [relic keys], strength, rank)} for the run's current Deck (rank: THEME_RANK, lower is more specific);
     owned relics are left out of their theme, and a theme with none left is skipped."""
+    import archetype_relics
     import campaign as g
 
     pool = deck_cards(run)
@@ -1317,6 +1321,10 @@ def theme_chances(run: Run):
         if not members:
             continue
         theme_strength = strengths[theme]
+        if run.get("name_changes") and any(
+            archetype_relics.name_changed(k, run) for k in members
+        ):
+            theme_strength = max(theme_strength, WHOLE_DECK_STRENGTH)
         chance = theme_chance(theme_strength)
         if is_type_theme(parts):
             chance = min(THEME_TOP, chance * type_factor)

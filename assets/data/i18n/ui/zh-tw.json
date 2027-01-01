@@ -8219,5 +8219,10 @@
  "AFK? Change a card or press Ready · {0} left": "掛機了嗎？請更換卡片或點擊準備 · 剩餘{0}",
  "AFK limit {0} min": "掛機限制 {0} 分鐘",
  "AFK while building the deck": "構築牌組時掛機",
- "Victory by the effect of \"Gun\"": "因「槍」的效果勝利"
+ "Victory by the effect of \"Gun\"": "因「槍」的效果勝利",
+ "Card window: add to deck": "卡片視窗：加入牌組",
+ "Card window: remove from deck": "卡片視窗：移出牌組",
+ "Your {0} was negated.": "你的{0}已被無效。",
+ "Opponent’s {0} was negated.": "對手的{0}已被無效。",
+ "Copied cards added to your collection:": "已加入你收藏的複製卡："
 }

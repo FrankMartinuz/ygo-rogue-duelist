@@ -3724,6 +3724,35 @@ async function offerRelicChoices() {
 }
 let pickSearchTimer = 0;
 
+// Shows the cards Doppelganger just copied (Discord, 2027-01-01): run.copied_cards (relics_dec24b.py), once per device.
+const COPIES_SEEN = "ygo-copies-seen";
+let copiesShown = "";
+async function showCopiedCards(run) {
+  const copies = run.copied_cards || [],
+    key = [run.started_at, run.loop, run.round, ...copies].join(":");
+  let seen = null;
+  try {
+    seen = localStorage.getItem(COPIES_SEEN);
+  } catch {}
+  if (!copies.length || seen === key || copiesShown === key) return;
+  if (modal.open)
+    await new Promise((resolve) =>
+      modal.addEventListener("close", resolve, { once: true }),
+    );
+  if (copiesShown === key) return;
+  copiesShown = key;
+  try {
+    localStorage.setItem(COPIES_SEEN, key);
+  } catch {}
+  dialog(
+    content.artifacts.doppelganger[0],
+    `<p>Copied cards added to your collection:</p><div class="cardgrid copied-cards">${copies.map((id) => cardButton(id, `data-inspect="${id}"`)).join("")}</div>`,
+  );
+  await new Promise((resolve) =>
+    modal.addEventListener("close", resolve, { once: true }),
+  );
+}
+
 // Opens whichever pending choice the run has (type choice, relic, card pick, golden card ...) one at a time.
 // The Set It Up / Lucky Loot choice the backend last refused (cardChoiceKey), so it is not offered again and again.
 let refusedCardChoice = null;
@@ -3748,6 +3777,7 @@ const CARD_CHOICE_ASKS = {
 async function offerGoldenCards() {
   const run = state.run;
   if (!run || run.challenge_level === -1) return;
+  await showCopiedCards(run);
 
   if (typeChoicePending(run)) {
     if (modal.open) return;
@@ -4641,6 +4671,7 @@ function go(name) {
     ["draft", "shop"].includes(name) &&
     ((state.run?.artifacts.includes("dna_rewrite") &&
       !state.run.monster_type) ||
+      state.run?.copied_cards?.length ||
       pendingRelicChoice(state.run) ||
       pendingCardChoice(state.run, card)) &&
     !modal.open
@@ -11329,6 +11360,19 @@ function summonWayLabel(v) {
     head + (relics.length ? ` (${relics.map((r) => r.name).join(", ")})` : "")
   );
 }
+// The text of the relic that gives this way to Summon; empty for the card's own Normal Summon.
+const summonWayText = (v) => {
+  const context = chooserContext(engine.summonAsk?.code || 0);
+  return (context.granted?.(v) || [])
+    .map((relic) => context.localRelic(relic.text) || relic.text)
+    .join("\n");
+};
+// The effect behind each way to Summon, under the buttons, which show only names (user, 2027-01-01). All texts share one
+// place, so nothing moves; CSS shows the one of the button under the mouse, focused or tapped (.way-texts).
+const wayTexts = (texts) =>
+  texts.some(Boolean)
+    ? `<div class="way-texts" aria-live="polite">${texts.map((text) => `<p>${esc(text)}</p>`).join("")}</div>`
+    : "";
 // Button label of one option: its heading and the card it comes from.
 const optionLabel = (x, i) =>
   `<b>${esc(x.head || `Effect ${i + 1}`)}</b>${x.source ? `<small>${esc(`From ${x.source}`)}</small>` : ""}${x.text ? `<span>${esc(x.text)}</span>` : ""}`;
@@ -14778,7 +14822,9 @@ function promptMarkup(pending) {
                 : "") + (procs || opts ? " effect-choice" : ""),
             ),
       )
-      .join("")}</div>`;
+      .join(
+        "",
+      )}</div>${procs ? wayTexts(procs.map((x) => x.text)) : summonWayChoice(pending) ? wayTexts(pending.options.map(summonWayText)) : ""}`;
   }
 
   const listsCards = [

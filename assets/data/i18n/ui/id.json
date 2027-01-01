@@ -8122,5 +8122,10 @@
  "AFK? Change a card or press Ready · {0} left": "AFK? Ubah satu kartu atau tekan Siap · sisa {0}",
  "AFK limit {0} min": "Batas AFK {0} mnt",
  "AFK while building the deck": "AFK saat menyusun Deck",
- "Victory by the effect of \"Gun\"": "Menang karena efek \"Pistol\""
+ "Victory by the effect of \"Gun\"": "Menang karena efek \"Pistol\"",
+ "Card window: add to deck": "Jendela kartu: tambahkan ke Deck",
+ "Card window: remove from deck": "Jendela kartu: keluarkan dari Deck",
+ "Your {0} was negated.": "{0} milikmu dinegasi.",
+ "Opponent’s {0} was negated.": "{0} milik lawan dinegasi.",
+ "Copied cards added to your collection:": "Kartu salinan yang ditambahkan ke koleksimu:"
 }

@@ -8112,5 +8112,10 @@
  "AFK? Change a card or press Ready · {0} left": "AFK? Ändere eine Karte oder drücke Bereit · noch {0}",
  "AFK limit {0} min": "AFK-Limit {0} Min.",
  "AFK while building the deck": "AFK beim Deckbau",
- "Victory by the effect of \"Gun\"": "Sieg durch den Effekt von \"Knarre\""
+ "Victory by the effect of \"Gun\"": "Sieg durch den Effekt von \"Knarre\"",
+ "Card window: add to deck": "Kartenfenster: zum Deck hinzufügen",
+ "Card window: remove from deck": "Kartenfenster: aus dem Deck entfernen",
+ "Your {0} was negated.": "Deine Karte {0} wurde annulliert.",
+ "Opponent’s {0} was negated.": "Die gegnerische Karte {0} wurde annulliert.",
+ "Copied cards added to your collection:": "Kopierte Karten, die deiner Sammlung hinzugefügt wurden:"
 }

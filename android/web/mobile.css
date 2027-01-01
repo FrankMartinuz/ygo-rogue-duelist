@@ -34248,10 +34248,10 @@ textarea) {
 }
 
 .inspect-step .inspect-mark.yes {
-  color: #ffffff;
-  border-color: var(--ui-accent);
-  background: rgba(58, 42, 7, 0.9333333333);
-  box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.33);
+  color: #06121a;
+  border-color: #ffffff;
+  background: var(--ui-accent);
+  box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
 }
 
 .inspect-step .inspect-mark.no {
@@ -34292,11 +34292,15 @@ textarea) {
   overflow: visible;
 }
 
+/* The favourite star stands out on every card art (Discord, 2027-01-01): a dark star on a solid accent disc, a bit bigger. */
 .cardbtn .card-mark.yes {
-  background: rgba(58, 42, 7, 0.9333333333);
-  border-color: var(--ui-accent);
-  color: #ffffff;
-  box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
+  width: 26px;
+  height: 26px;
+  font-size: 17px;
+  background: var(--ui-accent);
+  border-color: #ffffff;
+  color: #06121a;
+  box-shadow: 0 0 0 1px #06121a, 0 0 9px rgba(var(--ui-accent-rgb), 0.8);
 }
 
 .cardbtn .card-mark.no {
@@ -34636,10 +34640,10 @@ button.start-run.start-run-unlock:disabled {
 }
 
 .char-mark-tile .card-mark.yes {
-  background: rgba(58, 42, 7, 0.9333333333);
-  border-color: var(--ui-accent);
-  color: #ffffff;
-  box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
+  background: var(--ui-accent);
+  border-color: #ffffff;
+  color: #06121a;
+  box-shadow: 0 0 0 1px #06121a, 0 0 9px rgba(var(--ui-accent-rgb), 0.8);
 }
 
 .char-mark-tile .card-mark.no {
@@ -40226,6 +40230,82 @@ button.fusion-hint:focus-visible b {
   flex-basis: 100%;
 }
 
+/* The effect of the way to Summon under the mouse, focused or tapped (mobile.js wayTexts; user, 2027-01-01). The texts lie
+   on top of each other, so the window keeps its height; a tap's choice shows while no other button is pointed at. */
+.way-texts {
+  display: grid;
+  margin-top: 8px;
+}
+.way-texts > p {
+  grid-area: 1/1;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: start;
+  white-space: pre-line;
+  visibility: hidden;
+}
+
+.choices:has(> button:nth-child(1):is(:hover, :focus-visible)) + .way-texts > p:nth-child(1),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(1)) + .way-texts > p:nth-child(1) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(2):is(:hover, :focus-visible)) + .way-texts > p:nth-child(2),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(2)) + .way-texts > p:nth-child(2) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(3):is(:hover, :focus-visible)) + .way-texts > p:nth-child(3),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(3)) + .way-texts > p:nth-child(3) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(4):is(:hover, :focus-visible)) + .way-texts > p:nth-child(4),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(4)) + .way-texts > p:nth-child(4) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(5):is(:hover, :focus-visible)) + .way-texts > p:nth-child(5),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(5)) + .way-texts > p:nth-child(5) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(6):is(:hover, :focus-visible)) + .way-texts > p:nth-child(6),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(6)) + .way-texts > p:nth-child(6) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(7):is(:hover, :focus-visible)) + .way-texts > p:nth-child(7),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(7)) + .way-texts > p:nth-child(7) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(8):is(:hover, :focus-visible)) + .way-texts > p:nth-child(8),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(8)) + .way-texts > p:nth-child(8) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(9):is(:hover, :focus-visible)) + .way-texts > p:nth-child(9),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(9)) + .way-texts > p:nth-child(9) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(10):is(:hover, :focus-visible)) + .way-texts > p:nth-child(10),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(10)) + .way-texts > p:nth-child(10) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(11):is(:hover, :focus-visible)) + .way-texts > p:nth-child(11),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(11)) + .way-texts > p:nth-child(11) {
+  visibility: visible;
+}
+
+.choices:has(> button:nth-child(12):is(:hover, :focus-visible)) + .way-texts > p:nth-child(12),
+.choices:not(:has(> button:is(:hover, :focus-visible))):has(> button.selected:nth-child(12)) + .way-texts > p:nth-child(12) {
+  visibility: visible;
+}
+
 /* The core's option question (2026-12-10): Kunai with Chain's "both" lists its two bullets on two lines; the lines before
    the bullets (who chooses, when) sit above the options. Long texts scroll with the prompt. */
 .choices.option-choices .effect-choice span {
@@ -40589,6 +40669,11 @@ button.fusion-hint:focus-visible b {
 .online-chat-mute[aria-pressed=true] {
   opacity: 0.75;
   text-decoration: line-through;
+}
+
+.cardgrid.copied-cards {
+  grid-template-columns: repeat(3, minmax(0, 120px));
+  justify-content: center;
 }
 
 /* Team chat in 2v2 Draft rooms and spectator chat (user, 2026-12-08): a Team/All switch before the text box (pastel

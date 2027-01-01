@@ -436,6 +436,9 @@ def build():
         f"- Archetype lists: {fmt(R.THEME_START*100)}% when the archetype is half of the Deck's monsters (or a quarter of the Deck minimum in cards), up to {fmt(R.THEME_TOP*100)}%."
     )
     L.append(
+        f"- An archetype picked with Name Changer counts as the whole Deck, so its list aims at {fmt(R.theme_chance(R.WHOLE_DECK_STRENGTH)*100)}%."
+    )
+    L.append(
         f"- The shop category picked after a Duel lifts a theme that shares a strong relic with it to {fmt(R.THEME_CATEGORY*100)}%, a medium relic to {fmt(R.THEME_CATEGORY_MEDIUM*100)}% (if the Deck fits the theme)."
     )
     L.append(

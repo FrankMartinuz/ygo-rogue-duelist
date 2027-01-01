@@ -8142,5 +8142,10 @@
  "AFK? Change a card or press Ready · {0} left": "Ausente? Troque uma carta ou pressione Pronto · restam {0}",
  "AFK limit {0} min": "Limite de ausência {0} min",
  "AFK while building the deck": "Ausente durante a montagem do Deck",
- "Victory by the effect of \"Gun\"": "Vitória pelo efeito de \"Arma\""
+ "Victory by the effect of \"Gun\"": "Vitória pelo efeito de \"Arma\"",
+ "Card window: add to deck": "Janela do card: adicionar ao Deck",
+ "Card window: remove from deck": "Janela do card: remover do Deck",
+ "Your {0} was negated.": "Sua {0} foi negada.",
+ "Opponent’s {0} was negated.": "{0} do oponente foi negada.",
+ "Copied cards added to your collection:": "Cards copiados adicionados à sua coleção:"
 }

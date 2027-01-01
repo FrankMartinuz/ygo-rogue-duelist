@@ -8203,5 +8203,10 @@
  "AFK? Change a card or press Ready · {0} left": "離席中？カードを変更するか準備完了を押してください · 残り{0}",
  "AFK limit {0} min": "離席制限 {0}分",
  "AFK while building the deck": "デッキ構築中に離席",
- "Victory by the effect of \"Gun\"": "「銃」の効果による勝利"
+ "Victory by the effect of \"Gun\"": "「銃」の効果による勝利",
+ "Card window: add to deck": "カード画面：デッキに入れる",
+ "Card window: remove from deck": "カード画面：デッキから外す",
+ "Your {0} was negated.": "あなたの{0}は無効になった。",
+ "Opponent’s {0} was negated.": "相手の{0}は無効になった。",
+ "Copied cards added to your collection:": "コレクションに加わったコピーカード："
 }

@@ -8143,5 +8143,10 @@
  "AFK? Change a card or press Ready · {0} left": "Assente? Cambia una carta o premi Pronto · {0} rimanenti",
  "AFK limit {0} min": "Limite di assenza {0} min",
  "AFK while building the deck": "Assente durante la costruzione del Deck",
- "Victory by the effect of \"Gun\"": "Vittoria per effetto di \"Pistola\""
+ "Victory by the effect of \"Gun\"": "Vittoria per effetto di \"Pistola\"",
+ "Card window: add to deck": "Finestra carta: aggiungi al Deck",
+ "Card window: remove from deck": "Finestra carta: rimuovi dal Deck",
+ "Your {0} was negated.": "La tua {0} è stata annullata.",
+ "Opponent’s {0} was negated.": "{0} dell'avversario è stata annullata.",
+ "Copied cards added to your collection:": "Carte copiate aggiunte alla tua collezione:"
 }

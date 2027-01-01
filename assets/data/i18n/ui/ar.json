@@ -8133,5 +8133,10 @@
  "AFK? Change a card or press Ready · {0} left": "هل ما زلت هنا؟ غيّر بطاقة أو اضغط «جاهز» · المتبقي {0}",
  "AFK limit {0} min": "حد الغياب {0} د",
  "AFK while building the deck": "غياب أثناء بناء المجموعة",
- "Victory by the effect of \"Gun\"": "فوز بتأثير \"مسدس\""
+ "Victory by the effect of \"Gun\"": "فوز بتأثير \"مسدس\"",
+ "Card window: add to deck": "نافذة البطاقة: إضافة إلى المجموعة",
+ "Card window: remove from deck": "نافذة البطاقة: إزالة من المجموعة",
+ "Your {0} was negated.": "أُبطلت {0} الخاصة بك.",
+ "Opponent’s {0} was negated.": "أُبطلت {0} الخاصة بالخصم.",
+ "Copied cards added to your collection:": "البطاقات المنسوخة المضافة إلى مقتنياتك:"
 }

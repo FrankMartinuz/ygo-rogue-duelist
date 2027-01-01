@@ -13,6 +13,7 @@ import shop_rewards
 DECK_SIZE = 20
 SHOPS = 1500
 SHOP_SLOTS = 3
+AMAZONESS_SETCODE = 0x4
 AMAZONESS_RELICS = {"amazoness_standard", "amazoness_hunters"}
 ARCHFIEND_RELICS = {"archfiend_contract", "demonic_pact", "all_for_one_terrorking"}
 TOLERANCE = 0.05
@@ -127,3 +128,15 @@ def test_empty_offers():
     assert archetype_relics.shop_sample([], SHOP_SLOTS, run, rng) == []
     assert archetype_relics.shop_sample(["urn"], 0, run, rng) == []
     assert archetype_relics.sample(["urn"], SHOP_SLOTS, run, rng) == ["urn"]
+
+
+def test_a_name_changer_pick_raises_its_archetype_relics():
+    """Every monster counts for the picked archetype, so its relics come as often as in a Deck made of it."""
+    plain = run_with(monsters(plain_type("Warrior"), DECK_SIZE))
+    picked = dict(plain, name_changes=[AMAZONESS_SETCODE])
+    before = offered(plain, AMAZONESS_RELICS)
+    after = offered(picked, AMAZONESS_RELICS)
+    assert before < TOLERANCE
+    assert after == pytest.approx(
+        relic_affinity.THEME_TOP, abs=3 * TOLERANCE
+    ), f"{before} -> {after}"

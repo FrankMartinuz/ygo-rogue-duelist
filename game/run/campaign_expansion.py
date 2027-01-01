@@ -1540,6 +1540,7 @@ def install(g) -> None:
         if run["stage"] == "shop":
             run["gold_leaving_shop"] = run["gold"]
         run.pop("fusion_events", None)
+        run.pop(relics_dec24b.COPIED_CARDS, None)
         if copies_deck(run):
             if not run.get("routes"):
                 routes(run, rng)

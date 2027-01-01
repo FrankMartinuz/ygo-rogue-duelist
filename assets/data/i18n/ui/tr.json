@@ -8118,5 +8118,10 @@
  "AFK? Change a card or press Ready · {0} left": "AFK mısın? Bir kart değiştir veya Hazır'a bas · {0} kaldı",
  "AFK limit {0} min": "AFK sınırı {0} dk",
  "AFK while building the deck": "Deste kurarken AFK",
- "Victory by the effect of \"Gun\"": "\"Silah\" etkisiyle zafer"
+ "Victory by the effect of \"Gun\"": "\"Silah\" etkisiyle zafer",
+ "Card window: add to deck": "Kart penceresi: desteye ekle",
+ "Card window: remove from deck": "Kart penceresi: desteden çıkar",
+ "Your {0} was negated.": "Senin {0} kartın geçersiz kılındı.",
+ "Opponent’s {0} was negated.": "Rakibin {0} kartı geçersiz kılındı.",
+ "Copied cards added to your collection:": "Koleksiyonuna eklenen kopya kartlar:"
 }

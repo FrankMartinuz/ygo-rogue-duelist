@@ -8199,5 +8199,10 @@
  "AFK? Change a card or press Ready · {0} left": "자리 비움? 카드를 바꾸거나 준비를 누르세요 · {0} 남음",
  "AFK limit {0} min": "자리 비움 제한 {0}분",
  "AFK while building the deck": "덱 구성 중 자리 비움",
- "Victory by the effect of \"Gun\"": "\"총\"의 효과에 의한 승리"
+ "Victory by the effect of \"Gun\"": "\"총\"의 효과에 의한 승리",
+ "Card window: add to deck": "카드 창: 덱에 넣기",
+ "Card window: remove from deck": "카드 창: 덱에서 빼기",
+ "Your {0} was negated.": "당신의 {0}이(가) 무효화되었습니다.",
+ "Opponent’s {0} was negated.": "상대의 {0}이(가) 무효화되었습니다.",
+ "Copied cards added to your collection:": "컬렉션에 추가된 복사 카드:"
 }

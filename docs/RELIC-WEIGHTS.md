@@ -45,6 +45,7 @@ Each theme your Deck fits has a target chance that a stock or offer holds one of
 - Deck share themes (Types, Attributes, Levels, walls, GY): up to 25% for a Deck made only of them. Damped themes: Level 4 monsters x0.3, Normal Monsters x0.5, DARK monsters or LIGHT monsters x0.3.
 - Card count themes (burn, gambling, equips...): 25% at a quarter of the Deck minimum in matching cards, rising to 48% at double that.
 - Archetype lists: 25% when the archetype is half of the Deck's monsters (or a quarter of the Deck minimum in cards), up to 48%.
+- An archetype picked with Name Changer counts as the whole Deck, so its list aims at 48%.
 - The shop category picked after a Duel lifts a theme that shares a strong relic with it to 88%, a medium relic to 70% (if the Deck fits the theme).
 - Type themes aim up to x1.8 higher in a Deck without a main archetype. The bonus shrinks as an archetype grows, and is gone once it is half of the Deck's monsters.
 - The picked category counts first, then archetypes, card count themes, Types and the other Deck share themes: each is weighed on top of the ones after it. A relic you own leaves its theme; the theme keeps its chance for the rest.

@@ -159,6 +159,7 @@ REVENGE_ATK = 3000  # the original ATK a revived weak monster gets
 SUPER_BOOST = 500  # Super Metamorphosis's ATK/DEF gain
 DECK_LIMIT = 500  # Impossible Shuffle's Main Deck maximum (user: "just in case having too many cards might break the game")
 DOPPELGANGER_CARDS = 5  # Deck cards Doppelganger copies
+COPIED_CARDS = "copied_cards"  # run key: the cards Doppelganger just copied, for the client's window
 LAST_DUEL_DECK = "last_duel_deck"  # run key: the Main Deck of the previous Duel, which Doppelganger copies from
 DEVIL_CHANCE = (
     0.2  # a relic slot's chance to hold a shadow relic under Deal with the Devil
@@ -587,13 +588,16 @@ def weight(key: str, run: Run) -> float:
 def acquired(run: Run, key: str, rng: Rng = random):
     """Doppelganger's card ids for the card pool when it is acquired: 1 more copy of 5 random different cards of the
     Deck you used in your previous Duel (Sigma on Discord, 2026-12-25: emptying the Deck down to 5 cards before buying
-    it picked them). Before the run's first Duel it uses the current Deck."""
+    it picked them). Before the run's first Duel it uses the current Deck. run[COPIED_CARDS] tells the client which cards to
+    show (showCopiedCards in mobile.js); it is cleared when the shop is left."""
     if key != "doppelganger":
         return []
     import campaign as g
 
     cards = sorted(set(run.get(LAST_DUEL_DECK) or g.deck(run)))
-    return rng.sample(cards, min(DOPPELGANGER_CARDS, len(cards)))
+    copies = rng.sample(cards, min(DOPPELGANGER_CARDS, len(cards)))
+    run[COPIED_CARDS] = copies
+    return list(copies)
 
 
 def remember_duel_deck(run: Run) -> None:

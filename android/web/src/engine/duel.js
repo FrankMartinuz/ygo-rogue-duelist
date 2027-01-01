@@ -6,7 +6,7 @@ import { trackEffectTargets } from "../duel/selection-feedback.js";
 import { trapResolved, turnEnded } from "../duel/lasting-traps.js";
 import { forcedSourceCode, battleLockState } from "./prompt-sources.js";
 import { coreAnswer } from "./last-step.js";
-import { attackLine, battleCause } from "./log-lines.js";
+import { attackLine, battleCause, negationLine } from "./log-lines.js";
 import { relicGrants } from "../duel/effect-chooser.js";
 import { dnaSurgeryRace } from "../ai/dna-surgery-policy.js";
 import { warlordsKeep } from "../ai/warlords-policy.js";
@@ -2072,7 +2072,14 @@ export class MobileDuel extends DuelEngine {
       const link = this.activeChain?.find((c) => c.link === m.chain_size);
       if (link) {
         link.inactive = true;
-        if (m.type !== M.CHAIN_SOLVED) link.negated = true;
+        // Logged once per link (Discord, 2027-01-01): a negated activation can be reported as a negated effect too.
+        if (m.type !== M.CHAIN_SOLVED) {
+          if (!link.negated)
+            this.addLog(negationLine(link.player, this.name(link.code)), [
+              link.code,
+            ]);
+          link.negated = true;
+        }
       }
     }
     // flag Dec 15 (9ce65e50, cpu-watch): the core sends no ATTACK_DISABLED when Magic Cylinder or Negate Attack negates the attack,
