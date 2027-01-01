@@ -63,6 +63,7 @@ import {
 } from "./weights-editor.js";
 import { opponentScene, duelScenes } from "./lib/opponent-backgrounds.js";
 import { gameURL } from "./test-in-game.js";
+import { depMenus, depText } from "./deps.js";
 import { cosmeticEditors, COSMETIC_PAGES } from "./pages/cosmetics.js";
 import { RANDOMIZER_PAGES, setRandomizerChange } from "./randomizer-editor.js";
 import { eventsPlus } from "./pages/events-plus.js";
@@ -287,12 +288,13 @@ const fillField = {
     );
   },
 };
-// The mod's own menus (Menus page), to pick instead of typing a menu ID (UX pass, Dec 10).
-const menuIds = () =>
-  Object.entries(project.files["menus.json"]?.menus || {}).map(([id, menu]) => [
-    id,
-    menu?.title ? `${menu.title} (${id})` : id,
-  ]);
+// The mod's own menus (Menus page) and its dependencies', to pick instead of typing a menu ID (UX pass, Dec 10).
+const menuIds = () => [
+  ...Object.entries(project.files["menus.json"]?.menus || {}).map(
+    ([id, menu]) => [id, menu?.title ? `${menu.title} (${id})` : id],
+  ),
+  ...depMenus(),
+];
 // Opponent decks by name (data/decks/index.json keys): "Tea Gardner · Tier 1", grouped by tier; tutorial-N are the
 // Opening Duel decks (main deck only).
 // Decks the game reads by file name (Tier 4, WCT 2004...) are named from game.gameDecks: "Aknadin · Tier 2".
@@ -2554,7 +2556,7 @@ function gameRelicCode(key, relic, rerender) {
   const fill = async () => {
     if (box.dataset.loaded) return;
     box.dataset.loaded = "1";
-    const code = (await loadRelicCode())[key];
+    const code = (await loadRelicCode())[key] || depText(`relics/${key}.lua`);
     if (!code) {
       box.append(
         el("p", {
@@ -5924,7 +5926,7 @@ export const CATEGORIES = [
         title: "Dependencies",
         icon: "folder",
         intro:
-          "Other mods yours builds on, so cards from two mods work together. Add a mod's ZIP: its cards join your card lists (packs, decks, blocks), it goes in your Required mods, the game loads it before yours, and Test in game sends it along. Its files stay in its own tab here, read-only, apart from your work.",
+          "Other mods yours builds on, so two mods work together. Add a mod's ZIP: its cards, relics, packs, duelists, curses, shop categories and menus join your lists, it goes in your Required mods, the game loads it before yours, and Test in game sends it along. Its files stay in its own tab here, read-only, apart from your work.",
       },
     ],
   },
