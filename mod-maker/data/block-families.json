@@ -111,7 +111,7 @@
   "": ["lock_positions_turn", "no_spells_traps_activation_turn", "no_traps_activated_turn", "only_summon_these", "opp_cannot_activate_kind_turn", "no_spells_opp_until_next_end", "opp_cannot_activate_traps_turn", "opp_no_summon_next_turn", "opp_cannot_set_st_turn", "opp_cannot_summon_turn"]}
 },
 {"id": "spells", "label": "Use, Set or redirect Spells and Traps", "section": "use", "menus": {
-  "": ["pyro_clock", "fairy_hand_mirror_redirect", "place_faceup", "set_spell_traps", "copy_gy_normal_trap", "redirect_spell_st_target", "apply_opp_gy_spell", "set_card_target", "apply_chained_spell_effect", "traps_from_hand"]}
+  "": ["pyro_clock", "fairy_hand_mirror_redirect", "place_faceup", "place_as_spell", "set_spell_traps", "copy_gy_normal_trap", "redirect_spell_st_target", "apply_opp_gy_spell", "set_card_target", "apply_chained_spell_effect", "traps_from_hand"]}
 },
 {"id": "coin_die", "label": "Toss a coin or roll a die", "section": "use", "menus": {
   "a coin": ["twin_barrel_coin_destroy", "coin_destroy_battling", "kryuel_coin_destroy_opp"],
@@ -167,7 +167,7 @@
 },
 {"id": "c_equip_only", "label": "Always on: the equipped monster", "section": "always", "start": "equip_atk", "menus": {
   "everything else": ["activate_equip_target", "rod_of_minds_eye", "scroll_bewitchment", "equip_self_destroy_atk", "equip_pierce", "equip_battle_damage_recover", "smoke_grenade_thief", "equip_leave_destroy_equipped", "equipped_monster_battle_substitute", "rod_silence_kayest", "emperor_holiday", "equip_battle_destroyed_negated", "union_equipped_change_position", "snatch_steal_control", "equip_direct", "equip_extra_attack", "equip_cannot_attack", "mask_of_accursed", "equip_indes", "equip_indes_effect", "equip_indes_effect_targeted", "equip_no_attack_no_position", "equip_spirit_may_not_return", "extra_attack_per_equip", "equip_traps_unaffected_by_equipped", "sword_dragon_soul", "union_equip_pierce"],
-  "what the equipped monster gains or loses": ["equip_destroy_after_turns", "seven_completed", "equip_opp_standby_recover_opp", "gearfried_equip_destroy", "ballista_rampart_smashing", "equip_no_attack_non_machine", "equip_destroy_substitute_battle", "union_equipped_destroys_random_discard", "equip_atk", "equip_def", "equip_atk_down", "equip_def_down", "self_atk_per_equip", "union_equip_atk", "union_equip_unaffected_opp_spells", "union_tribute_equipped_direct", "battle_damage_mirror_while_equipped"]}
+  "what the equipped monster gains or loses": ["equip_destroy_after_turns", "equip_battle_banish", "seven_completed", "equip_opp_standby_recover_opp", "gearfried_equip_destroy", "ballista_rampart_smashing", "equip_no_attack_non_machine", "equip_destroy_substitute_battle", "union_equipped_destroys_random_discard", "equip_atk", "equip_def", "equip_atk_down", "equip_def_down", "self_atk_per_equip", "union_equip_atk", "union_equip_unaffected_opp_spells", "union_tribute_equipped_direct", "battle_damage_mirror_while_equipped"]}
 },
 {"id": "c_spirit_union", "label": "Always on: Union Monster", "section": "always", "menus": {
   "Union Monsters": ["union_to_named", "union_procedure", "union_equipped_kill_token"]}

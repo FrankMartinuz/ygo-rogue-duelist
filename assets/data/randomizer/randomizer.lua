@@ -1335,7 +1335,8 @@ end
 --Names the selector accepts for p.stype (Spell/Trap sub-type) and p.frame (monster type), mapped to EDOPro TYPE_*
 --flags.
 local REAL_STYPE={continuous=TYPE_CONTINUOUS,equip=TYPE_EQUIP,field=TYPE_FIELD,quick=TYPE_QUICKPLAY,ritual=TYPE_RITUAL,counter=TYPE_COUNTER}
-local REAL_FRAME={normal=TYPE_NORMAL,effect=TYPE_EFFECT,fusion=TYPE_FUSION,ritual=TYPE_RITUAL,spirit=TYPE_SPIRIT,union=TYPE_UNION,flip=TYPE_FLIP,toon=TYPE_TOON,gemini=TYPE_GEMINI}
+local REAL_FRAME={normal=TYPE_NORMAL,effect=TYPE_EFFECT,fusion=TYPE_FUSION,ritual=TYPE_RITUAL,spirit=TYPE_SPIRIT,union=TYPE_UNION,flip=TYPE_FLIP,toon=TYPE_TOON,gemini=TYPE_GEMINI,
+	tuner=TYPE_TUNER,synchro=TYPE_SYNCHRO,xyz=TYPE_XYZ,pendulum=TYPE_PENDULUM,link=TYPE_LINK}
 --True when card c is one the selector p names (the parameters are listed above).
 real_sel=function(c,p)
 	if p.faceup and not c:IsFaceup() then return false end
@@ -1357,6 +1358,9 @@ real_sel=function(c,p)
 	if p.atk_min and not (c:IsMonster() and c:IsAttackAbove(p.atk_min)) then return false end
 	if p.def_min and not (c:IsMonster() and c:IsDefenseAbove(p.def_min)) then return false end
 	if p.def_max and not (c:IsMonster() and c:IsDefenseBelow(p.def_max)) then return false end
+	if p.atk_eq and not (c:IsMonster() and c:IsAttack(p.atk_eq)) then return false end
+	if p.def_eq and not (c:IsMonster() and c:IsDefense(p.def_eq)) then return false end
+	if p.mentions and not c:ListsCode(p.mentions) then return false end
 	if p.pos=='attack' and not c:IsAttackPos() then return false end
 	if p.pos=='defense' and not c:IsDefensePos() then return false end
 	if p.token and not c:IsType(TYPE_TOKEN) then return false end
@@ -26028,7 +26032,7 @@ R.Act.equipped_drain_half_atk_opp_standby={cat=CATEGORY_RECOVER,
 	end}
 --With no "except" filter (a mod's block, like Demise, King of Armageddon): destroy all other cards on the field. Before,
 --an empty filter kept every card, so the effect could never be activated (Puddin' on Discord, Dec 11).
-local SEL_KEYS={'kind','race','exclude_race','attr','stype','level_max','level_min','level_eq','atk_max','atk_min','def_min','def_max','pos','token','not_token','normal','normal_summonable','frame','codes','exclude_codes','setcode','special','equipped','faceup','facedown'}
+local SEL_KEYS={'kind','race','exclude_race','attr','stype','level_max','level_min','level_eq','atk_max','atk_min','atk_eq','def_min','def_max','def_eq','mentions','pos','token','not_token','normal','normal_summonable','frame','codes','exclude_codes','setcode','special','equipped','faceup','facedown'}
 local function sel_empty(p) for _,k in ipairs(SEL_KEYS) do if p[k]~=nil and p[k]~=false then return false end end return true end
 local function except_sel(p) if sel_empty(p) then return function() return false end end return function(c) return real_sel(c,p) end end
 R.Act.destroy_all_except_sel={cat=CATEGORY_DESTROY,

@@ -32,8 +32,10 @@ const MONSTER_ONLY = [
   "level_eq",
   "level_min",
   "level_max",
+  "atk_eq",
   "atk_min",
   "atk_max",
+  "def_eq",
   "def_min",
   "def_max",
   "pos",
@@ -73,7 +75,13 @@ export function setModBlockHelpers(given) {
 
 // ---- settings
 const isSet = (value) => value !== undefined && value !== null && value !== "";
-export const selectorNames = () => [...Object.keys(data.selector), "setname"];
+// Whether a setting was filled in: 0 is a value ("0 ATK"), an unticked box is not.
+const isGiven = (value) => isSet(value) && value !== false;
+export const selectorNames = () => [
+  ...Object.keys(data.selector),
+  "setname",
+  "mentions_name",
+];
 
 // How an older block plays and reads when the piece has one of the settings it gained, else null.
 function changed(piece) {
@@ -84,9 +92,7 @@ function changed(piece) {
     ...Object.keys(spec.params),
   ]);
   if (OLD_AMOUNT.includes(piece.k)) news.delete("n");
-  return [...news].some((name) => isSet(piece[name]) && piece[name] !== false)
-    ? spec
-    : null;
+  return [...news].some((name) => isGiven(piece[name])) ? spec : null;
 }
 // The piece's definition in mod-blocks.json: a new block's, or an older block's new settings; else null.
 export const specOf = (piece) =>
@@ -103,7 +109,7 @@ export function filled(piece) {
     if ("default" in setting) out[name] = setting.default;
   const named = selectorNames().some((name) => {
     const value = piece[name];
-    return Array.isArray(value) ? value.length : value;
+    return Array.isArray(value) ? value.length : isGiven(value);
   });
   if (!named) Object.assign(out, spec.which);
   for (const [name, value] of Object.entries(piece))
@@ -211,12 +217,14 @@ function levelWords(piece) {
   if (high) return `Level ${high} or lower`;
   return low ? `Level ${low} or higher` : "";
 }
-// " with 1500 or more ATK and 1000 or less DEF", or nothing.
+// " with 1500 or more ATK and 1000 DEF", or nothing.
 function statWords(piece) {
   const parts = [];
   for (const stat of ["atk", "def"]) {
     const low = piece[`${stat}_min`],
-      high = piece[`${stat}_max`];
+      high = piece[`${stat}_max`],
+      exact = piece[`${stat}_eq`];
+    if (isSet(exact)) parts.push(`${exact} ${stat.toUpperCase()}`);
     if (isSet(low)) parts.push(`${low} or more ${stat.toUpperCase()}`);
     if (isSet(high)) parts.push(`${high} or less ${stat.toUpperCase()}`);
   }
@@ -224,14 +232,23 @@ function statWords(piece) {
 }
 // The cards a filter names: "face-up Level 4 or lower WATER Warrior monster(s) with 1500 or less ATK".
 // The kinds of monster that are kinds of card too: real cards write these "Normal Monster".
-const CARD_FRAMES = ["normal", "effect", "fusion", "ritual"];
+const CARD_FRAMES = [
+  "normal",
+  "effect",
+  "fusion",
+  "ritual",
+  "synchro",
+  "xyz",
+  "pendulum",
+  "link",
+];
 export function noun(piece, many = false) {
   if (piece.names?.length)
     return orList(piece.names.map((name) => `"${name}"`));
   // only monsters stand in the Monster Zones: "1 card you control" there would also count a Spell
   const kind =
     piece.kind ||
-    (MONSTER_ONLY.some((name) => piece[name]) || piece.zone === "mzone"
+    (MONSTER_ONLY.some((name) => isGiven(piece[name])) || piece.zone === "mzone"
       ? "monster"
       : "card");
   const words = [
@@ -253,6 +270,8 @@ export function noun(piece, many = false) {
   if (CARD_FRAMES.includes(piece.frame))
     text = text.replace(" monster", " Monster");
   text += statWords(piece);
+  if (piece.mentions)
+    text += ` that ${many ? "mention" : "mentions"} "${piece.mentions_name || piece.mentions}"`;
   return text + (piece.not_token ? " (except Tokens)" : "");
 }
 // "a" or "an" before a noun ("a Union monster", "an Aqua monster").
@@ -260,6 +279,13 @@ export function article(text) {
   const first = text.replace(/^"+/, "");
   return (
     (/^[aeiou]/i.test(first) && !first.startsWith("Uni") ? "an " : "a ") + text
+  );
+}
+// 1st, 2nd, 3rd, 4th, 11th.
+function ordinal(number) {
+  const teen = [11, 12, 13].includes(number % 100);
+  return (
+    number + ((!teen && { 1: "st", 2: "nd", 3: "rd" }[number % 10]) || "th")
   );
 }
 // "1 card", "up to 2 Dragon monsters".
@@ -403,6 +429,7 @@ export function say(piece, field = "text") {
     from_zone: () => fromWords(full),
     from_zone_side: () => fromWords(full),
     s: () => (amount === 1 ? "" : "s"),
+    turns_nth: () => ordinal(Number(full.turns)),
     get_up_to: () => getWords(full, countWords(full, true), " among them"),
     get_it: () => getWords(full, "it"),
   };

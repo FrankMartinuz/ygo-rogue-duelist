@@ -18,7 +18,13 @@
         ["flip", "Flip"],
         ["spirit", "Spirit"],
         ["toon", "Toon"],
-        ["union", "Union"]
+        ["union", "Union"],
+        ["gemini", "Gemini"],
+        ["tuner", "Tuner"],
+        ["synchro", "Synchro"],
+        ["xyz", "Xyz"],
+        ["pendulum", "Pendulum"],
+        ["link", "Link"]
       ]
     },
     "stype": {
@@ -42,8 +48,11 @@
     "level_eq": {"type": "number", "label": "Level exactly", "min": 1, "max": 12},
     "level_min": {"type": "number", "label": "Level at least", "min": 1, "max": 12},
     "level_max": {"type": "number", "label": "Level at most", "min": 1, "max": 12},
+    "mentions": {"type": "card", "label": "its text mentions", "name": "mentions_name"},
+    "atk_eq": {"type": "number", "label": "ATK exactly", "min": 0, "max": 100000},
     "atk_min": {"type": "number", "label": "ATK at least", "min": 0, "max": 100000},
     "atk_max": {"type": "number", "label": "ATK at most", "min": 0, "max": 100000},
+    "def_eq": {"type": "number", "label": "DEF exactly", "min": 0, "max": 100000},
     "def_min": {"type": "number", "label": "DEF at least", "min": 0, "max": 100000},
     "def_max": {"type": "number", "label": "DEF at most", "min": 0, "max": 100000},
     "pos": {
@@ -214,15 +223,21 @@
         "params": {}
       },
       "total_stat": {
-        "label": "Total ATK or DEF of your monsters",
-        "text": "the total {stat} of all face-up monsters you control is [[how=least: {n} or more]][[how=higher: higher than the total {stat} of your opponent's]][[how=lower: lower than the total {stat} of your opponent's]]",
+        "label": "Total ATK, DEF or Level of your monsters",
+        "text": "the total {stat} of all [[zone=mzone: face-up monsters you control]][[zone!=mzone: monsters {where}]] is [[how=least: {n} or more]][[how=higher: higher than the total {stat} of your opponent's]][[how=lower: lower than the total {stat} of your opponent's]]",
         "relic": true,
         "params": {
           "stat": {
             "type": "choice",
             "label": "stat",
             "default": "ATK",
-            "options": [["ATK", "ATK", "ATK"], ["DEF", "DEF", "DEF"]]
+            "options": [["ATK", "ATK", "ATK"], ["DEF", "DEF", "DEF"], ["Level", "Level", "Level"]]
+          },
+          "zone": {
+            "type": "choice",
+            "label": "where",
+            "default": "mzone",
+            "options": [["mzone", "field", "field"], ["gy", "GY", "GY"], ["banished", "banished", "banished"]]
           },
           "how": {
             "type": "choice",
@@ -982,6 +997,28 @@
         "params": {
           "n": { "type": "number", "label": "how many", "default": 1, "min": 1, "max": 20 },
           "up_to": { "type": "flag", "label": "up to", "default": false }
+        }
+      },
+      "place_as_spell": {
+        "label": "Place a monster as a Continuous Spell",
+        "text": "place [[zone=self: this card]][[zone!=self: 1 {noun} {from_zone}]] face-up in your Spell & Trap Zone as a Continuous Spell",
+        "sel": "monster",
+        "relic": false,
+        "params": {
+          "zone": {
+            "type": "choice",
+            "label": "where",
+            "default": "self",
+            "options": [
+              ["self", "this card", "this card"],
+              ["mzone", "field", "field"],
+              ["hand", "hand", "hand"],
+              ["deck", "Deck", "Deck"],
+              ["gy", "GY", "GY"],
+              ["deck_hand", "hand or Deck", "hand or Deck"],
+              ["hand_gy", "hand or GY", "hand or GY"]
+            ]
+          }
         }
       },
       "place_faceup": {
@@ -1754,7 +1791,7 @@
       },
       "do_later": {
         "label": "Do this later",
-        "text": "{when}, {acts}",
+        "text": "[[when!=turns_later: {when}]][[when=turns_later: during the End Phase of the {turns_nth} turn after this one]], {acts}",
         "relic": true,
         "params": {
           "when": {
@@ -1764,9 +1801,16 @@
             "options": [
               ["end_phase", "End Phase of this turn", "during the End Phase of this turn"],
               ["your_standby", "your next Standby Phase", "during your next Standby Phase"],
-              ["opp_turn", "your opponent's next turn", "at the start of your opponent's next turn"]
+              ["opp_turn", "your opponent's next turn", "at the start of your opponent's next turn"],
+              ["your_turn", "the start of your next turn", "at the start of your next turn"],
+              ["next_standby", "the next Standby Phase", "during the next Standby Phase"],
+              ["opp_standby", "your opponent's next Standby Phase", "during your opponent's next Standby Phase"],
+              ["your_end", "your next End Phase", "during your next End Phase"],
+              ["opp_end", "your opponent's next End Phase", "during your opponent's next End Phase"],
+              ["turns_later", "the End Phase, N turns later", "the End Phase, N turns later"]
             ]
           },
+          "turns": {"type": "number", "label": "N turns later", "default": 1, "min": 1, "max": 20},
           "acts": {"type": "acts", "label": "do"}
         }
       },
@@ -2489,6 +2533,13 @@
             ]
           }
         }
+      },
+      "equip_battle_banish": {
+        "label": "Banish monsters the equipped monster destroys by battle",
+        "text": "monsters destroyed by battle with the equipped monster are banished",
+        "always": true,
+        "relic": false,
+        "params": {}
       },
       "cards_protected": {
         "label": "Protect a kind of card",

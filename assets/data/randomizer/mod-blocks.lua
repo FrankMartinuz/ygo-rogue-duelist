@@ -113,13 +113,16 @@ function R.State.all_yours_are(e,tp,p)
 	local g=Duel.GetFieldGroup(tp,LOCATION_MZONE,0)
 	return #g>0 and g:FilterCount(names(p,Card.IsFaceup),nil)==#g
 end
-local function field_total(player,stat)
-	return Duel.GetMatchingGroup(Card.IsFaceup,player,LOCATION_MZONE,0,nil):GetSum(stat=='DEF' and Card.GetDefense or Card.GetAttack)
+local TOTAL={ATK=Card.GetAttack,DEF=Card.GetDefense,Level=Card.GetLevel}
+--The total ATK, DEF or Level of a player's monsters in the place the piece names; a "?" in the GY counts as 0.
+local function total_of(player,p)
+	local monsters=Duel.GetMatchingGroup(function(c) return c:IsFaceup() and c:IsMonster() end,player,L.real_loc[p.zone],0,nil)
+	return monsters:GetSum(function(c) return math.max(0,TOTAL[p.stat](c)) end)
 end
 function R.State.total_stat(e,tp,p)
-	local mine=field_total(tp,p.stat)
+	local mine=total_of(tp,p)
 	if p.how=='least' then return mine>=p.n end
-	local theirs=field_total(1-tp,p.stat)
+	local theirs=total_of(1-tp,p)
 	if p.how=='lower' then return mine<theirs end
 	return mine>theirs
 end
@@ -446,6 +449,23 @@ R.Act.place_faceup={cat=0,
 			if old then Duel.SendtoGrave(old,REASON_RULE) Duel.BreakEffect() end
 		end
 		return Duel.MoveToField(tc,tp,tp,field and LOCATION_FZONE or LOCATION_SZONE,POS_FACEUP,true) and 1 or 0
+	end}
+--Places a monster in your Spell & Trap Zone, where it is a Continuous Spell until it leaves. p.zone "self": this card.
+R.Act.place_as_spell={cat=0,
+	filter=function(p) return names(p,function(c) return c:IsMonster() and not c:IsForbidden() and not c:IsType(TYPE_TOKEN) and free(c) end) end,
+	check=function(e,tp,eg,ep,ev,re,r,rp,p)
+		if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return false end
+		if p.zone=='self' then return not e:GetHandler():IsForbidden() end
+		return enough(tp,R.Act.place_as_spell.filter(p),L.real_locs(p),0,{n=1})
+	end,
+	op=function(e,tp,eg,ep,ev,re,r,rp,p)
+		if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return 0 end
+		local tc
+		if p.zone=='self' then tc=e:GetHandler():IsRelateToEffect(e) and e:GetHandler() or nil
+		else tc=choose(tp,R.Act.place_as_spell.filter(p),L.real_locs(p),0,{n=1},HINTMSG_TOFIELD):GetFirst() end
+		if not tc or not Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then return 0 end
+		mark(e,tc,EFFECT_CHANGE_TYPE,TYPE_SPELL|TYPE_CONTINUOUS,RESET_EVENT|(RESETS_STANDARD&~RESET_TURN_SET))
+		return 1
 	end}
 local function sum_ok(p)
 	return function(sg)
@@ -927,24 +947,43 @@ R.Act.do_after_paying={cat=0,catf=function(p) return category(p.acts) end,
 		pay(p.costs,e,tp)
 		return run(p.acts,nil,e,tp,eg,ep,ev,re,r,rp)
 	end}
---When do_later runs its actions: the phase, and whose turn (nil: this turn's).
+--When do_later runs its actions: the phase, and whose turn (nil: any turn's). `next`: not in the phase it is made in.
 local LATER={end_phase={code=EVENT_PHASE+PHASE_END},
 	your_standby={code=EVENT_PHASE+PHASE_STANDBY,player=function(tp) return tp end},
-	opp_turn={code=EVENT_PHASE_START+PHASE_DRAW,player=function(tp) return 1-tp end}}
+	opp_turn={code=EVENT_PHASE_START+PHASE_DRAW,player=function(tp) return 1-tp end},
+	your_turn={code=EVENT_PHASE_START+PHASE_DRAW,player=function(tp) return tp end,next=true},
+	next_standby={code=EVENT_PHASE+PHASE_STANDBY,next=true},
+	opp_standby={code=EVENT_PHASE+PHASE_STANDBY,player=function(tp) return 1-tp end,next=true},
+	your_end={code=EVENT_PHASE+PHASE_END,player=function(tp) return tp end,next=true},
+	opp_end={code=EVENT_PHASE+PHASE_END,player=function(tp) return 1-tp end,next=true},
+	turns_later={code=EVENT_PHASE+PHASE_END}}
+--Lets a later action move "this card" (Special Summon it from the GY): only while it stays where it was, except that an
+--activated Spell/Trap first goes to the GY.
+local function follow_this_card(c,e)
+	if c:IsSpellTrap() and c:IsOnField() and not c:IsType(TYPE_CONTINUOUS|TYPE_EQUIP|TYPE_FIELD) then
+		return function() if c:IsLocation(LOCATION_GRAVE) then c:CreateEffectRelation(e) end end
+	end
+	c:CreateEffectRelation(e)
+	return function() end
+end
 R.Act.do_later={cat=0,op=function(e,tp,eg,ep,ev,re,r,rp,p)
 	local when=LATER[p.when]
-	local made=Duel.GetTurnCount()
+	local made,made_phase=Duel.GetTurnCount(),Duel.GetCurrentPhase()
 	local e1=Effect.CreateEffect(e:GetHandler())
 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 	e1:SetCode(when.code)
 	e1:SetCountLimit(1)
+	local follow=follow_this_card(e:GetHandler(),e1)
 	e1:SetCondition(function()
+		if p.when=='turns_later' then return Duel.GetTurnCount()==made+p.turns end
+		if when.next and Duel.GetTurnCount()==made and Duel.GetCurrentPhase()==made_phase then return false end
 		if not when.player then return true end
 		return Duel.IsTurnPlayer(when.player(tp)) and (p.when~='opp_turn' or Duel.GetTurnCount()~=made)
 	end)
 	e1:SetOperation(function(se)
 		local c=se:GetHandler()
 		if c then Duel.Hint(HINT_CARD,0,c:GetOriginalCode()) end
+		follow()
 		run(p.acts,nil,se,tp,eg,ep,ev,re,r,rp)
 		se:Reset()
 	end)
@@ -1220,6 +1259,11 @@ R.Aura.gy_to_banish=function(e,p)
 end
 local PROTECTED_FROM={battle=EFFECT_INDESTRUCTABLE_BATTLE,effect=EFFECT_INDESTRUCTABLE_EFFECT,
 	target=EFFECT_CANNOT_BE_EFFECT_TARGET,attack=EFFECT_CANNOT_BE_BATTLE_TARGET}
+R.Aura.equip_battle_banish=function(e,p)
+	e:SetType(EFFECT_TYPE_EQUIP)
+	e:SetCode(EFFECT_BATTLE_DESTROY_REDIRECT)
+	e:SetValue(LOCATION_REMOVED)
+end
 R.Aura.cards_protected=function(e,p)
 	e:SetType(EFFECT_TYPE_FIELD)
 	e:SetCode(PROTECTED_FROM[p.from])

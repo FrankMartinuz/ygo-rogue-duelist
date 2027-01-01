@@ -50,8 +50,10 @@ _MONSTER_ONLY = (
     "level_eq",
     "level_min",
     "level_max",
+    "atk_eq",
     "atk_min",
     "atk_max",
+    "def_eq",
     "def_min",
     "def_max",
     "pos",
@@ -67,7 +69,16 @@ _NOUNS = {
     "card": ("card", "cards"),
 }
 # The kinds of monster that are kinds of card too: real cards write these "Normal Monster".
-_CARD_FRAMES = ("normal", "effect", "fusion", "ritual")
+_CARD_FRAMES = (
+    "normal",
+    "effect",
+    "fusion",
+    "ritual",
+    "synchro",
+    "xyz",
+    "pendulum",
+    "link",
+)
 # Older blocks whose amount was a setting before: an amount alone does not make them "changed".
 _OLD_AMOUNT = ("banish_gy",)
 _ONCE = {"opt": "once per turn", "hopt": "once per turn", "once_duel": "once per Duel"}
@@ -121,17 +132,26 @@ def maker_data() -> dict:
 
 
 # ---- settings
+def _is_given(value) -> bool:
+    """Whether a setting was filled in: 0 is a value ("0 ATK"), an empty box or an unticked one is not."""
+    return value is not None and value is not False and value != ""
+
+
 def changed(piece):
     """How an older block plays and reads when the piece has one of the settings it gained, else None: a mod made
     before them keeps exactly what it had."""
     spec = CHANGED.get(piece.get("k"))
     if not spec:
         return None
-    own = set(DATA["selector"]) | {"setname", "codes"} if spec.get("sel") else set()
+    own = (
+        set(DATA["selector"]) | {"setname", "codes", "mentions_name"}
+        if spec.get("sel")
+        else set()
+    )
     news = own | set(spec["params"])
     if piece["k"] in _OLD_AMOUNT:
         news.discard("n")
-    given = any(piece.get(name) not in (None, "", False) for name in news)
+    given = any(_is_given(piece.get(name)) for name in news)
     return spec if given else None
 
 
@@ -149,7 +169,10 @@ def filled(piece):
         if "default" in setting
     }
     given = {name: value for name, value in piece.items() if value not in ("", None)}
-    named = any(piece.get(name) for name in (*DATA["selector"], "setname"))
+    named = any(
+        _is_given(piece.get(name)) and piece[name] != []
+        for name in (*DATA["selector"], "setname")
+    )
     which = {} if named else spec.get("which", {})
     out = {**defaults, **which, **given, **spec.get("fixed", {})}
     if spec.get("sel") == "monster":
@@ -317,9 +340,11 @@ def _level_words(piece):
 
 
 def _stat_words(piece):
-    """ " with 1500 or more ATK and 1000 or less DEF", or nothing."""
+    """ " with 1500 or more ATK and 1000 DEF", or nothing."""
     parts = []
     for stat in ("atk", "def"):
+        if _is_given(piece.get(f"{stat}_eq")):
+            parts.append(f"{piece[f'{stat}_eq']} {stat.upper()}")
         low, high = piece.get(f"{stat}_min"), piece.get(f"{stat}_max")
         if low not in (None, ""):
             parts.append(f"{low} or more {stat.upper()}")
@@ -332,7 +357,7 @@ def noun(piece, many=False):
     """The cards a filter names: "face-up Level 4 or lower WATER Warrior monster(s) with 1500 or less ATK"."""
     if piece.get("names"):
         return _or([f'"{name}"' for name in piece["names"]])
-    monster_only = any(piece.get(name) for name in _MONSTER_ONLY)
+    monster_only = any(_is_given(piece.get(name)) for name in _MONSTER_ONLY)
     # only monsters stand in the Monster Zones: "1 card you control" there would also count a Spell
     kind = piece.get("kind") or (
         "monster" if monster_only or piece.get("zone") == "mzone" else "card"
@@ -358,6 +383,9 @@ def noun(piece, many=False):
     if piece.get("frame") in _CARD_FRAMES:  # "1 Fusion Monster", but "1 Toon monster"
         text = text.replace(" monster", " Monster")
     text += _stat_words(piece)
+    if piece.get("mentions"):
+        verb = "mention" if many else "mentions"
+        text += f' that {verb} "{piece.get("mentions_name") or piece["mentions"]}"'
     return text + (" (except Tokens)" if piece.get("not_token") else "")
 
 
@@ -368,6 +396,14 @@ def article(text):
         "Uni"
     )
     return ("an " if vowel else "a ") + text
+
+
+def _ordinal(number: int) -> str:
+    """1st, 2nd, 3rd, 4th, 11th."""
+    teen = number % 100 in (11, 12, 13)
+    return f"{number}" + (
+        "th" if teen else {1: "st", 2: "nd", 3: "rd"}.get(number % 10, "th")
+    )
 
 
 def count_words(piece, up_to=False):
@@ -507,6 +543,7 @@ def say(text, piece, spec=None):
         "from_zone": lambda: from_words(piece),
         "from_zone_side": lambda: from_words(piece),
         "s": lambda: "" if amount == 1 else "s",
+        "turns_nth": lambda: _ordinal(piece["turns"]),
         "get_up_to": lambda: _get_words(piece, count_words(piece, True), " among them"),
         "get_it": lambda: _get_words(piece, "it"),
     }

@@ -678,6 +678,16 @@ const equipsSelf = (card, effect) =>
   card?.race === "Equip" &&
   !(effect.conds || []).some((cond) => blockDef("conds", cond.k)?.event) &&
   (effect.acts || []).some((block) => EQUIPS_SELF.has(block.k));
+// An Equip Spell that names no monsters to equip says so first, as the game writes it (randomizer._deal_text).
+function withEquipLine(card, effects, text) {
+  const needsLine =
+    card?.type === "Spell Card" &&
+    card?.race === "Equip" &&
+    text &&
+    !text.includes("Equip only to") &&
+    !(effects || []).some((effect) => equipsSelf(card, effect));
+  return needsLine ? "Equip only to a face-up monster. " + text : text;
+}
 // A filter that already says where needs no second "on the field" after the stat, as the game writes it
 // (randomizer._PLACE_TWICE): "the face-up monster(s) on the field with the highest ATK".
 const PLACE_TWICE =
@@ -750,7 +760,7 @@ export function effectText(effects, card) {
     };
   };
   const order = { rule: 0, continuous: 1, activated: 2 };
-  return splitAlwaysOn(effects)
+  const text = splitAlwaysOn(effects)
     .map((effect, i) => [effect, i])
     .sort(
       ([a, i], [b, j]) =>
@@ -931,6 +941,7 @@ export function effectText(effects, card) {
     })
     .filter(Boolean)
     .join("\n");
+  return withEquipLine(card, effects, text);
 }
 
 // ---- What the card looks like ----------------------------------------------------------------------------------------

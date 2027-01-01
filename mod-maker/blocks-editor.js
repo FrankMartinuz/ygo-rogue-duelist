@@ -205,7 +205,7 @@ const SLOTS_BY_TYPE = (card) =>
           : "m_main";
 // Parameter names that are numbers: typed as text fields but saved as numbers.
 const NUMBER =
-  /^(n|atk|def|atk_min|atk_max|def_min|def_max|level|lvl|level_min|level_max|amount|count|cap|turns|value|lp)$/;
+  /^(n|atk|def|atk_eq|atk_min|atk_max|def_eq|def_min|def_max|level|lvl|level_min|level_max|amount|count|cap|turns|value|lp)$/;
 // Module state: block types registered once; `game` = game-data.json; `paramInfo` = what values each parameter takes (collectParams).
 // A setting whose values the catalogue lists (24 at most) becomes a dropdown; more stays a text box.
 const MAX_DROPDOWN_VALUES = 24;

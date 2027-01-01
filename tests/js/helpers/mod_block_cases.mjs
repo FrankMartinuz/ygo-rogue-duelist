@@ -2,6 +2,7 @@
 // be true afterwards. mod_blocks.test.mjs plays them; block_duel.mjs explains the fields.
 import { TEST_CARD, L, M, R, I } from "./block_duel.mjs";
 import { newCases } from "./mod_block_dec31_cases.mjs";
+import { discordCases } from "./mod_block_jan1_cases.mjs";
 
 const BLUE_EYES = 89631139; // Level 8 LIGHT Dragon, 3000/2500
 const DARK_MAGICIAN = 46986414; // Level 7 DARK Spellcaster, 2500/2100
@@ -939,6 +940,7 @@ const LIMITS = [
 
 export const CASES = [
   ...newCases({ moment, cost, act, always }),
+  ...discordCases({ condition, act, always }),
   ...CONDITIONS,
   ...MOMENTS,
   ...COSTS,

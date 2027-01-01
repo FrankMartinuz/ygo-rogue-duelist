@@ -8,17 +8,18 @@ const TYPES =
   "Beast-Warrior|Winged Beast|Sea Serpent|Spellcaster|Warrior|Fairy|Fiend|Zombie|Machine|Aqua|Pyro|Rock|Plant|Insect|Thunder|Dragon|Beast|Dinosaur|Fish|Reptile";
 const ATTRIBUTES = "EARTH|WATER|FIRE|WIND|LIGHT|DARK";
 const NAMES = `"[^"]*"(?:(?:, |,? or )"[^"]*")*`;
-const STAT = "\\d+ or (?:less|more) (?:ATK|DEF)";
+const STAT = "\\d+ (?:or (?:less|more) )?(?:ATK|DEF)";
+const MENTIONS = ' that mentions? "[^"]*"';
 // A kind of card as mod_blocks.noun writes it, every part but the noun optional.
 const CARD =
   `(?:(?:face-up |face-down )?${NAMES}|(?:face-up |face-down )?(?:Attack Position |Defense Position )?(?:Tribute Summoned )?(?:Special Summoned )?` +
   `(?:Level \\d+(?: or lower| or higher| to \\d+)? )?(?:non-Effect )?(?:(?:${ATTRIBUTES}) )?(?:(?:${TYPES}) )?(?:"[^"]*" )?` +
-  `(?:(?:Normal|Effect|Fusion|Ritual|Flip|Spirit|Toon|Union|Quick-Play|Continuous|Equip|Field|Counter) )*` +
-  `(?:[Mm]onsters?|Spells?/Traps?|Spell Cards?|Trap Cards?|Spells?|Traps?|cards?)(?: with ${STAT}(?: and ${STAT})*)?(?: \\(except Tokens\\))?)`;
+  `(?:(?:Normal|Effect|Fusion|Ritual|Flip|Spirit|Toon|Union|Gemini|Tuner|Synchro|Xyz|Pendulum|Link|Quick-Play|Continuous|Equip|Field|Counter) )*` +
+  `(?:[Mm]onsters?|Spells?/Traps?|Spell Cards?|Trap Cards?|Spells?|Traps?|cards?)(?: with ${STAT}(?: and ${STAT})*)?(?:${MENTIONS})?(?: \\(except Tokens\\))?)`;
 const CARD_PARTS = new RegExp(
   `^(face-up |face-down )?(Attack Position |Defense Position )?(Tribute Summoned )?(Special Summoned )?` +
     `(?:Level (\\d+)( or lower| or higher| to \\d+)? )?(non-Effect )?(?:(${ATTRIBUTES}) )?(?:(${TYPES}) )?(?:"([^"]*)" )?` +
-    `(.+?)(?: with (${STAT}(?: and ${STAT})*))?( \\(except Tokens\\))?$`,
+    `(.+?)(?: with (${STAT}(?: and ${STAT})*))?(${MENTIONS})?( \\(except Tokens\\))?$`,
 );
 // Slots whose text is one of the language file's own words, and slots with a shape of their own.
 const WORD_SLOTS = [
@@ -112,6 +113,12 @@ const normal = (text) =>
       /^(your opponent|a player) (takes|pays|gains|activates|draws(?= a card)) /i,
       (_, who, verb) => `${who} ${verb.slice(0, -1)} `,
     )
+    // the language files have one sentence for every place, and a plain number of turns
+    .replace(
+      /^(the total Level of all) face-up (?=monsters you control)/i,
+      "$1 ",
+    )
+    .replace(/the (\d+)(?:st|nd|rd|th) turn after/i, "turn $1 after")
     .replace(/(Counter)s /g, "$1 ");
 
 class Translator {
@@ -142,6 +149,7 @@ class Translator {
       set,
       noun,
       stats,
+      mentions,
       notToken,
     ] = parts;
     const base =
@@ -188,6 +196,8 @@ class Translator {
             : "";
         case "stats":
           return stats ? this.stats(stats) : "";
+        case "mentions":
+          return mentions ? this.mentions(mentions, many) : "";
         case "face":
           return flag(face);
         case "extra":
@@ -199,7 +209,12 @@ class Translator {
     });
     return this.counted(this.agree(filled, gender, many), base[0], count);
   }
-  // "with 1500 or less ATK and 1000 or more DEF"
+  // 'that mentions "Dark Magician"': "one card|many cards", or one form for both
+  mentions(text, many) {
+    const [one, more = one] = this.blocks.card.mentions.split(/\|(?![^<]*>)/);
+    return (many ? more : one).replace("{word}", this.named(text, null, 0));
+  }
+  // "with 1500 or less ATK and 1000 DEF"
   stats(text) {
     const { card } = this.blocks;
     return card.stats.replace(
@@ -207,10 +222,9 @@ class Translator {
       text
         .split(" and ")
         .map((one) => {
-          const [, number, limit, stat] = /^(\d+) or (less|more) (\w+)$/.exec(
-            one,
-          );
-          return card.stat[limit]
+          const [, number, limit, stat] =
+            /^(\d+)(?: or (less|more))? (\w+)$/.exec(one);
+          return card.stat[limit ?? "exactly"]
             .replace("{number}", this.tools.digits(number))
             .replace("{stat}", this.blocks.words.stat[stat]);
         })

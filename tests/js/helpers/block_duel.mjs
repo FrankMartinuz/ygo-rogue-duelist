@@ -22,6 +22,7 @@ const TYPES = {
   s_cont: 0x20002,
   s_quick: 0x10002,
   s_field: 0x80002,
+  s_equip: 0x40002,
   t_normal: 0x4,
   t_cont: 0x20004,
 };

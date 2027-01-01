@@ -334,6 +334,13 @@ Member`) and Fusion materials by archetype follow the code by themselves; card e
   `atk_eq`/`atk_min`/`atk_max`, `def_eq`/`def_min`/`def_max`, `mentions` (a card ID its text names, with the name in
   `mentions_name`), `pos`, `faceup`. `{"k": "banish_cards", "n": 2, "race": "Zombie",
 "level_max": 4}` is "banish 2 Level 4 or lower Zombie monsters from your GY".
+- **What a card mentions:** a card made from blocks mentions every other card its text names in quotes, and `mentions`
+  finds it. A card with its own Lua lists them itself (`s.listed_names={5405694}`).
+- **Total ATK, DEF or Level:** the condition `total_stat` adds up your monsters: `stat` is `ATK`, `DEF` or `Level`, and
+  `zone` is `mzone` (when left out), `gy` or `banished`.
+- **Monsters as Continuous Spells, and Equip Spells that banish:** the action `place_as_spell` puts a monster face-up in
+  your Spell & Trap Zone as a Continuous Spell (`zone`: `self` for this card, `mzone`, `hand`, `deck`, `gy`...). The
+  always-on `equip_battle_banish` banishes the monsters the equipped monster destroys by battle.
 - **You can activate 1 of these effects:** the action `choose_effect` holds 2 to 5 `branches`, each a small effect of its
   own with `conds`, `costs` and `acts`: `{"k": "choose_effect", "branches": [{"acts": [{"k": "draw", "n": 1}]}, {"costs":
 [{"k": "lp", "n": 500}], "acts": [{"k": "damage", "n": 800}]}]}`. A branch that cannot be done is not offered, and

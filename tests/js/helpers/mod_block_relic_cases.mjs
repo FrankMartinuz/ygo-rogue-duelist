@@ -756,7 +756,64 @@ const CARD_BLOCKS = [
   },
 ];
 
+// What modders asked for on Discord up to Jan 1, 2027: the new filter settings, a card added by its ID, total Levels and
+// a later moment.
+const SOLDIER = 5405694; // Ritual Monster "Black Luster Soldier"
+const BLACK_LUSTER_RITUAL = 55761792; // Ritual Spell that names Black Luster Soldier
+const FROM_DISCORD = [
+  ...moment(
+    "destroyed, exactly 1400 ATK",
+    { k: "destroyed", side: "you", cards: { atk_eq: 1400 } },
+    destroy(0, CELTIC),
+    destroy(0, BLUE_EYES),
+    FIELD,
+  ),
+  once(
+    "search_deck, a card that mentions a card",
+    {
+      k: "search_deck",
+      cards: {
+        kind: "spell",
+        mentions: SOLDIER,
+        mentions_name: "Black Luster Soldier",
+      },
+    },
+    {
+      you: { deck: [POT, BLACK_LUSTER_RITUAL, CELTIC] },
+      expect: ({ after }) => has(after.you.hand, BLACK_LUSTER_RITUAL),
+    },
+  ),
+  once(
+    "search_deck, a card by its ID",
+    { k: "search_deck", cards: { codes: [KURIBOH], names: ["Kuriboh"] } },
+    {
+      you: { deck: [POT, KURIBOH, CELTIC] },
+      expect: ({ after }) => has(after.you.hand, KURIBOH),
+    },
+  ),
+  ...[
+    [[BLUE_EYES, CELTIC], START + GAIN.n],
+    [[BLUE_EYES], START],
+  ].map(([gy, left]) =>
+    once(`c:total_stat, total Levels of ${gy.length} in the GY`, GAIN, {
+      if: [{ k: "c:total_stat", stat: "Level", zone: "gy", n: 12 }],
+      you: { gy },
+      expect: lp(left),
+    }),
+  ),
+  // used on turn 1 (the test duel has no End Phase on turn 2), so it is seen as turn 4 starts
+  once(
+    "c:do_later, an End Phase 2 turns later",
+    { k: "c:do_later", when: "turns_later", turns: 2, acts: [RECOVER] },
+    {
+      until: (e) => e.lp[0] > START || e.turn > 5,
+      expect: ({ after }) => after.you.lp > START && after.turn === 4,
+    },
+  ),
+];
+
 export const RELIC_CASES = [
+  ...FROM_DISCORD,
   ...MOMENTS,
   ...ACTIONS,
   ...PAYING,
