@@ -1,5 +1,7 @@
 // Duel reports from Discord of Dec 31 and Jan 1: the CPU's Astral Barrier against a monster that attacks twice,
-// Ordeal of a Traveler's card in an online Duel, and an effect offered from the Deck.
+// Ordeal of a Traveler's card in an online Duel, and an effect offered from the Deck. Also the Withered Hope curse with
+// Reversed Remedy (user, 2027-01-01).
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import {
@@ -123,4 +125,58 @@ it("an effect offered from the Deck or Extra Deck makes that pile glow", () => {
   expect(pile(L.DECK)).toBe('[data-pile="0,deck"]');
   expect(pile(L.EXTRA)).toBe('[data-pile="0,extra"]');
   expect(pile(L.GRAVE)).toBe('[data-pile="0,grave"]');
+});
+
+// LP after 300 effect damage, a 500 LP cost and a 500 LP gain, for a run with these curses.
+const CHANGES = [
+  "Duel.Damage(0,300,REASON_EFFECT)",
+  "Duel.PayLPCost(0,500)",
+  "Duel.Recover(0,500,REASON_EFFECT)",
+];
+const REMEDY = { artifacts: ["cursed_reversed_remedy"] };
+const HOPE = "no_recovery";
+it.each([
+  ["Reversed Remedy alone", { ...REMEDY }, [300, 500, -500]],
+  ["with the curse", { ...REMEDY, curses: [HOPE] }, [150, 250, -500]],
+  [
+    "with the amplified curse",
+    { ...REMEDY, curses: [HOPE], challenge_level: 2 },
+    [0, 0, -500],
+  ],
+  [
+    "with the curse and Effect Reverser, which cancels the relic",
+    { ...REMEDY, curses: [HOPE, "effect_reverser"] },
+    [-300, 250, 250],
+  ],
+  ["the curse alone", { curses: [HOPE] }, [-300, -500, 250]],
+])("LP gained through Reversed Remedy: %s", async (_, run, expected) => {
+  const script = execFileSync(
+    "python/python.exe",
+    [
+      "-B",
+      "-c",
+      "import sys,json;sys.path.insert(0,'game');import game_path;game_path.install();import passives\n" +
+        "base={'curses':[],'challenge_level':0,'character':0,'artifacts':[]}\n" +
+        "print(passives.script(dict(base,**json.loads(sys.argv[1])),telemetry=False))",
+      JSON.stringify(run),
+    ],
+    { encoding: "utf8" },
+  );
+  const duel = await new MobileDuel(CARDS).init(ENGINE);
+  const changed = [];
+  for (const change of CHANGES) {
+    duel.start(
+      DECK,
+      DECK,
+      START_LP,
+      START_LP,
+      5,
+      5,
+      [],
+      [],
+      `${atStart(change)}\n${script}`,
+    );
+    changed.push(duel.lp[0] - START_LP);
+  }
+  expect(changed).toEqual(expected);
 });
