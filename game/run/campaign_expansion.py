@@ -3912,8 +3912,10 @@ def install(g) -> None:
         # the next purchase (Schokifresse, GitHub PR 26; user, 2026-12-29).
         if with_lp is None:
             with_lp = payment.in_lp(run)
-        if not payment.can_pay(run, item["price"], with_lp):
-            payment.pay(run, item["price"], "this item", with_lp)
+        # The price on the tag: acquiring Merchant Sigil or Rusted Compass reprices the shop, the bought relic too.
+        price = item["price"]
+        if not payment.can_pay(run, price, with_lp):
+            payment.pay(run, price, "this item", with_lp)
         if item["kind"] == "artifact" and item["id"] == "golden_sleeve":
             from golden_cards import choices, pending
 
@@ -3969,7 +3971,7 @@ def install(g) -> None:
         )
         stats = run.setdefault("stats", {})
         if not with_lp:
-            stats["coins_spent"] = stats.get("coins_spent", 0) + item["price"]
+            stats["coins_spent"] = stats.get("coins_spent", 0) + price
         if item["kind"] == "pack":
             stats["packs_bought"] = stats.get("packs_bought", 0) + 1
         if item["kind"] == "single":
@@ -3984,7 +3986,7 @@ def install(g) -> None:
             run["card_purchases"] = run.get("card_purchases", 0) + 1
         run["pool"] += obtained
         run["purchased"] += len(obtained)
-        payment.pay(run, item["price"], "this item", with_lp)
+        payment.pay(run, price, "this item", with_lp)
         item["sold"] = True
         # After paying: it doubles the price of every unsold shadow relic, this one too until it is sold (Pluver, Dec 24b).
         relics_dec24b.devil_bought(run, item)
@@ -4005,7 +4007,7 @@ def install(g) -> None:
             and not payment.in_lp(run)
             and (amount(run, "pack_refund") or ar.has(run, "cursed_cursed_refund"))
         ):
-            refund = pack_refund(run, item["price"])
+            refund = pack_refund(run, price)
             run["gold"] += refund
             stats = run.setdefault("stats", {})
             stats["coins_earned"] = stats.get("coins_earned", 0) + refund

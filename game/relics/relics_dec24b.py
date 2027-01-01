@@ -440,11 +440,12 @@ def equip_material() -> str:
 def super_equip() -> str:
     """Super Metamorphosis: when you Fusion Summon a small Fusion Monster, you can equip monsters from your GY to it, up to
     its material count, each giving its original ATK; if it would be destroyed, 1 of them goes back to the hand instead.
+    The protection is the relic's, so it stays when the monster's own effects are negated (Iron Silence).
     """
     from approved_relic_effects import event
 
     grave = "function(m) return m:IsMonster() and not m:IsForbidden() and not m:IsHasEffect(EFFECT_NECRO_VALLEY) end"
-    keep = """local r=Effect.CreateEffect(fc) r:SetType(EFFECT_TYPE_SINGLE|EFFECT_TYPE_CONTINUOUS) r:SetCode(EFFECT_DESTROY_REPLACE) r:SetProperty(EFFECT_FLAG_SINGLE_RANGE) r:SetRange(LOCATION_MZONE) r:SetReset(RESET_EVENT|RESETS_STANDARD)
+    keep = """local r=Effect.CreateEffect(fc) r:SetType(EFFECT_TYPE_SINGLE|EFFECT_TYPE_CONTINUOUS) r:SetCode(EFFECT_DESTROY_REPLACE) r:SetProperty(EFFECT_FLAG_SINGLE_RANGE|EFFECT_FLAG_CANNOT_DISABLE) r:SetRange(LOCATION_MZONE) r:SetReset(RESET_EVENT|RESETS_STANDARD)
   r:SetTarget(function(e,tp,eg,ep,ev,re,rr,rp,chk) local c=e:GetHandler() local q=c:GetEquipGroup():Filter(function(x) return mine[x]==c and x:IsAbleToHand() end,nil)
    if chk==0 then return not c:IsReason(REASON_REPLACE) and #q>0 end
    Duel.Hint(HINT_SELECTMSG,0,HINTMSG_RTOHAND) local x=q:Select(0,1,1,nil) --[[relic-hint]] Duel.SendtoHand(x,nil,REASON_EFFECT|REASON_REPLACE) return true end)

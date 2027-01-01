@@ -475,7 +475,8 @@ R.Event={
 		con=function(e,tp)
 			local c=e:GetHandler()
 			local a=Duel.GetAttacker()
-			return Duel.GetAttackTarget()==c and a and a:IsControler(1-tp) and c:IsFacedown() and c:IsDefensePos()
+			--The attacked card is already flipped face-up here, so its position at the attack counts (as Ancient Lamp).
+			return Duel.GetAttackTarget()==c and a and a:IsControler(1-tp) and c:GetBattlePosition()==POS_FACEDOWN_DEFENSE
 		end},
 	drill_bug_battle_damage={single=true,forced=true,code=EVENT_BATTLE_DAMAGE,
 		con=function(e,tp,eg,ep) return ep~=tp and Duel.GetAttacker()==e:GetHandler() end},
@@ -21206,6 +21207,13 @@ R.Rule.mausoleum_proc={reg=function(c)
 	c:RegisterEffect(proc)
 end}
 
+--Burst Breath's Tribute needs a monster with DEF at or below the Tributed monster's ATK (ensure_def). Dealt with another
+--effect ("Tribute 1 Dragon monster; draw 3 cards") that unwritten rule stopped the card (flag Jan 1).
+local function drop_burst_breath_rule(effect)
+	for _,act in ipairs(effect.acts or {}) do if act.k=='destroy_def_below_tribute' then return end end
+	for _,cost in ipairs(effect.costs or {}) do cost.ensure_def=nil end
+end
+
 --Randomizer.BuildReal(c,s,id): builds a dealt card, a recreation of a real card. s.rand.effects holds one rand table
 --per effect and each is built by R.Build. Only the first effect keeps the card's frame, materials and Ritual data;
 --effects 2 to 15 get their own description string (desc). Starts the global trackers some blocks read. A card with no
@@ -21214,6 +21222,7 @@ function R.BuildReal(c,s,id)
 	local source=s.rand
 	if source.kind then monster_kind(c,source) end   --dealt Union Monsters (randomizer.py, Nov 19)
 	local effects=source.effects or {}
+	for _,effect in ipairs(effects) do drop_burst_breath_rule(effect) end
 	for _,effect in ipairs(effects) do
 		for _,p in ipairs(effect.conds or {}) do
 			if p.k=='level8_mzone_sent_this_turn' then ensure_level8_sent_tracker() end

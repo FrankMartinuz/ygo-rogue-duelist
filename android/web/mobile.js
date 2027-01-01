@@ -15160,6 +15160,9 @@ const refusedYujo = (m, r) =>
   m.player === 0 &&
   Number(m.options?.[r?.index]) === YUJO_REFUSE;
 
+// The prompt whose refused answer was already followed by a second try (see the end of respond).
+let askedAgain = null;
+
 // Sends the player's answer to the engine's pending prompt (after clearing chain/staging state), then plays the resulting cues and redraws; the one gate every answer passes.
 async function respond(response) {
   if (inspectionPaused()) return;
@@ -15208,7 +15211,8 @@ async function respond(response) {
   placeSet = [];
   clearAnsweredPrompt();
   const playerAction = engine.pending?.player === 0 && snapshot.player === 0;
-  let toResult = false;
+  let toResult = false,
+    unanswered = false;
   try {
     const beforeSnapshot = snapshot,
       before = { turn: snapshot.turn, phase: snapshot.phase };
@@ -15295,8 +15299,16 @@ async function respond(response) {
     }
     toast("Selection could not resolve: " + engineErrorText(e, engine));
     renderDuel();
+    unanswered = true;
   } finally {
     busy = false;
+  }
+  // An answer the core refused, or one whose animations failed, leaves a prompt open. Without this nobody was asked again:
+  // the CPU never went on and an automatic pass was never sent (flag Jan 1, "CPU not ending turn"). Once per prompt, so a
+  // CPU answer that is refused twice does not repeat without end.
+  if (unanswered && askedAgain !== engine?.pending) {
+    askedAgain = engine?.pending;
+    scheduleAI();
   }
 }
 
