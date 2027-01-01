@@ -13,6 +13,13 @@
 // 'collector:<players|rooms>:<id>:<n>' text chunks of 30,000 characters, '...:meta' {count}, 'collector:timing:<code>' (clock fields kept apart
 // because they change often), 'draftprune:budget'. Writes are saved only when the text changed, to spare the daily row allowance.
 import {
+  RANKED_KEY,
+  countDuel,
+  countSet,
+  rankedReport,
+  rankedStats,
+} from "./ranked-stats.mjs";
+import {
   draftPool,
   draftOffer,
   openBooster,
@@ -330,8 +337,11 @@ export class CollectorRegistry {
         this.alarmAt = await this.ctx.storage.getAlarm();
       this.pruneBudget = (ctx.storage.get &&
         (await ctx.storage.get(PRUNE_KEY))) || { day: "", rows: 0 };
+      await this.loadTotals();
     });
   }
+  // DraftRegistry reads its ranked totals here.
+  async loadTotals() {}
   // Draft cleanup (2026-11-13): rooms and players were never deleted, and every wake lists all of them, so DraftRegistry
   // alone read ~4.4M of the 5M daily rows_read. Finished rooms go 2 h after their last activity (stuck ones after 48 h);
   // a Draft player (one per draft, dropped by the client afterwards) goes once it has no room and is a day old. Deleting a
@@ -1731,6 +1741,27 @@ export class DraftRegistry extends CollectorRegistry {
     this.draftMode = true;
     this.validate = validateDraftDeck;
   }
+  async loadTotals() {
+    this.ranked = rankedStats(await this.ctx.storage.get?.(RANKED_KEY));
+  }
+  async persist() {
+    await super.persist();
+    if (!this.rankedChanged) return;
+    this.rankedChanged = false;
+    await this.ctx.storage.put(RANKED_KEY, this.ranked);
+  }
+  // Ranked totals (ranked-stats.mjs): a finished duel of a Quick Match, and its set the first time it is decided; duels
+  // played on after that change no rating (android/web/src/draft/draft-rating.js).
+  countRanked(room, { winner, decided = false, duel = true }) {
+    if (!room.quick || room.players.length !== 2 || room.rankedSet) return;
+    const players = room.players.map((id) => this.data.players[id]);
+    if (duel) countDuel(this.ranked, players, winner);
+    if (decided) {
+      countSet(this.ranked, players, winner);
+      room.rankedSet = true;
+    }
+    this.rankedChanged = true;
+  }
   // Random Pack cards are checked against the seat's booster blocks (collector-rules.js randomAllowance).
   deckErrors(deck, player, room) {
     const seat = room ? room.players.indexOf(player.id) : -1;
@@ -2099,7 +2130,11 @@ export class DraftRegistry extends CollectorRegistry {
       room.votes = {};
       this.teamWin(room, winner);
       this.record(room);
-    } else this.startPicking(room, winner);
+      this.countRanked(room, { winner, decided: true });
+    } else {
+      this.countRanked(room, { winner });
+      this.startPicking(room, winner);
+    }
   }
   // Adds the decided match to each player's history (newest HISTORY_MATCHES matches kept, last HISTORY_GAMES games each).
   record(room) {
@@ -2244,12 +2279,16 @@ export class DraftRegistry extends CollectorRegistry {
       return;
     }
     if (room.loop) {
+      const duel = room.phase === "duel";
       room.phase = "complete";
       room.winner = 1 - loser;
       room.reason = reason;
       room.claimed = true;
       this.teamWin(room, room.winner);
       this.record(room);
+      // Leaving loses the set, and the duel being played. Before the first duel nothing counts.
+      if (room.game > 0)
+        this.countRanked(room, { winner: room.winner, decided: true, duel });
       return;
     }
     room.phase = "complete";
@@ -2293,10 +2332,12 @@ export class DraftRegistry extends CollectorRegistry {
       }),
     };
   }
-  // Runs one room tool action ({code, action}) on a Draft room; answers the room's adminInfo.
+  // Runs one room tool action ({code, action}) on a Draft room; answers the room's adminInfo. {ranked: true} answers the
+  // ranked totals instead (ranked-stats.mjs).
   async admin(request) {
-    const { code, action } = await request.json(),
+    const { code, action, ranked } = await request.json(),
       room = this.data.rooms[code];
+    if (ranked) return this.reply(rankedReport(this.ranked));
     if (!room || room.phase === "complete")
       return this.reply({ error: "No Draft room with that code." }, 404);
     if (action.kind === "info") return this.reply(this.adminInfo(room));
