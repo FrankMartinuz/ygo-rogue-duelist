@@ -1,7 +1,8 @@
-// Totals of ranked play (Draft Duels from Quick Match; user, 2027-01-01): wins per character, duels in the last 24 hours and
-// the highest believable rating. Only sums are kept: no player ID, name, room or time of a single duel. The Draft object
-// (collector.mjs DraftRegistry) counts into them and saves them under RANKED_KEY; rankedRoute (admin.mjs) hands out
-// rankedReport() to the maintainer, who reads it with tools/ranked_stats.mjs.
+// Totals of ranked play (Draft Duels from Quick Match; user, 2027-01-01): wins per character, duels in the last 24 hours, the
+// highest believable rating and the average one. Only totals and the two ratings of each of the last duels are kept: no
+// player ID, name, room or time of a single duel. The Draft object (collector.mjs DraftRegistry) counts into them and
+// saves them under RANKED_KEY; adminRoute (admin.mjs) hands out rankedReport() to the maintainer, who reads it with
+// tools/ranked_stats.mjs.
 import { START_RATING } from "../../android/web/src/draft/draft-rating.js";
 
 export const RANKED_KEY = "ranked-stats";
@@ -13,6 +14,8 @@ const DAY_BLOCKS = (24 * 60 * 60 * 1000) / BLOCK_MS;
 const BELIEVABLE_GAP = 300;
 // Ratings are kept in steps of this many points, each with the highest rating seen in it.
 const RATING_STEP = 25;
+// The average rating is taken over this many duels, the newest ones (user, 2027-01-02).
+const AVERAGE_DUELS = 1000;
 
 /** The saved totals, or empty ones. */
 export function rankedStats(saved, now = Date.now()) {
@@ -24,6 +27,7 @@ export function rankedStats(saved, now = Date.now()) {
     characters: {}, // character number -> {duels: {won, lost}, sets: {won, lost}}
     blocks: {}, // number of the ten minutes -> duels finished in it
     ratings: {}, // step -> the highest rating seen in it
+    recent: [], // both ratings of each of the last AVERAGE_DUELS duels, oldest first
     ...saved,
   };
 }
@@ -50,6 +54,8 @@ export function countDuel(stats, players, winner, now = Date.now()) {
   dropOldBlocks(stats, now);
   const block = blockOf(now);
   stats.blocks[block] = (stats.blocks[block] || 0) + 1;
+  stats.recent.push(players.map((player) => player.elo));
+  stats.recent.splice(0, stats.recent.length - AVERAGE_DUELS);
   if (winner !== 0 && winner !== 1) {
     stats.draws++;
     return;
@@ -86,14 +92,31 @@ export function highestRating(ratings) {
   return { highest: believed.at(-1) ?? null, ignored: seen.slice(count) };
 }
 
+/**
+ * {average, duels}: the average rating in the last duels (null without any). A player counts once per duel, so someone who
+ * plays more weighs more. Ratings highestRating() does not believe are left out.
+ */
+function averageRating(recent, ignored) {
+  const cheatedFrom = Math.min(Infinity, ...ignored);
+  const ratings = recent
+    .flat()
+    .filter((rating) => Number.isInteger(rating) && rating < cheatedFrom);
+  const sum = ratings.reduce((total, rating) => total + rating, 0);
+  return {
+    average: ratings.length ? Math.round(sum / ratings.length) : null,
+    duels: recent.length,
+  };
+}
+
 /** What the maintainer's tool shows. */
 export function rankedReport(stats, now = Date.now()) {
   const current = structuredClone(stats);
   dropOldBlocks(current, now);
-  const { blocks, ratings, ...totals } = current;
+  const { blocks, ratings, recent, ...totals } = current;
+  const rating = highestRating(ratings);
   return {
     ...totals,
     last24h: Object.values(blocks).reduce((sum, duels) => sum + duels, 0),
-    rating: highestRating(ratings),
+    rating: { ...rating, ...averageRating(recent, rating.ignored) },
   };
 }

@@ -124,12 +124,31 @@ test("a rating far above every other one is not believed", () => {
   assert.equal(rankedReport(stats).rating.highest, null);
   for (const elo of [1000, 1180, 1400, 1650, 1900, 2000, 4000, 3990])
     countSet(stats, [{ character: 0, elo }, KAIBA], 0);
-  assert.deepEqual(rankedReport(stats).rating, {
-    highest: 2000,
-    ignored: [3990, 4000],
-  });
+  const { highest, ignored } = rankedReport(stats).rating;
+  assert.deepEqual([highest, ignored], [2000, [3990, 4000]]);
   assert.deepEqual(highestRating({ 1: 1290 }).highest, 1290);
   assert.deepEqual(highestRating({ 1: 1301 }).highest, null);
+});
+
+test("the average covers the last 1,000 duels without cheated ratings", () => {
+  const stats = rankedStats();
+  assert.equal(rankedReport(stats).rating.average, null);
+  const pair = (one, other) => [
+    { character: 0, elo: one },
+    { character: 1, elo: other },
+  ];
+  countDuel(stats, pair(1300, 1300), 0);
+  for (let i = 0; i < 999; i++) countDuel(stats, pair(1000, 1100), 0);
+  assert.equal(rankedReport(stats).rating.average, 1050);
+  countDuel(stats, pair(1000, 1100), 2); // the 1300s are now the 1,001st newest duel
+  assert.equal(stats.recent.length, 1000);
+  assert.deepEqual(stats.recent[0], [1000, 1100]);
+  for (let i = 0; i < 500; i++) countDuel(stats, pair(4000, 1100), 0);
+  countSet(stats, pair(4000, 1100), 0);
+  const { average, duels } = rankedReport(stats).rating;
+  assert.equal(average, Math.round((500 * 1000 + 1000 * 1100) / 1500));
+  assert.equal(duels, 1000);
+  assert.ok(JSON.stringify(stats).length < 20000); // one small row
 });
 
 test("saved without anything about the players", async () => {
