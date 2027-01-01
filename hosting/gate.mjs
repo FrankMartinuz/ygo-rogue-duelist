@@ -1,6 +1,7 @@
 // The private site's only public Worker: it serves the installable game and passes /online/* to the three server
-// Workers (rooms, replays, stats), which have no address of their own. Nothing but the sign-in form and the
-// app's icon is answered without a password, and without the ACCESS_PASSWORD secret everything is refused. Deployed by tools/publish_private.mjs.
+// Workers (rooms, replays, stats), which have no address of their own. Nothing but the sign-in form, which doesn't name
+// the game, and the app's icon is answered without a password, and without the ACCESS_PASSWORD secret everything is
+// refused. Deployed by tools/publish_private.mjs.
 //
 //   ACCESS_PASSWORD   secret, the owner's password (at least 16 characters)
 //   FRIEND_PASSWORD   secret, optional second password; changing one signs out only the devices that used it
@@ -84,7 +85,7 @@ async function samePassword(given, password) {
 }
 const form = (status, message = "") =>
   new Response(
-    `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>YGO Rogue</title><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="apple-mobile-web-app-title" content="YGO Rogue"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c1e2b;color:#eef;font:16px system-ui}form{display:grid;gap:12px;width:min(320px,86vw)}input,button{font:inherit;padding:12px;border:0;border-radius:8px}button{background:#9fb4e8;color:#1c1e2b;font-weight:600}p{margin:0;min-height:1.4em}</style><form method="post" action="/login"><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required autofocus><button>Entra</button><p role="alert">${message}</p></form></html>`,
+    `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Accesso</title><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="apple-mobile-web-app-title" content="Rogue"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c1e2b;color:#eef;font:16px system-ui}form{display:grid;gap:12px;width:min(320px,86vw)}input,button{font:inherit;padding:12px;border:0;border-radius:8px}button{background:#9fb4e8;color:#1c1e2b;font-weight:600}p{margin:0;min-height:1.4em}</style><form method="post" action="/login"><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required autofocus><button>Entra</button><p role="alert">${message}</p></form></html>`,
     {
       status,
       headers: {
