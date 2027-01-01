@@ -8204,5 +8204,16 @@
  "Card window: remove from deck": "카드 창: 덱에서 빼기",
  "Your {0} was negated.": "당신의 {0}이(가) 무효화되었습니다.",
  "Opponent’s {0} was negated.": "상대의 {0}이(가) 무효화되었습니다.",
- "Copied cards added to your collection:": "컬렉션에 추가된 복사 카드:"
+ "Copied cards added to your collection:": "컬렉션에 추가된 복사 카드:",
+ "Draft Stats": "드래프트 통계",
+ "Loading Draft results…": "드래프트 결과를 불러오는 중…",
+ "Full matches from Draft Duels Quick Match.": "드래프트 듀얼 빠른 매치의 전체 매치 결과입니다.",
+ "Matches": "매치",
+ "Matches played": "플레이한 매치",
+ "Matches in the last 24 hours": "최근 24시간 매치",
+ "Highest rating": "최고 레이팅",
+ "Average rating": "평균 레이팅",
+ "No Draft matches recorded yet.": "아직 기록된 드래프트 매치가 없습니다.",
+ "No matching duelists.": "일치하는 듀얼리스트가 없습니다.",
+ "Draft stats are temporarily unavailable.": "드래프트 통계를 일시적으로 사용할 수 없습니다."
 }

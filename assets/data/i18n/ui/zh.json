@@ -8204,5 +8204,16 @@
  "Card window: remove from deck": "卡片窗口：移出卡组",
  "Your {0} was negated.": "你的{0}已被无效。",
  "Opponent’s {0} was negated.": "对手的{0}已被无效。",
- "Copied cards added to your collection:": "已加入你收藏的复制卡："
+ "Copied cards added to your collection:": "已加入你收藏的复制卡：",
+ "Draft Stats": "轮抽统计",
+ "Loading Draft results…": "正在加载轮抽结果…",
+ "Full matches from Draft Duels Quick Match.": "轮抽决斗快速匹配的完整比赛。",
+ "Matches": "比赛",
+ "Matches played": "已进行的比赛",
+ "Matches in the last 24 hours": "最近24小时的比赛",
+ "Highest rating": "最高积分",
+ "Average rating": "平均积分",
+ "No Draft matches recorded yet.": "尚未记录轮抽比赛。",
+ "No matching duelists.": "没有匹配的决斗者。",
+ "Draft stats are temporarily unavailable.": "轮抽统计暂时不可用。"
 }

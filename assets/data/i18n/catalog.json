@@ -46840,5 +46840,71 @@
   "en": "Copied cards added to your collection:",
   "kind": "exact",
   "ctx": "Keys of the card window, negations in the duel log, Doppelganger's copies (2027-01-01)"
+ },
+ {
+  "group": "ui",
+  "en": "Draft Stats",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Loading Draft results…",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Full matches from Draft Duels Quick Match.",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Matches",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Matches played",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Matches in the last 24 hours",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Highest rating",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Average rating",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "No Draft matches recorded yet.",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "No matching duelists.",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Draft stats are temporarily unavailable.",
+  "kind": "exact",
+  "ctx": "Stats screen, Draft tab (2027-01-02)"
  }
 ]

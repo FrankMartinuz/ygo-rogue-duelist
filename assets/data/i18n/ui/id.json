@@ -8127,5 +8127,16 @@
  "Card window: remove from deck": "Jendela kartu: keluarkan dari Deck",
  "Your {0} was negated.": "{0} milikmu dinegasi.",
  "Opponent’s {0} was negated.": "{0} milik lawan dinegasi.",
- "Copied cards added to your collection:": "Kartu salinan yang ditambahkan ke koleksimu:"
+ "Copied cards added to your collection:": "Kartu salinan yang ditambahkan ke koleksimu:",
+ "Draft Stats": "Statistik Draft",
+ "Loading Draft results…": "Memuat hasil Draft…",
+ "Full matches from Draft Duels Quick Match.": "Match penuh dari Quick Match di Duel Draft.",
+ "Matches": "Match",
+ "Matches played": "Match dimainkan",
+ "Matches in the last 24 hours": "Match dalam 24 jam terakhir",
+ "Highest rating": "Peringkat tertinggi",
+ "Average rating": "Peringkat rata-rata",
+ "No Draft matches recorded yet.": "Belum ada match Draft yang tercatat.",
+ "No matching duelists.": "Tidak ada duelist yang cocok.",
+ "Draft stats are temporarily unavailable.": "Statistik Draft sementara tidak tersedia."
 }

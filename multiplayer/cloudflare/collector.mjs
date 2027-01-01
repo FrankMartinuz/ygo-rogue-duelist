@@ -956,6 +956,12 @@ export class CollectorRegistry {
             });
         return this.reply({ rooms });
       }
+      // The Draft tab of the Stats screen: ranked totals for everyone, without the ratings that look cheated.
+      if (op === "ranked" && this.draftMode) {
+        const { rating, ...totals } = rankedReport(this.ranked);
+        const { highest, average } = rating;
+        return this.reply({ ...totals, rating: { highest, average } });
+      }
       if (op === "watch")
         return this.reply(
           await this.watchTicket(

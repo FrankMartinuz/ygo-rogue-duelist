@@ -159,7 +159,25 @@ test("saved without anything about the players", async () => {
   assert.equal((await registry(values)).ranked.matches, 1);
 });
 
-test("only the maintainer's token reads the totals", async () => {
+test("players read the totals without the ignored ratings", async () => {
+  const { draft, match } = await table({ target: 1 });
+  draft.data.players.p1.elo = 4000;
+  nextDuel(draft, match, 0);
+  const answer = await draft.fetch(
+    new Request("https://rooms/v2/draft/ranked", {
+      method: "POST",
+      body: "{}",
+    }),
+  );
+  assert.equal(answer.status, 200);
+  const stats = await answer.json();
+  assert.equal(stats.matches, 1);
+  assert.equal(stats.last24h, 1);
+  assert.deepEqual(stats.rating, { highest: 1016, average: 1016 });
+  assert.doesNotMatch(JSON.stringify(stats), /4000|secret|Anna/);
+});
+
+test("only the maintainer's token reads the full report", async () => {
   const draft = await registry(),
     ADMIN_TOKEN = "t".repeat(40),
     env = {

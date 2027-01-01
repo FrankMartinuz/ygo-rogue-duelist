@@ -8147,5 +8147,16 @@
  "Card window: remove from deck": "Janela do card: remover do Deck",
  "Your {0} was negated.": "Sua {0} foi negada.",
  "Opponent’s {0} was negated.": "{0} do oponente foi negada.",
- "Copied cards added to your collection:": "Cards copiados adicionados à sua coleção:"
+ "Copied cards added to your collection:": "Cards copiados adicionados à sua coleção:",
+ "Draft Stats": "Estatísticas de Draft",
+ "Loading Draft results…": "Carregando resultados de Draft…",
+ "Full matches from Draft Duels Quick Match.": "Partidas completas da Partida rápida de Duelos de Draft.",
+ "Matches": "Partidas",
+ "Matches played": "Partidas jogadas",
+ "Matches in the last 24 hours": "Partidas nas últimas 24 horas",
+ "Highest rating": "Maior pontuação",
+ "Average rating": "Pontuação média",
+ "No Draft matches recorded yet.": "Nenhuma partida de Draft registrada ainda.",
+ "No matching duelists.": "Nenhum duelista correspondente.",
+ "Draft stats are temporarily unavailable.": "As estatísticas de Draft estão temporariamente indisponíveis."
 }

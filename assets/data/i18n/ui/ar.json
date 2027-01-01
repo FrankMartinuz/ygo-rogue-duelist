@@ -8138,5 +8138,16 @@
  "Card window: remove from deck": "نافذة البطاقة: إزالة من المجموعة",
  "Your {0} was negated.": "أُبطلت {0} الخاصة بك.",
  "Opponent’s {0} was negated.": "أُبطلت {0} الخاصة بالخصم.",
- "Copied cards added to your collection:": "البطاقات المنسوخة المضافة إلى مقتنياتك:"
+ "Copied cards added to your collection:": "البطاقات المنسوخة المضافة إلى مقتنياتك:",
+ "Draft Stats": "إحصائيات الاختيار",
+ "Loading Draft results…": "جارٍ تحميل نتائج الاختيار…",
+ "Full matches from Draft Duels Quick Match.": "المباريات الكاملة من المباراة السريعة في مبارزات الاختيار.",
+ "Matches": "المباريات",
+ "Matches played": "المباريات الملعوبة",
+ "Matches in the last 24 hours": "المباريات في آخر 24 ساعة",
+ "Highest rating": "أعلى تصنيف",
+ "Average rating": "متوسط التصنيف",
+ "No Draft matches recorded yet.": "لا توجد مباريات اختيار مسجلة بعد.",
+ "No matching duelists.": "لا يوجد مبارزون مطابقون.",
+ "Draft stats are temporarily unavailable.": "إحصائيات الاختيار غير متاحة مؤقتًا."
 }

@@ -8208,5 +8208,16 @@
  "Card window: remove from deck": "カード画面：デッキから外す",
  "Your {0} was negated.": "あなたの{0}は無効になった。",
  "Opponent’s {0} was negated.": "相手の{0}は無効になった。",
- "Copied cards added to your collection:": "コレクションに加わったコピーカード："
+ "Copied cards added to your collection:": "コレクションに加わったコピーカード：",
+ "Draft Stats": "ドラフト統計",
+ "Loading Draft results…": "ドラフトの結果を読み込み中…",
+ "Full matches from Draft Duels Quick Match.": "ドラフトデュエルのクイックマッチのマッチ単位の結果です。",
+ "Matches": "マッチ",
+ "Matches played": "マッチ数",
+ "Matches in the last 24 hours": "直近24時間のマッチ数",
+ "Highest rating": "最高レート",
+ "Average rating": "平均レート",
+ "No Draft matches recorded yet.": "ドラフトのマッチはまだ記録されていません。",
+ "No matching duelists.": "一致するデュエリストはいません。",
+ "Draft stats are temporarily unavailable.": "ドラフト統計は一時的に利用できません。"
 }

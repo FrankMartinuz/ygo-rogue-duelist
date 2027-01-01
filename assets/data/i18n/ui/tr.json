@@ -8123,5 +8123,16 @@
  "Card window: remove from deck": "Kart penceresi: desteden çıkar",
  "Your {0} was negated.": "Senin {0} kartın geçersiz kılındı.",
  "Opponent’s {0} was negated.": "Rakibin {0} kartı geçersiz kılındı.",
- "Copied cards added to your collection:": "Koleksiyonuna eklenen kopya kartlar:"
+ "Copied cards added to your collection:": "Koleksiyonuna eklenen kopya kartlar:",
+ "Draft Stats": "Draft İstatistikleri",
+ "Loading Draft results…": "Draft sonuçları yükleniyor…",
+ "Full matches from Draft Duels Quick Match.": "Draft Düelloları Hızlı Maç modundaki tam maçlar.",
+ "Matches": "Maçlar",
+ "Matches played": "Oynanan maçlar",
+ "Matches in the last 24 hours": "Son 24 saatteki maçlar",
+ "Highest rating": "En yüksek puan",
+ "Average rating": "Ortalama puan",
+ "No Draft matches recorded yet.": "Henüz kaydedilmiş Draft maçı yok.",
+ "No matching duelists.": "Eşleşen düellocu yok.",
+ "Draft stats are temporarily unavailable.": "Draft istatistikleri geçici olarak kullanılamıyor."
 }

@@ -484,6 +484,11 @@ import {
   explainOnlineError,
   explainNetworkError,
 } from "./src/multiplayer/online-status.js";
+import {
+  draftResults,
+  draftTotalsMarkup,
+  fetchDraftStats,
+} from "./src/draft/draft-stats.js";
 import { mountRunProgress } from "./src/campaign/run-progress.js";
 import { runSlotsMarkup } from "./src/campaign/run-slots.js";
 import {
@@ -7449,6 +7454,7 @@ const STATS_TABS = [
   ["global", "Global Stats"],
   ["characters", "Character Stats"],
   ["cpu", "CPU Stats"],
+  ["draft", "Draft Stats"],
 ];
 let statsKind = "personal";
 // Tab bar of the Statistics screens (global, characters, CPU, personal ...).
@@ -7463,7 +7469,9 @@ function renderStats() {
       ? renderCharacterStats()
       : statsKind === "cpu"
         ? renderCpuStats()
-        : renderPersonalStats();
+        : statsKind === "draft"
+          ? renderDraftStats()
+          : renderPersonalStats();
 }
 
 // Tab bar of the Collection screens.
@@ -22977,7 +22985,8 @@ async function cachedCpuStats(opponent, character = null) {
 const cpuTierLabel = (tier) =>
   Number(tier) === 0 ? "Opening duel" : "Tier " + tier;
 // Table of opponents with CPU/player win counts; list items are {id, name, sprite, w, l} from the player's side.
-function cpuStatsTable(first, list, player = false) {
+// `games` heads the column with the number played.
+function cpuStatsTable(first, list, player = false, games = "Duels") {
   // list: [{id,name,sprite,w,l}] from the player's side. The CPU tab shows CPU wins (= player losses) first; a player
   // character's page (player=true) shows that duelist's own wins.
   const shade = (wins, total) =>
@@ -22985,7 +22994,7 @@ function cpuStatsTable(first, list, player = false) {
     heads = player
       ? ["Wins", "Losses", "Win rate"]
       : ["CPU wins", "CPU losses", "CPU win rate"];
-  return `<div class="character-stats-wrap"><table class="character-stats-table relic-stats-table cpu-stats-table"><thead><tr><th scope="col">${first}</th><th scope="col">Duels</th>${heads.map((heading) => `<th scope="col">${heading}</th>`).join("")}</tr></thead><tbody>${list
+  return `<div class="character-stats-wrap"><table class="character-stats-table relic-stats-table cpu-stats-table"><thead><tr><th scope="col">${first}</th><th scope="col">${games}</th>${heads.map((heading) => `<th scope="col">${heading}</th>`).join("")}</tr></thead><tbody>${list
     .map((row) => {
       const total = row.w + row.l,
         wins = player ? row.w : row.l,
@@ -23244,6 +23253,32 @@ async function renderGlobalStats() {
     const reason = await explainOnlineError(error);
     if (panel.isConnected)
       panel.innerHTML = `<p>${esc(reason)}</p>${btn("Retry", "global-stats-retry")}`;
+  }
+}
+
+// Draft tab: ranked play worldwide, and how often each duelist won a match (draft-stats.js).
+async function renderDraftStats() {
+  shell(
+    "Stats",
+    `${statsNavigation("draft")}<div class="scroll character-stats" id="draft-stats-panel"><p>Loading Draft results…</p></div>`,
+  );
+  const panel = document.querySelector("#draft-stats-panel");
+  try {
+    const stats = await fetchDraftStats();
+    if (!panel.isConnected) return;
+    const rows = cpuRows(draftResults(stats.characters)).sort(
+      (a, b) => b.w - a.w || a.l - b.l,
+    );
+    panel.innerHTML = `${statsSince(stats.since)}<p>Full matches from Draft Duels Quick Match.</p>${draftTotalsMarkup(stats)}${
+      rows.length
+        ? `${statsSearch("draft", "Search duelists")}<div class="stats-group">${cpuStatsTable("Duelist", rows, true, "Matches")}</div><p class="stats-no-match" hidden>No matching duelists.</p>`
+        : "<p>No Draft matches recorded yet.</p>"
+    }`;
+    if (rows.length) sortableStats(panel, "draft");
+  } catch (error) {
+    const reason = await explainOnlineError(error);
+    if (panel.isConnected)
+      panel.innerHTML = `<p>${esc(reason)}</p>${btn("Retry", "cpu-stats-retry")}`;
   }
 }
 

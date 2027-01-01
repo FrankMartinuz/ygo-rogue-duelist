@@ -8117,5 +8117,16 @@
  "Card window: remove from deck": "Kartenfenster: aus dem Deck entfernen",
  "Your {0} was negated.": "Deine Karte {0} wurde annulliert.",
  "Opponent’s {0} was negated.": "Die gegnerische Karte {0} wurde annulliert.",
- "Copied cards added to your collection:": "Kopierte Karten, die deiner Sammlung hinzugefügt wurden:"
+ "Copied cards added to your collection:": "Kopierte Karten, die deiner Sammlung hinzugefügt wurden:",
+ "Draft Stats": "Draft-Statistiken",
+ "Loading Draft results…": "Draft-Ergebnisse werden geladen…",
+ "Full matches from Draft Duels Quick Match.": "Ganze Matches aus dem Schnellen Spiel der Draft-Duelle.",
+ "Matches": "Matches",
+ "Matches played": "Gespielte Matches",
+ "Matches in the last 24 hours": "Matches in den letzten 24 Stunden",
+ "Highest rating": "Höchste Wertung",
+ "Average rating": "Durchschnittliche Wertung",
+ "No Draft matches recorded yet.": "Noch keine Draft-Matches erfasst.",
+ "No matching duelists.": "Keine passenden Duellanten.",
+ "Draft stats are temporarily unavailable.": "Draft-Statistiken sind vorübergehend nicht verfügbar."
 }

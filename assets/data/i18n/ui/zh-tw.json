@@ -8224,5 +8224,16 @@
  "Card window: remove from deck": "卡片視窗：移出牌組",
  "Your {0} was negated.": "你的{0}已被無效。",
  "Opponent’s {0} was negated.": "對手的{0}已被無效。",
- "Copied cards added to your collection:": "已加入你收藏的複製卡："
+ "Copied cards added to your collection:": "已加入你收藏的複製卡：",
+ "Draft Stats": "輪抽統計",
+ "Loading Draft results…": "正在載入輪抽結果…",
+ "Full matches from Draft Duels Quick Match.": "輪抽決鬥快速配對的完整比賽。",
+ "Matches": "比賽",
+ "Matches played": "已進行的比賽",
+ "Matches in the last 24 hours": "最近24小時的比賽",
+ "Highest rating": "最高積分",
+ "Average rating": "平均積分",
+ "No Draft matches recorded yet.": "尚未記錄輪抽比賽。",
+ "No matching duelists.": "沒有匹配的決鬥者。",
+ "Draft stats are temporarily unavailable.": "輪抽統計暫時不可用。"
 }
