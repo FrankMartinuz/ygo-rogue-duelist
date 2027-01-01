@@ -15429,6 +15429,7 @@ function offerChain(pending) {
             engine
               ?.query?.(1 - pending.player, L.MZONE)
               ?.filter((monster) => monster && monster.position & 1).length,
+          enemyLp: pending && engine?.lp?.[1 - pending.player],
           card: (code) => card(code),
           script: (code) => engine?.scripts?.[`c${code}.lua`],
         },
