@@ -18876,6 +18876,8 @@ async function action(a, el = { dataset: {} }, silent = false) {
       picks = await command("fill-preview");
     if (!Array.isArray(picks) || !picks.length) {
       toast("No other card in your collection fits this deck.");
+      // The player still wants to add cards: show them the ones they could swap in.
+      if (!draftSplit) deckDesk().setPane("Out");
       return;
     }
     deckFillPicks = picks;
