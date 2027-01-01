@@ -1640,8 +1640,10 @@ export class MobileDuel extends DuelEngine {
           text,
           cards.map((c) => c.code),
         );
+        // Public: without it an online Duel showed the card to neither player (Discord, 2027-01-01).
         this.visuals.push({
           kind: "reveal",
+          public: true,
           cards: cards.map((c) => ({ ...c })),
           text,
         });
@@ -2669,14 +2671,16 @@ export class MobileDuel extends DuelEngine {
   // CPU never says yes to it twice in a row.
   effectYesKey(m) {
     // flag ca543df6 (Dec 26): two attackers in a row bring up the same prompt on an unchanged board (Astral Barrier behind
-    // Spirit Barrier), so the attack being answered is part of the key.
-    const attacker = this.attackCard;
+    // Spirit Barrier), so the attack being answered is part of the key. So is its count: one monster attacking twice got
+    // past the Barriers with its second attack (Discord, 2027-01-01).
+    const attacker = this.attackCard,
+      place = attacker && `${attacker.controller}:${attacker.sequence}`;
     return [
       m.code,
       m.player,
       this.turn,
       this.phase,
-      attacker ? `${attacker.controller}/${attacker.sequence}` : "",
+      attacker ? `${place}/${this.attacksThisTurn?.get(place) || 0}` : "",
     ].join(":");
   }
   effectYesBoard() {

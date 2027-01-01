@@ -14310,12 +14310,14 @@ function reactionAnchor(entry) {
       `[data-zone="${entry.controller ?? entry.player},${entry.location},${entry.sequence}"]`,
     );
 
-  const pile =
-    entry.location === L.GRAVE
-      ? "grave"
-      : entry.location === L.REMOVED
-        ? "banished"
-        : null;
+  // The Deck and Extra Deck glow too: Theinen's offer from the Deck only lit the small ✦ button, which a player could not
+  // find (Discord, 2026-12-31).
+  const pile = {
+    [L.GRAVE]: "grave",
+    [L.REMOVED]: "banished",
+    [L.DECK]: "deck",
+    [L.EXTRA]: "extra",
+  }[entry.location];
 
   return pile
     ? document.querySelector(

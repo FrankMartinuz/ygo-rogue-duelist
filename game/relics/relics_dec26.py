@@ -218,6 +218,9 @@ def straight_field() -> str:
     The lock lets a Tribute, Ritual or Fusion Summon through when the monster of that Level can be used for it (user,
     2026-12-28, flag fe2a0158). The core asks before the materials are chosen, so `used_up` only says it could be; if the
     player keeps it after all, it goes to the GY once the new monster is there.
+    A Special Summon whose cost Tributes that monster goes through too (Knight's Title, Metamorphosis, Lonefire Blossom;
+    Discord, 2026-12-31). The core asks the lock before the cost is paid, so `pays` runs the cost's own check and notes
+    which monsters it accepts (`found`); inside a cost's filter only the monster being looked at counts (`paying`).
     """
     return f"""do local armed=false
 local function boost(e,c) return c:GetLevel()*{STRAIGHT_STEP} end
@@ -231,11 +234,26 @@ local function used_up(x,c,sumtype)
   return c:GetMaterialCount()>0 or c:ListsCodeAsMaterial(x:GetCode())
    or c:CheckFusionMaterial(Duel.GetMatchingGroup(Card.IsMonster,0,LOCATION_HAND|LOCATION_MZONE,0,nil),x,0) end
  return false end
+local D=(_G and _G.Duel) or Duel
+local found,paying
+for _,name in ipairs({{"CheckReleaseGroupCost","SelectReleaseGroupCost"}}) do
+ local old=D[name]
+ D[name]=function(tp,f,...)
+  return old(tp,function(c,...) local before=paying paying=c local ok=not f or f(c,...) paying=before
+   if ok and found then found[c]=true end return ok end,...) end
+end
+local function pays(x,se)
+ if paying then return x==paying end
+ local cost=se and se:GetCost()
+ if not cost or D.IsChainSolving() then return false end
+ local labels={{se:GetLabel()}} found={{}}
+ cost(se,se:GetHandlerPlayer(),Group.CreateGroup(),0,0,nil,0,0,0)
+ local ok=found[x] found=nil se:SetLabel(table.unpack(labels)) return ok end
 local function tributed(x,c) return c:GetTributeRequirement()>0 and x:IsReleasable() end
 for _,code in ipairs({{EFFECT_CANNOT_SUMMON,EFFECT_CANNOT_MSET,EFFECT_CANNOT_SPECIAL_SUMMON}}) do
  local l=Effect.GlobalEffect() l:SetType(EFFECT_TYPE_FIELD) l:SetCode(code) l:SetProperty(EFFECT_FLAG_PLAYER_TARGET) l:SetTargetRange(1,0)
- l:SetTarget(function(e,c,sump,sumtype) local g=same(c) if #g==0 then return false end if #g>1 then return true end
-  if code==EFFECT_CANNOT_SPECIAL_SUMMON then return not used_up(g:GetFirst(),c,sumtype) end return not tributed(g:GetFirst(),c) end)
+ l:SetTarget(function(e,c,sump,sumtype,sumpos,top,se) if found then return false end local g=same(c) if #g==0 then return false end if #g>1 then return true end
+  if code==EFFECT_CANNOT_SPECIAL_SUMMON then return not (used_up(g:GetFirst(),c,sumtype) or pays(g:GetFirst(),se)) end return not tributed(g:GetFirst(),c) end)
  Duel.RegisterEffect(l,0)
 end
 for _,code in ipairs({{EVENT_SUMMON_SUCCESS,EVENT_MSET,EVENT_SPSUMMON_SUCCESS}}) do

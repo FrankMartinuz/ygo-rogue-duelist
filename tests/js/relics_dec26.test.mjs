@@ -283,6 +283,38 @@ describe("Dec 26 wish shadow relics in the core", () => {
     expect(fuse([LEVELS[2]], [SERVANT, ROCK]).offered).toBe(false);
   });
 
+  it("Straight Field: a Special Summon may Tribute the monster of the same Level as its cost", () => {
+    const [MAGICIAN, KNIGHT, TITLE] = [
+      "Dark Magician",
+      "Dark Magician Knight",
+      "Knight's Title",
+    ].map(id);
+    const title = (field) =>
+      straightWith({ field, hand: [TITLE, KNIGHT], use: TITLE });
+    const knight = title([MAGICIAN]);
+    expect(knight.offered).toBe(true);
+    // The Knight destroys a card when it is Summoned: here, itself.
+    expect(knight.grave).toEqual(expect.arrayContaining([MAGICIAN, KNIGHT]));
+    // Metamorphosis looks for the Fusion Monster inside its cost: only the Level 3 monster can pay for a Level 3 one.
+    const [METAMORPHOSIS, FUSION] = ["Metamorphosis", "Flame Ghost"].map(id);
+    const changed = straightWith({
+      field: [LEVELS[2], KURIBOH],
+      hand: [METAMORPHOSIS],
+      extra: [FUSION],
+      use: METAMORPHOSIS,
+    });
+    expect(changed.field.sort()).toEqual([FUSION, KURIBOH].sort());
+    // Summoner Monk's cost is a discard, so it stays on the field and no Level 4 monster may join it.
+    const MONK = id("Summoner Monk");
+    const monk = straightWith({
+      field: [MONK],
+      hand: [],
+      extra: [LEVELS[3], LEVELS[3], LEVELS[3]],
+      use: MONK,
+    });
+    expect(monk.offered).toBe(false);
+  });
+
   it("Sacrifices Must Be Made: an empty field at the End Phase loses", () => {
     play("sacrifices", {});
     expect(duel.finished?.player).toBe(1);
