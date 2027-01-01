@@ -8195,5 +8195,8 @@
  "Play this Duel yourself": "自己进行这场决斗",
  "Let the CPU play": "让CPU代打",
  "Runs that used Autobattle cannot enter Ultimate Collector.": "使用过自动战斗的流程无法进入终极收藏家。",
- "Used Autobattle: cannot be imported": "已使用自动战斗：无法导入"
+ "Used Autobattle: cannot be imported": "已使用自动战斗：无法导入",
+ "AFK? Change a card or press Ready · {0} left": "挂机了吗？请更换卡片或点击准备 · 剩余{0}",
+ "AFK limit {0} min": "挂机限制 {0} 分钟",
+ "AFK while building the deck": "构筑卡组时挂机"
 }

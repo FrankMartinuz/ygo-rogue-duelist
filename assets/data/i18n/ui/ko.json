@@ -8195,5 +8195,8 @@
  "Play this Duel yourself": "이 듀얼을 직접 플레이",
  "Let the CPU play": "CPU에게 맡기기",
  "Runs that used Autobattle cannot enter Ultimate Collector.": "자동 전투를 사용한 런은 얼티밋 컬렉터에 들어갈 수 없습니다.",
- "Used Autobattle: cannot be imported": "자동 전투 사용됨: 가져올 수 없음"
+ "Used Autobattle: cannot be imported": "자동 전투 사용됨: 가져올 수 없음",
+ "AFK? Change a card or press Ready · {0} left": "자리 비움? 카드를 바꾸거나 준비를 누르세요 · {0} 남음",
+ "AFK limit {0} min": "자리 비움 제한 {0}분",
+ "AFK while building the deck": "덱 구성 중 자리 비움"
 }

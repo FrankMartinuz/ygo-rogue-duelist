@@ -8114,5 +8114,8 @@
  "Play this Duel yourself": "Bu Düelloyu kendin oyna",
  "Let the CPU play": "CPU oynasın",
  "Runs that used Autobattle cannot enter Ultimate Collector.": "Otomatik Savaş kullanılan serüvenler Nihai Koleksiyoncu'ya giremez.",
- "Used Autobattle: cannot be imported": "Otomatik Savaş kullanıldı: içe aktarılamaz"
+ "Used Autobattle: cannot be imported": "Otomatik Savaş kullanıldı: içe aktarılamaz",
+ "AFK? Change a card or press Ready · {0} left": "AFK mısın? Bir kart değiştir veya Hazır'a bas · {0} kaldı",
+ "AFK limit {0} min": "AFK sınırı {0} dk",
+ "AFK while building the deck": "Deste kurarken AFK"
 }

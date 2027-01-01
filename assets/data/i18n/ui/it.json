@@ -8139,5 +8139,8 @@
  "Play this Duel yourself": "Gioca tu questo Duello",
  "Let the CPU play": "Fai giocare la CPU",
  "Runs that used Autobattle cannot enter Ultimate Collector.": "Le partite che hanno usato la battaglia automatica non possono entrare in Ultimate Collector.",
- "Used Autobattle: cannot be imported": "Ha usato la battaglia automatica: non si può importare"
+ "Used Autobattle: cannot be imported": "Ha usato la battaglia automatica: non si può importare",
+ "AFK? Change a card or press Ready · {0} left": "Assente? Cambia una carta o premi Pronto · {0} rimanenti",
+ "AFK limit {0} min": "Limite di assenza {0} min",
+ "AFK while building the deck": "Assente durante la costruzione del Deck"
 }

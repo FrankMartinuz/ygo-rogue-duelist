@@ -45677,7 +45677,10 @@ textarea) {
   padding: 6px 14px;
   font-size: clamp(12px, 1.8vw, 16px);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  text-align: center;
 }
 
 #draft-deck-clock.low {

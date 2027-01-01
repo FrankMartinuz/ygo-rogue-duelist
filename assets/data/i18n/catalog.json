@@ -46786,5 +46786,23 @@
   "en": "Used Autobattle: cannot be imported",
   "kind": "exact",
   "ctx": "Autobattle setting and Duel button (2026-12-31)"
+ },
+ {
+  "group": "ui",
+  "en": "AFK? Change a card or press Ready · {0} left",
+  "kind": "pattern",
+  "ctx": "Draft Quick Match AFK check (2027-01-01)"
+ },
+ {
+  "group": "ui",
+  "en": "AFK limit {0} min",
+  "kind": "pattern",
+  "ctx": "Draft Quick Match AFK check (2027-01-01)"
+ },
+ {
+  "group": "ui",
+  "en": "AFK while building the deck",
+  "kind": "exact",
+  "ctx": "Draft Quick Match AFK check (2027-01-01)"
  }
 ]

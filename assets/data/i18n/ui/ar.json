@@ -8129,5 +8129,8 @@
  "Play this Duel yourself": "العب هذه المبارزة بنفسك",
  "Let the CPU play": "دع الحاسوب يلعب",
  "Runs that used Autobattle cannot enter Ultimate Collector.": "لا يمكن للجولات التي استُخدم فيها القتال التلقائي دخول الجامع الأعظم.",
- "Used Autobattle: cannot be imported": "استُخدم القتال التلقائي: لا يمكن استيرادها"
+ "Used Autobattle: cannot be imported": "استُخدم القتال التلقائي: لا يمكن استيرادها",
+ "AFK? Change a card or press Ready · {0} left": "هل ما زلت هنا؟ غيّر بطاقة أو اضغط «جاهز» · المتبقي {0}",
+ "AFK limit {0} min": "حد الغياب {0} د",
+ "AFK while building the deck": "غياب أثناء بناء المجموعة"
 }

@@ -58,7 +58,6 @@ import {
   COLLECTOR_SEASON_OPEN,
   SEASON_CLOSED_TEXT,
 } from "../../android/web/src/collector/collector-roster.js";
-import { isExtraDeckCard } from "../../android/web/src/engine/extra-deck.js";
 import cards from "./collector-cards.json" with { type: "json" };
 import {
   isDuelAdmin,
@@ -136,7 +135,7 @@ const gameVersion = (body) =>
 // 2026-11-26), 6 = also "Starter relics" rooms (room.starterRelics, 2026-12-01), 7 = also tournament rules (deckTime,
 // turnLimit, allowance, timeoutDuel; collector-rules.js tournamentRules, 2026-12-19), 8 = leaving before the first duel
 // frees the seat in the lobby and keeps it for the reconnect time in the first draft (room.rejoin, 2026-12-22). Older
-// clients send none. 9 = also advanced settings (wins, relicOffer, packOffer, boosters, pickTime, lp, noFusions, relicRounds;
+// clients send none. 10 = also reports deck changes for the AFK check (IDLE_RULES, 2027-01-01). 9 = also advanced settings (wins, relicOffer, packOffer, boosters, pickTime, lp, noFusions, relicRounds;
 // collector-rules.js advancedRules, 2026-12-23).
 const draftProtocol = (body) => (Number.isInteger(body.draft) ? body.draft : 0);
 // The rules of every Draft Quick Match room. allowance: a player who drops has 3 minutes to come back instead of 5 (user,
@@ -150,20 +149,12 @@ const QUICK_RULES = Object.freeze({
   deckTime: 600000,
   timeoutDuel: true,
 });
-const MAIN_DECK_CARDS = new Set(
-  cards.filter((card) => !isExtraDeckCard(card)).map((card) => card.id),
-);
-// A deck that is still short after autoDraftDeck gets random further copies of the player's own cards, past the copy limit,
-// so the duel always starts (user, 2027-01-01). The Worker has no data for randomized cards, so for those it repeats the
-// ones already in the deck; a player with no known card at all gets random cards of the game.
-function topUpDeck(deck, pool, minimum, random = Math.random) {
-  if (deck.main.length >= minimum) return deck;
-  const own = [...pool.filter((id) => MAIN_DECK_CARDS.has(id)), ...deck.main],
-    source = own.length ? own : [...MAIN_DECK_CARDS];
-  while (deck.main.length < minimum)
-    deck.main.push(source[Math.floor(random() * source.length)]);
-  return deck;
-}
+// AFK check (user, 2027-01-01): a Quick Match player who changes no card for idleTime while building a deck, without being
+// ready, loses the match (idleTimeUp). Only for draft protocol 10 clients, which report their changes (op "edit").
+// IDLE_GRACE: a change reported in the last second still arrives in time.
+const IDLE_RULES = Object.freeze({ idleTime: 300000 });
+const IDLE_GRACE = 10000;
+const IDLE_REASON = "AFK while building the deck";
 // Leaving before the first duel (user, 2026-12-22: "a leaving player should have 5 minutes to reconnect before the room
 // closes"; "if this happens before the draft ... it should just make his spot vacant again"). Rooms hosted by protocol 8
 // clients carry room.rejoin. In the lobby, a player other than the host who leaves, or whose hub reconnect time runs
@@ -478,6 +469,14 @@ export class CollectorRegistry {
         .filter((r) => r.phase === "drafting" && r.draftUntil && !r.left)
         .map((r) => r.draftUntil + DECK_TIME_GRACE),
       ...open.filter((r) => r.left).flatMap((r) => Object.values(r.left)),
+      // AFK check: wake when the first player who is not ready has changed nothing for too long (idleTimeUp).
+      ...open
+        .filter((r) => r.phase === "drafting" && r.editedAt && !r.left)
+        .flatMap((r) =>
+          r.editedAt
+            .filter((_, seat) => !r.ready?.[seat])
+            .map((at) => at + r.idleTime + IDLE_GRACE),
+        ),
       // Pick timer (advanced setting pickTime): wake when the pick's grace ends (DraftRegistry pickTimeUp).
       ...open
         .filter((r) => r.phase === "picking" && r.pickUntil)
@@ -634,6 +633,7 @@ export class CollectorRegistry {
       if (
         this.draftMode &&
         (this.leftTimeUp(room, now) ||
+          this.idleTimeUp(room, now) ||
           this.deckTimeUp(room, now) ||
           this.pickTimeUp(room, now)) &&
         room.hub
@@ -1221,6 +1221,9 @@ export class CollectorRegistry {
               ...(this.draftMode && v.quick === true && draftProtocol(v) >= 9
                 ? QUICK_RULES
                 : {}),
+              ...(this.draftMode && v.quick === true && draftProtocol(v) >= 10
+                ? IDLE_RULES
+                : {}),
               ...(this.draftMode && v.net === 3 && draftProtocol(v) >= 8
                 ? { rejoin: true }
                 : {}),
@@ -1285,6 +1288,10 @@ export class CollectorRegistry {
             if (hasAdvancedRules(room) && draftProtocol(v) < 9)
               throw Error(
                 "This room uses advanced settings. Update or refresh the game to join it.",
+              );
+            if (room.idleTime && draftProtocol(v) < 10)
+              throw Error(
+                "This room checks for AFK players. Update or refresh the game to join it.",
               );
             room.players.push(p.id);
             p.room = room.code;
@@ -1378,6 +1385,14 @@ export class CollectorRegistry {
               room.ready = Array(4).fill(false);
             }
           }
+          // The player changed a card of the deck they are building (deck-activity.js), for the AFK check.
+          if (
+            this.draftMode &&
+            op === "edit" &&
+            room.phase === "drafting" &&
+            room.editedAt
+          )
+            room.editedAt[seat] = Date.now();
           if (this.draftMode && op === "ready" && room.phase === "drafting") {
             const errors = this.deckErrors(p.deck, p, room);
             if (errors.length) throw Error(errors.join(" "));
@@ -1931,12 +1946,32 @@ export class DraftRegistry extends CollectorRegistry {
   // Deck-building time (tournament rule deckTime, 2026-12-19). Each deck-building phase ends at room.draftUntil. At 0:00
   // the client readies itself with its deck, filled up from its pool if it is short (draft-ui.js). DECK_TIME_GRACE later
   // the Worker does the same for anyone still not ready (a closed tab, a frozen client): the saved deck, filled from the
-  // pool (autoDraftDeck, topUpDeck), so the duel always starts.
+  // pool (autoDraftDeck). The duel always starts (user, 2027-01-01), with a smaller deck if the pool has no more legal cards.
   deckClock(room, now = Date.now()) {
     delete room.lateDecks;
     if (room.deckTime && room.phase === "drafting")
       room.draftUntil = now + room.deckTime;
     else delete room.draftUntil;
+    if (room.idleTime && room.phase === "drafting")
+      room.editedAt = Array(roomSize(room)).fill(now);
+    else delete room.editedAt;
+  }
+  // AFK check (IDLE_RULES). When everyone still building is AFK on both teams, nobody wins.
+  idleTimeUp(room, now = Date.now()) {
+    if (room.phase !== "drafting" || !room.editedAt || room.left) return false;
+    const teams = new Set(
+      room.editedAt.flatMap((at, seat) =>
+        !room.ready?.[seat] && now >= at + room.idleTime + IDLE_GRACE
+          ? [teamOf(room, seat)]
+          : [],
+      ),
+    );
+    if (!teams.size) return false;
+    if (teams.size > 1) {
+      this.expireBoth(room, now);
+      room.reason = IDLE_REASON;
+    } else this.finish(room, [...teams][0], IDLE_REASON);
+    return true;
   }
   // Quick Match: the seats whose deck was finished by the timer before this duel (QUICK_RULES timeoutDuel).
   markLate(room, seat) {
@@ -1956,15 +1991,13 @@ export class DraftRegistry extends CollectorRegistry {
       if (room.ready[seat]) continue;
       const p = this.data.players[room.players[seat]];
       if (!p) continue;
-      const minimum = room.loop ? room.minDeck : 40,
-        deck = autoDraftDeck(
-          p.deck,
-          p.pool,
-          cards,
-          minimum,
-          randomAllowance(seat, (p.randomBoosters || []).length),
-        );
-      p.deck = topUpDeck(deck, p.pool, minimum);
+      p.deck = autoDraftDeck(
+        p.deck,
+        p.pool,
+        cards,
+        room.loop ? room.minDeck : 40,
+        randomAllowance(seat, (p.randomBoosters || []).length),
+      );
       this.markLate(room, seat);
       room.ready[seat] = true;
     }

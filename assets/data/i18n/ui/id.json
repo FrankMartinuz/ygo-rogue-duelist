@@ -8118,5 +8118,8 @@
  "Play this Duel yourself": "Mainkan Duel ini sendiri",
  "Let the CPU play": "Biarkan CPU bermain",
  "Runs that used Autobattle cannot enter Ultimate Collector.": "Run yang memakai Pertarungan Otomatis tidak dapat masuk ke Kolektor Pamungkas.",
- "Used Autobattle: cannot be imported": "Memakai Pertarungan Otomatis: tidak dapat diimpor"
+ "Used Autobattle: cannot be imported": "Memakai Pertarungan Otomatis: tidak dapat diimpor",
+ "AFK? Change a card or press Ready · {0} left": "AFK? Ubah satu kartu atau tekan Siap · sisa {0}",
+ "AFK limit {0} min": "Batas AFK {0} mnt",
+ "AFK while building the deck": "AFK saat menyusun Deck"
 }

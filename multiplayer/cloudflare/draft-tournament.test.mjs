@@ -9,7 +9,6 @@ import { FakeContext } from "../../android/net_test_harness.mjs";
 import {
   tournamentRules,
   autoDraftDeck,
-  randomBlock,
   validateDraftDeck,
   DECK_TIME_GRACE,
   PICK_TIME_GRACE,
@@ -256,36 +255,16 @@ test("Quick Match rooms run the pick and deck timers; hosted rooms keep the host
   assert.equal(hosted.pickTime, undefined);
 });
 
-test("deck time: a pool too small for a legal deck repeats its cards, and the duel still starts", async () => {
+test("deck time: a pool too small for a legal deck starts the duel with a smaller one, never past three copies", async () => {
   const reg = await registry(),
     call = caller(reg),
     r = await room(reg, call, { deckTime: 300000 }),
-    p1 = reg.data.players.p1;
-  p1.pool = p1.pool.slice(0, 3);
+    p1 = reg.data.players.p1,
+    id = p1.pool.find((card) => !(byId.get(card).data.type & 64));
+  p1.pool = Array(5).fill(id);
   reg.expire(r.draftUntil + DECK_TIME_GRACE);
   assert.equal(r.phase, "duel");
-  assert.equal(p1.deck.main.length, 20);
-  assert(p1.deck.main.every((id) => p1.pool.includes(id)));
-});
-
-test("deck time: randomized cards the Worker has no data for are repeated; an empty pool and deck get random cards", async () => {
-  const randomized = randomBlock(1, 0);
-  for (const main of [[randomized], []]) {
-    const reg = await registry(),
-      call = caller(reg),
-      r = await room(reg, call, { deckTime: 300000 }),
-      p1 = reg.data.players.p1;
-    Object.assign(p1, {
-      pool: [],
-      randomBoosters: [1],
-      deck: { main, side: [], extra: [] },
-    });
-    reg.expire(r.draftUntil + DECK_TIME_GRACE);
-    assert.equal(r.phase, "duel");
-    assert.equal(p1.deck.main.length, 20);
-    if (main.length) assert(p1.deck.main.every((id) => id === randomized));
-    else assert(p1.deck.main.every((id) => byId.has(id)));
-  }
+  assert.deepEqual(p1.deck.main, [id, id, id]);
 });
 
 test("autoDraftDeck fills with random cards of the pool", () => {
@@ -356,6 +335,47 @@ test("Quick Match turn timer: loses the duel, or the match after a deck that was
     b.reg.deckClock(other);
     assert.equal(other.lateDecks, undefined);
   }
+});
+
+// User, 2027-01-01: five minutes without a deck change, and not ready, loses the match.
+test("Quick Match AFK check: no deck change for 5 minutes loses the match; changes and Ready prevent it", async () => {
+  const IDLE = 300000 + 10000,
+    start = async (protocol = 10) => {
+      const reg = await registry(),
+        call = caller(reg, protocol);
+      return { reg, call, r: await room(reg, call, { quick: true }) };
+    };
+  const a = await start(),
+    begun = a.r.editedAt[1];
+  assert(
+    a.reg.alarms.some(
+      (at) => at >= begun + IDLE - 5 && at < begun + IDLE + 5000,
+    ),
+  );
+  a.r.editedAt[1] -= 100000;
+  await a.call(0, "deck", { deck: deckOf(a.reg.data.players.p0.pool, 20) });
+  await a.call(0, "ready");
+  await a.call(1, "edit");
+  assert(a.r.editedAt[1] >= begun, "a change starts the 5 minutes over");
+  const last = a.r.editedAt[1];
+  a.reg.expire(last + IDLE - 1);
+  assert.equal(a.r.phase, "drafting");
+  a.reg.expire(last + IDLE);
+  assert.equal(a.r.phase, "complete");
+  assert.equal(a.r.winner, 0, "the ready player wins however long it takes");
+  assert.equal(a.r.reason, "AFK while building the deck");
+
+  const both = await start();
+  both.reg.expire(Math.max(...both.r.editedAt) + IDLE);
+  assert.equal(both.r.phase, "complete");
+  assert.equal(both.r.winner, null, "nobody wins when both are AFK");
+  assert(both.reg.data.players.p0.pool.length, "their records stay");
+
+  // Players on an older game never report changes, so they are not checked.
+  const old = await start(9);
+  assert.equal(old.r.idleTime, undefined);
+  old.reg.expire(Date.now() + IDLE);
+  assert.equal(old.r.phase, "drafting");
 });
 
 test("autoDraftDeck keeps legal cards, drops others, keeps the copy limit and the Fusion Deck apart", () => {
