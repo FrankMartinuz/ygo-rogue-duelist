@@ -239,7 +239,7 @@ export const deckBarRow = (key, filtered, labelled) =>
 // The Clear deck button in the Deck pane's heading (card-search.js splitDeckMarkup page.deckTools). It presses the
 // editor's own Deselect all button, so each editor keeps its own confirm and rules.
 export const deckPaneClear =
-  '<button type="button" class="deck-pane-clear" data-deck-bar="clear-deck" title="Deselect all" aria-label="Deselect all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18"/><rect x="7.500" y="3" width="9" height="18"/><path d="M7.500 3l9 18V3l-9 18"/></svg></button>';
+  '<button type="button" class="deck-pane-clear" data-deck-bar="clear-deck" title="Deselect all" aria-label="Deselect all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M11 12H3M16 6H3M16 18H3M19 10l-4 4M15 10l4 4"/></svg></button>';
 
 // ---- grids ----
 // Every option of a box's grid: { value, label, face, active, none (no card here has it), plain (a bare letter) }.

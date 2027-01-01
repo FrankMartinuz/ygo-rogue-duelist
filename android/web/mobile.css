@@ -49996,9 +49996,14 @@ body.toss-animating .lesson-coach {
   background: none;
 }
 .page.deck-desk:not(#_#_) .desk-go .deck-count-arrow:disabled {
-  color: #868db0;
+  color: #bcc2da;
   background: #272a3b;
   opacity: 1;
+}
+.page.deck-desk:not(#_#_) .desk-go .deck-count-arrow:disabled > span:last-child,
+.page.deck-desk:not(#_#_) .desk-go .deck-count-arrow:disabled .tag-next-label,
+.page.deck-desk:not(#_#_) .desk-go .deck-count-arrow:disabled strong {
+  color: inherit;
 }
 .page.deck-desk:not(#_#_) .desk-go .needs-fill {
   color: #33201c;
