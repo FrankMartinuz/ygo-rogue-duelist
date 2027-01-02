@@ -172,8 +172,14 @@ export function recordStat(kind, id) {
 // cleared, and dying in a later loop keeps it a win; it is lost only when it ends inside the first loop.
 // The result token for a finished run ("<character>:<challenge level>:w|l"), or null when the run does not count.
 export function runResult(run) {
-  // Easy runs (easy_mode.py) stay out of the per-duelist and relic win rates.
-  if (!run || run.secret_challenge || run.easy || run.history_mode === "tag")
+  // Easy and Raider runs (easy_mode.py, raider_mode.py) stay out of the per-duelist and relic win rates.
+  if (
+    !run ||
+    run.secret_challenge ||
+    run.easy ||
+    run.raid ||
+    run.history_mode === "tag"
+  )
     return null;
   const character = Number(run.character),
     level = Number(run.challenge_level ?? 0),

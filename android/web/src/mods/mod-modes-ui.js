@@ -1,6 +1,8 @@
 // Modes from mods (modes.json, mod_modes.py; user 2026-12-09): the New run window's mode buttons, Tag's mode list, and
 // Easy / Endless texts that follow a mod's tuning. content.modModes comes from Python (mod_hooks.ui_content_json); with
 // no mod it is missing and every function here gives the game's own markup and texts, so their translations still apply.
+import { isRaid } from "../modes/raider-mode.js";
+
 // Escapes text for HTML.
 const esc = (text) =>
   String(text ?? "").replace(
@@ -57,7 +59,8 @@ const LOOP_STATS = 100; // the game's own Endless loop: +100 ATK/DEF and +2000 L
 const LOOP_LP = 2000;
 // Endless Mode stays on unless the run's mod mode sets endless to false.
 export const endlessAllowed = (run, content) =>
-  !run?.mode || modeInfo(content, run.mode)?.endless !== false;
+  !isRaid(run) &&
+  (!run?.mode || modeInfo(content, run.mode)?.endless !== false);
 // The run end's Endless line, with a mod's loop numbers (endless.LOOP); the game's own sentence otherwise.
 export function endlessLoopText(content) {
   const endless = info(content)?.endless;
@@ -81,4 +84,6 @@ export const runModeName = (run, content) =>
     ? modeInfo(content, run.mode)?.name || run.mode
     : run?.easy
       ? info(content)?.easy?.name || "Easy mode"
-      : "";
+      : isRaid(run)
+        ? "Raider mode"
+        : "";

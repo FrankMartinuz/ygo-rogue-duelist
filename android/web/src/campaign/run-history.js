@@ -36,7 +36,11 @@ function runMode(row, content) {
   const partner = content.characters[row.partner]?.name || "teammate",
     parts = [
       row.mode === "tag" ? `Tag with ${partner}` : "Solo",
-      row.easy ? "Easy" : `Level ${row.challenge_level || 0}`,
+      row.easy
+        ? "Easy"
+        : row.raid
+          ? "Raider"
+          : `Level ${row.challenge_level || 0}`,
     ];
   if (row.loop) parts.push(`Loop ${row.loop + 1}`);
   return parts.map((part) => `<span>${esc(part)}</span>`).join(" · ");

@@ -3,6 +3,7 @@
 // must match it.
 // Keep the campaign display in step with approved_relics.minimum.
 import { isExtraDeckCard } from "../engine/extra-deck.js";
+import { RAID_DECK_MINIMUM, isRaid } from "../modes/raider-mode.js";
 
 const BASE_MINIMUM = 20; // smallest Main Deck at the start of a run, and the floor
 const FULL_MINIMUM = 40; // the minimum once grown, and from the second loop on
@@ -52,6 +53,7 @@ const modRules = (run) => run?.deck_rules || {};
 // it to the floor (20, or lower if a mod asks for less).
 export function deckMinimum(run, character = {}) {
   if (fixedDeck(run, character)) return BASE_MINIMUM;
+  if (isRaid(run)) return RAID_DECK_MINIMUM;
   let progress = run.secret_challenge
     ? (run.secret_deck_minimum ?? FULL_MINIMUM)
     : run.loop > 0

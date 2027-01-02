@@ -1832,7 +1832,8 @@ export function runDuels(
   const latest = timeline.filter((entry) => (entry.loop || 1) === loop);
   // Runs that started before the timeline existed still show which duels were played.
   const duels = Array.from({ length: runLength }, (_, i) => {
-    const entry = latest.find((candidate) => candidate.duel === i + 1);
+    // The last try: a Raider run plays a lost duel again.
+    const entry = latest.findLast((candidate) => candidate.duel === i + 1);
     return entry
       ? {
           name: names(entry.opponent),
@@ -2012,23 +2013,28 @@ export function runCardData(
         : "FLAWLESS RUN · NO DAMAGE TAKEN";
     else if (cardData.tag) cardData.eyebrow = "TAG RUN";
     else if (run.easy) cardData.eyebrow = "EASY MODE";
+    else if (run.raid) cardData.eyebrow = "RAIDER MODE";
     cardData.title = run.secret_challenge
       ? "SECRET CHALLENGE CLEARED"
       : run.encore_won
         ? `${finalChallengeName(run)} DEFEATED`
         : run.easy
           ? "EASY RUN CLEARED"
-          : level < 0
-            ? "RELICLESS RUN CLEARED"
-            : `CHALLENGE LEVEL ${level} CLEARED`;
+          : run.raid
+            ? "RAIDER RUN CLEARED"
+            : level < 0
+              ? "RELICLESS RUN CLEARED"
+              : `CHALLENGE LEVEL ${level} CLEARED`;
     cardData.deck = deck;
-    cardData.label = `${cardData.tag ? `${cardData.name} and ${cardData.tag.name} won the Tag run` : `${cardData.name} won the run`} ${run.easy ? "in Easy mode" : `at Challenge Level ${level}`} with ${cardData.victories} of ${runLength} victories: ${cardData.title.toLowerCase()}.`;
+    cardData.label = `${cardData.tag ? `${cardData.name} and ${cardData.tag.name} won the Tag run` : `${cardData.name} won the run`} ${run.easy ? "in Easy mode" : run.raid ? "in Raider mode" : `at Challenge Level ${level}`} with ${cardData.victories} of ${runLength} victories: ${cardData.title.toLowerCase()}.`;
   } else {
     cardData.eyebrow = `${cardData.tag ? "TAG RUN" : "RUN"} LOST · DUEL ${lostDuel} OF ${runLength}`;
     cardData.title = "THE SHADOWS CLAIM THIS RUN";
     cardData.subtitle = run.easy
       ? "Easy mode"
-      : `${cardData.tag ? "Tag · " : ""}Challenge LVL ${level}`;
+      : run.raid
+        ? "Raider mode"
+        : `${cardData.tag ? "Tag · " : ""}Challenge LVL ${level}`;
     const killer = run.loss?.card ? card(run.loss.card) : null,
       lossText = String(run.loss?.text || "Your life points reached 0").replace(
         /\s+—\s+[\d,]+ damage$/,
@@ -2052,7 +2058,7 @@ export function runCardData(
       card: killer ? cardImage(killer.id) : "",
     };
     cardData.label =
-      `${cardData.tag ? `${cardData.name} and ${cardData.tag.name} lost the Tag run` : `${cardData.name} lost`} on duel ${lostDuel} of ${runLength} ${run.easy ? "in Easy mode" : `at Challenge Level ${level}`}. ${run.loss?.text || ""}`.trim();
+      `${cardData.tag ? `${cardData.name} and ${cardData.tag.name} lost the Tag run` : `${cardData.name} lost`} on duel ${lostDuel} of ${runLength} ${run.easy ? "in Easy mode" : run.raid ? "in Raider mode" : `at Challenge Level ${level}`}. ${run.loss?.text || ""}`.trim();
   }
   return cardData;
 }

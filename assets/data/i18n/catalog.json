@@ -47806,5 +47806,131 @@
   "en": "The server can't take new saves today. Try again tomorrow.",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Raider mode",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Raider",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Steal a card after every win",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "You start with a full deck. No shop, packs, coins or relics.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "After every win a wheel decides a rarity, and you steal one of three cards from the beaten deck.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Beat a boss, or win with at least 6,000 LP, for a better wheel.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Every duel starts at 8,000 LP. The third defeat ends the run.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Defeats: {0} / {1}",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Super",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Ultra",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Brilliant win: better odds",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Spin the wheel",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Spin the wheel to find out what you can steal.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Steal",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Steal a card",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Choose a card to steal.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "This deck has none left of that rarity.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Defeat {0} of {1}. Try this duel again.",
+  "kind": "pattern",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Raider runs earn no achievements or unlocks.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "RAIDER MODE",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "RAIDER RUN CLEARED",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

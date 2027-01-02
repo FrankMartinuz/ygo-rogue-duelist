@@ -26,13 +26,15 @@ export function runProgress(run, { content }) {
   return duels.map((duel, index) => ({
     n: index + 1,
     boss: isBossDuel(run, index + 1),
-    state: duel
-      ? duel.won === false
-        ? "lost"
-        : "won"
-      : index === round
-        ? "next"
-        : "ahead",
+    // A Raider run plays a lost duel again, so its next duel is never "lost" here.
+    state:
+      duel && !(run.raid && index >= round)
+        ? duel.won === false
+          ? "lost"
+          : "won"
+        : index === round
+          ? "next"
+          : "ahead",
     name: duel?.name || "",
     lp: duel?.lp ?? null,
   }));

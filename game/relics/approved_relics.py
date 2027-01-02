@@ -1064,6 +1064,10 @@ def minimum(run: Run):
 
     if fixed_deck(run):
         return DECK_MINIMUM_START
+    import raider_mode
+
+    if raider_mode.active(run):
+        return raider_mode.DECK_MINIMUM
     # Derive from completed rounds so existing saves and repeat loops agree.
     progress = (
         run.get("secret_deck_minimum", DECK_MINIMUM_MAX)
