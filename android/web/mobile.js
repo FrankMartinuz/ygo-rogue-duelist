@@ -814,6 +814,7 @@ import {
 import { mountDuelistSelect } from "./src/campaign/duelist-select.js";
 import { mountBossScene } from "./src/campaign/boss-scene.js";
 import { mountRouteLanes } from "./src/campaign/route-lanes.js";
+import { roadModel } from "./src/campaign/road-model.js";
 import {
   crossroadsEvent,
   eventLane,
@@ -7200,7 +7201,10 @@ function renderRoutes() {
   if (hasRouteAddons()) drawRouteAddons(app.querySelector(".route-page"));
   mountRunStrip();
   if (!boss || !mountBossScene(app.querySelector(".route-page")))
-    mountRouteLanes(app.querySelector(".route-page"));
+    mountRouteLanes(app.querySelector(".route-page"), {
+      road: roadModel(content, run),
+      rider: `assets/${content.characters[run.character]?.sprite || ""}`,
+    });
   mountHeaderMenu(app.querySelector(".route-page"));
   if (boss && !seenBossReveals.has(key)) {
     seenBossReveals.add(key);

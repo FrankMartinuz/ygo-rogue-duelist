@@ -16,17 +16,15 @@ $touch: 44px;
   }
 
   /* ---- Who picked an opponent, on the sign ---- */
-  .road-sign.road-sign {
-    position: relative;
-  }
   .road-sign > .sign-lock {
     position: absolute;
     top: 0;
     right: 0;
+    z-index: 2;
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 28px;
+    width: min(28px, calc(var(--size) * 0.42));
+    height: min(28px, calc(var(--size) * 0.42));
     font-size: 16px;
     font-style: normal;
     font-weight: 700;
@@ -109,11 +107,6 @@ $touch: 44px;
   }
   .routes.route-lanes:not(#_) {
     padding-bottom: 16px !important;
-  }
-
-  /* Two bosses: their portraits stand on the road, so the panel starts with the name. */
-  &.boss-page .road-signs {
-    width: min(100% - 28px, 560px);
   }
 
   @media (min-width: 1200px) and (min-height: 501px) {

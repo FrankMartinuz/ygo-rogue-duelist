@@ -156,7 +156,12 @@
   "Report on GitHub": "الإبلاغ على GitHub",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "البلاغات على GitHub علنية وتتطلب حساب GitHub. يمكنك قراءتها هناك قبل الإرسال.",
   "Players' chat": "دردشة اللاعبين",
-  "The server can't take new saves today. Try again tomorrow.": "لا يمكن للخادم قبول عمليات حفظ جديدة اليوم. حاول مرة أخرى غدًا."
+  "The server can't take new saves today. Try again tomorrow.": "لا يمكن للخادم قبول عمليات حفظ جديدة اليوم. حاول مرة أخرى غدًا.",
+  "Look further ahead": "انظر إلى الأمام أكثر",
+  "Back to the bike": "العودة إلى الدراجة",
+  "An event waits on this road": "حدث ينتظر على هذا الطريق",
+  "Shop after the duel": "المتجر بعد المبارزة",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "كل لافتة هي مبارز يمكنك مواجهته الآن، مع ما يجلبه الفوز إلى المتجر. اختيارك يحدد اللافتات التي يمكنك الوصول إليها لاحقًا. اسحب الطريق لتنظر إلى الأمام أكثر."
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -315,7 +320,12 @@
   "Report on GitHub": "Auf GitHub melden",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Meldungen auf GitHub sind öffentlich und erfordern ein GitHub-Konto. Du kannst sie dort vor dem Senden lesen.",
   "Players' chat": "Spieler-Chat",
-  "The server can't take new saves today. Try again tomorrow.": "Der Server kann heute keine neuen Spielstände annehmen. Versuche es morgen erneut."
+  "The server can't take new saves today. Try again tomorrow.": "Der Server kann heute keine neuen Spielstände annehmen. Versuche es morgen erneut.",
+  "Look further ahead": "Weiter vorausschauen",
+  "Back to the bike": "Zurück zum Motorrad",
+  "An event waits on this road": "Auf dieser Straße wartet ein Ereignis",
+  "Shop after the duel": "Shop nach dem Duell",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Jedes Schild ist ein Duellant, gegen den du als Nächstes antreten kannst, und zeigt, was der Sieg in den Shop bringt. Deine Wahl bestimmt, welche Schilder du danach erreichst. Ziehe die Straße, um weiter vorauszuschauen."
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -474,7 +484,12 @@
   "Report on GitHub": "Informar en GitHub",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Los informes en GitHub son públicos y requieren una cuenta de GitHub. Puedes leerlos allí antes de enviarlos.",
   "Players' chat": "Chat de jugadores",
-  "The server can't take new saves today. Try again tomorrow.": "El servidor no puede aceptar más partidas guardadas hoy. Inténtalo mañana."
+  "The server can't take new saves today. Try again tomorrow.": "El servidor no puede aceptar más partidas guardadas hoy. Inténtalo mañana.",
+  "Look further ahead": "Mirar más adelante",
+  "Back to the bike": "Volver a la moto",
+  "An event waits on this road": "En este camino espera un evento",
+  "Shop after the duel": "Tienda después del duelo",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Cada señal es un duelista al que puedes enfrentarte ahora, con lo que la victoria trae a la tienda. El que elijas decide qué señales podrás alcanzar después. Arrastra el camino para mirar más adelante."
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -633,7 +648,12 @@
   "Report on GitHub": "Signaler sur GitHub",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Les rapports sur GitHub sont publics et nécessitent un compte GitHub. Vous pouvez les relire là-bas avant l'envoi.",
   "Players' chat": "Chat des joueurs",
-  "The server can't take new saves today. Try again tomorrow.": "Le serveur ne peut plus accepter de nouvelles sauvegardes aujourd'hui. Réessayez demain."
+  "The server can't take new saves today. Try again tomorrow.": "Le serveur ne peut plus accepter de nouvelles sauvegardes aujourd'hui. Réessayez demain.",
+  "Look further ahead": "Regarder plus loin",
+  "Back to the bike": "Revenir à la moto",
+  "An event waits on this road": "Un événement attend sur cette route",
+  "Shop after the duel": "Boutique après le duel",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Chaque panneau est un duelliste que tu peux affronter maintenant, avec ce que la victoire apporte à la boutique. Ton choix décide des panneaux accessibles ensuite. Fais glisser la route pour regarder plus loin."
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -792,7 +812,12 @@
   "Report on GitHub": "Laporkan di GitHub",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Laporan di GitHub bersifat publik dan memerlukan akun GitHub. Kamu bisa membacanya di sana sebelum mengirim.",
   "Players' chat": "Obrolan pemain",
-  "The server can't take new saves today. Try again tomorrow.": "Server tidak bisa menerima simpanan baru hari ini. Coba lagi besok."
+  "The server can't take new saves today. Try again tomorrow.": "Server tidak bisa menerima simpanan baru hari ini. Coba lagi besok.",
+  "Look further ahead": "Lihat lebih jauh",
+  "Back to the bike": "Kembali ke motor",
+  "An event waits on this road": "Ada peristiwa di jalan ini",
+  "Shop after the duel": "Toko setelah duel",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Setiap papan adalah duelist yang bisa kamu lawan sekarang, beserta apa yang dibawa kemenangan ke toko. Pilihanmu menentukan papan mana yang bisa dicapai setelahnya. Seret jalan untuk melihat lebih jauh."
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -951,7 +976,12 @@
   "Report on GitHub": "Segnala su GitHub",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Le segnalazioni su GitHub sono pubbliche e richiedono un account GitHub. Le rileggi lì prima di inviarle.",
   "Players' chat": "Chat dei giocatori",
-  "The server can't take new saves today. Try again tomorrow.": "Oggi il server non può accettare nuovi salvataggi. Riprova domani."
+  "The server can't take new saves today. Try again tomorrow.": "Oggi il server non può accettare nuovi salvataggi. Riprova domani.",
+  "Look further ahead": "Guarda più avanti",
+  "Back to the bike": "Torna alla moto",
+  "An event waits on this road": "Su questa strada c'è un evento",
+  "Shop after the duel": "Negozio dopo il duello",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Ogni cartello è un duellante che puoi affrontare ora, con ciò che la vittoria porta nel negozio. Quello che scegli decide quali cartelli potrai raggiungere dopo. Trascina la strada per guardare più avanti."
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -1110,7 +1140,12 @@
   "Report on GitHub": "GitHubで報告",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHubの報告は公開され、GitHubアカウントが必要です。送信前に内容を確認できます。",
   "Players' chat": "プレイヤーチャット",
-  "The server can't take new saves today. Try again tomorrow.": "本日はサーバーが新しいセーブを受け付けられません。明日もう一度お試しください。"
+  "The server can't take new saves today. Try again tomorrow.": "本日はサーバーが新しいセーブを受け付けられません。明日もう一度お試しください。",
+  "Look further ahead": "さらに先を見る",
+  "Back to the bike": "バイクに戻る",
+  "An event waits on this road": "この道にはイベントがあります",
+  "Shop after the duel": "デュエル後のショップ",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "看板はそれぞれ次に戦えるデュエリストで、勝つとショップに何が並ぶかを示します。選んだ相手によって、その先で進める看板が決まります。道をドラッグするとさらに先を見られます。"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -1269,7 +1304,12 @@
   "Report on GitHub": "GitHub에서 신고",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub 신고는 공개되며 GitHub 계정이 필요합니다. 보내기 전에 내용을 확인할 수 있습니다.",
   "Players' chat": "플레이어 채팅",
-  "The server can't take new saves today. Try again tomorrow.": "오늘은 서버가 새 저장을 받을 수 없습니다. 내일 다시 시도하세요."
+  "The server can't take new saves today. Try again tomorrow.": "오늘은 서버가 새 저장을 받을 수 없습니다. 내일 다시 시도하세요.",
+  "Look further ahead": "더 앞을 보기",
+  "Back to the bike": "바이크로 돌아가기",
+  "An event waits on this road": "이 길에는 이벤트가 있습니다",
+  "Shop after the duel": "듀얼 후 상점",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "각 표지판은 다음에 싸울 수 있는 듀얼리스트이며, 승리하면 상점에 무엇이 들어오는지 보여줍니다. 선택한 상대에 따라 그다음에 갈 수 있는 표지판이 정해집니다. 길을 드래그하면 더 앞을 볼 수 있습니다."
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1428,7 +1468,12 @@
   "Report on GitHub": "Relatar no GitHub",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Os relatos no GitHub são públicos e exigem uma conta do GitHub. Você pode lê-los lá antes de enviar.",
   "Players' chat": "Chat dos jogadores",
-  "The server can't take new saves today. Try again tomorrow.": "O servidor não pode aceitar novos salvamentos hoje. Tente novamente amanhã."
+  "The server can't take new saves today. Try again tomorrow.": "O servidor não pode aceitar novos salvamentos hoje. Tente novamente amanhã.",
+  "Look further ahead": "Olhar mais à frente",
+  "Back to the bike": "Voltar à moto",
+  "An event waits on this road": "Um evento espera nesta estrada",
+  "Shop after the duel": "Loja depois do duelo",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Cada placa é um duelista que você pode enfrentar agora, com o que a vitória traz para a loja. A sua escolha decide quais placas você poderá alcançar depois. Arraste a estrada para olhar mais à frente."
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1587,7 +1632,12 @@
   "Report on GitHub": "GitHub'da bildir",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub'daki bildirimler herkese açıktır ve GitHub hesabı gerektirir. Göndermeden önce orada okuyabilirsin.",
   "Players' chat": "Oyuncu sohbeti",
-  "The server can't take new saves today. Try again tomorrow.": "Sunucu bugün yeni kayıt kabul edemiyor. Yarın tekrar dene."
+  "The server can't take new saves today. Try again tomorrow.": "Sunucu bugün yeni kayıt kabul edemiyor. Yarın tekrar dene.",
+  "Look further ahead": "Daha ileriye bak",
+  "Back to the bike": "Motosiklete dön",
+  "An event waits on this road": "Bu yolda bir olay bekliyor",
+  "Shop after the duel": "Düellodan sonra mağaza",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Her tabela şimdi karşılaşabileceğin bir düellocudur ve galibiyetin mağazaya ne getireceğini gösterir. Seçimin, sonra hangi tabelalara ulaşabileceğini belirler. Daha ileriye bakmak için yolu sürükle."
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1746,7 +1796,12 @@
   "Report on GitHub": "在 GitHub 上报告",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub 上的报告是公开的，需要 GitHub 账号。发送前可以在那里查看内容。",
   "Players' chat": "玩家聊天",
-  "The server can't take new saves today. Try again tomorrow.": "服务器今天无法接受新的存档。请明天再试。"
+  "The server can't take new saves today. Try again tomorrow.": "服务器今天无法接受新的存档。请明天再试。",
+  "Look further ahead": "查看更远的路",
+  "Back to the bike": "回到摩托车",
+  "An event waits on this road": "这条路上有一个事件",
+  "Shop after the duel": "决斗后的商店",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "每块路牌都是你接下来可以挑战的决斗者，并显示获胜后商店会带来什么。你的选择决定之后能到达哪些路牌。拖动道路可以查看更远处。"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1905,6 +1960,11 @@
   "Report on GitHub": "在 GitHub 上回報",
   "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub 上的回報是公開的，需要 GitHub 帳號。送出前可以在那裡查看內容。",
   "Players' chat": "玩家聊天",
-  "The server can't take new saves today. Try again tomorrow.": "伺服器今天無法接受新的存檔。請明天再試。"
+  "The server can't take new saves today. Try again tomorrow.": "伺服器今天無法接受新的存檔。請明天再試。",
+  "Look further ahead": "查看更遠的路",
+  "Back to the bike": "回到機車",
+  "An event waits on this road": "這條路上有一個事件",
+  "Shop after the duel": "決鬥後的商店",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "每塊路牌都是你接下來可以挑戰的決鬥者，並顯示獲勝後商店會帶來什麼。你的選擇決定之後能到達哪些路牌。拖動道路可以查看更遠處。"
  }
 }
