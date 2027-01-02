@@ -508,6 +508,11 @@ from relics_dec24b import FUSED as _DEC24B_FUSED
 from relics_dec24b import FUSED_KEYS as DEC24B_KEYS
 
 FUSED += _DEC24B_FUSED
+# The Synchro era's fused relics (Beyond the Limit, Perpetual Motor): synchro_relics.py.
+from synchro_relics import FUSED as _SYNCHRO_FUSED
+from synchro_relics import FUSED_KEYS as SYNCHRO_KEYS
+
+FUSED += _SYNCHRO_FUSED
 RECIPES = {key: pieces for key, _, _, _, pieces in FUSED}
 KEYS = frozenset(RECIPES)
 # Sets that fuse once this many of their pieces are owned (2026-11-04: any 3 of the 6 Surgery relics), instead of all of them.
@@ -980,6 +985,10 @@ e:SetTargetRange(LOCATION_HAND|LOCATION_DECK|LOCATION_EXTRA|LOCATION_GRAVE|LOCAT
         return fused(key)
     if key in DEC24B_KEYS:
         from relics_dec24b import fused
+
+        return fused(key)
+    if key in SYNCHRO_KEYS:
+        from synchro_relics import fused
 
         return fused(key)
     if key in DEC10_KEYS:

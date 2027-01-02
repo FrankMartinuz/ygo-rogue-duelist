@@ -1,6 +1,6 @@
 # Character unlocks and starting relics
 
-Yami Yugi and Seto Kaiba are available immediately. The other 34 characters split 17/17: 17 are bought with boss marks in any order, 17 unlock by a feat.
+Yami Yugi and Seto Kaiba are available immediately. The other 35 characters split 18/17: 18 are bought with boss marks in any order, 17 unlock by a feat.
 Paradox Brothers require six Level 5+ monsters; "6 or 7" is the displayed joke.
 
 | Character           | Unlock                                                                      | Starting relic       |
@@ -24,6 +24,7 @@ Paradox Brothers require six Level 5+ monsters; "6 or 7" is the displayed joke.
 | Espa Roba           | Costs 2 boss marks, one per boss beaten                                     | Jade Scarab          |
 | Arkana              | Costs 2 boss marks, one per boss beaten                                     | Bottomless Inkwell   |
 | Mako Tsunami        | Costs 2 boss marks, one per boss beaten                                     | Tidal Shell          |
+| Astra Voss          | Costs 2 boss marks, one per boss beaten                                     | Engine Revs          |
 | Duke Devlin         | Buy four different booster packs in one run                                 | Treasure Map         |
 | Noah Kaiba          | Win a duel with all six monster Attributes represented in your Main Deck    | Light Orb            |
 | Paradox Brothers    | Win a duel with 6 or 7 Level 5+ monsters in your Main Deck                  | Tribute Crown        |

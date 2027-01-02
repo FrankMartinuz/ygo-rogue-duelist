@@ -58,19 +58,24 @@ def weight(opponent, deck_tier):
     return stall * (RARER_WEIGHT if opponent in RARER else NORMAL_WEIGHT)
 
 
-def _all_normal(choices, deck_tier):
-    return all(weight(c, deck_tier) == NORMAL_WEIGHT for c in choices)
+def _weights(choices, deck_tier, rivals):
+    """Each choice's weight; a duelist's own rivals count synchro_duelists.RIVAL_WEIGHT times as much."""
+    from synchro_duelists import RIVAL_WEIGHT
+
+    return [
+        weight(c, deck_tier) * (RIVAL_WEIGHT if c in rivals else 1) for c in choices
+    ]
 
 
-def sample(rng: Rng, choices, k, deck_tier):
-    """k different opponents from choices, each as likely to be drawn as its weight()."""
+def sample(rng: Rng, choices, k, deck_tier, rivals=()):
+    """k different opponents from choices, each as likely to be drawn as its weight (rivals: the duelist's own)."""
     choices = list(choices)
     k = min(k, len(choices))
-    if _all_normal(choices, deck_tier):
+    if all(w == NORMAL_WEIGHT for w in _weights(choices, deck_tier, rivals)):
         return rng.sample(choices, k)
     pool, out = choices[:], []
     while len(out) < k:
-        weights = [weight(c, deck_tier) for c in pool]
+        weights = _weights(pool, deck_tier, rivals)
         r = rng.random() * sum(weights)
         for i, w in enumerate(weights):
             r -= w
@@ -80,8 +85,10 @@ def sample(rng: Rng, choices, k, deck_tier):
     return out
 
 
-def choice(rng: Rng, choices, deck_tier):
+def choice(rng: Rng, choices, deck_tier, rivals=()):
     choices = list(choices)
-    if not choices or _all_normal(choices, deck_tier):
+    if not choices or all(
+        w == NORMAL_WEIGHT for w in _weights(choices, deck_tier, rivals)
+    ):
         return rng.choice(choices)
-    return sample(rng, choices, 1, deck_tier)[0]
+    return sample(rng, choices, 1, deck_tier, rivals)[0]

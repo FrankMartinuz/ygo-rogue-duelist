@@ -137,6 +137,8 @@ def curse_description(run: Run, key: str, default):
     # Discord Dec 9 (Nori): amplified Time Limit reads "after 15 turns ... (counting that turn as the 1st turn)", not "20 turns
     # (counting that turn as the 6th turn)"; same count (approved_relic_effects.time_limit starts at 5 passed).
     return {
+        "head_to_head": "Synchro Monsters your opponent controls gain 800 ATK.",
+        "handbrake": "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.",
         "blindfold": "Monsters your opponent controls are shown to you as face-down cards, until they declare an attack or activate their effects.",
         "frailty": "During this Duel, monsters you control lose 400 ATK.",
         "enemy_power": "Monsters your opponent controls gain 400 ATK.",

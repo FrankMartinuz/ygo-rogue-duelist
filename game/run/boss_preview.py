@@ -136,11 +136,17 @@ def ensure_opponent(run: Run, rng: Rng, choose, avoid=()):
     boss = dict(run, round=rd)
     choices = [i for i in choose(boss, rng) if i not in avoid] or choose(boss, rng)
     import stall_weights  # stall decks are drawn less often (user, Dec 15)
+    import synchro_duelists
 
     run["next_boss"] = plan = dict(
         loop=run.get("loop", 0),
         round=rd,
-        opponent=stall_weights.choice(rng, choices, stall_weights.tier(boss)),
+        opponent=stall_weights.choice(
+            rng,
+            choices,
+            stall_weights.tier(boss),
+            synchro_duelists.rivals(run["character"]),
+        ),
         curses=None,
     )
     return plan

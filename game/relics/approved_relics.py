@@ -850,6 +850,11 @@ from relics_dec27 import CURSED as _DEC27_CURSED
 from relics_dec27 import CURSED_PARTS as _DEC27_PARTS
 
 CURSED += _DEC27_CURSED
+# The Synchro era's shadow relic, Souped-Up Engine (synchro_relics.py).
+from synchro_relics import CURSED as _SYNCHRO_CURSED
+from synchro_relics import CURSED_PARTS as _SYNCHRO_PARTS
+
+CURSED += _SYNCHRO_CURSED
 # Keys of all shadow relics.
 CURSED_IDS = tuple("cursed_" + r[1] for r in CURSED)
 # How the shadow relic screen splits a relic into its upside and drawback, where the rules text alone does not
@@ -919,6 +924,7 @@ CURSED_PARTS = {
     **_DEC25_PARTS,
     **_DEC26_PARTS,
     **_DEC27_PARTS,
+    **_SYNCHRO_PARTS,
     "cursed_cursed_restock": (
         "You get 2 free rerolls per shop.",
         "You can only buy 1 item from each shop stock: the first stock, and each new stock after a reroll.",
@@ -1352,6 +1358,9 @@ def eligible(run: Run, key: str) -> bool:
         return False
     # Corrupted Ink (relics_dec27) needs a run that buys real cards, and no Tag.
     if __import__("relics_dec27").eligible(run, key) is False:
+        return False
+    # Souped-Up Engine (synchro_relics) needs Tuners or Synchro Monsters.
+    if __import__("synchro_relics").eligible(run, key) is False:
         return False
     # The Dec 26 wish shadow relics: Millennium Puzzlebox, Deck Master and Disposable Cards are not for every character.
     return __import__("relics_dec26").eligible(run, key)

@@ -57,6 +57,12 @@ def effect(kind: str, amount, attribute=""):
     result = dec26_effect(kind)
     if result is not None:
         return result
+    # The Synchro era's relics (synchro_relics).
+    from synchro_relics import effect as synchro_effect
+
+    result = synchro_effect(kind)
+    if result is not None:
+        return result
     # The randomizer relics picked on 2026-12-27 (relics_dec27): no duel scripts.
     from relics_dec27 import effect as dec27_effect
 

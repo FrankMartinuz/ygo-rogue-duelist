@@ -19,10 +19,13 @@
 // Tainted Goddess Blessing's own effect description, "Activate: Tainted Goddess Blessing" (relics_dec9b.TAINTED_GODDESS_DESC,
 // a system string of data/randomizer/prompt-strings.json).
 export const TAINTED_GODDESS_DESC = 1960009001;
+// Free Gear's, "Activate: Free Gear" (synchro_relics.FREE_GEAR_DESC).
+export const FREE_GEAR_DESC = 1960009002;
 // Effect description -> the relics that register an activated effect with it.
 export const RELIC_EFFECT_DESCRIPTIONS = {
   1150: ["maelstrom"], // relics_dec9.maelstrom: 3 WATER monsters return an opponent's card
   [TAINTED_GODDESS_DESC]: ["tainted_goddess_blessing"], // relics_dec9b Tainted Goddess Blessing
+  [FREE_GEAR_DESC]: ["free_gear", "beyond_the_limit"], // synchro_relics.free_gear: a monster changes its Level
   1110: ["mimicry", "perfect_adaptation"], // variant_relics.gy_copy_ignition: Reptile copies a GY monster
   1117: ["jin_trio", "ultimate_gate_combination"], // approved_relic_effects.jin_trio: the Quick Effect negate
   1120: ["jin_trio", "ultimate_gate_combination"], // approved_relic_effects.jin_trio: Special Summon Gate Guardian

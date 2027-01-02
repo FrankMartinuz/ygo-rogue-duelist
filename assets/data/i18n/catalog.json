@@ -47758,5 +47758,203 @@
   "en": "Both",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "relic",
+  "en": "Engine Revs",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Free Gear",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Green Light",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Double Trail",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Burning Exhaust",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Souped-Up Engine",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Beyond the Limit",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Perpetual Motor",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Synchron Workshop",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "curse",
+  "en": "Head to Head",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "curse",
+  "en": "Handbrake",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "character",
+  "en": "First Gear",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "ui",
+  "en": "Synchro cards",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "character",
+  "en": "Synchro / Warrior",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Activate: Free Gear",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Each time you Synchro Summon: Gain 1 rev for the rest of the Duel (max. 6). Synchro Monsters you control gain 100 ATK for each rev.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Once per turn, during your Main Phase: You can increase or decrease the Level of 1 face-up monster you control by 1 or 2, until the end of the turn.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "If you Synchro Summoned this turn: You can Normal Summon 1 additional time.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Once per turn, when you Synchro Summon: You can Special Summon 1 non-Tuner used as its Synchro Material from your GY. It cannot attack this turn.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Each time you Synchro Summon: Inflict damage to your opponent equal to that monster's Level × 50.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "You can use monsters in your hand as Synchro Materials. Each time you Synchro Summon: Take 500 damage.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "You can use monsters in your hand as Synchro Materials.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Each time you Synchro Summon, you take 500 damage.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Each time you Synchro Summon: Gain 1 rev for the rest of the Duel (max. 6). Synchro Monsters you control gain 150 ATK for each rev. The first time you Synchro Summon each turn: Draw 1 card, and you can Normal Summon 1 additional time this turn. Once per turn, during your Main Phase: You can increase or decrease the Level of 1 face-up monster you control by 1 or 2, until the end of the turn.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "You can use monsters in your hand as Synchro Materials. Each time you Synchro Summon: Inflict damage to your opponent equal to that monster's Level × 100. Once per turn, when you Synchro Summon: You can Special Summon as many of its Synchro Materials as possible from your GY. They cannot attack this turn.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "relic",
+  "en": "Every shop and reroll offers 1 additional random card from this pool: Tuners, Synchro Monsters, and Synchro support cards.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "curse",
+  "en": "Synchro Monsters your opponent controls gain 400 ATK.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "curse",
+  "en": "Synchro Monsters your opponent controls gain 800 ATK.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "curse",
+  "en": "You can only Synchro Summon once per turn.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "curse",
+  "en": "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "ui",
+  "en": "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "ui",
+  "en": "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "ui",
+  "en": "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
  }
 ]

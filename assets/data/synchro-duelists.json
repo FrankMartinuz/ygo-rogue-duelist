@@ -1,0 +1,84 @@
+{
+  "_guide": "The Synchro era's original duelists. Everything about them is here: names, portraits (sprite, under assets/img), the card whose picture is their background, starting cards, relic and packs, and the opponents' decks (assets/data/decks). To rename a duelist or change a portrait, edit the row; its number must never change, because saved runs use it.",
+  "first_id": 1000,
+  "playable": [
+    {
+      "character": 1000,
+      "name": "Astra Voss",
+      "sprite": "astra-voss.png",
+      "background": "character-backgrounds/synchro-1000.jpg",
+      "background_card": "Stardust Dragon",
+      "attribute": "WIND",
+      "race": "Warrior",
+      "theme": "Synchro / Warrior",
+      "color": "#5cc8c0",
+      "loadout_name": "First Gear",
+      "pack": "DRAFT-ASTRA-VOSS",
+      "starting_packs": ["DRAFT-ASTRA-VOSS", "DRAFT-ASTRA-VOSS", "EN-TDGS", "EN-CSOC"],
+      "starting_relic": "engine_revs",
+      "cards": ["Junk Synchron", "Junk Synchron", "Speed Warrior", "Junk Warrior"],
+      "rivals": [1001, 1002, 1003],
+      "unlock": {
+        "metric": "bought_with_marks",
+        "target": 1,
+        "description": "Costs 2 marks, one per boss beaten",
+        "marks": 2
+      }
+    }
+  ],
+  "opponents": [
+    {
+      "character": 1001,
+      "name": "Iris Spina",
+      "sprite": "opponents/iris-spina.png",
+      "background": "character-backgrounds/synchro-1001.jpg",
+      "background_card": "Black Rose Dragon",
+      "tier": 2,
+      "deck": "iris-spina-tier-2",
+      "tier_decks": { "2": "iris-spina-tier-2", "3": "iris-spina-tier-3" },
+      "deck_names": { "2": "Thorns on the Track", "3": "Black Rose in Bloom" },
+      "theme": "Plants grow into Queen of Thorns and Black Rose Dragon, which can clear the whole field.",
+      "reward_themes": ["Plant", "synchro", "summon", "graveyard", "WIND", "destruction"],
+      "reward_pack": "EN-CSOC",
+      "fixed": true,
+      "source": "Original duelist of this fork."
+    },
+    {
+      "character": 1002,
+      "name": "Dottor Neuro",
+      "sprite": "opponents/dottor-neuro.png",
+      "background": "character-backgrounds/synchro-1002.jpg",
+      "background_card": "Thought Ruler Archfiend",
+      "tier": 2,
+      "deck": "dottor-neuro-tier-2",
+      "tier_decks": { "2": "dottor-neuro-tier-2", "3": "dottor-neuro-tier-3" },
+      "deck_names": { "2": "Brainwave Lab", "3": "Total Mind Control" },
+      "theme": "Psychic monsters trade LP for power, and Emergency Teleport brings the Tuner for Thought Ruler Archfiend.",
+      "reward_themes": ["synchro", "heal", "DARK", "EARTH", "summon", "battle"],
+      "reward_pack": "EN-TDGS",
+      "fixed": true,
+      "source": "Original duelist of this fork."
+    },
+    {
+      "character": 1003,
+      "name": "Rocco Brace",
+      "sprite": "opponents/rocco-brace.png",
+      "background": "character-backgrounds/synchro-1003.jpg",
+      "background_card": "Red Dragon Archfiend",
+      "tier": 1,
+      "deck": "rocco-brace-tier-1",
+      "tier_decks": {
+        "1": "rocco-brace-tier-1",
+        "2": "rocco-brace-tier-2",
+        "3": "rocco-brace-tier-3"
+      },
+      "deck_names": { "1": "Hot Coals", "2": "Burning Rubber", "3": "King of the Night Race" },
+      "boss_only": true,
+      "theme": "Dark Resonator tunes Red Dragon Archfiend, which burns away monsters in Defense Position.",
+      "reward_themes": ["synchro", "Fiend", "Dragon", "DARK", "archfiend", "battle"],
+      "reward_pack": "EN-TDGS",
+      "fixed": true,
+      "source": "Original duelist of this fork."
+    }
+  ]
+}

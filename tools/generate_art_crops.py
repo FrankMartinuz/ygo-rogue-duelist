@@ -287,6 +287,28 @@ def generate():
                 ROOT / "assets/img/character-backgrounds" / f"{slot}.jpg",
                 quality=94,
             )
+    # The Synchro era's duelists (synchro_duelists.py): each row names its background card.
+    import synchro_duelists
+
+    for row in [
+        *synchro_duelists.PLAYABLE.values(),
+        *synchro_duelists.OPPONENTS.values(),
+    ]:
+        cid = campaign.BY_NAME[row["background_card"]]["id"]
+        with Image.open(ROOT / "assets/img/cards" / f"{cid}.jpg") as im:
+            w, h = im.size
+            save_if_changed(
+                im.crop(
+                    (
+                        round(w * 0.12),
+                        round(h * 0.192),
+                        round(w * 0.88),
+                        round(h * 0.70),
+                    )
+                ).convert("RGB"),
+                ROOT / "assets/img" / row["background"],
+                quality=94,
+            )
     # Variant portraits reuse signature-card illustration crops, matching standard portraits.
     from character_variants import CHALLENGE_LOADOUTS, VARIANTS
 

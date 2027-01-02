@@ -70,6 +70,12 @@ export const PACK_DESCRIPTIONS = {
     "**Duelist Legacy Volume.5** (2003), a big Japanese reprint. **Spirits**, **Dragons**, **Zombies** and **Warriors** like **Freed** and **Exiled Force**.",
   "JP-PP7":
     "A collection of **Premium Pack** cards (Japan). Big names like **Dark Magician**, **Black Luster Soldier**, **Gate Guardian**, **Exodia** and **Crush Card Virus**.",
+  "EN-TDGS":
+    "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.",
+  "EN-CSOC":
+    "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.",
+  "DRAFT-ASTRA-VOSS":
+    "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.",
   "DRAFT-YAMI-YUGI":
     "**Yami Yugi**'s cards. Builds **Dark Magician**, **Black Luster Soldier**, **Exodia** or **Magnet Warrior** decks, with lots of **staples**.",
   "DRAFT-YUGI-MUTO":

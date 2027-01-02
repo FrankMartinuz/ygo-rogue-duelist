@@ -74,5 +74,6 @@
  "37:0": ["magic_mirror", "mage", "light", "deck_spyglass", "eye", "cursed_youre_getting_triggered"],
  "37:1": ["carbon_copy", "booster_shelf", "prospector_lens", "dna_rewrite", "dice_jar", "last_word", "morphing_jar_2"],
  "38:0": ["satchel", "deck_spyglass", "urn", "bargain", "phoenix_debt", "overkill_bounty", "bounty_list"],
- "38:1": ["deck_thinning", "satchel", "razor", "deck_spyglass", "urn", "interest", "phoenix_debt", "overkill_bounty", "bounty_list"]
+ "38:1": ["deck_thinning", "satchel", "razor", "deck_spyglass", "urn", "interest", "phoenix_debt", "overkill_bounty", "bounty_list"],
+ "1000:0": ["engine_revs", "free_gear", "green_light", "double_trail", "burning_exhaust", "synchron_workshop", "cursed_souped_up_engine", "blade", "vanguard_call"]
 }

@@ -105,6 +105,8 @@ def _load_pool():
         row
         for row in rows
         if row["id"] < 100000000
+        # The card blocks were measured on the original pool: Tuners and Synchro Monsters are not borrowed from.
+        and row.get("era") != "synchro"
         and not row["data"]["type"] & TYPE_TOKEN
         and has_art(row)
     ]

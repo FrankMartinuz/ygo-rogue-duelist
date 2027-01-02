@@ -34,51 +34,193 @@ RANGES = {1: [8, 12], 2: [10, 15], 3: [13, 20], 4: [20, 30]}
 # Hand-picked on top of the rules (names; a name the game does not have is reported).
 TIER_4 = {
     # Goat-era power cards the limited list and staples lists may miss
-    "Pot of Greed", "Graceful Charity", "Heavy Storm", "Harpie's Feather Duster", "Raigeki", "Dark Hole",
-    "Monster Reborn", "Change of Heart", "Snatch Steal", "Premature Burial", "Mystical Space Typhoon",
-    "Delinquent Duo", "Painful Choice", "Confiscation", "The Forceful Sentry", "Scapegoat", "Nobleman of Crossout",
-    "Blue-Eyes White Dragon", "Blue-Eyes Ultimate Dragon", "Dark Paladin", "Chaos Sorcerer", "Zaborg the Thunder Monarch",
-    "Mobius the Frost Monarch", "Thestalos the Firestorm Monarch", "Caius the Shadow Monarch", "Raiza the Storm Monarch",
-    "Book of Moon", "Smashing Ground", "Swords of Revealing Light", "Upstart Goblin", "Card Destruction",
-    "Breaker the Magical Warrior", "Sangan", "Witch of the Black Forest", "Jinzo", "Tribe-Infecting Virus",
-    "Black Luster Soldier - Envoy of the Beginning", "Chaos Emperor Dragon - Envoy of the End", "Sinister Serpent",
-    "Exiled Force", "Magician of Faith", "Morphing Jar", "Cyber Jar", "Fiber Jar", "Yata-Garasu", "Airknight Parshath",
-    "Tsukuyomi", "D.D. Warrior Lady", "Mystic Tomato", "Spirit Reaper", "Night Assailant", "Thousand-Eyes Restrict",
-    "Dark Magician of Chaos", "Mirage Knight", "Exodia the Forbidden One", "Return from the Different Dimension",
-    "Metamorphosis", "Limiter Removal", "Mirror Force", "Torrential Tribute", "Ring of Destruction", "Imperial Order",
-    "Call of the Haunted", "Solemn Judgment", "Magic Cylinder", "Sakuretsu Armor", "Bottomless Trap Hole",
+    "Pot of Greed",
+    "Graceful Charity",
+    "Heavy Storm",
+    "Harpie's Feather Duster",
+    "Raigeki",
+    "Dark Hole",
+    "Monster Reborn",
+    "Change of Heart",
+    "Snatch Steal",
+    "Premature Burial",
+    "Mystical Space Typhoon",
+    "Delinquent Duo",
+    "Painful Choice",
+    "Confiscation",
+    "The Forceful Sentry",
+    "Scapegoat",
+    "Nobleman of Crossout",
+    "Blue-Eyes White Dragon",
+    "Blue-Eyes Ultimate Dragon",
+    "Dark Paladin",
+    "Chaos Sorcerer",
+    "Zaborg the Thunder Monarch",
+    "Mobius the Frost Monarch",
+    "Thestalos the Firestorm Monarch",
+    "Caius the Shadow Monarch",
+    "Raiza the Storm Monarch",
+    "Book of Moon",
+    "Smashing Ground",
+    "Swords of Revealing Light",
+    "Upstart Goblin",
+    "Card Destruction",
+    "Breaker the Magical Warrior",
+    "Sangan",
+    "Witch of the Black Forest",
+    "Jinzo",
+    "Tribe-Infecting Virus",
+    "Black Luster Soldier - Envoy of the Beginning",
+    "Chaos Emperor Dragon - Envoy of the End",
+    "Sinister Serpent",
+    "Exiled Force",
+    "Magician of Faith",
+    "Morphing Jar",
+    "Cyber Jar",
+    "Fiber Jar",
+    "Yata-Garasu",
+    "Airknight Parshath",
+    "Tsukuyomi",
+    "D.D. Warrior Lady",
+    "Mystic Tomato",
+    "Spirit Reaper",
+    "Night Assailant",
+    "Thousand-Eyes Restrict",
+    "Dark Magician of Chaos",
+    "Mirage Knight",
+    "Exodia the Forbidden One",
+    "Return from the Different Dimension",
+    "Metamorphosis",
+    "Limiter Removal",
+    "Mirror Force",
+    "Torrential Tribute",
+    "Ring of Destruction",
+    "Imperial Order",
+    # The Synchro era
+    "Stardust Dragon",
+    "Red Dragon Archfiend",
+    "Black Rose Dragon",
+    "Goyo Guardian",
+    "Plaguespreader Zombie",
+    "Emergency Teleport",
+    "Call of the Haunted",
+    "Solemn Judgment",
+    "Magic Cylinder",
+    "Sakuretsu Armor",
+    "Bottomless Trap Hole",
 }
 TIER_1 = {
     # Really bad Spells and Traps the rules below do not catch
-    "Dragon Treasure", "Electro-Whip", "Mystical Moon", "Horn of the Unicorn", "Magical Labyrinth", "Ancient Telescope",
-    "Eternal Rest", "Dark Energy", "Laser Cannon Armor", "Vile Germs", "Silver Bow and Arrow",
-    "Dragon Capture Jar", "Beast Fangs", "Book of Secret Arts", "Power of Kaishin", "Legendary Sword", "Steel Shell",
-    "Insect Armor with Laser Cannon", "Elf's Light", "Machine Conversion Factory", "Raise Body Heat", "Follow Wind",
-    "Sword of Deep-Seated", "Salamandra", "Violet Crystal", "Gust Fan",
-    "Fairy Box", "Goblin's Secret Remedy", "Soul of the Pure", "Dian Keto the Cure Master", "Red Medicine",
-    "Sparks", "Hinotama", "Final Flame", "Ookazi", "Tremendous Fire", "Castle Walls", "Reverse Trap", "Remove Trap",
-    "Infinite Dismissal", "Gravekeeper's Servant", "Burning Land", "Sogen", "Wasteland", "Mountain", "Forest",
-    "Fairy Box", "Respect Play", "Fairy's Hand Mirror", "Fiend's Hand Mirror", "Jam Defender", "Thunder of Ruler",
-    "Ancient Telescope", "Share the Pain", "Checkmate", "Amazoness Spellcaster",
+    "Dragon Treasure",
+    "Electro-Whip",
+    "Mystical Moon",
+    "Horn of the Unicorn",
+    "Magical Labyrinth",
+    "Ancient Telescope",
+    "Eternal Rest",
+    "Dark Energy",
+    "Laser Cannon Armor",
+    "Vile Germs",
+    "Silver Bow and Arrow",
+    "Dragon Capture Jar",
+    "Beast Fangs",
+    "Book of Secret Arts",
+    "Power of Kaishin",
+    "Legendary Sword",
+    "Steel Shell",
+    "Insect Armor with Laser Cannon",
+    "Elf's Light",
+    "Machine Conversion Factory",
+    "Raise Body Heat",
+    "Follow Wind",
+    "Sword of Deep-Seated",
+    "Salamandra",
+    "Violet Crystal",
+    "Gust Fan",
+    "Fairy Box",
+    "Goblin's Secret Remedy",
+    "Soul of the Pure",
+    "Dian Keto the Cure Master",
+    "Red Medicine",
+    "Sparks",
+    "Hinotama",
+    "Final Flame",
+    "Ookazi",
+    "Tremendous Fire",
+    "Castle Walls",
+    "Reverse Trap",
+    "Remove Trap",
+    "Infinite Dismissal",
+    "Gravekeeper's Servant",
+    "Burning Land",
+    "Sogen",
+    "Wasteland",
+    "Mountain",
+    "Forest",
+    "Fairy Box",
+    "Respect Play",
+    "Fairy's Hand Mirror",
+    "Fiend's Hand Mirror",
+    "Jam Defender",
+    "Thunder of Ruler",
+    "Ancient Telescope",
+    "Share the Pain",
+    "Checkmate",
+    "Amazoness Spellcaster",
 }
 TIER_3 = {
     # Good cards the rules leave at tier 2
-    "Blue-Eyes White Dragon", "Dark Magician", "Red-Eyes Black Dragon", "Summoned Skull", "Gemini Elf",
-    "Vorse Raider", "La Jinn the Mystical Genie of the Lamp", "Giant Soldier of Stone", "Polymerization",
-    "Mystical Elf", "Big Shield Gardna", "Marshmallon", "Spear Dragon", "Zombyra the Dark", "Dark Elf",
+    "Blue-Eyes White Dragon",
+    "Dark Magician",
+    "Red-Eyes Black Dragon",
+    "Summoned Skull",
+    "Gemini Elf",
+    "Vorse Raider",
+    "La Jinn the Mystical Genie of the Lamp",
+    "Giant Soldier of Stone",
+    "Polymerization",
+    "Mystical Elf",
+    "Big Shield Gardna",
+    "Marshmallon",
+    "Spear Dragon",
+    "Zombyra the Dark",
+    "Dark Elf",
 }
 
 RARITY = {
-    "Common": 0, "Short Print": 0, "Rare": 1, "Super Rare": 2, "Super Parallel Rare": 2, "Ultra Rare": 3,
-    "Ultraparallel": 3, "Ultimate Rare": 3, "Secret Rare": 3, "Ghost Rare": 3, "Gold Rare": 3,
+    "Common": 0,
+    "Short Print": 0,
+    "Rare": 1,
+    "Super Rare": 2,
+    "Super Parallel Rare": 2,
+    "Ultra Rare": 3,
+    "Ultraparallel": 3,
+    "Ultimate Rare": 3,
+    "Secret Rare": 3,
+    "Ghost Rare": 3,
+    "Gold Rare": 3,
 }
-MONSTER, SPELL, TRAP, NORMAL, EFFECT, FUSION, RITUAL = 0x1, 0x2, 0x4, 0x10, 0x20, 0x40, 0x80
+MONSTER, SPELL, TRAP, NORMAL, EFFECT, FUSION, RITUAL = (
+    0x1,
+    0x2,
+    0x4,
+    0x10,
+    0x20,
+    0x40,
+    0x80,
+)
+SYNCHRO = 0x2000
 # Equip Spells that only add a little to one Type ("A Fiend-Type monster equipped with this card ... 300 ATK").
-SMALL_EQUIP = re.compile(r"(?:increases?|gains?) (?:its |the )?ATK[^.]*?\b([1-4]00)\b(?! ?ATK for each)", re.I)
+SMALL_EQUIP = re.compile(
+    r"(?:increases?|gains?) (?:its |the )?ATK[^.]*?\b([1-4]00)\b(?! ?ATK for each)",
+    re.I,
+)
 
 
 def legendary_codes() -> set[int]:
-    text = (ROOT / "android/web/src/duel/legendary-summon.js").read_text(encoding="utf8")
+    text = (ROOT / "android/web/src/duel/legendary-summon.js").read_text(
+        encoding="utf8"
+    )
     return {int(m) for m in re.findall(r"^\s*(\d+): \{", text, re.M)}
 
 
@@ -87,7 +229,9 @@ def genres_of(desc: str, genres) -> set[str]:
 
 
 def best_rarity(c) -> int:
-    return max((RARITY.get(s.get("rarity", ""), 1) for s in c.get("sets") or []), default=1)
+    return max(
+        (RARITY.get(s.get("rarity", ""), 1) for s in c.get("sets") or []), default=1
+    )
 
 
 def tier_of(c, ctx) -> int:
@@ -107,7 +251,7 @@ def tier_of(c, ctx) -> int:
     if t & MONSTER:
         if c["id"] in ctx["legendary"]:
             return 3
-        if t & (FUSION | RITUAL):
+        if t & (FUSION | RITUAL | SYNCHRO):
             return 3 if atk >= 2500 or genres else 2
         if t & NORMAL and not t & EFFECT:
             # Vanilla monsters: their stats count, and a monster other cards name (Harpie Lady, Fusion materials) is
@@ -125,7 +269,12 @@ def tier_of(c, ctx) -> int:
             return 3
         if len(genres) >= 2 or (genres and rarity >= 2):
             return 3
-        if not genres and rarity == 0 and atk <= 1000 and (d.get("defense") or 0) <= 1200:
+        if (
+            not genres
+            and rarity == 0
+            and atk <= 1000
+            and (d.get("defense") or 0) <= 1200
+        ):
             return 1
         if not genres and level >= 5 and atk < 2000:
             return 1
@@ -142,13 +291,21 @@ def tier_of(c, ctx) -> int:
 def main() -> None:
     genres = [
         (x["id"], re.compile(x["pattern"], re.I))
-        for x in json.loads((ROOT / "assets/data/card-genres.json").read_text(encoding="utf8"))
+        for x in json.loads(
+            (ROOT / "assets/data/card-genres.json").read_text(encoding="utf8")
+        )
         if x.get("pattern")
     ]
-    staples = shop_rewards.STAPLE_TRAPS | shop_rewards.STAPLE_SPELLS | shop_rewards.STAPLE_MONSTERS
+    staples = (
+        shop_rewards.STAPLE_TRAPS
+        | shop_rewards.STAPLE_SPELLS
+        | shop_rewards.STAPLE_MONSTERS
+    )
     limited = {
         int(k)
-        for k in json.loads((ROOT / "assets/data/collector-banlist.json").read_text(encoding="utf8"))["limits"]
+        for k in json.loads(
+            (ROOT / "assets/data/collector-banlist.json").read_text(encoding="utf8")
+        )["limits"]
     }
     names = {c["name"] for c in g.CARDS}
     # Names other cards quote ("Harpie Lady", a Fusion's materials): such a vanilla monster is part of a strategy.
@@ -157,7 +314,13 @@ def main() -> None:
         quoted.update(re.findall(r'"([^"]+)"', c.get("desc") or ""))
     named = names & quoted
     unknown = sorted((TIER_4 | TIER_1 | TIER_3 | staples) - names)
-    ctx = dict(genres=genres, staples=staples, limited=limited, legendary=legendary_codes(), named=named)
+    ctx = dict(
+        genres=genres,
+        staples=staples,
+        limited=limited,
+        legendary=legendary_codes(),
+        named=named,
+    )
     tiers = {c["id"]: tier_of(c, ctx) for c in g.CARDS}
     out = {
         "_note": "Written by tools/card_price_tiers.py (user, Dec 23). A card not listed is tier 2.",
@@ -175,16 +338,23 @@ def main() -> None:
         "",
         "| Tier | Price | Cards |",
         "|---|---|---|",
-        *[f"| {k} | {RANGES[k][0]}-{RANGES[k][1]} | {count[k]} |" for k in sorted(RANGES)],
+        *[
+            f"| {k} | {RANGES[k][0]}-{RANGES[k][1]} | {count[k]} |"
+            for k in sorted(RANGES)
+        ],
         "",
     ]
     for k in (4, 3, 1, 2):
         lines += [f"## Tier {k} ({RANGES[k][0]}-{RANGES[k][1]} coins)", ""]
         lines += [
-            f"- {c['name']}" for c in sorted(g.CARDS, key=lambda c: c["name"]) if tiers[c["id"]] == k
+            f"- {c['name']}"
+            for c in sorted(g.CARDS, key=lambda c: c["name"])
+            if tiers[c["id"]] == k
         ]
         lines.append("")
-    (ROOT / "docs/balance/card-price-tiers.md").write_text("\n".join(lines), encoding="utf8")
+    (ROOT / "docs/balance/card-price-tiers.md").write_text(
+        "\n".join(lines), encoding="utf8"
+    )
     print(dict(sorted(count.items())), "of", len(tiers))
     if unknown:
         print("names not in the game:", ", ".join(unknown))

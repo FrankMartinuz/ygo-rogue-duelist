@@ -34,7 +34,8 @@ FUSION = 0x46  # The Polymerization/Fusion set names spells, not a monster famil
 # Discord Dec 19 #14 (TricMagic, GNiko; user: "i missed the DMG one"): "Dark Magician Girl" (0x30a2) was offered only
 # because the "Dark Magician" checks (0x10a2) see their sub-archetypes, so it did nothing that "Dark Magician" doesn't;
 # nothing in the game checks "Dark Magician Girl" or "Magician Girl" itself.
-NOT_FOR_NAME_CHANGER = {0x1003, 0x30A2}
+# "Forbidden One" (0x40): a monster renamed to an Exodia piece would win Duels alone.
+NOT_FOR_NAME_CHANGER = {0x1003, 0x30A2, 0x40}
 # Archetypes EDOPro has no set code for, offered by Name Changer with the game's own code: {set code: (name, card test,
 # relics that check it)}. "Clown" (Discord, ripidion; review Dec 25b): the Clown relics (relics_dec24).
 CUSTOM_ARCHETYPES = {
