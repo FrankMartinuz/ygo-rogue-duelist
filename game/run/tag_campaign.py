@@ -628,21 +628,21 @@ class TagCampaign:
 
             # Fill-ups follow the mods' duel rules too (run.json "duels", a mode's "duels"/"order": mod_hooks.route_override).
             import mod_hooks
+            import synchro_duelists
 
+            eligible = synchro_duelists.available(
+                content.eligible_opponents(run["round"]), boss
+            )
             choices = [
                 i
-                for i in mod_hooks.route_override(
-                    run, content.eligible_opponents(run["round"]), boss
-                )
-                if i in content.eligible_opponents(run["round"])
-                and i not in excluded
-                and i not in run["routes"]
+                for i in mod_hooks.route_override(run, eligible, boss)
+                if i in eligible and i not in excluded and i not in run["routes"]
             ]
             need = max(0, count - len(run["routes"]))
             if len(choices) < need:
                 rest = [
                     i
-                    for i in content.eligible_opponents(run["round"])
+                    for i in eligible
                     if i not in excluded and i not in run["routes"] and i not in choices
                 ]
                 choices += self.rng.sample(rest, min(need - len(choices), len(rest)))
@@ -693,10 +693,13 @@ class TagCampaign:
                 ):
                     from challenge_levels import opening_curse_block
                     from feedback_update import draw_curses, ritual_curse_block
+                    from synchro_relics import curse_block
 
-                    excluded = ritual_curse_block(
-                        deck, run.get("challenge_level", 0)
-                    ) | set(avoid_curses[seat])
+                    excluded = (
+                        ritual_curse_block(deck, run.get("challenge_level", 0))
+                        | curse_block(run, deck)
+                        | set(avoid_curses[seat])
+                    )
                     if run["round"] == 0:
                         excluded |= opening_curse_block(run)
                     run["route_curses"][str(opponent)] = draw_curses(

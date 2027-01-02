@@ -359,10 +359,15 @@ def _next_duel(run: Run, kind: str, value, rng: Rng) -> None:
     player (drawn like a boss curse, so never one that clashes with the run's persistent curses) or a 1 LP start.
     """
     if kind == "curse":
+        import synchro_relics
         from feedback_update import draw_curses
 
         drawn = draw_curses(
-            rng, 1, run.get("challenge_level", 0), run.get("persistent_curses", [])
+            rng,
+            1,
+            run.get("challenge_level", 0),
+            run.get("persistent_curses", []),
+            excluded=synchro_relics.curse_block(run),
         )
         if not drawn:
             return

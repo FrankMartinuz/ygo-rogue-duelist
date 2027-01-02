@@ -27,8 +27,12 @@ const flags = [
   "shadow_betting_unlocked",
   "sleeves_all",
 ];
-// Highest duelist id a progress list may name (duelists 0-38).
+// Duelist ids a progress list may name: the game's own (0-38) and the Synchro era's (synchro-duelists.json).
 const MAX_CHARACTER_ID = 38;
+const SYNCHRO_CHARACTERS = [1000];
+const knownCharacter = (id) =>
+  Number.isInteger(id) &&
+  ((id >= 0 && id <= MAX_CHARACTER_ID) || SYNCHRO_CHARACTERS.includes(id));
 // Most achievement ids kept.
 const MAX_ACHIEVEMENTS = 300;
 // Highest challenge level (challenge_levels.py).
@@ -44,19 +48,15 @@ const LINK_CODE_LENGTH = 8;
 const CODE_ALPHABET_SIZE = 32;
 // Achievements: duelist unlocks (character:N) and card sleeves (sleeve:<id>, data/card-sleeves.json; user, 2026-11-14).
 const ACHIEVEMENT =
-  /^(?:character:(?:[0-9]|[12][0-9]|3[0-8])|sleeve:[a-z0-9-]{1,60})$/;
+  /^(?:character:(?:[0-9]|[12][0-9]|3[0-8]|1000)|sleeve:[a-z0-9-]{1,60})$/;
 // Challenge levels run 0-6 (challenge_levels.py); dropping 6 hid Level 6 clears on linked devices.
 // Keeps only well-formed progress: duelist ids 0-38, achievement ids matching ACHIEVEMENT (max 300), challenge level per duelist 0-6, known flags.
 // Returns a fresh object, so uploads cannot store arbitrary data.
 export function cleanProgress(progress = {}) {
   const ids = (list) =>
-    [
-      ...new Set(
-        (Array.isArray(list) ? list : []).filter(
-          (id) => Number.isInteger(id) && id >= 0 && id <= MAX_CHARACTER_ID,
-        ),
-      ),
-    ].sort((a, b) => a - b);
+    [...new Set((Array.isArray(list) ? list : []).filter(knownCharacter))].sort(
+      (a, b) => a - b,
+    );
   return {
     characters: ids(progress.characters),
     achievements: [
@@ -75,7 +75,7 @@ export function cleanProgress(progress = {}) {
     levels: Object.fromEntries(
       Object.entries(progress.levels || {}).filter(
         ([character, level]) =>
-          /^(?:[0-9]|[12][0-9]|3[0-8])$/.test(character) &&
+          /^(?:[0-9]|[12][0-9]|3[0-8]|1000)$/.test(character) &&
           Number.isInteger(level) &&
           level >= 0 &&
           level <= MAX_LEVEL,

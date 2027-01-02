@@ -10,6 +10,7 @@ const TYPE_TRAP = 0x4;
 const TYPE_NORMAL = 0x10;
 const TYPE_FUSION = 0x40;
 const TYPE_RITUAL = 0x80; // Ritual Monster, or Ritual Spell with TYPE_SPELL
+const TYPE_SYNCHRO = 0x2000;
 const TYPE_QUICKPLAY = 0x10000;
 const TYPE_CONTINUOUS = 0x20000; // Continuous Spell or Trap
 const TYPE_EQUIP = 0x40000;
@@ -131,11 +132,13 @@ export function cardTypeLabel(card) {
   if (cardType & TYPE_MONSTER)
     return cardType & TYPE_FUSION
       ? "Fusion Monster"
-      : cardType & TYPE_RITUAL
-        ? "Ritual Monster"
-        : cardType & TYPE_NORMAL
-          ? "Normal Monster"
-          : "Effect Monster";
+      : cardType & TYPE_SYNCHRO
+        ? "Synchro Monster"
+        : cardType & TYPE_RITUAL
+          ? "Ritual Monster"
+          : cardType & TYPE_NORMAL
+            ? "Normal Monster"
+            : "Effect Monster";
   return card.type || "Card";
 }
 

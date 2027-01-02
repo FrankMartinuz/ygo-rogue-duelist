@@ -42,6 +42,7 @@ const themes = {
   PaniK: "#9985b9",
   Rafael: "#a2b58a",
   Dartz: "#587a69",
+  "Astra Voss": "#5cc8c0",
 };
 const logoOnly = process.argv.includes("--logo-only");
 const packArg = process.argv.indexOf("--pack");
@@ -61,7 +62,10 @@ const earlier = new Map(
 );
 let packs = logoOnly
   ? JSON.parse(
-      fs.readFileSync(path.join(root, "assets/data/character-pack-art.json"), "utf8"),
+      fs.readFileSync(
+        path.join(root, "assets/data/character-pack-art.json"),
+        "utf8",
+      ),
     ).packs
   : content.packs
       .filter((p) => p.draft_only)
@@ -154,16 +158,17 @@ const css = `*{box-sizing:border-box}html,body{margin:0;background:#fff}#pack{wi
           .toFile(destination + ".tmp");
         fs.renameSync(destination + ".tmp", destination);
       } else
-        await page
-          .locator("#pack")
-          .screenshot({
-            path: path.join(root, "assets/img/packs", p.id + ".jpg"),
-            type: "jpeg",
-            quality: 95,
-          });
+        await page.locator("#pack").screenshot({
+          path: path.join(root, "assets/img/packs", p.id + ".jpg"),
+          type: "jpeg",
+          quality: 95,
+        });
     }
     if (!logoOnly) {
-      const metadataPath = path.join(root, "assets/data/character-pack-art.json");
+      const metadataPath = path.join(
+        root,
+        "assets/data/character-pack-art.json",
+      );
       let metadata = {
         layout:
           "Silver sealed themed-color pack, moderately contrasted signature-card art background, logo, bottom-anchored character portrait",

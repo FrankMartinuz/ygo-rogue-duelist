@@ -25,6 +25,8 @@ TYPE_FUSION = 0x40
 TYPE_RITUAL = 0x80
 TYPE_SPIRIT = 0x200
 TYPE_UNION = 0x400
+TYPE_TUNER = 0x1000
+TYPE_SYNCHRO = 0x2000
 TYPE_TOKEN = 0x4000
 TYPE_CONTINUOUS = 0x20000
 TYPE_EQUIP = 0x40000
@@ -349,6 +351,8 @@ RULES = {
     "revenge_of_the_mokey_mokey": (("weak_atk",), COMMON),
     "hearts_and_wings": (("weak_atk",), COMMON),
     "blissfully_unaware": (("weak_atk",), COMMON),
+    # The Synchro era's shadow relic; its regular relics weigh by their cards (synchro_relics.THEMES).
+    "cursed_souped_up_engine": (("synchro",), NARROW),
 }
 # Further weight groups for relics that suit more than one kind of deck (user, 2026-11-14). Each group is weighed on its own
 # and the relic takes the strongest one: a relic in two groups is never boosted by both at once (theme rolls: since
@@ -438,6 +442,8 @@ def card_tags(c):
         tags.add("fusion")
     if card_type & TYPE_RITUAL:
         tags.add("ritual")
+    if card_type & (TYPE_TUNER | TYPE_SYNCHRO):
+        tags.add("synchro")
     if "Gadget" in c["name"] or c["name"] == "Stronghold the Moving Fortress":
         tags.add("gadget")
     if c["name"] in GUARDIAN_NAMES:
@@ -888,6 +894,7 @@ ARCHETYPE_CATEGORIES = frozenset(
         "ninja",
         "ojama",
         "lv",
+        "synchro",
     }
 )
 # Written by write_ceilings at build time; computed on first use when the file is missing.

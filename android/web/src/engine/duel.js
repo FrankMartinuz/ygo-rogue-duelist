@@ -16,6 +16,7 @@ import {
   noteStaysInDefense,
 } from "../ai/deck-notes.js";
 import { earthshakerPick } from "../ai/earthshaker-policy.js";
+import { synchroDecision } from "../ai/synchro-policy.js";
 import { keepSacrifice, pickSacrifice } from "../ai/upkeep-guard.js";
 import {
   noteSpecialSummon,
@@ -3941,6 +3942,10 @@ export class MobileDuel extends DuelEngine {
           ? { type: R.ANNOUNCE_RACE, races: [kept] }
           : { type: R.ANNOUNCE_ATTRIB, attributes: [kept] };
     }
+    if (m.type === M.SELECT_UNSELECT_CARD && this.synchroMaterials) {
+      const material = synchroDecision(this, m);
+      if (material) return material;
+    }
     if (
       m.type === M.SELECT_UNSELECT_CARD &&
       this.name(this.effect?.code) === "Axe of Despair"
@@ -4513,6 +4518,8 @@ export class MobileDuel extends DuelEngine {
         ? -1
         : m.summons.findIndex((c) => egyptianGods.has(this.name(c.code)));
       if (godSummon >= 0) return idle(I.SELECT_SUMMON, godSummon);
+      const synchro = synchroDecision(this, m);
+      if (synchro) return synchro;
       const activate = m.activates
         .map((c, index) => ({
           c,

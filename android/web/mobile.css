@@ -48872,6 +48872,13 @@ dialog:has(.reward-tally)::backdrop,
   border-color: transparent;
   background: #353950;
 }
+.duel:not(.cpu-watch) {
+  /* A card of this pile can be Summoned now, such as a Synchro Monster in the Extra Deck. */
+}
+.duel:not(.cpu-watch) .zone.pile.summon-ready:not(.selectable) {
+  border-color: #f7dfa0;
+  box-shadow: 0 0 0 2px #f7dfa0;
+}
 .duel:not(.cpu-watch) .field-spell-zone.empty {
   color: #a9cff9;
 }

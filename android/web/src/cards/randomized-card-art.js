@@ -22,6 +22,7 @@ const STATS = [0.42, 0.911, 0.924, 0.942];
 // whether the donor's stars already show the right Level. `pool` = the real cards (ids below 100,000,000).
 // Ids from here up are made-up cards (randomized, mod or token ids), never a real scan.
 const FIRST_MADE_UP_ID = 100000000;
+const TYPE_SYNCHRO = 0x2000;
 // The effect text shrinks by this factor per try until it fits its box.
 const TEXT_SHRINK = 0.94;
 export function donorsFor(card, pool) {
@@ -33,9 +34,11 @@ export function donorsFor(card, pool) {
       ? "fusion"
       : candidate.data.type & 0x80
         ? "ritual"
-        : candidate.data.type & 0x20
-          ? "effect"
-          : "normal";
+        : candidate.data.type & TYPE_SYNCHRO
+          ? "synchro"
+          : candidate.data.type & 0x20
+            ? "effect"
+            : "normal";
   let frame;
   if (cardType & 1) {
     const want =

@@ -706,6 +706,10 @@ Duel.RegisterEffect(e,0) end""")
         lines.append(ashen_droll(scale))
     if "ojamagic" in run.get("curses", []):
         lines.append(ojamagic(scale, run["curses"].count("ojamagic")))
+    # The Synchro era's curses: Head to Head and Handbrake (synchro_relics).
+    from synchro_relics import curse_script
+
+    lines.append(curse_script(run.get("curses", []), scale >= 2))
     # Lich's Mastery's first-Standby banish comes after the Miller curse's mill (relics_dec26; user, 2026-12-26).
     if not run.get("mirror_only"):
         lines.append(__import__("relics_dec26").after_curses(run))

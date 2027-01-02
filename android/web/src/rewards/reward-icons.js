@@ -75,6 +75,7 @@ const ICONS = {
   normal_trap: pixel("type-normal-trap"),
   quick_counter: pixel("type-quick-play-spell"),
   ritual: pixel("type-ritual"),
+  synchro: pixel("type-effect"),
 };
 // Attribute keys have their own icon names.
 const ATTRIBUTES = new Set([

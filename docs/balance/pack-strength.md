@@ -1,9 +1,11 @@
 # Booster pack strength
 
-Written by `tools/pack_strength.py` (user, Dec 27). Good cards (price tier 3 or 4) per 9-card pack, 400 opens each. Average 4.64; a pack below it is weak and costs 20-30 coins instead of 35.
+Written by `tools/pack_strength.py` (user, Dec 27). Good cards (price tier 3 or 4) per 9-card pack, 400 opens each. Average 4.75; a pack below it is weak and costs 20-30 coins instead of 35.
 
 | Pack | Good cards | Weak |
 |---|---|---|
+| Crossroads of Chaos (EN-CSOC) | 7.07 |  |
+| The Duelist Genesis (EN-TDGS) | 6.47 |  |
 | Mythological Age (JP-MA) | 6.34 |  |
 | Duelist Legacy Volume.5 (JP-DL5) | 6.14 |  |
 | Champion of Black Magic (JP-303) | 5.81 |  |
@@ -28,7 +30,7 @@ Written by `tools/pack_strength.py` (user, Dec 27). Good cards (price tier 3 or 
 | Ancient Sanctuary (EN-AST) | 4.87 |  |
 | Dark Beginning 1 (EN-DB1) | 4.76 |  |
 | Soul of the Duelist (EN-SOD) | 4.76 |  |
-| Labyrinth of Nightmare (JP-LN) | 4.71 |  |
+| Labyrinth of Nightmare (JP-LN) | 4.71 | yes |
 | Struggle of Chaos (JP-SC) | 4.63 | yes |
 | The New Ruler (JP-301) | 4.57 | yes |
 | The Sanctuary in the Sky (JP-308) | 4.45 | yes |

@@ -55,6 +55,7 @@ import relics_dec24
 import relics_dec24b
 import relics_dec25
 import relics_dec26
+import synchro_duelists
 import relics_dec27
 import storage
 import unlocks
@@ -891,6 +892,9 @@ def install(g) -> None:
             eligible = mod_hooks.opponent_filter(run, eligible, boss)
         choices = mod_hooks.route_override(run, choices, boss)
         choices = [i for i in choices if i in eligible]
+        # Rocco Brace waits for boss duels (synchro_duelists.BOSS_ONLY).
+        eligible = synchro_duelists.available(eligible, boss)
+        choices = synchro_duelists.available(choices, boss)
         defeated = set(run.get("defeated_opponents", [])) | set(avoid)
         choices = [i for i in choices if i not in defeated and i != run["character"]]
         # A mod mode's fixed opponent for this duel (modes.json "order") is offered alone (mod_modes.fixed_order). A mod's
@@ -989,6 +993,7 @@ def install(g) -> None:
                 choices,
                 min(1 if boss else want, len(choices)),
                 stall_weights.tier(run),
+                synchro_duelists.rivals(run["character"]),
             )
         if forced:
             only = boss or (mod_hooks.next_opponents(run) or {}).get("only")
@@ -1382,9 +1387,8 @@ def install(g) -> None:
 
     def boss_curse_block(run: Run, opponent):
         """Curses this boss never rolls, judged on the deck it will play (a fallen collector's, in loops)."""
-        if run.get("challenge_level", 0) >= 2:
-            return set()
         import fallen_collectors
+        import synchro_relics
         from feedback_update import ritual_curse_block
 
         fallen = fallen_collectors.opponent(run, opponent)
@@ -1398,7 +1402,9 @@ def install(g) -> None:
             )
         except ValueError:
             deck = []
-        return ritual_curse_block(deck, run.get("challenge_level", 0))
+        return ritual_curse_block(
+            deck, run.get("challenge_level", 0)
+        ) | synchro_relics.curse_block(run, deck)
 
     def copy_deck(run: Run, rng: Rng = random) -> None:
         # Copycat: the player's deck becomes a copy of the current opponent's (plus one Copycat, at most 3 in the main deck).
@@ -2960,6 +2966,11 @@ def install(g) -> None:
             if randomized_shop
             else [c for c in g.CARDS if unlocks.card_allowed(c, profile)]
         )
+        # A Synchro Monster is no use without a Tuner: no singles of them until the run (in Tag, either player) owns one.
+        if not shop_rewards.owns_tuner(relic_affinity.team(run), g.BY_ID):
+            eligible = [
+                c for c in eligible if not c["data"]["type"] & shop_rewards.TYPE_SYNCHRO
+            ]
         # 50K survey, Dec 10: no singles the card pool already holds at their copy limit, unless Broken Limiter lifts it.
         maxed = shop_rewards.maxed_identities(run)
         unfiltered = eligible

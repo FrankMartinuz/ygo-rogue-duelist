@@ -21,7 +21,7 @@
   {
    "setcode": 69,
    "name": "Archfiend",
-   "monsters": 21,
+   "monsters": 23,
    "name_changer": true
   },
   {
@@ -75,7 +75,7 @@
   {
    "setcode": 147,
    "name": "Cyber",
-   "monsters": 5,
+   "monsters": 6,
    "name_changer": false
   },
   {
@@ -123,7 +123,7 @@
   {
    "setcode": 81,
    "name": "Gadget",
-   "monsters": 4,
+   "monsters": 6,
    "name_changer": true
   },
   {
@@ -141,7 +141,7 @@
   {
    "setcode": 172,
    "name": "Goblin",
-   "monsters": 9,
+   "monsters": 10,
    "name_changer": false
   },
   {
@@ -153,13 +153,13 @@
   {
    "setcode": 82,
    "name": "Guardian",
-   "monsters": 12,
+   "monsters": 13,
    "name_changer": true
   },
   {
    "setcode": 100,
    "name": "Harpie",
-   "monsters": 8,
+   "monsters": 9,
    "name_changer": true
   },
   {
@@ -169,8 +169,20 @@
    "name_changer": false
   },
   {
+   "setcode": 37,
+   "name": "Iron Chain",
+   "monsters": 5,
+   "name_changer": true
+  },
+  {
    "setcode": 188,
    "name": "Jinzo",
+   "monsters": 2,
+   "name_changer": false
+  },
+  {
+   "setcode": 67,
+   "name": "Junk",
    "monsters": 2,
    "name_changer": false
   },
@@ -189,7 +201,7 @@
   {
    "setcode": 8294,
    "name": "Magnet Warrior",
-   "monsters": 2,
+   "monsters": 9,
    "name_changer": true
   },
   {
@@ -203,6 +215,12 @@
    "name": "Mokey Mokey",
    "monsters": 2,
    "name_changer": false
+  },
+  {
+   "setcode": 38,
+   "name": "Morphtronic",
+   "monsters": 7,
+   "name_changer": true
   },
   {
    "setcode": 95,
@@ -219,7 +237,13 @@
   {
    "setcode": 43,
    "name": "Ninja",
-   "monsters": 5,
+   "monsters": 10,
+   "name_changer": true
+  },
+  {
+   "setcode": 45,
+   "name": "Nitro",
+   "monsters": 2,
    "name_changer": true
   },
   {
@@ -227,6 +251,12 @@
    "name": "Ojama",
    "monsters": 4,
    "name_changer": true
+  },
+  {
+   "setcode": 266,
+   "name": "Parshath",
+   "monsters": 2,
+   "name_changer": false
   },
   {
    "setcode": 90,
@@ -253,6 +283,24 @@
    "name_changer": true
   },
   {
+   "setcode": 22,
+   "name": "roid",
+   "monsters": 2,
+   "name_changer": false
+  },
+  {
+   "setcode": 291,
+   "name": "Rose",
+   "monsters": 2,
+   "name_changer": false
+  },
+  {
+   "setcode": 430,
+   "name": "Shark",
+   "monsters": 2,
+   "name_changer": false
+  },
+  {
    "setcode": 232,
    "name": "Silent Magician",
    "monsters": 2,
@@ -269,6 +317,12 @@
    "name": "Sphinx",
    "monsters": 6,
    "name_changer": true
+  },
+  {
+   "setcode": 4119,
+   "name": "Synchron",
+   "monsters": 3,
+   "name_changer": false
   },
   {
    "setcode": 68,
@@ -298,6 +352,12 @@
    "setcode": 142,
    "name": "Vampire",
    "monsters": 5,
+   "name_changer": false
+  },
+  {
+   "setcode": 102,
+   "name": "Warrior",
+   "monsters": 7,
    "name_changer": false
   },
   {

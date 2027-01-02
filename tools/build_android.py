@@ -330,6 +330,11 @@ def sync():
     meta["bossDeckNames"] = json.loads(
         (ROOT / "assets/data/boss-deck-names.json").read_text(encoding="utf8")
     )["names"]
+    import synchro_duelists
+
+    meta["bossDeckNames"].update(
+        {str(i): row["deck_names"] for i, row in synchro_duelists.OPPONENTS.items()}
+    )
     # Card-art sleeves (android/web/src/cosmetics/sleeves.js); the unlock rules stay in sleeve_progress.py.
     meta["cardSleeves"] = [
         {k: s[k] for k in ("id", "art", "text", "tier") if k in s}

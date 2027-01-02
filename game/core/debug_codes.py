@@ -51,6 +51,7 @@ NAMES = {
     36: "bakura",
     37: "copycat",
     38: "engine",
+    1000: "astra",
 }
 BY_NAME = {name: character for character, name in NAMES.items()}
 # Chosen so that Joey's Level 6 code is the user's example, 521joeylvl6.

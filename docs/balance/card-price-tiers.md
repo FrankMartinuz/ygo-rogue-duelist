@@ -4,15 +4,16 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 
 | Tier | Price | Cards |
 |---|---|---|
-| 1 | 8-12 | 422 |
-| 2 | 10-15 | 715 |
-| 3 | 13-20 | 919 |
-| 4 | 20-30 | 88 |
+| 1 | 8-12 | 423 |
+| 2 | 10-15 | 752 |
+| 3 | 13-20 | 1059 |
+| 4 | 20-30 | 94 |
 
 ## Tier 4 (20-30 coins)
 
 - Airknight Parshath
 - Black Luster Soldier - Envoy of the Beginning
+- Black Rose Dragon
 - Blue-Eyes Ultimate Dragon
 - Blue-Eyes White Dragon
 - Book of Moon
@@ -34,9 +35,11 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Dark Magician of Chaos
 - Dark Paladin
 - Delinquent Duo
+- Emergency Teleport
 - Exiled Force
 - Exodia the Forbidden One
 - Fiber Jar
+- Goyo Guardian
 - Graceful Charity
 - Harpie's Feather Duster
 - Heavy Storm
@@ -66,11 +69,13 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Night Assailant
 - Nobleman of Crossout
 - Painful Choice
+- Plaguespreader Zombie
 - Pot of Greed
 - Premature Burial
 - Raigeki
 - Raiza the Storm Monarch
 - Reckless Greed
+- Red Dragon Archfiend
 - Reflect Bounder
 - Reinforcement of the Army
 - Return from the Different Dimension
@@ -85,6 +90,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Snatch Steal
 - Solemn Judgment
 - Spirit Reaper
+- Stardust Dragon
 - Swords of Revealing Light
 - The Forceful Sentry
 - Thestalos the Firestorm Monarch
@@ -159,11 +165,13 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Aswan Apparition
 - Autonomous Action Unit
 - Avatar of The Pot
+- Avenging Knight Parshath
 - Axe of Despair
 - Backfire
 - Backup Soldier
 - Bait Doll
 - Ballista of Rampart Smashing
+- Bamboo Scrap
 - Banisher of the Light
 - Bark of Dark Ruler
 - Barrel Dragon
@@ -172,10 +180,13 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Batteryman C
 - Batteryman Charger
 - Batteryman Micro-Cell
+- Battle Mania
+- Battle Tuned
 - Battle-Scarred
 - Bazoo the Soul-Eater
 - Beast Soul Swap
 - Beast of Talwar
+- Beast of the Pharaoh
 - Beckoning Light
 - Begone, Knave!
 - Behemoth the King of All Animals
@@ -189,6 +200,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Birdface
 - Bite Shoes
 - Black Dragon's Chick
+- Black Garden
 - Black Illusion Ritual
 - Black Luster Soldier
 - Black Pendant
@@ -212,6 +224,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Bottomless Shifting Sand
 - Brain Control
 - Brain Jacker
+- Broken Blocker
 - Bubonic Vermin
 - Burning Algae
 - Burning Beast
@@ -219,7 +232,9 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Burst Stream of Destruction
 - Buster Blader
 - Buster Rancher
+- Cactus Fighter
 - Canyon
+- Card Rotator
 - Card of Demise
 - Card of Safe Return
 - Castle Gate
@@ -247,12 +262,15 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Cockroach Knight
 - Cocoon of Evolution
 - Coffin Seller
+- Cold Enchanter
+- Colossal Fighter
 - Combination Attack
 - Comic Hand
 - Command Knight
 - Compulsory Evacuation Device
 - Cosmo Queen
 - Cost Down
+- Counselor Lily
 - Crab Turtle
 - Crass Clown
 - Crimson Ninja
@@ -263,6 +281,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Curse of Aging
 - Curse of Anubis
 - Curse of Royal
+- Cursed Fig
 - Cursed Seal of the Forbidden Spell
 - Cyber Harpie Lady
 - Cyber Shield
@@ -289,6 +308,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Dark Dust Spirit
 - Dark Elf
 - Dark Flare Knight
+- Dark Hunter
 - Dark Magic Attack
 - Dark Magic Curtain
 - Dark Magician
@@ -314,9 +334,11 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Darkness Approaches
 - De-Fusion
 - De-Spell
+- De-Synchro
 - Decayed Commander
 - Deck Devastation Virus
 - Dedication through Light and Darkness
+- Defense Draw
 - Dekoichi the Battlechanted Locomotive
 - Demotion
 - Des Counterblow
@@ -331,6 +353,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Destiny Board
 - Destroyersaurus
 - Destruction Ring
+- Dharc the Dark Charmer
 - Dice Jar
 - Dicephoon
 - Different Dimension Capsule
@@ -341,9 +364,12 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Dimension Fusion
 - Dimension Jar
 - Divine Wrath
+- Doctor Cranium
 - Dokurorider
+- Domino Effect
 - Don Zaloog
 - Doomcaliber Knight
+- Doomkaiser Dragon
 - Double Snare
 - Double Spell
 - Dragged Down into the Grave
@@ -377,9 +403,11 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Enchanting Fitting Room
 - Enemy Controller
 - Enraged Battle Ox
+- Everliving Underworld Cannon
 - Exarion Universe
 - Exodia Necross
 - Exxod, Master of The Guard
+- Factory of 100 Machines
 - Fairy Guardian
 - Fairy Meteor Crush
 - Fairy of the Spring
@@ -395,6 +423,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Fiend's Mirror
 - Fiend's Sanctuary
 - Fiendish Engine Ω
+- Fighting Spirit
 - Final Countdown
 - Final Destiny
 - Fire Darts
@@ -409,9 +438,11 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Forgotten Temple of the Deep
 - Formation Union
 - Fortress Whale
+- Fragrance Storm
 - Freed the Brave Wanderer
 - Freed the Matchless General
 - Freezing Beast
+- Frequency Magician
 - Fruits of Kozaky's Studies
 - Fuh-Rin-Ka-Zan
 - Fuhma Shuriken
@@ -421,6 +452,9 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Fusilier Dragon, the Dual-Mode Beast
 - Fusion Sword Murasame Blade
 - Fusion Weapon
+- Gadget Driver
+- Gadget Hauler
+- Gaia Knight, the Force of Earth
 - Gaia Soul the Combustible Collective
 - Gaia the Dragon Champion
 - Gale Dogra
@@ -439,12 +473,14 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Gemini Imps
 - Germ Infection
 - Gernia
+- Ghost Gardna
 - Ghost Knight of Jackal
 - Giant Germ
 - Giant Orc
 - Giant Rat
 - Giant Rex
 - Giant Soldier of Stone
+- Giant Trap Hole
 - Giant Trunade
 - Giga Gagagigo
 - Gigantes
@@ -453,17 +489,21 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Gilasaurus
 - Gilford the Lightning
 - Goblin Attack Force
+- Goblin Decoy Squad
 - Goblin Thief
 - Goblin Zombie
 - Goblin of Greed
 - Goddess of Whim
 - Gogiga Gagagigo
+- Goka, the Pyre of Malice
 - Gold Sarcophagus
 - Golem Sentry
 - Graceful Dice
+- Graceful Revival
 - Gradius' Option
 - Granadora
 - Granmarg the Rock Monarch
+- Grapple Blocker
 - Gravekeeper's Chief
 - Gravekeeper's Guard
 - Gravekeeper's Spear Soldier
@@ -495,20 +535,25 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Gyaku-Gire Panda
 - Hade-Hane
 - Hammer Shot
+- Handcuffs Dragon
 - Hane-Hane
+- Hanewata
 - Harpie Lady Sisters
 - Harpies' Hunting Ground
+- Healing Wave Generator
 - Heart of Clear Water
 - Heart of the Underdog
 - Heavy Mech Support Platform
 - Helping Robo for Combat
 - Helpoemer
+- Herald of Orange Light
 - Hieracosphinx
 - Hino-Kagu-Tsuchi
 - Hiro's Shadow Scout
 - Homunculus the Alchemic Being
 - Horn of Heaven
 - Horn of Light
+- Horseytail
 - Horus the Black Flame Dragon LV4
 - Horus the Black Flame Dragon LV6
 - Horus the Black Flame Dragon LV8
@@ -520,6 +565,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Hyena
 - Hyper Hammerhead
 - Hysteric Fairy
+- Ice Master
 - Inaba White Rabbit
 - Infernal Flame Emperor
 - Infernalqueen Archfiend
@@ -531,12 +577,20 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Insect Princess
 - Insect Queen
 - Inspection
+- Intercept
 - Interdimensional Matter Transporter
 - Invader of Darkness
 - Invader of the Throne
 - Invigoration
 - Invitation to a Dark Sleep
 - Iron Blacksmith Kotetsu
+- Iron Chain Blaster
+- Iron Chain Dragon
+- Iron Chain Repairman
+- Iron Chain Snake
+- Izanagi
+- Izanami
+- Jade Knight
 - Jam Breeding Machine
 - Jar Robber
 - Jar of Greed
@@ -547,6 +601,9 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Jowls of Dark Demise
 - Judgment of Anubis
 - Judgment of the Pharaoh
+- Junk Barrage
+- Junk Synchron
+- Junk Warrior
 - Juragedo
 - KA-2 Des Scissors
 - Kaiser Glider
@@ -554,14 +611,17 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - King Dragun
 - King Tiger Wanghu
 - King of the Swamp
+- Kinka-byo
 - Kiryu
 - Kiseitai
 - Kishido Spirit
 - Knight's Title
 - Koitsu
 - Kotodama
+- Krebons
 - Kryuel
 - Kunai with Chain
+- Kunoichi
 - Kuriboh
 - Kycoo the Ghost Destroyer
 - La Jinn the Mystical Genie of the Lamp
@@ -584,15 +644,19 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Lightforce Sword
 - Lightning Blade
 - Lightning Vortex
+- Lineage of Destruction
 - Lord Poison
 - Lucky Chance
 - Luster Dragon
 - Luster Dragon #2
+- Machine Lord Ür
+- Mad Archfiend
 - Mad Dog of Darkness
 - Mad Sword Beast
 - Magic Drain
 - Magic Formula
 - Magic Jammer
+- Magical Android
 - Magical Arm Shield
 - Magical Dimension
 - Magical Hats
@@ -603,8 +667,10 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Magical Stone Excavation
 - Magical Thorn
 - Magician of Black Chaos
+- Magna Drago
 - Maha Vailo
 - Maharaghi
+- Maiden of Macabre
 - Major Riot
 - Malevolent Nuzzler
 - Malice Dispersion
@@ -613,6 +679,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Man-Thro' Tro'
 - Manga Ryu-Ran
 - Manju of the Ten Thousand Hands
+- Mark of the Rose
 - Marshmallon
 - Mask of Brutality
 - Mask of Darkness
@@ -626,6 +693,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Mataza the Zapper
 - Maximum Six
 - Mazera DeVille
+- Mecha Bunny
 - Mecha-Dog Marron
 - Medusa Worm
 - Mefist the Infernal General
@@ -644,7 +712,11 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Mind Control
 - Mind Crush
 - Mind Haxorz
+- Mind Master
+- Mind Over Matter
+- Mind Protector
 - Miracle Dig
+- Miracle Fertilizer
 - Miracle Restoring
 - Mirror Wall
 - Mirror of Yata
@@ -655,7 +727,17 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Monster Gate
 - Monster Recovery
 - Monster Reincarnation
+- Montage Dragon
 - Morale Boost
+- Morphtransition
+- Morphtronic Accelerator
+- Morphtronic Boomboxen
+- Morphtronic Cameran
+- Morphtronic Celfon
+- Morphtronic Clocken
+- Morphtronic Cord
+- Morphtronic Engine
+- Mosaic Manticore
 - Moth LV1
 - Moth LV2
 - Moth LV6
@@ -664,6 +746,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Ms. Judge
 - Mucus Yolk
 - Mudora
+- Multiple Piece Golem
 - Multiplication of Ants
 - Multiply
 - My Body as a Shield
@@ -681,15 +764,21 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Needle Burrower
 - Needle Wall
 - Needle Worm
+- Needlebug Nest
 - Negate Attack
+- Nettles
 - Newdoria
+- Night's End Sorcerer
 - Nightmare Penguin
 - Nightmare Wheel
 - Nimble Momonga
 - Ninja Grandmaster Sasuke
 - Ninjitsu Art of Transformation
+- Nitro Synchron
+- Nitro Warrior
 - Nobleman of Extermination
 - Nobleman-Eater Bug
+- Noisy Gnat
 - Non Aggression Area
 - Nubian Guard
 - Nutrient Z
@@ -701,15 +790,19 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Ojama Delta Hurricane!!
 - Ojama Trio
 - Old Vindictive Magician
+- Omega Goggles
 - Orb of Yasaka
 - Orca Mega-Fortress of Darkness
 - Order to Charge
 - Order to Smash
 - Otohime
+- Overdrive Teleporter
 - Oxygeddon
+- Oyster Meister
 - Paladin of White Dragon
 - Pandemonium
 - Panther Warrior
+- Paralyzing Chain
 - Paralyzing Potion
 - Parasite Paracide
 - Penguin Soldier
@@ -723,20 +816,38 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Pinch Hopper
 - Pitch-Dark Dragon
 - Plant Food Chain
+- Poison Chain
 - Poison Fangs
 - Poison Mummy
 - Poison of the Old Man
 - Pole Position
+- Pollinosis
 - Polymerization
+- Power Filter
+- Power Injector
 - Prepare to Strike Back
 - Prickle Fairy
+- Prideful Roar
 - Princess of Tsurugi
 - Proton Blast
+- Psi-Impulse
+- Psi-Station
+- Psychic Commander
+- Psychic Jumper
+- Psychic Lifetrancer
+- Psychic Overload
+- Psychic Snail
+- Psychic Trigger
 - Puppet Master
+- Pursuit Chaser
 - Pyramid Turtle
+- Queen of Thorns
 - Question
+- Quillbolt Hedgehog
 - Rafflesia Seduction
 - Raging Flame Sprite
+- Rai-Jin
+- Rai-Mei
 - Raigeki Break
 - Rare Metal Dragon
 - Rare Metalmorph
@@ -747,6 +858,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Reasoning
 - Recycle
 - Red Gadget
+- Red Ogre
 - Red-Eyes Black Dragon
 - Red-Eyes Black Metal Dragon
 - Red-Eyes Darkness Dragon
@@ -759,7 +871,9 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Return Zombie
 - Return of the Doomed
 - Reversal Quiz
+- Revival Gift
 - Revival Jam
+- Revived King Ha Des
 - Rigorous Reaver
 - Ring of Magnetism
 - Riryoku Field
@@ -772,6 +886,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Rod of Silence - Kay'est
 - Rod of the Mind's Eye
 - Rope of Life
+- Rose, Warrior of Revenge
 - Roulette Barrel
 - Roulette Spider
 - Royal Decree
@@ -789,9 +904,13 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Sanga of the Thunder
 - Sasuke Samurai #4
 - Satellite Cannon
+- Scrap-Iron Scarecrow
 - Scroll of Bewitchment
+- Search Striker
 - Sebek's Blessing
 - Second Goblin
+- Secret Village of the Spellcasters
+- Seed of Flame
 - Senju of the Thousand Hands
 - Senri Eye
 - Serpentine Princess
@@ -800,6 +919,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Shadow of Eyes
 - Shadowknight Archfiend
 - Shield Crush
+- Shield Warrior
 - Shinato, King of a Higher Plane
 - Shine Palace
 - Shining Angel
@@ -808,10 +928,12 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Silent Doom
 - Silent Magician LV4
 - Silent Magician LV8
+- Silent Strider
 - Silent Swordsman LV3
 - Silent Swordsman LV5
 - Silent Swordsman LV7
 - Silpheed
+- Sinister Sprocket
 - Sixth Sense
 - Skelengel
 - Skill Drain
@@ -829,6 +951,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Smoke Grenade of the Thief
 - Snipe Hunter
 - Solemn Wishes
+- Sonic Chick
 - Sonic Jammer
 - Sorcerer of Dark Magic
 - Soul Absorption
@@ -841,6 +964,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Soul Rope
 - Soul of Purity and Light
 - Soul-Absorbing Bone Tower
+- Spacegate
 - Spear Cretin
 - Spear Dragon
 - Special Hurricane
@@ -861,12 +985,14 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Spirit of the Pharaoh
 - Spirit's Invitation
 - Spiritual Energy Settle Machine
+- Splendid Venus
 - Spring of Rebirth
 - St. Joan
 - Statue of the Wicked
 - Stealth Bird
 - Stim-Pack
 - Stone Statue of the Aztecs
+- Storm Caller
 - Stray Lambs
 - Strike Ninja
 - Stronghold the Moving Fortress
@@ -886,8 +1012,16 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Sword Hunter
 - Sword of Dark Destruction
 - Sword of Dragon's Soul
+- Sword of Kusanagi
 - Sword of the Soul-Eater
 - Swords of Concealing Light
+- Synchro Boost
+- Synchro Deflector
+- Telekinetic Charging Cell
+- Telekinetic Shocker
+- Telepathic Power
+- Teleport
+- Tempest Magician
 - Temple of the Kings
 - Terraforming
 - Terrorking Archfiend
@@ -924,12 +1058,14 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - The Thing in the Crater
 - The Tricky
 - The Unfriendly Amazon
+- The White Stone of Legend
 - The Wicked Avatar
 - The Wicked Dreadroot
 - The Wicked Eraser
 - The Winged Dragon of Ra
 - The World Tree
 - Theinen the Great Sphinx
+- Thought Ruler Archfiend
 - Thousand Dragon
 - Thousand Energy
 - Threatening Roar
@@ -956,20 +1092,26 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Tornado Bird
 - Total Defense Shogun
 - Tower of Babel
+- Toy Magician
 - Tragedy
 - Trap Dustshoot
 - Trap Hole
 - Trap Jammer
 - Trap of Board Eraser
 - Trap of Darkness
+- Trap of the Imperial Tomb
 - Triangle Ecstasy Spark
 - Triangle Power
 - Tribute Doll
 - Tribute to the Doomed
 - Tricky Spell 4
 - Troop Dragon
+- Turbo Booster
+- Turbo Synchron
+- Turbo Warrior
 - Twin Swords of Flashing Light - Tryce
 - Twin-Headed Thunder Dragon
+- Twin-Shield Defender
 - Two-Pronged Attack
 - Type Zero Magic Crusher
 - Tyrant Dragon
@@ -984,6 +1126,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Ultimate Offering
 - Union Attack
 - Union Rider
+- Unstable Evolution
 - Valkyrion the Magna Warrior
 - Vampire Baby
 - Vampire Genesis
@@ -996,6 +1139,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Viser Des
 - Vorse Raider
 - Waboku
+- Wall of Ivy
 - Wall of Revealing Light
 - Warrior Lady of the Wasteland
 - Watapon
@@ -1014,11 +1158,13 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Y-Dragon Head
 - YZ-Tank Dragon
 - Yamata Dragon
+- Yamato-no-Kami
 - Yellow Gadget
 - Yomi Ship
 - Z-Metal Tank
 - Zera the Mant
 - Zoma the Spirit
+- Zombie Mammoth
 - Zombie Tiger
 - Zombyra the Dark
 
@@ -1421,6 +1567,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Wasteland
 - Water Element
 - Water Girl
+- Water Spirit
 - Waterdragon Fairy
 - Wattkid
 - Weather Control
@@ -1514,6 +1661,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Beta The Magnet Warrior
 - Bickuribox
 - Big Koala
+- Big Piece Golem
 - Big-Tusked Mammoth
 - Black Luster Ritual
 - Black Magic Ritual
@@ -1527,6 +1675,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Blue Medicine
 - Blue-Winged Crown
 - Bokoichi the Freightening Car
+- Book of Eclipse
 - Book of Taiyou
 - Botanical Lion
 - Bottom Dweller
@@ -1558,11 +1707,14 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Cold Wave
 - Collected Power
 - Commencement Dance
+- Comrade Swordsman of Landstar
+- Confusion Chaff
 - Continuous Destruction Punch
 - Contract with Exodia
 - Contract with the Abyss
 - Contract with the Dark Master
 - Convulsion of Nature
+- Copy Plant
 - Copycat
 - Covering Fire
 - Crawling Dragon #2
@@ -1580,6 +1732,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Cyber Falcon
 - Cyber Raider
 - Cyber Saurus
+- Cyber Shark
 - Cyber Soldier of Darkworld
 - D. Tribe
 - D.D. Borderline
@@ -1592,6 +1745,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Dark Designator
 - Dark Factory of Mass Production
 - Dark Jeroid
+- Dark Resonator
 - Dark Room of Nightmare
 - Dark Scorpion Combination
 - Dark Snake Syndrome
@@ -1610,6 +1764,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Desert Sunlight
 - Destroyer Golem
 - Destruction Punch
+- Destructotron
 - Dice Re-Roll
 - Dimensionhole
 - Disappear
@@ -1619,8 +1774,10 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Disturbance Strategy
 - Divine Dragon Ragnarok
 - Don Turtle
+- Doppelganger
 - Dora of Fate
 - Double Coston
+- Double Summon
 - Dragon Zombie
 - Dragon's Gunfire
 - Dragoness the Wicked Knight
@@ -1647,6 +1804,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Energy Drain
 - Enervating Mist
 - Enraged Muka Muka
+- Equip Shot
 - Eradicating Aerosol
 - Eternal Drought
 - Exchange
@@ -1709,10 +1867,12 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Girochin Kuwagata
 - Goblin Fan
 - Goddess with the Third Eye
+- Gonogo
 - Good Goblin Housekeeping
 - Gora Turtle
 - Gora Turtle of Illusion
 - Gorgon's Eye
+- Gozen Match
 - Gradius
 - Grand Tiki Elder
 - Grave Protector
@@ -1770,13 +1930,16 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Insect Soldiers of the Sky
 - Invader from Another Dimension
 - Invasion of Flames
+- Iron Chain Coil
 - Jack's Knight
 - Jade Insect Whistle
 - Javelin Beetle Pact
 - Judge Man
+- Judgment of Thunder
 - Judgment of the Desert
 - Jurassic World
 - Just Desserts
+- Jutte Fighter
 - Kabazauls
 - Kaibaman
 - Kaiser Colosseum
@@ -1811,6 +1974,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Life Absorbing Machine
 - Light of Intervention
 - Lighten the Load
+- Lightwave Tuning
 - Little Chimera
 - Little-Winguard
 - Lonefire Blossom
@@ -1844,6 +2008,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Mausoleum of the Emperor
 - Mavelus
 - Mechanicalchaser
+- Medium Piece Golem
 - Mega Thunderball
 - Melchid the Four-Face Beast
 - Mermaid Knight
@@ -1869,6 +2034,10 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Monster Egg
 - Monstrous Bird
 - Mooyan Curry
+- Morphtronic Datatron
+- Morphtronic Magnen
+- Morphtronic Monitron
+- Morphtronic Radion
 - Mr. Volcano
 - Muka Muka
 - Muko
@@ -1914,6 +2083,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Outstanding Dog Marron
 - Overdrive
 - Overpowering Eye
+- Overworked
 - Owner's Seal
 - Pale Beast
 - Pandemonium Watchbear
@@ -1940,6 +2110,8 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Prohibition
 - Protector of the Sanctuary
 - Protector of the Throne
+- Psychic Rejuvenation
+- Psychokinesis
 - Pumpking the King of Ghosts
 - Punished Eagle
 - Pyramid Energy
@@ -1953,9 +2125,11 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Ray of Hope
 - Ready for Intercepting
 - Reaper of the Cards
+- Recycling Batteries
 - Red Archery Girl
 - Reinforcements
 - Release Restraint
+- Remote Revenge
 - Remove Brainwashing
 - Restructer Revolution
 - Resurrection of Chakra
@@ -1989,6 +2163,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Second Coin Toss
 - Secret Barrel
 - Secret Pass to the Treasures
+- Seed of Deception
 - Seiyaryu
 - Self-Destruct Button
 - Sengenjin
@@ -2010,6 +2185,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Skull Servant
 - Skullbird
 - Sky Scout
+- Small Piece Golem
 - Snake Fang
 - Snakeyashi
 - Solar Flare Dragon
@@ -2023,6 +2199,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Soul Taker
 - Space Mambo
 - Spatial Collapse
+- Speed Warrior
 - Spell Absorption
 - Spell Economics
 - Spell of Pain
@@ -2045,6 +2222,9 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Swift Gaia the Fierce Knight
 - Swordsman from a Distant Land
 - Swordstalker
+- Synch Blast Wave
+- Synch Realm
+- Synchro Strike
 - Tactical Espionage Expert
 - Tailor of the Fickle
 - Tainted Wisdom
@@ -2087,6 +2267,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Thousand Needles
 - Thousand-Eyes Idol
 - Throwstone Unit
+- Tiger Dragon
 - Timeater
 - Toll
 - Tongyo
@@ -2099,7 +2280,9 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Tour of Doom
 - Trakodon
 - Trap Master
+- Treacherous Trap Hole
 - Tri-Horned Dragon
+- Tune Warrior
 - Turtle Oath
 - Tutan Mask
 - Twin-Barrel Dragon
@@ -2117,6 +2300,7 @@ Written by `tools/card_price_tiers.py` (user, Dec 23). A single's price is rando
 - Unity
 - Unshaven Angler
 - Uraby
+- Urgent Tuning
 - Ushi Oni
 - Vampiric Orchis
 - Vengeful Bog Spirit

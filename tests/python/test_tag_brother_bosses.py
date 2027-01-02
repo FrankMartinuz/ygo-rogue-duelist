@@ -35,6 +35,10 @@ def fresh_pair(seed, forced):
         plan = real(run, rng, choose, avoid)
         if not calls and plan:
             plan["opponent"] = forced
+        elif plan and plan["opponent"] in TAG_BOSS_BROTHERS:
+            plan["opponent"] = (
+                YUGI  # seat 1 rolled a brother by itself: pairing must still do it
+            )
         calls.append(run)
         return plan
 

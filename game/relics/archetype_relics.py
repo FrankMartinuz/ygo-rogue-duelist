@@ -99,6 +99,12 @@ DEFINITIONS = [
         "Ritual Monsters and Ritual Spells",
         "Curse of the Masked Beast",
     ),
+    (
+        "synchron_workshop",
+        "Synchron Workshop",
+        "Tuners, Synchro Monsters, and Synchro support cards",
+        "Junk Warrior",
+    ),
 ]
 # The keys of the DEFINITIONS relics.
 NEW_IDS = {x[0] for x in DEFINITIONS}
@@ -964,6 +970,10 @@ def matches(key: str, c):
     if key == "ritual_dagger":
         # TYPE_RITUAL on a monster (1) or a Spell (2).
         return bool(card_type & TYPE_RITUAL and card_type & 3)
+    if key == "synchron_workshop":
+        from synchro_relics import in_workshop
+
+        return in_workshop(c)
     if key == "fusion_chamber":
         # TYPE_FUSION, or support cards and Fusion-related monsters listed by name.
         return bool(card_type & TYPE_FUSION) or name in {
@@ -1152,6 +1162,10 @@ from relics_dec24b import THEMES as _DEC24B_THEMES
 from relics_dec24b import weight as dec24b_weight
 
 CARD_THEMES.update(_DEC24B_THEMES)
+# The Synchro era's relics (synchro_relics.THEMES).
+from synchro_relics import THEMES as _SYNCHRO_THEMES
+
+CARD_THEMES.update(_SYNCHRO_THEMES)
 # Name Changer (Voidmaster94 on itch, user 2026-12-07): relics whose text asks for an archetype ('"Sphinx" monster',
 # "LV monster") and whose duel script checks that set code take every monster once Name Changer adds it, so they are offered
 # and weighted as if the Deck were all members. Relics that need one specific card (Blue-Eyes Radiance's "Blue-Eyes White

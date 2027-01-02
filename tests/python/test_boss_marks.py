@@ -12,6 +12,8 @@ import storage
 
 BOSS_ROUND = 2  # 0-based: the third duel is the first boss
 
+ASTRA_VOSS = 1000  # the Synchro era's duelist (assets/data/synchro-duelists.json)
+
 
 def play(run, won, round_number):
     """Finishes the duel of this round through the game's own finish_duel."""
@@ -103,9 +105,9 @@ def test_two_marks_unlock_a_duelist_in_any_order():
     assert boss_marks.balance(profile) == 1
 
 
-def test_marks_unlock_the_17_duelists_of_the_chain_only():
+def test_marks_unlock_the_17_duelists_of_the_chain_and_astra_only():
     priced = [i for i in content.PLAYABLE_IDS if boss_marks.price(i)]
-    assert priced == list(range(2, 19))
+    assert priced == [*range(2, 19), ASTRA_VOSS]
 
 
 @pytest.mark.parametrize(

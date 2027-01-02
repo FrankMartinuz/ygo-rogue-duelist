@@ -22,6 +22,8 @@ TYPE_TRAP = 0x4
 TYPE_NORMAL = 0x10
 TYPE_EFFECT = 0x20
 TYPE_FUSION = 0x40
+TYPE_TUNER = 0x1000
+TYPE_SYNCHRO = 0x2000
 TYPE_RITUAL = 0x80
 TYPE_SPIRIT = 0x200
 TYPE_UNION = 0x400
@@ -993,6 +995,7 @@ LABELS.update(
         "ninja": "Ninja cards",
         "chaos": "Chaos cards",
         "ojama": "Ojama cards",
+        "synchro": "Synchro cards",
     }
 )
 # Retire arbitrary word buckets; old saves keep their pack and gain a useful theme.
@@ -1835,6 +1838,7 @@ _R_NAMED = frozenset(
         "blueeyes",
         "chaos",
         "ojama",
+        "synchro",
         "amazoness",
         "archfiend",
         "gravekeeper",
@@ -2033,6 +2037,10 @@ def matches(card: Card, key: str):
         return card["name"] in CHAOS_SUPPORT
     if key == "ojama":
         return card["name"] in OJAMA_SUPPORT
+    if key == "synchro":
+        from synchro_relics import in_workshop
+
+        return in_workshop(card)
     if key == "quick_counter":
         return bool(
             (card_type & TYPE_SPELL and card_type & TYPE_QUICKPLAY)
@@ -2551,6 +2559,18 @@ CATEGORY_TIERS = {
             "instant_morph",
         ),
         ("dragon_blood_fusion", "dark_lotus"),
+        (),
+    ),
+    "synchro": (
+        (
+            "synchron_workshop",
+            "engine_revs",
+            "free_gear",
+            "green_light",
+            "double_trail",
+            "burning_exhaust",
+        ),
+        (),
         (),
     ),
     "ritual": (
@@ -3175,6 +3195,16 @@ POLYMERIZATION = 24094653
 POLY_BOOST = 3.0
 POLY_MIN_FUSIONS = 2
 POLY_MIN_CARDS = 5
+
+
+def owns_tuner(runs, by_id) -> bool:
+    """Whether any of these runs has a Tuner in its card pool, so Synchro Monsters are worth offering."""
+    return any(
+        by_id[cid]["data"]["type"] & TYPE_TUNER
+        for run in runs
+        for cid in run.get("pool", [])
+        if cid in by_id
+    )
 
 
 def fusion_support(c):

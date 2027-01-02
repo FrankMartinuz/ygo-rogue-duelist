@@ -205,6 +205,9 @@ export function curseDescription(content, key, level = 0) {
         time_limit:
           'At the start of your opponent\'s first turn, they apply the effect of "Final Countdown" without paying its cost: after 15 turns have passed (counting that turn as the 1st turn), they win the Duel.',
         junk: "At the start of the Duel: Shuffle 10 random cards from the Stinkers pack into your Deck. They are only in your Deck for this Duel.",
+        head_to_head: "Synchro Monsters your opponent controls gain 800 ATK.",
+        handbrake:
+          "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.",
         tribute_payment: "You cannot Tribute Summon or Tribute Set monsters.",
         ashen_droll:
           "You cannot add cards to your hand, except by drawing them, and you cannot draw cards, except for your normal draw (1 card) in your Draw Phase.",
@@ -218,6 +221,8 @@ export function curseDescription(content, key, level = 0) {
 // Boss curse key -> icon name under assets/icons/yugipedia/genres-<name>.png.
 const CURSE_ICONS = {
   blindfold: "flip-effect",
+  head_to_head: "increase-decrease-atk-def",
+  handbrake: "special-summon",
   frailty: "increase-decrease-atk-def",
   hunger: "increase-decrease-atk-def",
   enemy_power: "increase-decrease-atk-def",

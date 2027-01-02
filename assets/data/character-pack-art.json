@@ -272,6 +272,15 @@
       "signature": "Dark Ruler Ha Des",
       "tint": "#587a69",
       "backgroundOpacity": 0.3
+    },
+    {
+      "id": "DRAFT-ASTRA-VOSS",
+      "name": "Astra Voss",
+      "sprite": "astra-voss.png",
+      "card": 44508094,
+      "signature": "Stardust Dragon",
+      "tint": "#9ab5ca",
+      "backgroundOpacity": 0.74
     }
   ]
 }

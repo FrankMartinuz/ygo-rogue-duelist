@@ -1288,6 +1288,12 @@ install_dec24b_relics(artifact)
 from relics_dec27 import install as install_dec27_relics
 
 install_dec27_relics(artifact)
+# The Synchro era's relics and boss curses (synchro_relics.py).
+from synchro_relics import CURSES as _SYNCHRO_CURSES
+from synchro_relics import install as install_synchro_relics
+
+install_synchro_relics(artifact)
+CURSES.update(_SYNCHRO_CURSES)
 # Pure Chaos (user, 2026-12-14): a new effect for the run's Deck after every duel, made of relic blocks (pure_chaos.py).
 import pure_chaos as _pure_chaos
 
@@ -1564,6 +1570,12 @@ for _id in sorted(set(TIER_EXCLUSIVE_OPPONENTS) | set(UC_OPPONENTS)):
             )
         )
 
+# The Synchro era's original duelists (synchro_duelists.py).
+import sys as _sys
+
+from synchro_duelists import install as install_synchro_duelists
+
+install_synchro_duelists(_sys.modules[__name__])
 normalize_pack_references(CHARACTERS)
 # Mods (mod_hooks.py, 2026-12-01): a trusted mod's Python may change characters, packs and relics here.
 import sys as _sys

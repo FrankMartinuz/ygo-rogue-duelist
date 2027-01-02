@@ -72,6 +72,7 @@ def nonstackable_curses(challenge_level=0):
         "time_limit",
         "ashen_droll",
         "blindfold",
+        "handbrake",
     }
     if challenge_level >= 2:
         keys |= {"no_recovery", "fireproof_vest"}
