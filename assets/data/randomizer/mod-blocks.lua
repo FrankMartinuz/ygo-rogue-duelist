@@ -962,6 +962,8 @@ local LATER={end_phase={code=EVENT_PHASE+PHASE_END},
 	opp_standby={code=EVENT_PHASE+PHASE_STANDBY,player=function(tp) return 1-tp end,next=true},
 	your_end={code=EVENT_PHASE+PHASE_END,player=function(tp) return tp end,next=true},
 	opp_end={code=EVENT_PHASE+PHASE_END,player=function(tp) return 1-tp end,next=true},
+	your_nth_end={code=EVENT_PHASE+PHASE_END,player=function(tp) return tp end,next=true,counted=true},
+	opp_nth_end={code=EVENT_PHASE+PHASE_END,player=function(tp) return 1-tp end,next=true,counted=true},
 	turns_later={code=EVENT_PHASE+PHASE_END}}
 --Lets a later action move "this card" (Special Summon it from the GY): only while it stays where it was, except that an
 --activated Spell/Trap first goes to the GY.
@@ -980,6 +982,8 @@ R.Act.do_later={cat=0,op=function(e,tp,eg,ep,ev,re,r,rp,p)
 	e1:SetCode(when.code)
 	e1:SetCountLimit(1)
 	local follow=follow_this_card(e:GetHandler(),e1)
+	--how many of these phases are still to come ("your 2nd End Phase after activation"): the last one runs the actions
+	local left=when.counted and p.turns or 1
 	e1:SetCondition(function()
 		if p.when=='turns_later' then return Duel.GetTurnCount()==made+p.turns end
 		if when.next and Duel.GetTurnCount()==made and Duel.GetCurrentPhase()==made_phase then return false end
@@ -987,6 +991,8 @@ R.Act.do_later={cat=0,op=function(e,tp,eg,ep,ev,re,r,rp,p)
 		return Duel.IsTurnPlayer(when.player(tp)) and (p.when~='opp_turn' or Duel.GetTurnCount()~=made)
 	end)
 	e1:SetOperation(function(se)
+		left=left-1
+		if left>0 then return end
 		local c=se:GetHandler()
 		if c then Duel.Hint(HINT_CARD,0,c:GetOriginalCode()) end
 		follow()
@@ -1696,6 +1702,18 @@ R.Act.each_time={cat=0,op=function(e,tp,eg,ep,ev,re,r,rp,p)
 		for _=1,times do act(se,...) end
 	end)
 end}
+--The hands the block names, without the card that is being used.
+local function named_hands(tp,p,except)
+	local yours=p.who~='opp' and LOCATION_HAND or 0
+	local theirs=p.who~='you' and LOCATION_HAND or 0
+	return Duel.GetFieldGroup(tp,yours,theirs):Filter(function(c) return c~=except and c:IsDiscardable(REASON_EFFECT) end,nil)
+end
+R.Act.discard_whole_hand={cat=CATEGORY_HANDES,
+	check=function(e,tp,eg,ep,ev,re,r,rp,p) return #named_hands(tp,p,e:GetHandler())>0 end,
+	op=function(e,tp,eg,ep,ev,re,r,rp,p)
+		local hands=named_hands(tp,p)
+		return #hands>0 and Duel.SendtoGrave(hands,REASON_EFFECT|REASON_DISCARD) or 0
+	end}
 R.Act.discard_to_draw={cat=CATEGORY_HANDES+CATEGORY_DRAW,
 	check=function(e,tp,eg,ep,ev,re,r,rp,p)
 		return Duel.IsPlayerCanDraw(tp,1+p.extra) and Duel.IsExistingMatchingCard(Card.IsDiscardable,tp,LOCATION_HAND,0,1,e:GetHandler(),REASON_EFFECT)

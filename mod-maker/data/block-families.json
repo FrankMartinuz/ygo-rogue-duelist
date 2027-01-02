@@ -34,7 +34,7 @@
   "": ["hand_wipe_next_draw", "hand_wipe_draw_same", "draw", "draw_per_card", "draw_per_gy_copy_plus", "legacy_yata_draw", "draw_plus_named_faceup", "draw_then_bottomdeck_one", "draw_until", "dragged_down", "return_high_level_draw", "muko_replace_draw", "fiber_reset", "shuffle_hand_draw_same", "activator_may_draw", "opp_draw", "draw_until_seven", "shuffle_opp_hand_draw_two", "shuffle_opp_hand_draw_same", "discard_to_draw", "draw_to_match"]}
 },
 {"id": "hand", "label": "Discard", "section": "use", "start": "discard_opp_n", "menus": {
-  "discard": ["discard_hand", "discard_up_to", "discard_drawn_random_next_standby", "discard_one_each", "opp_discard", "discard_opp_n", "discard_from_opp_hand", "discard_opp", "discard_drawn_card", "thestalos_random_discard"]}
+  "discard": ["discard_hand", "discard_whole_hand", "discard_up_to", "discard_drawn_random_next_standby", "discard_one_each", "opp_discard", "discard_opp_n", "discard_from_opp_hand", "discard_opp", "discard_drawn_card", "thestalos_random_discard"]}
 },
 {"id": "look", "label": "Look at, reveal or excavate cards", "section": "use", "start": "reveal_deck_top", "menus": {
   "": ["exchange_card", "oath_guess", "quiz_swap", "excavate_until", "excavate_cards", "inspect_opp_hand_card", "reveal_deck_top", "inspect_opp_hidden_cards", "reveal_opp_set_all", "reveal_opp_set_all_spell", "reveal_opp_set_spell_traps", "chain_master_steal_monster", "reveal_target", "reveal_opp_set_card", "reveal_and_pick", "hand_stays_revealed"]}

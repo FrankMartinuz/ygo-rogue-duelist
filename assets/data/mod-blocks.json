@@ -1986,7 +1986,7 @@
       },
       "do_later": {
         "label": "Do this later",
-        "text": "[[when!=turns_later: {when}]][[when=turns_later: during the End Phase of the {turns_nth} turn after this one]], {acts}",
+        "text": "[[when=your_nth_end: during your {turns_nth} End Phase after activation]][[when=opp_nth_end: during your opponent's {turns_nth} End Phase after activation]][[when=turns_later: during the End Phase of the {turns_nth} turn after this one]][[when!=your_nth_end|opp_nth_end|turns_later: {when}]], {acts}",
         "relic": true,
         "params": {
           "when": {
@@ -2004,10 +2004,16 @@
               ["opp_standby", "your opponent's next Standby Phase", "during your opponent's next Standby Phase"],
               ["your_end", "your next End Phase", "during your next End Phase"],
               ["opp_end", "your opponent's next End Phase", "during your opponent's next End Phase"],
-              ["turns_later", "the End Phase, N turns later", "the End Phase, N turns later"]
+              ["turns_later", "the End Phase, N turns later", "the End Phase, N turns later"],
+              ["your_nth_end", "your Nth End Phase after activation", "during your {turns_nth} End Phase after activation"],
+              [
+                "opp_nth_end",
+                "your opponent's Nth End Phase after activation",
+                "during your opponent's {turns_nth} End Phase after activation"
+              ]
             ]
           },
-          "turns": {"type": "number", "label": "N turns later", "default": 1, "min": 1, "max": 20},
+          "turns": {"type": "number", "label": "N", "default": 1, "min": 1, "max": 20},
           "acts": {"type": "acts", "label": "do"}
         }
       },
@@ -3102,6 +3108,23 @@
             ]
           },
           "acts": {"type": "acts", "label": "do"}
+        }
+      },
+      "discard_whole_hand": {
+        "label": "A player discards their entire hand",
+        "text": "[[who=you: discard your entire hand]][[who=opp: your opponent discards their entire hand]][[who=both: both players discard their entire hands]]",
+        "relic": true,
+        "params": {
+          "who": {
+            "type": "choice",
+            "label": "who",
+            "default": "opp",
+            "options": [
+              ["you", "you", "you"],
+              ["opp", "your opponent", "your opponent"],
+              ["both", "both players", "both players"]
+            ]
+          }
         }
       },
       "discard_to_draw": {

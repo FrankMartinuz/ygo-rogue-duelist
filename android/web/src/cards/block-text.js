@@ -125,12 +125,16 @@ const normal = (text) =>
       /(damage (?:your opponent|each player)) takes (?=is |becomes )/i,
       "$1 take ",
     )
-    // the language files have one sentence for every place, and a plain number of turns
+    // the language files have one sentence for every place, and a plain number of turns or phases
     .replace(
       /^(the total Level of all) face-up (?=monsters you control)/i,
       "$1 ",
     )
     .replace(/the (\d+)(?:st|nd|rd|th) turn after/i, "turn $1 after")
+    .replace(
+      / (\d+)(?:st|nd|rd|th) End Phase (?=after activation)/i,
+      " End Phase $1 ",
+    )
     .replace(/(Counter)s /g, "$1 ");
 
 class Translator {

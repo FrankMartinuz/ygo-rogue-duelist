@@ -349,11 +349,15 @@ Member`) and Fusion materials by archetype follow the code by themselves; card e
   opponent chooses) or `random`.
 - **Actions inside an effect:** `do_if` (`conds`, `acts`, `else_acts`: "if ..., ... Otherwise, ..."), `do_later`
   (`when`, `acts`; `when` is `end_phase`, `your_next_standby`, `next_standby`, `opp_standby`, `your_turn`, `opp_turn`,
-  `your_end`, `opp_end` or `turns_later` with `turns`: 1 is the next turn's End Phase. "Special Summon this card from
+  `your_end`, `opp_end` or `turns_later` with `turns`: 1 is the next turn's End Phase; `your_nth_end` and `opp_nth_end`
+  count that player's End Phases after activation up to `turns`, this turn's too. "Special Summon this card from
   your GY" works inside it while the card stays in the GY. Older mods have `your_standby`, which still works as before: made
   in your Standby Phase, it happens in that same one), `do_after_paying` (`costs`, `acts`: "you can ..., and if you do, ...") and `reveal_top_card`.
   `"link": "if_done"` on an action writes "and if you do" before it instead of "then", and it only happens when the
   action before it did something.
+- **Whole hands:** `discard_whole_hand` (`who`: `you`, `opp` or `both`). With `do_later`: `{"k": "do_later", "when":
+  "opp_nth_end", "turns": 2, "acts": [{"k": "discard_whole_hand", "who": "opp"}]}` is "during your opponent's 2nd End
+  Phase after activation, your opponent discards their entire hand".
 - **Those cards:** after an action that moves, Summons or destroys cards, the next ones can be about the same cards:
   `move_those` (`to`: `destroy`, `banish`, `hand`, `deck`, `grave`, `summon`), `stats_of_those`, `negate_those`,
   `those_cannot` (`what`: `attack`, `effects`, `position`, `tribute`, `battle`, `destroy`), `lp_by_those`, `per_those`

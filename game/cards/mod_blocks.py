@@ -286,7 +286,10 @@ def _score(piece) -> int:
         amount / AMOUNT_PER_POINT if amount >= SMALLEST_AMOUNT else amount * CARD_SCORE
     )
     points = max(1, min(ACTION_SCORE_MAX, round(points)))
-    return -points if piece.get("k") in _game().SELF_HARM else points
+    hurts = piece.get("k") in _game().SELF_HARM or (
+        piece.get("k") == "discard_whole_hand" and piece.get("who") in ("you", "both")
+    )
+    return -points if hurts else points
 
 
 def engine_piece(piece, as_bits):

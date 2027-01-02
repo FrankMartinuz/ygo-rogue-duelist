@@ -917,12 +917,42 @@ const LATER_CARDS = [
     },
   ),
   once(
+    "c:discard_whole_hand",
+    { k: "c:discard_whole_hand" },
+    {
+      opponent: { hand: [POT, CELTIC] },
+      expect: ({ after }) =>
+        after.opp.hand.length === 0 && has(after.opp.gy, POT),
+    },
+  ),
+  // used on turn 3, so your 2nd End Phase is turn 5's: seen as turn 6 starts
+  once(
+    "c:do_later, your 2nd End Phase",
+    {
+      k: "c:do_later",
+      when: "your_nth_end",
+      turns: 2,
+      acts: [
+        { k: "discard_whole_hand", who: "you" },
+        { ...RECOVER, n: 5000 },
+      ],
+    },
+    {
+      you: { hand: [BLUE_EYES] },
+      until: (e) => e.lp[0] > START || e.turn > 6,
+      expect: ({ after }) =>
+        after.turn === 6 &&
+        after.you.hand.length === 0 &&
+        has(after.you.gy, BLUE_EYES),
+    },
+  ),
+  once(
     "c:discard_to_draw",
     { k: "c:discard_to_draw", n: 1, extra: 1 },
     {
-      you: { hand: [POT] },
+      you: { hand: [BLUE_EYES] },
       expect: ({ after }) =>
-        has(after.you.gy, POT) && after.you.hand.length >= 2,
+        has(after.you.gy, BLUE_EYES) && after.you.hand.length >= 2,
     },
   ),
   once(

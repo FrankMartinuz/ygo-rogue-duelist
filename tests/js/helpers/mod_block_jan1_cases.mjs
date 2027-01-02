@@ -67,6 +67,46 @@ const madeInStandby = (when, turn) => ({
   until: (e) => e.lp[0] > START || e.turn > turn,
   expect: ({ after }) => after.you.lp > START && after.turn === turn,
 });
+// More than the battle damage of the turns until then.
+const GAIN_MUCH = { ...GAIN, n: 5000 };
+// Used on turn 3: `who` loses their hand as their 2nd End Phase after it ends, just before turn `turn`.
+const losesHand = (who, when, turn) => ({
+  name: `do_later [when=${when}], discard_whole_hand [who=${who}]`,
+  effect: {
+    acts: [
+      {
+        k: "do_later",
+        when,
+        turns: 2,
+        acts: [{ k: "discard_whole_hand", who }, GAIN_MUCH],
+      },
+    ],
+  },
+  you: { hand: [TEST_CARD, BLUE_EYES, SOLDIER] },
+  opponent: { hand: [BLUE_EYES, SOLDIER] },
+  until: (e) => e.lp[0] > START || e.turn > turn,
+  expect: ({ after }) => {
+    const [loser, other] =
+      who === "you" ? [after.you, after.opp] : [after.opp, after.you];
+    return (
+      after.turn === turn &&
+      loser.hand.length === 0 &&
+      has(loser.gy, BLUE_EYES) &&
+      has(loser.gy, SOLDIER) &&
+      other.hand.length > 0
+    );
+  },
+});
+// "discard_whole_hand" at once. lost: whose hands are gone.
+const discards = (who, lost) => ({
+  name: `discard_whole_hand [who=${who}], at once`,
+  effect: { acts: [{ k: "discard_whole_hand", who }] },
+  you: { hand: [TEST_CARD, CELTIC] },
+  opponent: { hand: [KURIBOH, TYPHOON] },
+  expect: ({ after }) =>
+    (after.you.hand.length === 0) === lost.includes("you") &&
+    (after.opp.hand.length === 0) === lost.includes("opp"),
+});
 // A monster that, when destroyed, comes back in your next Standby Phase, then destroys all Spells and Traps.
 const phoenix = (name, event, expect) => ({
   name,
@@ -162,6 +202,20 @@ export const discordCases = ({ condition, act, always }) => [
   later("your_end", 4),
   later("opp_end", 5),
   later("turns_later", 6, { turns: 2 }),
+  later("your_nth_end", 4, { turns: 1 }),
+  later("your_nth_end", 6, { turns: 2 }),
+  later("opp_nth_end", 7, { turns: 2, acts: [GAIN_MUCH] }),
+  losesHand("you", "your_nth_end", 6),
+  losesHand("opp", "opp_nth_end", 7),
+  discards("you", ["you"]),
+  discards("opp", ["opp"]),
+  discards("both", ["you", "opp"]),
+  {
+    name: "discard_whole_hand, nothing to discard",
+    effect: { acts: [{ k: "discard_whole_hand", who: "opp" }] },
+    you: { hand: HAND },
+    expect: (r) => r.before.opp.hand.length === 0 && !r.offered,
+  },
   phoenix(
     "do_later, this card comes back from the GY",
     destroyThis,
