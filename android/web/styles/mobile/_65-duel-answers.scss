@@ -520,6 +520,12 @@ $duel: ".duel:not(.cpu-watch):not(#_):not(#_#_)";
       color: palette.$muted;
       text-align: left;
     }
+    /* Room for the button beside the title, so what follows starts below it. */
+    > .view-field-button ~ h3 {
+      min-height: 38px;
+      padding-right: 124px;
+      margin-bottom: 12px;
+    }
     > .view-field-button {
       @include cut.corners(9px);
       position: absolute;

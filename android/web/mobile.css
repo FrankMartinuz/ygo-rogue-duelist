@@ -55262,6 +55262,14 @@ body.toss-animating .lesson-coach {
   color: #bcc2da;
   text-align: left;
 }
+.duel:not(.cpu-watch):not(#_):not(#_#_) .duel-main .prompt {
+  /* Room for the button beside the title, so what follows starts below it. */
+}
+.duel:not(.cpu-watch):not(#_):not(#_#_) .duel-main .prompt > .view-field-button ~ h3 {
+  min-height: 38px;
+  padding-right: 124px;
+  margin-bottom: 12px;
+}
 .duel:not(.cpu-watch):not(#_):not(#_#_) .duel-main .prompt > .view-field-button {
   border-radius: 0;
   clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
