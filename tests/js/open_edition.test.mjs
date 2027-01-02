@@ -1,8 +1,9 @@
 // What an open site adds: the notices, reports on GitHub, the gate without a password and the servers' limits.
+import fs from "node:fs";
 import { expect, test } from "vitest";
 import gate from "../../hosting/gate.mjs";
-import { legalMarkup } from "../../android/web/src/core/legal.js";
-import { ORIGINAL } from "../../android/web/src/core/edition.js";
+import { firstNotice, legalMarkup } from "../../android/web/src/core/legal.js";
+import { EDITION, ORIGINAL } from "../../android/web/src/core/edition.js";
 import { authorServer } from "../../android/web/src/core/servers.js";
 import {
   deviceSummary,
@@ -51,6 +52,16 @@ test("the notices name the owners, the author, the contact and the source", () =
       expect(html).toContain(part);
   }
   expect(legalMarkup("en", { name: "x" }, {})).not.toMatch(/undefined|href=""/);
+});
+
+test("the first opening and the page itself carry this edition's name", () => {
+  for (const language of ["it", "ja"])
+    expect(firstNotice(language).body).toMatch(
+      new RegExp(`${EDITION.name}[^]*Konami`),
+    );
+  const page = fs.readFileSync("android/web/index.html", "utf8");
+  expect(page).toContain(`<title>${EDITION.name}</title>`);
+  expect(page).toContain("not affiliated with Konami");
 });
 
 test("a report opens a filled-in issue in the edition's repository", () => {

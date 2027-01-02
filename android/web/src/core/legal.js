@@ -133,6 +133,21 @@ const TEXTS = {
       `${contact ? `Per far cancellare i dati online scrivi a ${contact}.` : "Qui sarà indicato un contatto per far cancellare i dati online."} I dati sul dispositivo spariscono cancellando i dati del sito nel browser.`,
   },
 };
+// Shown once, the first time the game opens: the heart of the notices, in the same two languages.
+export function firstNotice(language, edition = EDITION) {
+  const lang = language === "it" ? "it" : "en",
+    text = TEXTS[lang];
+  return {
+    title: text.project,
+    body: `<div class="legal-window" data-no-i18n lang="${lang}">${[
+      text.about(escape(edition.name)),
+      text.rights,
+      text.money,
+    ]
+      .map((line) => `<p>${line}</p>`)
+      .join("")}</div>`,
+  };
+}
 // The window's body. data-no-i18n: the text is already in the player's language or in English.
 export function legalMarkup(language, edition = EDITION, build = BUILD) {
   const lang = language === "it" ? "it" : "en",

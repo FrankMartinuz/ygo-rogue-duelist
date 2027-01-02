@@ -19756,6 +19756,12 @@ button.navigation-icon-button > .navigation-icon {
   margin: 8px auto;
 }
 
+.loading-legal {
+  margin: 0;
+  font-size: 13px;
+  color: #bcc2da;
+}
+
 /* Phone landscape: room for the tip panel without scrolling. */
 @media (max-height: 480px) {
   .startup-loading > .game-logo {

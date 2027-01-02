@@ -637,7 +637,7 @@ import {
   watchGithubReports,
 } from "./src/replays/github-report.js";
 import { EDITION } from "./src/core/edition.js";
-import { legalMarkup } from "./src/core/legal.js";
+import { firstNotice, legalMarkup } from "./src/core/legal.js";
 
 import { equippedTarget } from "./src/duel/equip-target.js";
 
@@ -2357,6 +2357,27 @@ async function startRouteScreenCode() {
   addModProblems(await startRouteScreenMods(list));
 }
 
+// The first time the game opens on a device: whose game this isn't (core/legal.js), before any other window.
+const LEGAL_SEEN = "ygo-legal-notice-seen";
+async function showFirstNotice() {
+  try {
+    if (localStorage.getItem(LEGAL_SEEN)) return;
+  } catch {
+    return; // Storage is blocked, so it would come back at every start: the title screen still says it.
+  }
+  const { title, body } = firstNotice(currentLanguage());
+  dialog(
+    title,
+    `${body}<div class="actions">${btn("OK", "close", "", "primary")}${btn("Legal and privacy", "legal")}</div>`,
+    false,
+  );
+  await new Promise((resolve) =>
+    modal.addEventListener("close", resolve, { once: true }),
+  );
+  try {
+    localStorage.setItem(LEGAL_SEEN, "1");
+  } catch {}
+}
 // Shows pending achievement notices from the profile as toasts and clears them in Python.
 async function notices() {
   const list = state.profile.achievement_notices || [];
@@ -21060,6 +21081,8 @@ async function boot() {
       bootRestore?.runSetAside && RUN_SET_ASIDE,
     ])
       if (notice) toast(notice);
+    if (!new URLSearchParams(location.search).has("desktop"))
+      await showFirstNotice();
     await notices();
     document.dispatchEvent(
       new CustomEvent("game-startup-ready", {

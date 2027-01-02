@@ -2,6 +2,7 @@
 // other choice as a tile with an icon. mobile.js draws it (renderTitle) and answers the taps through data-menu; looks in
 // styles/mobile/_57-title-menu.scss.
 import { CITY } from "../campaign/route-lanes.js";
+import { EDITION } from "../core/edition.js";
 
 // Lucide glyphs (assets/CREDITS.md), one per menu entry, with the tile's colour from the palette.
 const ICONS = {
@@ -78,7 +79,7 @@ const SCENE = `<svg class="title-scene" viewBox="-430 -560 860 900" preserveAspe
 
 /** The picture side of the menu: scene, duelist (an image address) and the game's logo. */
 export const titleStageMarkup = (duelist) =>
-  `<div class="title-stage">${SCENE}<img class="title-duelist" src="${duelist}" alt="" draggable="false"><img class="game-logo" src="assets/rogue-duelist-logo.png" alt="Yu-Gi-Oh: Rogue Duelist"></div>`;
+  `<div class="title-stage">${SCENE}<img class="title-duelist" src="${duelist}" alt="" draggable="false"><img class="game-logo" src="assets/rogue-duelist-logo.png" alt="${EDITION.name}"></div>`;
 
 const LARGE = ["continue", "characters"];
 /** Entries that are not tiles: settings is an icon at the top. */
