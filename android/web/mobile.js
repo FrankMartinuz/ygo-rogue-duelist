@@ -637,7 +637,7 @@ import {
   watchGithubReports,
 } from "./src/replays/github-report.js";
 import { EDITION } from "./src/core/edition.js";
-import { legalMarkup } from "./src/core/legal.js";
+import { firstNotice, legalMarkup } from "./src/core/legal.js";
 
 import { equippedTarget } from "./src/duel/equip-target.js";
 
@@ -2365,6 +2365,27 @@ async function startRouteScreenCode() {
   addModProblems(await startRouteScreenMods(list));
 }
 
+// The first time the game opens on a device: whose game this isn't (core/legal.js), before any other window.
+const LEGAL_SEEN = "ygo-legal-notice-seen";
+async function showFirstNotice() {
+  try {
+    if (localStorage.getItem(LEGAL_SEEN)) return;
+  } catch {
+    return; // Storage is blocked, so it would come back at every start: the title screen still says it.
+  }
+  const { title, body } = firstNotice(currentLanguage());
+  dialog(
+    title,
+    `${body}<div class="actions">${btn("OK", "close", "", "primary")}${btn("Legal and privacy", "legal")}</div>`,
+    false,
+  );
+  await new Promise((resolve) =>
+    modal.addEventListener("close", resolve, { once: true }),
+  );
+  try {
+    localStorage.setItem(LEGAL_SEEN, "1");
+  } catch {}
+}
 // Shows pending achievement notices from the profile as toasts and clears them in Python.
 async function notices() {
   const list = state.profile.achievement_notices || [];
@@ -4835,7 +4856,6 @@ function renderTitle() {
             item[4] !== "achievements" &&
             (item[4] !== "duel-bets" ||
               state.profile.shadow_betting_unlocked) &&
-            (item[4] !== "sandbox" || sandboxUnlocked()) &&
             (item[4] !== "continue" || hasSave),
         );
   if (menuPage === "main" && state.profile.gallery_unlocked)
@@ -8211,7 +8231,7 @@ let tutorialPage = 0,
 
 // Draws the How to Play page from content.tutorial, topic tutorialPage (modes/how-to-play.js).
 function renderTutorial() {
-  const unlocked = new Set(sandboxUnlocked() ? ["sandbox"] : []);
+  const unlocked = new Set(["sandbox"]);
   shell(
     "How to play",
     howToPlayMarkup(content.tutorial, tutorialPage, {
@@ -10339,23 +10359,6 @@ async function finishLesson(winner) {
 // Like the tutorial: while one runs, `sandbox` holds the real saved state and state.run is a stand-in that never reaches
 // the backend. No response, result, stat, play time, replay, coin, achievement or cloud save is written.
 let sandbox = null;
-// Unlocked by the first completed (won) run (user, 2026-11-25).
-// The unlock-everything test codes (heartofthecards, touchgrass) open Free Duels too (user testing, 2026-11-25).
-// Any run already won counts, nothing to win again (user, 2026-11-25): the profile's run wins (kept from before Run History
-// existed) or a completed row in Run History, solo or Tag. Easy runs don't unlock anything. `victories` counts duels won,
-// so it is not used.
-function sandboxUnlocked() {
-  const profile = state.profile || {};
-  return (
-    Number(profile.wins) > 0 ||
-    (profile.won_as || []).length > 0 ||
-    (state.history || profile.run_history || []).some(
-      (entry) => entry?.result === "complete" && !entry.easy,
-    ) ||
-    !!profile.unlock_all ||
-    !!profile.testing_all_clears
-  );
-}
 // The CPU decks, their duelists and the relics a Free Duel offers: from content.json, or from the backend without them.
 async function freeDuelCatalog() {
   const hasBundledCPUDecks =
@@ -10394,6 +10397,7 @@ async function openCPUDraft() {
   });
   go("cpu-draft");
 }
+// Open to everyone from the start, without a won run first (2027-01-02).
 // bracket: back from a Free Duels tournament duel, straight to the bracket (sandbox-setup.js openBracket).
 async function openSandbox({ bracket = false } = {}) {
   if (sandbox || lesson || tagUI) return;
@@ -18118,9 +18122,9 @@ async function action(a, el = { dataset: {} }, silent = false) {
     await cpuDraft?.act(a.slice(DRAFT_ACTION.length), el);
     return;
   }
-  // Opens Free Duels once unlocked.
+  // Opens Free Duels.
   if (a === "sandbox") {
-    if (sandboxUnlocked()) await openSandbox();
+    await openSandbox();
     return;
   }
   // Opens the Tag Duel lobby.
@@ -21161,6 +21165,8 @@ async function boot() {
       bootRestore?.runSetAside && RUN_SET_ASIDE,
     ])
       if (notice) toast(notice);
+    if (!new URLSearchParams(location.search).has("desktop"))
+      await showFirstNotice();
     await notices();
     document.dispatchEvent(
       new CustomEvent("game-startup-ready", {

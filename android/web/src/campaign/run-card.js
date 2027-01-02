@@ -2,6 +2,7 @@
 // Stone and crack textures: Poly Haven "Grey Plaster 02" and "Cracked Concrete" (CC0), see assets/CREDITS.md.
 // Easy frame flowers: Microsoft Fluent Emoji "Cherry blossom" and "Blossom" (MIT), see assets/CREDITS.md.
 import { replayVersion } from "../generated/replay-version.js";
+import { EDITION } from "../core/edition.js";
 import { t as tr, currentLocale } from "../core/i18n.js";
 import { saveDeckImage } from "../deck/save-deck-image.js";
 import { curseIconFile } from "../packs/experience-ui.js";
@@ -1812,8 +1813,8 @@ export function runCardName(run, content) {
     result =
       run.stage === "complete" || run.result === "complete" ? "Win" : "Loss";
   return mate == null
-    ? `YGO Rogue Duelist - ${name(run.character)} - ${result}`
-    : `YGO Rogue Duelist - ${name(run.character)} and ${name(mate)} - Tag ${result}`;
+    ? `${EDITION.name} - ${name(run.character)} - ${result}`
+    : `${EDITION.name} - ${name(run.character)} and ${name(mate)} - Tag ${result}`;
 }
 // One entry per duel of a loop from the run timeline, null where not reached. The card and the between-duel run progress
 // strip (run-progress.js) both draw from it. The loop defaults to the latest one recorded.
@@ -1960,7 +1961,7 @@ export function runCardData(
             ? `DUEL RECORD · LOOP ${loop}`
             : "DUEL RECORD",
       footerLeft: time ? `${when} · Run time ${time}` : when,
-      footerRight: `YGO ROGUE DUELIST · v${replayVersion}`,
+      footerRight: `${EDITION.name.toUpperCase()} · v${replayVersion}`,
       textures: {
         backdrop: assetURL("assets/character-select-background.png"),
         stone: assetURL("assets/ui/run-card-stone.jpg"),
@@ -2293,7 +2294,7 @@ export async function copyRunCard(canvas, name) {
       try {
         await navigator.share({
           files: [file],
-          title: "YGO Rogue Duelist run",
+          title: `${EDITION.name} run`,
         });
         return "Shared.";
       } catch (e) {

@@ -2,6 +2,7 @@
 // button with that data-do action, `esc` escapes text for HTML (both passed in by mobile.js).
 // Cloud save screens (2026-10-29): one code to save on your PC, restore by typing it in. The save is encrypted on
 // the device with that code (device-backup.js), so the wording promises only what the design guarantees.
+import { EDITION } from "../core/edition.js";
 import { saveDeckImage } from "../deck/save-deck-image.js";
 import { secretCodeMarkup, copyText } from "../core/secret-code.js";
 
@@ -177,11 +178,7 @@ export async function saveCloudCode(code) {
     context.fillStyle = "#ffffff";
     context.font = "600 40px Georgia,serif";
     context.textAlign = "center";
-    context.fillText(
-      "YGO Rogue Duelist cloud save code",
-      CODE_IMAGE_CENTER,
-      90,
-    );
+    context.fillText(`${EDITION.name} cloud save code`, CODE_IMAGE_CENTER, 90);
     context.fillStyle = "#ffffff";
     context.font = '800 96px "Courier New",monospace';
     context.fillText(code, CODE_IMAGE_CENTER, 230);
@@ -204,13 +201,13 @@ export async function saveCloudCode(code) {
         "image/png",
       ),
     );
-    return saveDeckImage(blob, "YGO Rogue cloud save code");
+    return saveDeckImage(blob, `${EDITION.name} cloud save code`);
   }
-  const text = `YGO Rogue Duelist cloud save code: ${code}\r\n\r\nTo get your save back, open Settings, Saved Data, Restore from code and type it in.\r\nKeep this code private: anyone with it can open your save.\r\n`;
+  const text = `${EDITION.name} cloud save code: ${code}\r\n\r\nTo get your save back, open Settings, Saved Data, Restore from code and type it in.\r\nKeep this code private: anyone with it can open your save.\r\n`;
   const url = URL.createObjectURL(new Blob([text], { type: "text/plain" })),
     link = document.createElement("a");
   link.href = url;
-  link.download = "YGO Rogue cloud save code.txt";
+  link.download = `${EDITION.name} cloud save code.txt`;
   document.body.append(link);
   link.click();
   link.remove();
