@@ -220,9 +220,10 @@ KINDS = ("peddler", "pact", "wager", "contract", "trade", "rest")
 # ---- The roll, with the opponents ----
 
 
-def roll(run: Run, rng: Rng, want: int, free: bool = True) -> bool:
+def roll(run: Run, rng: Rng, want: int, free: bool = True, planned=None) -> bool:
     """Decide whether this screen, drawn with `want` opponents, holds an event; True takes one opponent's lane. The same
-    encounter drawn again keeps the event it had. free: nobody else (a mod, Tag) sets this screen's opponents.
+    encounter drawn again keeps the event it had. free: nobody else (a mod, Tag) sets this screen's opponents. planned: what the
+    run's road (route_map.py) already says, instead of the chance.
     """
     import run_timeline
 
@@ -240,7 +241,7 @@ def roll(run: Run, rng: Rng, want: int, free: bool = True) -> bool:
         or run.get("encore_active")
         or run.get("history_mode") == "tag"
         or log.get("stretch") == _stretch(run)
-        or rng.random() >= CHANCE
+        or (rng.random() >= CHANCE if planned is None else not planned)
     ):
         return False
     kinds = [

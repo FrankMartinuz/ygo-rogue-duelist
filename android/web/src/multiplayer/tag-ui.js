@@ -1126,7 +1126,11 @@ export class TagUI {
       if (theirs !== null)
         badges[theirs] =
           `<i class="sign-lock"><img src="assets/${esc(partner?.sprite || "")}" alt="${partnerName}"></i>`;
-      mountRouteLanes(page, { start: mine, badges });
+      mountRouteLanes(page, {
+        start: mine,
+        badges,
+        rider: `assets/${this.content.characters[run.character]?.sprite || ""}`,
+      });
     }
 
     // Both bosses spin together; after a reroll only the new boss spins.

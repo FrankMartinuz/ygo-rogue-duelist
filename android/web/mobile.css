@@ -46012,31 +46012,31 @@ button.main-action {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
+  container-type: size;
   overflow: hidden;
+  touch-action: pan-x;
+  user-select: none;
   background: #1c1e2b;
 }
-.road-scene .road-picture {
+.road-scene > svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.road-scene .far,
-.road-scene .surface {
+.road-scene .ground,
+.road-scene .far {
   fill: #272a3b;
 }
-.road-scene .near,
-.road-scene .raised {
+.road-scene .near {
   fill: #353950;
 }
 .road-scene .spire-lit {
   fill: #5a4d88;
 }
-.road-scene .spire-dark,
-.road-scene .line {
+.road-scene .spire-dark {
   fill: #4b5070;
 }
-.road-scene .gold,
 .road-scene .tip-lit {
   fill: #f7dfa0;
 }
@@ -46046,125 +46046,295 @@ button.main-action {
 .road-scene .windows {
   fill: #cfbff7;
 }
-.road-scene .black,
-.road-scene .ink {
-  fill: #1c1e2b;
+.road-scene .off {
+  fill: #353950;
+}
+.road-scene .road {
+  fill: #4b5070;
 }
 .road-scene .lit {
-  fill: #3f5684;
-}
-.road-scene .blue {
-  fill: #a9cff9;
-}
-.road-scene .mirror {
-  fill: #bcc2da;
-}
-.road-scene .red {
-  fill: #f9b0b8;
-}
-.road-scene .red-deep {
-  fill: #7b4457;
-}
-.road-scene .action {
-  fill: #ffbf9f;
-}
-.road-scene .action-deep {
   fill: #7a4c46;
 }
+.road-scene .lit-line {
+  fill: #ffbf9f;
+}
+.road-scene .stripe {
+  fill: #353950;
+}
 
-.road-signs {
+/* A stop is centred on its place; --size is its side (route-lanes.js). */
+.road-scene :is(.road-sign, .road-stop):not(#_) {
   position: absolute;
-  top: 8px;
-  left: 50%;
-  display: grid;
-  grid-template-columns: repeat(var(--lane-count), minmax(0, 1fr));
-  gap: 8px;
-  width: min(100% - 28px, 920px);
-  transform: translateX(-50%);
-}
-
-.road-signs > .road-sign.road-sign {
-  border-radius: 0;
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  display: block;
+  width: var(--size);
   min-width: 0;
-  height: 76px;
+  height: var(--size);
   min-height: 0;
-  padding: 2px;
+  padding: 0;
+  overflow: visible;
   color: #f6f4fb;
-  background: #868db0;
+  background: none;
   border: 0;
+  box-shadow: none;
+  transform: translate(-50%, -50%);
 }
-.road-signs > .road-sign.road-sign > span {
+.road-scene :is(.road-sign, .road-stop):not(#_)[hidden] {
+  display: none;
+}
+.road-scene :is(.road-sign, .road-stop):not(#_) {
+  /* Small stops still take a whole finger. */
+}
+.road-scene :is(.road-sign, .road-stop):not(#_)::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (var(--size) - 40px) / 2);
+  background: none;
+}
+.road-scene :is(.road-sign, .road-stop):not(#_) > span {
   border-radius: 0;
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
+  clip-path: polygon(calc(var(--size) * 0.2) 0, 100% 0, 100% calc(100% - calc(var(--size) * 0.2)), calc(100% - calc(var(--size) * 0.2)) 100%, 0 100%, 0 calc(var(--size) * 0.2));
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
-  padding: 0 6px;
+  overflow: hidden;
+  font-size: calc(var(--size) * 0.55);
+  font-weight: 700;
+  line-height: 1;
+  background: #4b5070;
+}
+.road-scene :is(.road-sign, .road-stop):not(#_) > span > img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+.road-scene :is(.road-sign, .road-stop):not(#_) > span > .sign-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.road-scene .road-sign:not(#_) > span {
+  background: #868db0;
+}
+.road-scene .road-sign:not(#_) > span::before {
+  border-radius: 0;
+  clip-path: polygon(calc(var(--size) * 0.2) 0, 100% 0, 100% calc(100% - calc(var(--size) * 0.2)), calc(100% - calc(var(--size) * 0.2)) 100%, 0 100%, 0 calc(var(--size) * 0.2));
+  content: "";
+  position: absolute;
+  inset: 3px;
   background: #272a3b;
 }
-.road-signs > .road-sign.road-sign img {
-  width: 26px;
-  height: 26px;
+.road-scene .road-sign:not(#_) > span > img {
+  position: relative;
 }
-.road-signs > .road-sign.road-sign b {
-  display: -webkit-box;
-  max-width: 100%;
+.road-scene .road-sign:not(#_) > span > .sign-portrait {
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+}
+.road-scene .road-sign:not(#_) > span > .sign-portrait + .sign-icon {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 38%;
+  height: 38%;
+  background: #272a3b;
+}
+.road-scene .road-sign:not(#_) > b {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  display: none;
+  max-width: calc(var(--size) + 26px);
+  padding: 2px 6px;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
-  overflow-wrap: break-word;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #272a3b;
+  transform: translateX(-50%);
 }
-.road-signs > .road-sign.road-sign[aria-pressed=true], .road-signs > .road-sign.road-sign[aria-pressed=true] > span {
+.road-scene .road-sign:not(#_).event-stop > span {
+  background: #f7dfa0;
+}
+.road-scene .road-sign:not(#_)[aria-pressed=true] > span, .road-scene .road-sign:not(#_)[aria-pressed=true] > span::before {
+  background: #ffbf9f;
+}
+.road-scene .road-sign:not(#_)[aria-pressed=true] > b {
   color: #33201c;
   background: #ffbf9f;
 }
 
-.road-rival {
-  position: absolute;
-  cursor: pointer;
-  transform: translateX(-50%);
-}
-.road-rival > img {
+.road-scene.with-names .road-sign:not(#_) > b,
+.road-scene .event-stop:not(#_) > b {
   display: block;
-  width: 78%;
-  margin: 0 auto;
 }
-.road-rival > .rival-bike {
-  position: absolute;
-  bottom: -14%;
-  left: 0;
-  width: 100%;
+
+.road-scene .road-stop:not(#_).boss > span {
+  background: #7b4457;
 }
-.road-rival.hidden-rival {
-  padding: 3px;
-  background: #868db0;
+.road-scene .road-stop:not(#_).event > span {
+  color: #1c1e2b;
+  background: #f7dfa0;
 }
-.road-rival.hidden-rival > img {
-  width: 100%;
+.road-scene .road-stop:not(#_).shop > span {
+  background: #353950;
 }
-.road-rival.hidden-rival.picked {
-  background: #ffbf9f;
+.road-scene .road-stop:not(#_).off > span {
+  color: #868db0;
+  background: #353950;
+}
+.road-scene .road-stop:not(#_).off > span > img {
+  filter: brightness(0.5);
 }
 
 .own-bike {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: min(68.7%, 440px);
-  max-height: 34%;
+  height: var(--tall);
   pointer-events: none;
+  transform: translate(-50%, -94%);
+}
+.own-bike > svg {
+  display: none;
+  width: auto;
+  height: 100%;
+}
+.own-bike[data-pose=left] > [data-pose=left] {
+  display: block;
+}
+.own-bike[data-pose=ahead] > [data-pose=ahead] {
+  display: block;
+}
+.own-bike[data-pose=right] > [data-pose=right] {
+  display: block;
+}
+.own-bike .ink {
+  fill: #1c1e2b;
+}
+.own-bike .surface {
+  fill: #272a3b;
+}
+.own-bike .raised {
+  fill: #353950;
+}
+.own-bike .line {
+  fill: #4b5070;
+}
+.own-bike .edge {
+  fill: #868db0;
+}
+.own-bike .muted {
+  fill: #bcc2da;
+}
+.own-bike .text {
+  fill: #f6f4fb;
+}
+.own-bike .blue {
+  fill: #a9cff9;
+}
+.own-bike .blue-deep {
+  fill: #3f5684;
+}
+.own-bike .gold {
+  fill: #f7dfa0;
+}
+.own-bike .action {
+  fill: #ffbf9f;
+}
+.own-bike .paint {
+  fill: #f9b0b8;
+}
+.own-bike .paint-deep {
+  fill: #7b4457;
+}
+.own-bike {
+  /* The duelist's own colour. */
+}
+.own-bike[data-tone=gold] .paint {
+  fill: #f7dfa0;
+}
+.own-bike[data-tone=gold] .paint-deep {
+  fill: #6b5a3d;
+}
+.own-bike[data-tone=green] .paint {
+  fill: #b2e5c4;
+}
+.own-bike[data-tone=green] .paint-deep {
+  fill: #3c6555;
+}
+.own-bike[data-tone=blue] .paint {
+  fill: #a9cff9;
+}
+.own-bike[data-tone=blue] .paint-deep {
+  fill: #3f5684;
+}
+.own-bike[data-tone=purple] .paint {
+  fill: #cfbff7;
+}
+.own-bike[data-tone=purple] .paint-deep {
+  fill: #5a4d88;
+}
+
+.road-note {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 120;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 8px 14px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  background: #4b5070;
   transform: translateX(-50%);
 }
 
+.road-look {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 110;
+  display: grid;
+  gap: 8px;
+}
+.road-look > button:not(#_) {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  font-size: 15px;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+}
+.road-look > button:not(#_)[hidden] {
+  display: none;
+}
+
+/* Small phones: the road keeps its height and the page scrolls. */
+@media (max-width: 650px) and (orientation: portrait) {
+  .route-page.route-page {
+    overflow: hidden auto;
+  }
+  .road-scene {
+    flex: 1 0 auto;
+    height: 0;
+    min-height: 270px;
+  }
+}
 /* ---- The picked opponent ---- */
 .mystery-name {
   display: none;
@@ -46580,19 +46750,9 @@ button.main-action {
   .route-page.route-page .run-strip {
     padding: 0 32px 12px;
   }
-  .road-signs {
-    top: 18px;
-    gap: 20px;
-  }
-  .road-signs > .road-sign.road-sign {
-    height: 100px;
-  }
-  .road-signs > .road-sign.road-sign img {
-    width: 32px;
-    height: 32px;
-  }
-  .road-signs > .road-sign.road-sign b {
-    font-size: 18px;
+  .road-scene .road-sign:not(#_) > b {
+    max-width: calc(var(--size) + 90px);
+    font-size: 15px;
   }
   .route-page .routes.route-lanes:not(#_) {
     padding: 24px 32px !important;
@@ -46722,20 +46882,6 @@ button.main-action {
   .route-page.route-page > header {
     padding: 6px 16px 2px;
   }
-  .road-signs > .road-sign.road-sign {
-    height: 52px;
-  }
-  .road-signs > .road-sign.road-sign > span {
-    gap: 2px;
-  }
-  .road-signs > .road-sign.road-sign img {
-    width: 20px;
-    height: 20px;
-  }
-  .road-signs > .road-sign.road-sign b {
-    font-size: 11px;
-    -webkit-line-clamp: 1;
-  }
   .route-page .routes.route-lanes:not(#_) {
     padding: 8px 16px !important;
     overflow: hidden auto;
@@ -46745,12 +46891,6 @@ button.main-action {
   }
   .route-page .routes.route-lanes:not(#_) > .opponent > button.primary {
     min-height: 48px !important;
-  }
-}
-/* Four or five signs on a narrow road keep their icon; the name stands below the road. */
-@media (max-width: 650px), (orientation: landscape) and (max-height: 500px) {
-  .road-scene:has(.road-sign:nth-child(4)) .road-sign b {
-    display: none;
   }
 }
 /* ==== Flat look ====
@@ -65757,17 +65897,15 @@ dialog:is(.cde-picker, .cde-name, .cde-export):not(#_) .cde-tier-picker {
 .route-page.tag-page:not(#_) {
   /* ---- Who picked an opponent, on the sign ---- */
 }
-.route-page.tag-page:not(#_) .road-sign.road-sign {
-  position: relative;
-}
 .route-page.tag-page:not(#_) .road-sign > .sign-lock {
   position: absolute;
   top: 0;
   right: 0;
+  z-index: 2;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: min(28px, var(--size) * 0.42);
+  height: min(28px, var(--size) * 0.42);
   font-size: 16px;
   font-style: normal;
   font-weight: 700;
@@ -65847,12 +65985,6 @@ dialog:is(.cde-picker, .cde-name, .cde-export):not(#_) .cde-tier-picker {
 }
 .route-page.tag-page:not(#_) .routes.route-lanes:not(#_) {
   padding-bottom: 16px !important;
-}
-.route-page.tag-page:not(#_) {
-  /* Two bosses: their portraits stand on the road, so the panel starts with the name. */
-}
-.route-page.tag-page:not(#_).boss-page .road-signs {
-  width: min(100% - 28px, 560px);
 }
 @media (min-width: 1200px) and (min-height: 501px) {
   .route-page.tag-page:not(#_) > .tag-lock-in {

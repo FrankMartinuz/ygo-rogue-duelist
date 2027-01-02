@@ -47758,5 +47758,35 @@
   "en": "Both",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Look further ahead",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Back to the bike",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "An event waits on this road",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Shop after the duel",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

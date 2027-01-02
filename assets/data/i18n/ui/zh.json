@@ -8357,5 +8357,10 @@
  "Where the phases and the Battle and End turn buttons are.": "阶段以及战斗和结束回合按钮的位置。",
  "On the right": "右侧",
  "In the center": "中央",
- "Both": "两者"
+ "Both": "两者",
+ "Look further ahead": "查看更远的路",
+ "Back to the bike": "回到摩托车",
+ "An event waits on this road": "这条路上有一个事件",
+ "Shop after the duel": "决斗后的商店",
+ "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "每块路牌都是你接下来可以挑战的决斗者，并显示获胜后商店会带来什么。你的选择决定之后能到达哪些路牌。拖动道路可以查看更远处。"
 }

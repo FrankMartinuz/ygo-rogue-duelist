@@ -148,7 +148,12 @@
   "Where the phases and the Battle and End turn buttons are.": "مكان المراحل وزري المعركة وإنهاء الدور.",
   "On the right": "على اليمين",
   "In the center": "في الوسط",
-  "Both": "كلاهما"
+  "Both": "كلاهما",
+  "Look further ahead": "انظر إلى الأمام أكثر",
+  "Back to the bike": "العودة إلى الدراجة",
+  "An event waits on this road": "حدث ينتظر على هذا الطريق",
+  "Shop after the duel": "المتجر بعد المبارزة",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "كل لافتة هي مبارز يمكنك مواجهته الآن، مع ما يجلبه الفوز إلى المتجر. اختيارك يحدد اللافتات التي يمكنك الوصول إليها لاحقًا. اسحب الطريق لتنظر إلى الأمام أكثر."
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -299,7 +304,12 @@
   "Where the phases and the Battle and End turn buttons are.": "Wo die Phasen und die Tasten für Battle und Zugende stehen.",
   "On the right": "Rechts",
   "In the center": "In der Mitte",
-  "Both": "Beides"
+  "Both": "Beides",
+  "Look further ahead": "Weiter vorausschauen",
+  "Back to the bike": "Zurück zum Motorrad",
+  "An event waits on this road": "Auf dieser Straße wartet ein Ereignis",
+  "Shop after the duel": "Shop nach dem Duell",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Jedes Schild ist ein Duellant, gegen den du als Nächstes antreten kannst, und zeigt, was der Sieg in den Shop bringt. Deine Wahl bestimmt, welche Schilder du danach erreichst. Ziehe die Straße, um weiter vorauszuschauen."
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -450,7 +460,12 @@
   "Where the phases and the Battle and End turn buttons are.": "Dónde están las fases y los botones de Batalla y Terminar turno.",
   "On the right": "A la derecha",
   "In the center": "En el centro",
-  "Both": "Ambos"
+  "Both": "Ambos",
+  "Look further ahead": "Mirar más adelante",
+  "Back to the bike": "Volver a la moto",
+  "An event waits on this road": "En este camino espera un evento",
+  "Shop after the duel": "Tienda después del duelo",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Cada señal es un duelista al que puedes enfrentarte ahora, con lo que la victoria trae a la tienda. El que elijas decide qué señales podrás alcanzar después. Arrastra el camino para mirar más adelante."
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -601,7 +616,12 @@
   "Where the phases and the Battle and End turn buttons are.": "Où se trouvent les phases et les boutons Battle et Fin du tour.",
   "On the right": "À droite",
   "In the center": "Au centre",
-  "Both": "Les deux"
+  "Both": "Les deux",
+  "Look further ahead": "Regarder plus loin",
+  "Back to the bike": "Revenir à la moto",
+  "An event waits on this road": "Un événement attend sur cette route",
+  "Shop after the duel": "Boutique après le duel",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Chaque panneau est un duelliste que tu peux affronter maintenant, avec ce que la victoire apporte à la boutique. Ton choix décide des panneaux accessibles ensuite. Fais glisser la route pour regarder plus loin."
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -752,7 +772,12 @@
   "Where the phases and the Battle and End turn buttons are.": "Letak fase serta tombol Battle dan Akhiri giliran.",
   "On the right": "Di kanan",
   "In the center": "Di tengah",
-  "Both": "Keduanya"
+  "Both": "Keduanya",
+  "Look further ahead": "Lihat lebih jauh",
+  "Back to the bike": "Kembali ke motor",
+  "An event waits on this road": "Ada peristiwa di jalan ini",
+  "Shop after the duel": "Toko setelah duel",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Setiap papan adalah duelist yang bisa kamu lawan sekarang, beserta apa yang dibawa kemenangan ke toko. Pilihanmu menentukan papan mana yang bisa dicapai setelahnya. Seret jalan untuk melihat lebih jauh."
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -903,7 +928,12 @@
   "Where the phases and the Battle and End turn buttons are.": "Dove stanno le fasi e i pulsanti Battaglia e Termina il turno.",
   "On the right": "A destra",
   "In the center": "Al centro",
-  "Both": "Entrambe"
+  "Both": "Entrambe",
+  "Look further ahead": "Guarda più avanti",
+  "Back to the bike": "Torna alla moto",
+  "An event waits on this road": "Su questa strada c'è un evento",
+  "Shop after the duel": "Negozio dopo il duello",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Ogni cartello è un duellante che puoi affrontare ora, con ciò che la vittoria porta nel negozio. Quello che scegli decide quali cartelli potrai raggiungere dopo. Trascina la strada per guardare più avanti."
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -1054,7 +1084,12 @@
   "Where the phases and the Battle and End turn buttons are.": "フェイズと、バトル・ターン終了ボタンの位置。",
   "On the right": "右側",
   "In the center": "中央",
-  "Both": "両方"
+  "Both": "両方",
+  "Look further ahead": "さらに先を見る",
+  "Back to the bike": "バイクに戻る",
+  "An event waits on this road": "この道にはイベントがあります",
+  "Shop after the duel": "デュエル後のショップ",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "看板はそれぞれ次に戦えるデュエリストで、勝つとショップに何が並ぶかを示します。選んだ相手によって、その先で進める看板が決まります。道をドラッグするとさらに先を見られます。"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -1205,7 +1240,12 @@
   "Where the phases and the Battle and End turn buttons are.": "페이즈와 배틀, 턴 종료 버튼의 위치입니다.",
   "On the right": "오른쪽",
   "In the center": "가운데",
-  "Both": "둘 다"
+  "Both": "둘 다",
+  "Look further ahead": "더 앞을 보기",
+  "Back to the bike": "바이크로 돌아가기",
+  "An event waits on this road": "이 길에는 이벤트가 있습니다",
+  "Shop after the duel": "듀얼 후 상점",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "각 표지판은 다음에 싸울 수 있는 듀얼리스트이며, 승리하면 상점에 무엇이 들어오는지 보여줍니다. 선택한 상대에 따라 그다음에 갈 수 있는 표지판이 정해집니다. 길을 드래그하면 더 앞을 볼 수 있습니다."
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1356,7 +1396,12 @@
   "Where the phases and the Battle and End turn buttons are.": "Onde ficam as fases e os botões Batalha e Encerrar turno.",
   "On the right": "À direita",
   "In the center": "No centro",
-  "Both": "Ambos"
+  "Both": "Ambos",
+  "Look further ahead": "Olhar mais à frente",
+  "Back to the bike": "Voltar à moto",
+  "An event waits on this road": "Um evento espera nesta estrada",
+  "Shop after the duel": "Loja depois do duelo",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Cada placa é um duelista que você pode enfrentar agora, com o que a vitória traz para a loja. A sua escolha decide quais placas você poderá alcançar depois. Arraste a estrada para olhar mais à frente."
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1507,7 +1552,12 @@
   "Where the phases and the Battle and End turn buttons are.": "Aşamaların, Savaş ve Turu bitir düğmelerinin yeri.",
   "On the right": "Sağda",
   "In the center": "Ortada",
-  "Both": "İkisi de"
+  "Both": "İkisi de",
+  "Look further ahead": "Daha ileriye bak",
+  "Back to the bike": "Motosiklete dön",
+  "An event waits on this road": "Bu yolda bir olay bekliyor",
+  "Shop after the duel": "Düellodan sonra mağaza",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "Her tabela şimdi karşılaşabileceğin bir düellocudur ve galibiyetin mağazaya ne getireceğini gösterir. Seçimin, sonra hangi tabelalara ulaşabileceğini belirler. Daha ileriye bakmak için yolu sürükle."
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1658,7 +1708,12 @@
   "Where the phases and the Battle and End turn buttons are.": "阶段以及战斗和结束回合按钮的位置。",
   "On the right": "右侧",
   "In the center": "中央",
-  "Both": "两者"
+  "Both": "两者",
+  "Look further ahead": "查看更远的路",
+  "Back to the bike": "回到摩托车",
+  "An event waits on this road": "这条路上有一个事件",
+  "Shop after the duel": "决斗后的商店",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "每块路牌都是你接下来可以挑战的决斗者，并显示获胜后商店会带来什么。你的选择决定之后能到达哪些路牌。拖动道路可以查看更远处。"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1809,6 +1864,11 @@
   "Where the phases and the Battle and End turn buttons are.": "階段以及戰鬥和結束回合按鈕的位置。",
   "On the right": "右側",
   "In the center": "中央",
-  "Both": "兩者"
+  "Both": "兩者",
+  "Look further ahead": "查看更遠的路",
+  "Back to the bike": "回到機車",
+  "An event waits on this road": "這條路上有一個事件",
+  "Shop after the duel": "決鬥後的商店",
+  "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.": "每塊路牌都是你接下來可以挑戰的決鬥者，並顯示獲勝後商店會帶來什麼。你的選擇決定之後能到達哪些路牌。拖動道路可以查看更遠處。"
  }
 }

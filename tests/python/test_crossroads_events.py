@@ -26,6 +26,12 @@ def priced_relics(run, count):
     ]
 
 
+def fresh(run, rng=random):
+    """The run's screen drawn from nothing: its road (route_map.py) is laid again."""
+    run.pop("road", None)
+    g.routes(run, rng)
+
+
 def run_at(rd=1, level=0, gold=100):
     run = g.new_run(YUGI, random.Random(5), level=level)
     # A pool larger than the deck, with few copies of each card.
@@ -33,8 +39,8 @@ def run_at(rd=1, level=0, gold=100):
     run["pool"] += [cid for cid in spare if cid not in run["pool"]]
     g.auto_deck(run)
     run.update(round=rd, stage="shop", gold=gold, lp=5000)
-    run.pop("crossroads", None)
-    run.pop("crossroads_log", None)
+    for key in ("crossroads", "crossroads_log", "road"):
+        run.pop(key, None)
     return run
 
 
@@ -44,7 +50,7 @@ def with_event(kind, monkeypatch, **kw):
     if kind == "trade":
         run["artifacts"] += priced_relics(run, 2)
     for seed in range(200):
-        g.routes(run, random.Random(seed))
+        fresh(run, random.Random(seed))
         if run.get("crossroads"):
             return run
     raise AssertionError("no event")
@@ -81,7 +87,7 @@ def clear_choices(run):
 def test_never_before_the_first_duel_or_a_boss(rd):
     run = run_at(rd)
     for seed in range(60):
-        g.routes(run, random.Random(seed))
+        fresh(run, random.Random(seed))
         assert not run.get("crossroads")
 
 
@@ -89,7 +95,7 @@ def test_an_event_leaves_at_least_two_opponents():
     found = 0
     for seed in range(200):
         run = run_at()
-        g.routes(run, random.Random(seed))
+        fresh(run, random.Random(seed))
         if run.get("crossroads"):
             found += 1
             assert len(run["routes"]) >= 2
@@ -100,15 +106,14 @@ def test_an_event_leaves_at_least_two_opponents():
 def test_one_event_between_two_bosses():
     run = run_at(3)
     while not run.get("crossroads"):
-        g.routes(run)
+        fresh(run)
     run["round"] = 4
     for seed in range(60):
-        g.routes(run, random.Random(seed))
+        fresh(run, random.Random(seed))
         assert not run.get("crossroads")
     run["round"] = 6
     assert any(
-        g.routes(run, random.Random(seed)) or run.get("crossroads")
-        for seed in range(60)
+        fresh(run, random.Random(seed)) or run.get("crossroads") for seed in range(60)
     )
 
 
@@ -116,7 +121,7 @@ def test_the_same_encounter_keeps_its_event(monkeypatch):
     run = with_event("wager", monkeypatch)
     before = dict(run["crossroads"])
     for seed in range(20):
-        g.routes(run, random.Random(seed))
+        fresh(run, random.Random(seed))
         assert run["crossroads"] == before
 
 
@@ -124,7 +129,7 @@ def test_no_events_where_a_mod_sets_the_opponents(monkeypatch):
     run = run_at()
     monkeypatch.setattr(mod_hooks, "route_screen", lambda run, boss: {"count": 5})
     for seed in range(40):
-        g.routes(run, random.Random(seed))
+        fresh(run, random.Random(seed))
         assert not run.get("crossroads") and len(run["routes"]) == 5
 
 
@@ -133,7 +138,7 @@ def test_the_relicless_level_only_meets_pact_wager_and_rest():
     for seed in range(150):
         run = run_at(level=0)
         run.update(challenge_level=-1, artifacts=[])
-        g.routes(run, random.Random(seed))
+        fresh(run, random.Random(seed))
         if run.get("crossroads"):
             seen.add(run["crossroads"]["kind"])
     assert seen == {"pact", "wager", "rest"}
@@ -156,7 +161,7 @@ def test_the_duels_before_each_boss_stay_the_same(take):
         run = run_at(0)
         run["stage"] = "draft"
         random.seed(seed)
-        g.routes(run)
+        fresh(run)
         duels, bosses = 0, []
         while run["stage"] != "complete":
             run.update(gold=500, lp=5000)

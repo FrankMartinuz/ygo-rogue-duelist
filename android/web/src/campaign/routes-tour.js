@@ -6,9 +6,9 @@ import { createScreenTour } from "../shop/shop-tour.js";
 
 const STEPS = [
   {
-    part: ".road-signs",
+    part: ".road-scene",
     title: "Choose your opponent",
-    text: "These are the duelists you can fight next. Pick one of them: each one offers different rewards.",
+    text: "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.",
   },
   {
     part: ".routes .opponent .encounter-mystery",

@@ -714,6 +714,10 @@ def install(g) -> None:
             # 2026-11-27: two rows showed none) gets them now.
             if r["stage"] != "duel" and shop_rewards.fill_route_relics(r, random):
                 save(r)
+            import route_map
+
+            if route_map.ensure(r, random, route_choices):
+                save(r)
             # Discord Dec 11 (totoye): a single from a mod that is now off is not in the card pool (sold or not: the shop screen
             # draws sold ones too); restock instead of failing to start.
             if r["stage"] == "shop" and (
@@ -938,15 +942,29 @@ def install(g) -> None:
         import mod_hooks
 
         screen = mod_hooks.route_screen(run, boss)
-        want = screen.get("count") or offered or route_count.draw(run, rng, boss)
         forced = [] if exclude else _forced_opponents(run)
+        # The road (route_map.py) already holds how many opponents this screen has, and often who they are.
+        import route_map
+
+        road = (
+            None if offered or forced or exclude or boss else route_map.plan(run, rng)
+        )
+        want = (
+            screen.get("count")
+            or offered
+            or (road and road["count"] + road["event"])
+            or route_count.draw(run, rng, boss)
+        )
         # An event (crossroads_events.py) takes one opponent's lane, never where a mod or Tag sets the opponents.
         free = not (
             offered or forced or screen.get("count") or route_count.modded(run, boss)
         )
-        if crossroads_events.roll(run, rng, want, free):
+        if crossroads_events.roll(run, rng, want, free, road and road["event"]):
             want -= 1
-        if boss and plan and not exclude and not forced:
+        met = road and road["nodes"]
+        if met:
+            run["routes"] = [node["opponent"] for node in met]
+        elif boss and plan and not exclude and not forced:
             run["routes"] = [plan["opponent"]]
         else:
             choices = route_choices(
@@ -991,8 +1009,10 @@ def install(g) -> None:
         import fallen_collectors
 
         fallen_collectors.add_route(run, rng)
-        run["route_rewards"] = shop_rewards.route_rewards(
-            run["routes"], rng, storage.profile(), run
+        run["route_rewards"] = (
+            route_map.rewards(run, met, rng)
+            if met
+            else shop_rewards.route_rewards(run["routes"], rng, storage.profile(), run)
         )
         mod_hooks.apply_route_rewards(run, screen)
         # Curses per boss: 1 for the first boss, 2 for the second, 3 after that (Challenge Level 6 and up always gives 1).
@@ -1053,6 +1073,8 @@ def install(g) -> None:
         else:
             boss_preview.ensure_curses(run, rng, boss_curse_block)
         crossroads_events.settle(run, rng, boss_curse_block)
+        if not offered:
+            route_map.settle(run, rng, route_choices)
         run["reward_rules"] = 5
         run["revealed_opponents"] = list(run["routes"]) if screen.get("reveal") else []
         # A trusted mod's code/python/hooks.py on_routes(run, rng): change the screen's opponents, rewards and reveals.
