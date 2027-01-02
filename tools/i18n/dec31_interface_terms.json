@@ -148,7 +148,15 @@
   "Where the phases and the Battle and End turn buttons are.": "مكان المراحل وزري المعركة وإنهاء الدور.",
   "On the right": "على اليمين",
   "In the center": "في الوسط",
-  "Both": "كلاهما"
+  "Both": "كلاهما",
+  "Legal and privacy": "الإشعارات القانونية والخصوصية",
+  "Unofficial fan project, not affiliated with Konami": "مشروع معجبين غير رسمي ولا علاقة له بشركة كونامي",
+  "Report a problem": "الإبلاغ عن مشكلة",
+  "Opens a report on GitHub, already filled in": "يفتح بلاغًا جاهزًا على GitHub",
+  "Report on GitHub": "الإبلاغ على GitHub",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "البلاغات على GitHub علنية وتتطلب حساب GitHub. يمكنك قراءتها هناك قبل الإرسال.",
+  "Players' chat": "دردشة اللاعبين",
+  "The server can't take new saves today. Try again tomorrow.": "لا يمكن للخادم قبول عمليات حفظ جديدة اليوم. حاول مرة أخرى غدًا."
  },
  "de": {
   "{0} / {1} revealed": "{0} / {1} aufgedeckt",
@@ -299,7 +307,15 @@
   "Where the phases and the Battle and End turn buttons are.": "Wo die Phasen und die Tasten für Battle und Zugende stehen.",
   "On the right": "Rechts",
   "In the center": "In der Mitte",
-  "Both": "Beides"
+  "Both": "Beides",
+  "Legal and privacy": "Rechtliches und Datenschutz",
+  "Unofficial fan project, not affiliated with Konami": "Inoffizielles Fanprojekt, nicht mit Konami verbunden",
+  "Report a problem": "Problem melden",
+  "Opens a report on GitHub, already filled in": "Öffnet eine bereits ausgefüllte Meldung auf GitHub",
+  "Report on GitHub": "Auf GitHub melden",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Meldungen auf GitHub sind öffentlich und erfordern ein GitHub-Konto. Du kannst sie dort vor dem Senden lesen.",
+  "Players' chat": "Spieler-Chat",
+  "The server can't take new saves today. Try again tomorrow.": "Der Server kann heute keine neuen Spielstände annehmen. Versuche es morgen erneut."
  },
  "es": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -450,7 +466,15 @@
   "Where the phases and the Battle and End turn buttons are.": "Dónde están las fases y los botones de Batalla y Terminar turno.",
   "On the right": "A la derecha",
   "In the center": "En el centro",
-  "Both": "Ambos"
+  "Both": "Ambos",
+  "Legal and privacy": "Aviso legal y privacidad",
+  "Unofficial fan project, not affiliated with Konami": "Proyecto de fans no oficial, sin relación con Konami",
+  "Report a problem": "Informar de un problema",
+  "Opens a report on GitHub, already filled in": "Abre un informe en GitHub, ya rellenado",
+  "Report on GitHub": "Informar en GitHub",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Los informes en GitHub son públicos y requieren una cuenta de GitHub. Puedes leerlos allí antes de enviarlos.",
+  "Players' chat": "Chat de jugadores",
+  "The server can't take new saves today. Try again tomorrow.": "El servidor no puede aceptar más partidas guardadas hoy. Inténtalo mañana."
  },
  "fr": {
   "{0} / {1} revealed": "{0} / {1} révélées",
@@ -601,7 +625,15 @@
   "Where the phases and the Battle and End turn buttons are.": "Où se trouvent les phases et les boutons Battle et Fin du tour.",
   "On the right": "À droite",
   "In the center": "Au centre",
-  "Both": "Les deux"
+  "Both": "Les deux",
+  "Legal and privacy": "Mentions légales et confidentialité",
+  "Unofficial fan project, not affiliated with Konami": "Projet de fans non officiel, sans lien avec Konami",
+  "Report a problem": "Signaler un problème",
+  "Opens a report on GitHub, already filled in": "Ouvre un rapport déjà rempli sur GitHub",
+  "Report on GitHub": "Signaler sur GitHub",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Les rapports sur GitHub sont publics et nécessitent un compte GitHub. Vous pouvez les relire là-bas avant l'envoi.",
+  "Players' chat": "Chat des joueurs",
+  "The server can't take new saves today. Try again tomorrow.": "Le serveur ne peut plus accepter de nouvelles sauvegardes aujourd'hui. Réessayez demain."
  },
  "id": {
   "{0} / {1} revealed": "{0} / {1} terbuka",
@@ -752,7 +784,15 @@
   "Where the phases and the Battle and End turn buttons are.": "Letak fase serta tombol Battle dan Akhiri giliran.",
   "On the right": "Di kanan",
   "In the center": "Di tengah",
-  "Both": "Keduanya"
+  "Both": "Keduanya",
+  "Legal and privacy": "Hukum dan privasi",
+  "Unofficial fan project, not affiliated with Konami": "Proyek penggemar tidak resmi, tidak berafiliasi dengan Konami",
+  "Report a problem": "Laporkan masalah",
+  "Opens a report on GitHub, already filled in": "Membuka laporan di GitHub yang sudah terisi",
+  "Report on GitHub": "Laporkan di GitHub",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Laporan di GitHub bersifat publik dan memerlukan akun GitHub. Kamu bisa membacanya di sana sebelum mengirim.",
+  "Players' chat": "Obrolan pemain",
+  "The server can't take new saves today. Try again tomorrow.": "Server tidak bisa menerima simpanan baru hari ini. Coba lagi besok."
  },
  "it": {
   "{0} / {1} revealed": "{0} / {1} rivelate",
@@ -903,7 +943,15 @@
   "Where the phases and the Battle and End turn buttons are.": "Dove stanno le fasi e i pulsanti Battaglia e Termina il turno.",
   "On the right": "A destra",
   "In the center": "Al centro",
-  "Both": "Entrambe"
+  "Both": "Entrambe",
+  "Legal and privacy": "Note legali e privacy",
+  "Unofficial fan project, not affiliated with Konami": "Progetto amatoriale non ufficiale, non affiliato a Konami",
+  "Report a problem": "Segnala un problema",
+  "Opens a report on GitHub, already filled in": "Apre una segnalazione su GitHub, già compilata",
+  "Report on GitHub": "Segnala su GitHub",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Le segnalazioni su GitHub sono pubbliche e richiedono un account GitHub. Le rileggi lì prima di inviarle.",
+  "Players' chat": "Chat dei giocatori",
+  "The server can't take new saves today. Try again tomorrow.": "Oggi il server non può accettare nuovi salvataggi. Riprova domani."
  },
  "ja": {
   "{0} / {1} revealed": "{0} / {1} 公開済み",
@@ -1054,7 +1102,15 @@
   "Where the phases and the Battle and End turn buttons are.": "フェイズと、バトル・ターン終了ボタンの位置。",
   "On the right": "右側",
   "In the center": "中央",
-  "Both": "両方"
+  "Both": "両方",
+  "Legal and privacy": "権利表記とプライバシー",
+  "Unofficial fan project, not affiliated with Konami": "非公式のファンプロジェクトです。コナミとは関係ありません",
+  "Report a problem": "問題を報告",
+  "Opens a report on GitHub, already filled in": "入力済みの報告をGitHubで開きます",
+  "Report on GitHub": "GitHubで報告",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHubの報告は公開され、GitHubアカウントが必要です。送信前に内容を確認できます。",
+  "Players' chat": "プレイヤーチャット",
+  "The server can't take new saves today. Try again tomorrow.": "本日はサーバーが新しいセーブを受け付けられません。明日もう一度お試しください。"
  },
  "ko": {
   "{0} / {1} revealed": "{0} / {1} 공개",
@@ -1205,7 +1261,15 @@
   "Where the phases and the Battle and End turn buttons are.": "페이즈와 배틀, 턴 종료 버튼의 위치입니다.",
   "On the right": "오른쪽",
   "In the center": "가운데",
-  "Both": "둘 다"
+  "Both": "둘 다",
+  "Legal and privacy": "법적 고지 및 개인정보",
+  "Unofficial fan project, not affiliated with Konami": "비공식 팬 프로젝트이며 코나미와 관련이 없습니다",
+  "Report a problem": "문제 신고",
+  "Opens a report on GitHub, already filled in": "미리 작성된 신고를 GitHub에서 엽니다",
+  "Report on GitHub": "GitHub에서 신고",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub 신고는 공개되며 GitHub 계정이 필요합니다. 보내기 전에 내용을 확인할 수 있습니다.",
+  "Players' chat": "플레이어 채팅",
+  "The server can't take new saves today. Try again tomorrow.": "오늘은 서버가 새 저장을 받을 수 없습니다. 내일 다시 시도하세요."
  },
  "pt": {
   "{0} / {1} revealed": "{0} / {1} reveladas",
@@ -1356,7 +1420,15 @@
   "Where the phases and the Battle and End turn buttons are.": "Onde ficam as fases e os botões Batalha e Encerrar turno.",
   "On the right": "À direita",
   "In the center": "No centro",
-  "Both": "Ambos"
+  "Both": "Ambos",
+  "Legal and privacy": "Avisos legais e privacidade",
+  "Unofficial fan project, not affiliated with Konami": "Projeto de fãs não oficial, sem ligação com a Konami",
+  "Report a problem": "Relatar um problema",
+  "Opens a report on GitHub, already filled in": "Abre um relato no GitHub, já preenchido",
+  "Report on GitHub": "Relatar no GitHub",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Os relatos no GitHub são públicos e exigem uma conta do GitHub. Você pode lê-los lá antes de enviar.",
+  "Players' chat": "Chat dos jogadores",
+  "The server can't take new saves today. Try again tomorrow.": "O servidor não pode aceitar novos salvamentos hoje. Tente novamente amanhã."
  },
  "tr": {
   "{0} / {1} revealed": "{0} / {1} açıldı",
@@ -1507,7 +1579,15 @@
   "Where the phases and the Battle and End turn buttons are.": "Aşamaların, Savaş ve Turu bitir düğmelerinin yeri.",
   "On the right": "Sağda",
   "In the center": "Ortada",
-  "Both": "İkisi de"
+  "Both": "İkisi de",
+  "Legal and privacy": "Yasal bilgiler ve gizlilik",
+  "Unofficial fan project, not affiliated with Konami": "Resmî olmayan hayran projesi, Konami ile bağlantısı yoktur",
+  "Report a problem": "Sorun bildir",
+  "Opens a report on GitHub, already filled in": "GitHub'da önceden doldurulmuş bir bildirim açar",
+  "Report on GitHub": "GitHub'da bildir",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub'daki bildirimler herkese açıktır ve GitHub hesabı gerektirir. Göndermeden önce orada okuyabilirsin.",
+  "Players' chat": "Oyuncu sohbeti",
+  "The server can't take new saves today. Try again tomorrow.": "Sunucu bugün yeni kayıt kabul edemiyor. Yarın tekrar dene."
  },
  "zh": {
   "{0} / {1} revealed": "已翻开 {0} / {1}",
@@ -1658,7 +1738,15 @@
   "Where the phases and the Battle and End turn buttons are.": "阶段以及战斗和结束回合按钮的位置。",
   "On the right": "右侧",
   "In the center": "中央",
-  "Both": "两者"
+  "Both": "两者",
+  "Legal and privacy": "法律声明与隐私",
+  "Unofficial fan project, not affiliated with Konami": "非官方粉丝项目，与科乐美无关",
+  "Report a problem": "报告问题",
+  "Opens a report on GitHub, already filled in": "在 GitHub 上打开已填写好的报告",
+  "Report on GitHub": "在 GitHub 上报告",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub 上的报告是公开的，需要 GitHub 账号。发送前可以在那里查看内容。",
+  "Players' chat": "玩家聊天",
+  "The server can't take new saves today. Try again tomorrow.": "服务器今天无法接受新的存档。请明天再试。"
  },
  "zh-tw": {
   "{0} / {1} revealed": "已翻開 {0} / {1}",
@@ -1809,6 +1897,14 @@
   "Where the phases and the Battle and End turn buttons are.": "階段以及戰鬥和結束回合按鈕的位置。",
   "On the right": "右側",
   "In the center": "中央",
-  "Both": "兩者"
+  "Both": "兩者",
+  "Legal and privacy": "法律聲明與隱私",
+  "Unofficial fan project, not affiliated with Konami": "非官方粉絲專案，與科樂美無關",
+  "Report a problem": "回報問題",
+  "Opens a report on GitHub, already filled in": "在 GitHub 上開啟已填寫好的回報",
+  "Report on GitHub": "在 GitHub 上回報",
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub 上的回報是公開的，需要 GitHub 帳號。送出前可以在那裡查看內容。",
+  "Players' chat": "玩家聊天",
+  "The server can't take new saves today. Try again tomorrow.": "伺服器今天無法接受新的存檔。請明天再試。"
  }
 }

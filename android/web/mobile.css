@@ -11693,6 +11693,20 @@ body.room-code-shown {
   min-height: 42px;
 }
 
+/* A link, because it opens GitHub in another window, that looks like the buttons beside it. */
+.flag-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 21px;
+  background: var(--ui-accent);
+  color: #272a3b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 #behaviour-status:empty {
   display: none;
 }
@@ -41565,6 +41579,33 @@ button.t-face:hover {
   margin-top: 0;
 }
 
+/* "Legal and privacy" window (core/legal.js) */
+.legal-window {
+  max-width: 68ch;
+  line-height: 1.5;
+}
+.legal-window h3 {
+  margin: 18px 0 6px;
+  color: #a9cff9;
+}
+.legal-window h3:first-child {
+  margin-top: 0;
+}
+.legal-window p {
+  margin: 6px 0;
+}
+.legal-window dt {
+  margin-top: 10px;
+  font-weight: 700;
+}
+.legal-window dd {
+  margin: 2px 0 0;
+}
+.legal-window a {
+  color: #a9cff9;
+  overflow-wrap: anywhere;
+}
+
 /* A run timeline's duel with "shop": false (run_timeline.py, mobile.js renderClosedShop): no shop, only the way on. */
 .closed-shop {
   margin: clamp(24px, 8vh, 90px) auto 0;
@@ -49422,7 +49463,8 @@ body.toss-animating .lesson-coach {
 .title:has(> .title-stage):not(#_) .title-meta small::after {
   display: none;
 }
-.title:has(> .title-stage):not(#_) .title-side > small {
+.title:has(> .title-stage):not(#_) .title-side > small,
+.title:has(> .title-stage):not(#_) .title-side > .title-credit {
   position: static;
   margin: 0;
   padding: 0;
@@ -49430,6 +49472,16 @@ body.toss-animating .lesson-coach {
   line-height: 1.25;
   text-align: center;
   color: #bcc2da;
+}
+.title:has(> .title-stage):not(#_) {
+  /* Opens "Legal and privacy" (core/legal.js). */
+}
+.title:has(> .title-stage):not(#_) .title-side > .title-credit {
+  min-height: 32px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .title:has(> .title-stage):not(#_) {
   /* The offer to install the web app (web-boot) has a place of its own over the scene. */

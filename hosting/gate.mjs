@@ -4,6 +4,8 @@
 // refused. Deployed by tools/publish_private.mjs.
 //
 //   ACCESS_PASSWORD   secret, the owner's password (at least 16 characters)
+//   OPEN              "true" on a site for everyone: no password. Cloudflare then answers the files itself, and only
+//                     /online/* and the music (AUDIO in icons.mjs) come here; LIMITER caps /online/* per address
 //   FRIEND_PASSWORD   secret, optional second password; changing one signs out only the devices that used it
 import { ICONS } from "./icons.mjs";
 import { rateLimited } from "../multiplayer/shared/official-build.mjs";
@@ -97,6 +99,30 @@ const form = (status, message = "") =>
       },
     },
   );
+// An open site's requests: no cookie, so a post or a socket must say it comes from the site's own pages.
+async function openSite(request, env, url) {
+  if (!url.pathname.startsWith("/online/")) return file(request, env, url);
+  const reads = ["GET", "HEAD", "OPTIONS"].includes(request.method),
+    socket = request.headers.get("Upgrade");
+  if ((!reads || socket) && request.headers.get("Origin") !== url.origin)
+    return refuse(403, "Forbidden");
+  const { success } = await env.LIMITER.limit({ key: visitor(request) });
+  return success
+    ? online(request, env, url)
+    : refuse(429, "Too many requests. Wait a minute.");
+}
+// One connection's address; an IPv6 connection has a whole /64 of them.
+const visitor = (request) => {
+  const address = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (!address.includes(":")) return address;
+  const [head, tail] = address.split("::"),
+    start = head ? head.split(":") : [],
+    end = tail ? tail.split(":") : [];
+  const groups = address.includes("::")
+    ? [...start, ...Array(8 - start.length - end.length).fill("0"), ...end]
+    : start;
+  return groups.slice(0, 4).join(":");
+};
 const refuse = (status, text) =>
   new Response(text, {
     status,
@@ -142,6 +168,7 @@ async function file(request, env, url) {
   );
   const headers = new Headers(stored.headers);
   for (const [name, value] of Object.entries(PRIVATE)) headers.set(name, value);
+  if (env.OPEN === "true") headers.delete("X-Robots-Tag");
   headers.set(
     "Cache-Control",
     url.pathname === "/live-version.json" ? "no-store" : "private, no-cache",
@@ -173,13 +200,15 @@ async function file(request, env, url) {
 
 export default {
   async fetch(request, env) {
-    if (!passwords(env).length) return refuse(503, "Closed");
+    const open = env.OPEN === "true";
+    if (!open && !passwords(env).length) return refuse(503, "Closed");
     const url = new URL(request.url),
       now = Math.floor(Date.now() / 1000);
     // Other sites can't act with this site's cookie: posts and sockets must come from its own pages.
     const origin = request.headers.get("Origin");
     if (origin && origin !== "null" && new URL(origin).host !== url.host)
       return refuse(403, "Forbidden");
+    if (open) return openSite(request, env, url);
     if (url.pathname === "/login")
       return request.method === "POST" ? signIn(request, env, now) : form(200);
     if (ICONS.includes(url.pathname)) return file(request, env, url);

@@ -1104,6 +1104,33 @@ button.t-face:hover {
 .credits > p:first-of-type {
   margin-top: 0;
 }
+/* "Legal and privacy" window (core/legal.js) */
+.legal-window {
+  max-width: 68ch;
+  line-height: 1.5;
+
+  h3 {
+    margin: 18px 0 6px;
+    color: palette.$blue;
+  }
+  h3:first-child {
+    margin-top: 0;
+  }
+  p {
+    margin: 6px 0;
+  }
+  dt {
+    margin-top: 10px;
+    font-weight: 700;
+  }
+  dd {
+    margin: 2px 0 0;
+  }
+  a {
+    color: palette.$blue;
+    overflow-wrap: anywhere;
+  }
+}
 /* A run timeline's duel with "shop": false (run_timeline.py, mobile.js renderClosedShop): no shop, only the way on. */
 .closed-shop {
   margin: clamp(24px, 8vh, 90px) auto 0;

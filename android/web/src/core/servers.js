@@ -31,10 +31,24 @@ export function signedURL(url) {
   return target.href;
 }
 
+// The original author's servers for replays, reports and statistics. This edition sends them nothing: a copy built without
+// servers of its own (localhost) finds them offline instead.
+const AUTHOR_SERVERS =
+  /^ygo-rogue-(replays|stats)\.hadow--un--esktop\.workers\.dev$/;
+export function authorServer(url) {
+  try {
+    return AUTHOR_SERVERS.test(new URL(String(url?.url ?? url)).hostname);
+  } catch {
+    return false;
+  }
+}
+
 // Wraps fetch once (signedBuild marks the wrapper so a second import does not wrap twice). A failure while signing falls back to the plain request.
 if (typeof globalThis.fetch === "function" && !globalThis.fetch.signedBuild) {
   const nativeFetch = globalThis.fetch;
   const signedFetch = function (input, init) {
+    if (authorServer(input))
+      return Promise.reject(TypeError("This copy has no server for this."));
     try {
       if (typeof input === "string" || input instanceof URL) {
         const url = signedURL(input);

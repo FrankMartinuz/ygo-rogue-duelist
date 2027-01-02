@@ -8270,5 +8270,13 @@
  "Where the phases and the Battle and End turn buttons are.": "Wo die Phasen und die Tasten für Battle und Zugende stehen.",
  "On the right": "Rechts",
  "In the center": "In der Mitte",
- "Both": "Beides"
+ "Both": "Beides",
+ "Legal and privacy": "Rechtliches und Datenschutz",
+ "Unofficial fan project, not affiliated with Konami": "Inoffizielles Fanprojekt, nicht mit Konami verbunden",
+ "Report a problem": "Problem melden",
+ "Opens a report on GitHub, already filled in": "Öffnet eine bereits ausgefüllte Meldung auf GitHub",
+ "Report on GitHub": "Auf GitHub melden",
+ "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Meldungen auf GitHub sind öffentlich und erfordern ein GitHub-Konto. Du kannst sie dort vor dem Senden lesen.",
+ "Players' chat": "Spieler-Chat",
+ "The server can't take new saves today. Try again tomorrow.": "Der Server kann heute keine neuen Spielstände annehmen. Versuche es morgen erneut."
 }

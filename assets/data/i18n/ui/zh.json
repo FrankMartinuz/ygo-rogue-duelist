@@ -8357,5 +8357,13 @@
  "Where the phases and the Battle and End turn buttons are.": "阶段以及战斗和结束回合按钮的位置。",
  "On the right": "右侧",
  "In the center": "中央",
- "Both": "两者"
+ "Both": "两者",
+ "Legal and privacy": "法律声明与隐私",
+ "Unofficial fan project, not affiliated with Konami": "非官方粉丝项目，与科乐美无关",
+ "Report a problem": "报告问题",
+ "Opens a report on GitHub, already filled in": "在 GitHub 上打开已填写好的报告",
+ "Report on GitHub": "在 GitHub 上报告",
+ "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "GitHub 上的报告是公开的，需要 GitHub 账号。发送前可以在那里查看内容。",
+ "Players' chat": "玩家聊天",
+ "The server can't take new saves today. Try again tomorrow.": "服务器今天无法接受新的存档。请明天再试。"
 }

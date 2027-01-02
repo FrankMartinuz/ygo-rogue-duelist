@@ -7,6 +7,8 @@
 // The body is JSON sent as text/plain (a simple CORS request with no preflight). Auth: the token is a secret handed out at create/join and checked here against the group row (error 'Invalid device link'). All failures are 400
 // {error}. Limits: 30 requests per address per minute, bodies up to 16 KiB. Merging only ever adds (union, highest level), so nothing is lost.
 // Storage keys (live data, names must stay): 'group:<uuid>' = {token, progress, code?}, 'code:<CODE>' = {group, expires}; an alarm deletes expired codes.
+import { acceptsNew, FULL } from "../shared/open-limits.mjs";
+
 const headers = {
   "Content-Type": "application/json",
   "Access-Control-Allow-Origin": "*",
@@ -104,8 +106,9 @@ export function mergeProgress(a, b) {
 }
 // Requests run one at a time through this.tail; this.limits is the in-memory per-address rate counter.
 export class ProgressRegistry {
-  constructor(ctx) {
+  constructor(ctx, env) {
     this.ctx = ctx;
+    this.env = env;
     this.tail = Promise.resolve();
     this.limits = new Map();
   }
@@ -184,6 +187,8 @@ export class ProgressRegistry {
       let group = body.group,
         groupRow;
       if (op === "create" && !group) {
+        if (!(await acceptsNew(this.ctx.storage, this.env, now)))
+          throw Error(FULL);
         group = crypto.randomUUID();
         groupRow = {
           token: crypto.randomUUID() + crypto.randomUUID(),

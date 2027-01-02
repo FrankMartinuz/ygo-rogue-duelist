@@ -8301,5 +8301,13 @@
  "Where the phases and the Battle and End turn buttons are.": "Dove stanno le fasi e i pulsanti Battaglia e Termina il turno.",
  "On the right": "A destra",
  "In the center": "Al centro",
- "Both": "Entrambe"
+ "Both": "Entrambe",
+ "Legal and privacy": "Note legali e privacy",
+ "Unofficial fan project, not affiliated with Konami": "Progetto amatoriale non ufficiale, non affiliato a Konami",
+ "Report a problem": "Segnala un problema",
+ "Opens a report on GitHub, already filled in": "Apre una segnalazione su GitHub, già compilata",
+ "Report on GitHub": "Segnala su GitHub",
+ "Reports on GitHub are public and need a GitHub account. You read them there before sending.": "Le segnalazioni su GitHub sono pubbliche e richiedono un account GitHub. Le rileggi lì prima di inviarle.",
+ "Players' chat": "Chat dei giocatori",
+ "The server can't take new saves today. Try again tomorrow.": "Oggi il server non può accettare nuovi salvataggi. Riprova domani."
 }
