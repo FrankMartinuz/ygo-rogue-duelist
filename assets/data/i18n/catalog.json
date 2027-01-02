@@ -48604,5 +48604,209 @@
   "en": "Each sign is a duelist you can fight next, with what beating them brings to the shop. The one you choose decides which signs you can reach afterwards. Drag the road to look further ahead.",
   "kind": "exact",
   "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "CPU Draft",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Build a deck",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Pick one pair of cards out of three, twenty times.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Win five duels",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Each opponent is stronger than the last. After a win, choose a relic.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Two defeats end the draft",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "After the first one you play the same duel again.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Start draft",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Best result: {0} / {1}",
+  "kind": "pattern",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Drafts played: {0}",
+  "kind": "pattern",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Perfect drafts: {0}",
+  "kind": "pattern",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Pick a pair",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Pick {0} / {1}",
+  "kind": "pattern",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Tap a card to read it, its name to choose the pair.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Take this pair",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Choose a relic",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Take this relic",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Perfect draft!",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "The draft is over",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Duels won: {0} / {1}",
+  "kind": "pattern",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Defeats: {0} / {1}",
+  "kind": "pattern",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Unknown opponent",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Main Deck: {0}",
+  "kind": "pattern",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Extra Deck: {0}",
+  "kind": "pattern",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Fusion Monsters whose materials are all in your deck join it by themselves.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Abandon draft",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "This deck and its duels are lost. The draft does not count in your record.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "A draw does not count: you play this duel again.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "You won every duel of the draft!",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "That was your last defeat: the draft is over.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "You move on to the next opponent.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "You can still play this duel again.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "Back to the draft",
+  "kind": "exact",
+  "ctx": "CPU Draft"
+ },
+ {
+  "group": "ui",
+  "en": "It counts as a defeat in your draft.",
+  "kind": "exact",
+  "ctx": "CPU Draft"
  }
 ]

@@ -66,7 +66,7 @@ describe("surrender", () => {
   });
   it("asks first in every duel that can be surrendered", () => {
     expect(source).not.toMatch(/duelConfirm\([^)]*confirm-surrender/);
-    expect(source.match(/surrenderMarkup\(/g).length).toBe(3); // solo, Tag, Draft and Ultimate Collector rooms
+    expect(source.match(/surrenderMarkup\(/g).length).toBe(4); // solo, CPU Draft, Tag, and Draft and Ultimate Collector rooms
   });
 });
 
