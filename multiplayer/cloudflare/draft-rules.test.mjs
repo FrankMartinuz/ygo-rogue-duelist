@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { draftPool } from "./draft-pool.mjs";
+import { isExtraDeckCard } from "../../android/web/src/engine/extra-deck.js";
 import catalog from "./draft-catalog.json" with { type: "json" };
 import cards from "./collector-cards.json" with { type: "json" };
 import {
@@ -23,7 +24,7 @@ test("every character gets double boosters plus every signature copy and a build
       main = [];
     for (const id of result.pool) {
       const card = cards.find((c) => c.id === id);
-      if (card.data.type & 64) continue;
+      if (isExtraDeckCard(card)) continue;
       const count = counts.get(card.name) || 0;
       if (count < 3) {
         counts.set(card.name, count + 1);

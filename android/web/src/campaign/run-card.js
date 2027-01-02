@@ -1,6 +1,7 @@
 // Shareable end-of-run tablet, drawn on canvas so the on-screen card and the copied PNG are identical.
 // Stone and crack textures: Poly Haven "Grey Plaster 02" and "Cracked Concrete" (CC0), see assets/CREDITS.md.
 // Easy frame flowers: Microsoft Fluent Emoji "Cherry blossom" and "Blossom" (MIT), see assets/CREDITS.md.
+import { isExtraDeckCard } from "../engine/extra-deck.js";
 import { replayVersion } from "../generated/replay-version.js";
 import { EDITION } from "../core/edition.js";
 import { t as tr, currentLocale } from "../core/i18n.js";
@@ -1996,7 +1997,7 @@ export function runCardData(
   const ids = (run.selected || [])
       .map((i) => run.pool?.[i])
       .filter((id) => card(id)),
-    isExtra = (id) => card(id).data.type & 64;
+    isExtra = (id) => isExtraDeckCard(card(id));
   const deck = {
     main: deckOrder(
       ids.filter((id) => !isExtra(id)),

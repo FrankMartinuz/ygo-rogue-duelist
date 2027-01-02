@@ -4,6 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DraftRegistry } from "./collector.mjs";
+import { isExtraDeckCard } from "../../android/web/src/engine/extra-deck.js";
 import cards from "./collector-cards.json" with { type: "json" };
 import { FakeContext } from "../../android/net_test_harness.mjs";
 import {
@@ -268,7 +269,7 @@ test("deck time: a pool too small for a legal deck starts the duel with a smalle
 });
 
 test("autoDraftDeck fills with random cards of the pool", () => {
-  const pool = cards.filter((c) => !(c.data.type & 64)).map((c) => c.id),
+  const pool = cards.filter((c) => !isExtraDeckCard(c)).map((c) => c.id),
     fill = (random) => autoDraftDeck(null, pool, cards, 20, null, random).main;
   assert.deepEqual(
     fill(() => 0),
