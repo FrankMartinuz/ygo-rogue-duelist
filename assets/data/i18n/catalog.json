@@ -46906,5 +46906,293 @@
   "en": "Draft stats are temporarily unavailable.",
   "kind": "exact",
   "ctx": "Stats screen, Draft tab (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Deep Dive",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Depth",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "The poll results are in!",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Over 12,000 players voted in the 150K player Christmas poll. Find the answers that few of them picked, and dive as deep as you can!",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Play the minigame",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "150K player Christmas poll results",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Play the minigame, then see who won what.",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Type an answer that few players voted for. The fewer votes it got, the deeper you dive.",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "You have {0} seconds for each question.",
+  "kind": "pattern",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Cards float on the way down. The deeper you get, the more you find, and the rarer they are.",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Small spelling mistakes are fixed when you press Enter.",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "You can play only once, and the clock keeps running if you leave.",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Start diving",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Name a character you can play as",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Name an opponent",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Name a normal relic",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Name a booster pack",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Name a shadow relic",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Name a curse",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Name a fused relic",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Pick one that few players chose as their favourite.",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Your answer",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Dive",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "That isn't one of the answers. Try again!",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "You typed:",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Time's up",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "No dive this time.",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Most picked",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "On the sea floor",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Shallows",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Open sea",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Twilight zone",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Abyss",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Sea floor",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Nobody picked this one!",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "See my cards",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Skip to the results?",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "The results show every answer, so you can't play the minigame after seeing them.",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Keep diving",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Your seven dives together, out of {0} m.",
+  "kind": "pattern",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Cards found: {0}",
+  "kind": "pattern",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Reveal my cards",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Back to my cards",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "New in this poll",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Favourite booster pack",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Favourite curse",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Favourite loadout",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Favourite card sleeve",
+  "kind": "exact",
+  "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
  }
 ]
