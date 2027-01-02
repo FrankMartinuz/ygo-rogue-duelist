@@ -11693,6 +11693,20 @@ body.room-code-shown {
   min-height: 42px;
 }
 
+/* A link, because it opens GitHub in another window, that looks like the buttons beside it. */
+.flag-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 21px;
+  background: var(--ui-accent);
+  color: #272a3b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 #behaviour-status:empty {
   display: none;
 }
@@ -19740,6 +19754,12 @@ button.navigation-icon-button > .navigation-icon {
   width: 80px;
   height: 80px;
   margin: 8px auto;
+}
+
+.loading-legal {
+  margin: 0;
+  font-size: 13px;
+  color: #bcc2da;
 }
 
 /* Phone landscape: room for the tip panel without scrolling. */
@@ -37004,6 +37024,10 @@ dialog.sandbox-relic-picker {
   line-height: 1;
 }
 
+.cardgrid > p.muted:only-child {
+  grid-column: 1/-1;
+}
+
 .cpu-setup .roster.cpu-own-roster {
   grid-template-rows: auto repeat(var(--roster-rows), minmax(0, 1fr));
 }
@@ -41563,6 +41587,33 @@ button.t-face:hover {
 
 .credits > p:first-of-type {
   margin-top: 0;
+}
+
+/* "Legal and privacy" window (core/legal.js) */
+.legal-window {
+  max-width: 68ch;
+  line-height: 1.5;
+}
+.legal-window h3 {
+  margin: 18px 0 6px;
+  color: #a9cff9;
+}
+.legal-window h3:first-child {
+  margin-top: 0;
+}
+.legal-window p {
+  margin: 6px 0;
+}
+.legal-window dt {
+  margin-top: 10px;
+  font-weight: 700;
+}
+.legal-window dd {
+  margin: 2px 0 0;
+}
+.legal-window a {
+  color: #a9cff9;
+  overflow-wrap: anywhere;
 }
 
 /* A run timeline's duel with "shop": false (run_timeline.py, mobile.js renderClosedShop): no shop, only the way on. */
@@ -49429,7 +49480,8 @@ body.toss-animating .lesson-coach {
 .title:has(> .title-stage):not(#_) .title-meta small::after {
   display: none;
 }
-.title:has(> .title-stage):not(#_) .title-side > small {
+.title:has(> .title-stage):not(#_) .title-side > small,
+.title:has(> .title-stage):not(#_) .title-side > .title-credit {
   position: static;
   margin: 0;
   padding: 0;
@@ -49437,6 +49489,16 @@ body.toss-animating .lesson-coach {
   line-height: 1.25;
   text-align: center;
   color: #bcc2da;
+}
+.title:has(> .title-stage):not(#_) {
+  /* Opens "Legal and privacy" (core/legal.js). */
+}
+.title:has(> .title-stage):not(#_) .title-side > .title-credit {
+  min-height: 32px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .title:has(> .title-stage):not(#_) {
   /* The offer to install the web app (web-boot) has a place of its own over the scene. */
@@ -62834,6 +62896,9 @@ input.switch:not(#_):checked::after {
   text-shadow: none;
   background: #1c1e2b;
 }
+.cpu-setup:not(#_#_) .cpu-new-deck {
+  grid-column: auto;
+}
 .cpu-setup:not(#_#_) .cpu-new-deck > b {
   position: absolute;
   inset: 0 0 24px;
@@ -63249,6 +63314,9 @@ input.switch:not(#_):checked::after {
   .cpu-setup:not(#_#_) .roster {
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
+  }
+  .cpu-setup:not(#_#_) .cpu-own-roster {
+    grid-template-columns: repeat(3, 1fr);
   }
   .cpu-setup:not(#_#_) .cpu-poster-side {
     height: 132px;

@@ -118,6 +118,9 @@
   font-size: 34px;
   line-height: 1;
 }
+.cardgrid > p.muted:only-child {
+  grid-column: 1 / -1;
+}
 .cpu-setup .roster.cpu-own-roster {
   grid-template-rows: auto repeat(var(--roster-rows), minmax(0, 1fr));
 }

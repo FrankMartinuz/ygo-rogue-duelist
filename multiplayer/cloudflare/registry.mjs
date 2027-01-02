@@ -172,12 +172,14 @@ export class Registry {
     clock = () => Date.now(),
     save = async () => {},
     ice = async () => [],
+    maxRooms = 0,
     presence = async () => true,
     seatOnline = async () => true,
   } = {}) {
     this.clock = clock;
     this.saveState = save;
     this.ice = ice;
+    this.maxRooms = maxRooms;
     this.presence = presence;
     this.seatOnline = seatOnline;
     this.rooms = new Map();
@@ -325,7 +327,10 @@ export class Registry {
       };
     }
     // No room limit (user, 2026-11-17): rooms left empty for EMPTY_ROOM_MS are deleted instead (pruneEmpty).
+    // A server open to everyone sets one (shared/open-limits.mjs), which the worker passes as `maxRooms`.
     if (action === "create") {
+      if (this.maxRooms && this.rooms.size >= this.maxRooms)
+        throw Error("Room service is busy. Try again shortly.");
       const iceServers = await this.ice();
       let code;
       do {

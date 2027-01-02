@@ -12,9 +12,11 @@ bundles and patch notes into one file, to stay under itch.io's 1,000-file limit.
 
 import argparse
 import hashlib
+import html
 import json
 import re
 import shutil
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -72,6 +74,35 @@ def route_saves_through_web_storage(text):
     return text
 
 
+def edition(root):
+    """The EDITION values of android/web/src/core/edition.js."""
+    text = (root / "android/web/src/core/edition.js").read_text(encoding="utf8")
+    body = re.search(r"export const EDITION = \{(.*?)\n\};", text, re.S).group(1)
+    return {
+        name: json.loads(value)
+        for name, value in re.findall(r'(\w+):\s*("(?:[^"\\]|\\.)*")', body)
+    }
+
+
+def stamp_edition(root, out, public):
+    """Tells the client whether this build is for the open site and which commit it was made from."""
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True
+    ).stdout.strip()
+    target = out / "src/core/edition.js"
+    target.write_text(
+        patch(
+            r"export const BUILD = \{[^}]*\};",
+            "export const BUILD = "
+            + json.dumps(dict(open=public, commit=commit))
+            + ";",
+            target.read_text(encoding="utf8"),
+            "edition.js BUILD",
+        ),
+        encoding="utf8",
+    )
+
+
 def point_at_site(out, site):
     """Sends the online calls of the build in `out` to the servers under `site`/online/ (hosting/gate.mjs)."""
     site = site.rstrip("/")
@@ -113,7 +144,7 @@ def point_at_site(out, site):
     page.write_text(text, encoding="utf8")
 
 
-def build(root, out, templates, bundle_artwork=False, site=None):
+def build(root, out, templates, bundle_artwork=False, site=None, public=False):
     """Builds the web edition of `root` into the empty folder `out`; `templates` is tools/pwa."""
     sys.path.insert(0, str(root / "tools"))
     from mobile_bundle import web_files
@@ -125,6 +156,7 @@ def build(root, out, templates, bundle_artwork=False, site=None):
             "Output directory must be empty; choose a new build directory."
         )
     web = root / "android/web"
+    names = edition(root)
     scripts = None
     # WebP images, only the card scripts/data a duel can reach, no unused textures (tools/package_assets.py).
     for relative, source in packaged_files(web, list(web_files(web))):
@@ -212,8 +244,8 @@ def build(root, out, templates, bundle_artwork=False, site=None):
     masked.save(out / "icon-maskable-512.png")
     manifest = dict(
         id="./",
-        name="Yu-Gi-Oh: Rogue Duelist",
-        short_name="YGO Rogue",
+        name=names["name"],
+        short_name=names["shortName"],
         start_url="./",
         scope="./",
         display="standalone",
@@ -246,15 +278,27 @@ def build(root, out, templates, bundle_artwork=False, site=None):
         )
         .replace(
             "</head>",
-            '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1c1e2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YGO Rogue"><link rel="stylesheet" href="pwa.css"></head>',
+            '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1c1e2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="%s"><link rel="stylesheet" href="pwa.css"></head>'
+            % html.escape(names["shortName"]),
         )
         .replace("</body>", '<script type="module" src="pwa.js"></script></body>')
     )
     page.write_text(text, encoding="utf8")
+    text = patch(
+        r"<title>[^<]*</title>",
+        f"<title>{html.escape(names['name'])}</title>",
+        text,
+        "index.html title",
+    )
+    page.write_text(text, encoding="utf8")
+    stamp_edition(root, out, public)
     if site:
         point_at_site(out, site)
     (out / "_headers").write_text(
-        "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/sw.js\n  Cache-Control: no-cache\n/live-version.json\n  Cache-Control: no-store\n/index.html\n  Cache-Control: no-cache\n/manifest.webmanifest\n  Content-Type: application/manifest+json\n/*.wasm\n  Content-Type: application/wasm\n/*.mjs\n  Content-Type: text/javascript\n",
+        "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
+        # An open site sends its files without hosting/gate.mjs, which refuses frames on a private one.
+        + ("  X-Frame-Options: DENY\n" if site else "")
+        + "/sw.js\n  Cache-Control: no-cache\n/live-version.json\n  Cache-Control: no-store\n/index.html\n  Cache-Control: no-cache\n/manifest.webmanifest\n  Content-Type: application/manifest+json\n/*.wasm\n  Content-Type: application/wasm\n/*.mjs\n  Content-Type: text/javascript\n",
         encoding="utf8",
     )
     entries = {}
@@ -409,5 +453,17 @@ if __name__ == "__main__":
         "--site",
         help="Address of a private copy that also serves the online servers (tools/publish_private.mjs)",
     )
+    parser.add_argument(
+        "--open",
+        action="store_true",
+        help="With --site: for everyone, without a password (tools/publish_private.mjs --open)",
+    )
     args = parser.parse_args()
-    build(args.root, args.output, args.templates, args.bundle_artwork, args.site)
+    build(
+        args.root,
+        args.output,
+        args.templates,
+        args.bundle_artwork,
+        args.site,
+        args.open,
+    )

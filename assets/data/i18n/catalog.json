@@ -1225,12 +1225,6 @@
  },
  {
   "group": "ui",
-  "en": "Duel with any deck, any relics and against any opponent. Nothing is saved. Free Duels open after your first won run. Easy runs do not count.",
-  "kind": "exact",
-  "ctx": "How to Play page: More ways to play, section text"
- },
- {
-  "group": "ui",
   "en": "Pick two decks and watch the CPU play both sides. You can also run a tournament of 4 to 32 duelists, here or in Free Duels.",
   "kind": "exact",
   "ctx": "How to Play page: More ways to play, section text"
@@ -11869,38 +11863,8 @@
  },
  {
   "group": "ui",
-  "en": "YGO Rogue Duelist - {0} - {1}",
-  "kind": "pattern",
-  "ctx": "run-card.js"
- },
- {
-  "group": "ui",
-  "en": "YGO Rogue Duelist - {0} and {1} - Tag {2}",
-  "kind": "pattern",
-  "ctx": "run-card.js"
- },
- {
-  "group": "ui",
   "en": "YGO ROGUE DUELIST · v{0}",
   "kind": "pattern",
-  "ctx": "run-card.js"
- },
- {
-  "group": "ui",
-  "en": "YGO Rogue Duelist cloud save code",
-  "kind": "exact",
-  "ctx": "cloud-save-ui.js"
- },
- {
-  "group": "ui",
-  "en": "YGO Rogue Duelist cloud save code: {0} To get your save back, open Settings, Saved Data, Restore from code and type it in. Keep this code private: anyone with it can open your save.",
-  "kind": "pattern",
-  "ctx": "cloud-save-ui.js"
- },
- {
-  "group": "ui",
-  "en": "YGO Rogue Duelist run",
-  "kind": "exact",
   "ctx": "run-card.js"
  },
  {
@@ -47962,5 +47926,89 @@
   "en": "Tuner Monster",
   "kind": "exact",
   "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "ui",
+  "en": "Duel with any deck, any relics and against any opponent. Nothing is saved.",
+  "kind": "exact",
+  "ctx": "How to Play page: More ways to play, section text"
+ },
+ {
+  "group": "ui",
+  "en": "YGO Nitro Duelist - {0} - {1}",
+  "kind": "pattern",
+  "ctx": "run-card.js"
+ },
+ {
+  "group": "ui",
+  "en": "YGO Nitro Duelist - {0} and {1} - Tag {2}",
+  "kind": "pattern",
+  "ctx": "run-card.js"
+ },
+ {
+  "group": "ui",
+  "en": "YGO Nitro Duelist cloud save code",
+  "kind": "exact",
+  "ctx": "cloud-save-ui.js"
+ },
+ {
+  "group": "ui",
+  "en": "YGO Nitro Duelist cloud save code: {0} To get your save back, open Settings, Saved Data, Restore from code and type it in. Keep this code private: anyone with it can open your save.",
+  "kind": "pattern",
+  "ctx": "cloud-save-ui.js"
+ },
+ {
+  "group": "ui",
+  "en": "YGO Nitro Duelist run",
+  "kind": "exact",
+  "ctx": "run-card.js"
+ },
+ {
+  "group": "ui",
+  "en": "Legal and privacy",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Unofficial fan project, not affiliated with Konami",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Report a problem",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Opens a report on GitHub, already filled in",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Report on GitHub",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Reports on GitHub are public and need a GitHub account. You read them there before sending.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Players' chat",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "The server can't take new saves today. Try again tomorrow.",
+  "kind": "exact",
+  "ctx": "interface"
  }
 ]

@@ -312,7 +312,8 @@ $title: ".title:has(> .title-stage):not(#_)";
       display: none;
     }
   }
-  .title-side > small {
+  .title-side > small,
+  .title-side > .title-credit {
     position: static;
     margin: 0;
     padding: 0;
@@ -320,6 +321,14 @@ $title: ".title:has(> .title-stage):not(#_)";
     line-height: 1.25;
     text-align: center;
     color: palette.$muted;
+  }
+  /* Opens "Legal and privacy" (core/legal.js). */
+  .title-side > .title-credit {
+    min-height: 32px;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   /* The offer to install the web app (web-boot) has a place of its own over the scene. */
   > .web-install-menu {

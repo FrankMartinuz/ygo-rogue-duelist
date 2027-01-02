@@ -3,8 +3,8 @@
 // and itch.io. Never name secret features here (fused relic pieces, hidden coin feats and the like).
 export const CREDITS_HTML = `<div class="credits">
 <h2>Yu-Gi-Oh! © Kazuki Takahashi and Konami</h2>
-<p><strong>YGO Rogue Duelist is an unofficial fan game. Yu-Gi-Oh! and its cards, characters, artwork and music belong to Konami. Most of the game's art, card pictures, character portraits and music are official Konami assets or edits of them.</strong></p>
-<p>The game is made by <strong>Thronior</strong>, with a lot of help from players on Discord and itch.io. Thank you all.</p>
+<p><strong>YGO Nitro Duelist is an unofficial fan game. Yu-Gi-Oh! and its cards, characters, artwork and music belong to Konami. Most of the game's art, card pictures, character portraits and music are official Konami assets or edits of them.</strong></p>
+<p>It is a modified version of YGO Rogue Duelist, the game made by <strong>Thronior</strong> with a lot of help from players on Discord and itch.io. Thank you all.</p>
 <details class="set-group credits-group">
 <summary>Art</summary>
 <ul>

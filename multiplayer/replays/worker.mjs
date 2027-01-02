@@ -381,6 +381,7 @@ import {
   TOO_MANY,
 } from "../shared/official-build.mjs";
 import { overCap } from "../cloudflare/meter.mjs";
+import { acceptsNew, FULL, limitOf } from "../shared/open-limits.mjs";
 export { RequestMeter } from "../cloudflare/meter.mjs";
 // Upload requests per address per minute (rateLimited in shared/official-build.mjs).
 const RATE_LIMIT = 60;
@@ -531,6 +532,7 @@ function framesResponse(parts, count) {
 export class ReplayBucket {
   constructor(ctx, env = {}) {
     this.ctx = ctx;
+    this.env = env;
     this.objects = env.REPLAY_FILES;
     this.tail = Promise.resolve();
   }
@@ -619,6 +621,36 @@ export class ReplayBucket {
     }
     return { deleted, kept };
   }
+  // An open site keeps replays and reports REPLAY_DAYS days: the first one stored sets a daily alarm, which deletes what
+  // is older and stops once nothing is left.
+  async keepFor(storage) {
+    if (limitOf(this.env, "REPLAY_DAYS") && !(await storage.getAlarm()))
+      await storage.setAlarm(Date.now() + DAY_MS);
+  }
+  async alarm() {
+    const days = limitOf(this.env, "REPLAY_DAYS"),
+      storage = this.ctx.storage;
+    if (!days) return;
+    const oldest = Date.now() - days * DAY_MS;
+    let cursor = null,
+      left = 0;
+    do {
+      const rows = await storage.list({
+        limit: BUCKET_PAGE,
+        ...(cursor ? { startAfter: cursor } : {}),
+      });
+      for (const [key, row] of rows) {
+        if (!row?.received) continue;
+        if (row.received >= oldest) left++;
+        else {
+          if (row.object) await this.objects?.delete(row.object);
+          await storage.delete(key);
+        }
+      }
+      cursor = rows.size < BUCKET_PAGE ? null : [...rows.keys()].at(-1);
+    } while (cursor);
+    if (left) await storage.setAlarm(Date.now() + DAY_MS);
+  }
   // Requests to one bucket run one at a time behind this.tail.
   fetch(request) {
     const job = this.tail.then(() => this.handle(request));
@@ -652,6 +684,9 @@ export class ReplayBucket {
         return reply({ error: "Invalid identifier" }, 400);
       const old = await storage.get("flag:" + replay);
       if (old) return reply({ ok: true, duplicate: true });
+      if (!(await acceptsNew(storage, this.env)))
+        return reply({ error: FULL }, 503);
+      await this.keepFor(storage);
       await storage.put("flag:" + replay, {
         ...JSON.parse(await request.text()),
         received: Date.now(),
@@ -692,6 +727,9 @@ export class ReplayBucket {
     if (request.method === "POST") {
       const existing = await storage.get(id);
       if (existing) return reply({ ok: true, id, duplicate: true });
+      if (!(await acceptsNew(storage, this.env)))
+        return reply({ error: FULL }, 503);
+      await this.keepFor(storage);
       const bytes = await request.arrayBuffer(),
         meta = JSON.parse(request.headers.get("X-Replay-Meta"));
       const row = { bytes, meta, received: Date.now() };

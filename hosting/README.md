@@ -29,6 +29,22 @@ To delete everything, cloud saves included, also delete `sala-rooms`, `sala-repl
 dashboard (Workers & Pages). On a device that already has the game offline, open `/login` to sign in again after a
 password change.
 
+## Opening it to everyone
+
+Off until you decide. Fill in `android/web/src/core/edition.js` first (name, address, contact for removal requests,
+repository): `node tools/publish_private.mjs --open` refuses to start while one is missing. The domain must already be
+on the same Cloudflare account. The private copy stays where it is, with its password and the same servers.
+
+- **No password, free files.** Cloudflare answers the game's files itself, without counting them; only `/online/*` and
+  the music and videos (Safari needs byte ranges) go through the Worker and count toward the daily 100,000.
+- **Limits.** 240 online requests a minute per address, plus what `multiplayer/shared/open-limits.mjs` caps: new cloud
+  saves, links and replays a day, their size, the storage of each object, rooms open at once. Replays and reports are
+  deleted after 30 days. Existing saves are always updated. `LIMITS` in the script holds the numbers.
+- **What they don't stop.** A flood of requests still uses up the day's 100,000, and online play then stops until 00:00
+  UTC (the files keep loading). On your own domain, add a rate limiting rule for `/online/` under Security in the
+  Cloudflare dashboard: it refuses requests before they reach the Worker.
+- **Try it first:** `--open --local`, on `http://localhost:8790`.
+
 ## Free plan
 
 100,000 requests a day, past which the site stops answering until 00:00 UTC; nothing is charged. A full offline download

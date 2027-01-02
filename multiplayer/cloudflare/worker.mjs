@@ -31,6 +31,7 @@ import { overCap } from "./meter.mjs";
 import { backupRoute } from "./backup.mjs";
 import { Registry, placeOf } from "./registry.mjs";
 import { adminRoute } from "./admin.mjs";
+import { limitOf } from "../shared/open-limits.mjs";
 import {
   officialBuild,
   rateLimited,
@@ -290,6 +291,7 @@ export class RoomRegistry {
           previous = next;
         },
         ice: () => this.ice(),
+        maxRooms: limitOf(env, "MAX_ROOMS"),
         presence: (code) => this.presence(code),
         seatOnline: (code, seat) => this.seatOnline(code, seat),
       });
