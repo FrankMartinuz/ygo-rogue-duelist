@@ -863,8 +863,8 @@ $ratio: 1.447;
       line-height: var(--square);
       font-size: clamp(14px, 2.4cqh, 22px);
     }
-    /* Three buttons beside it in an online room: the number goes under the word. */
-    &:has(.online-chat-duel) .turn {
+    /* Three buttons beside it, in an online room or while the CPU may play for you: the number goes under the word. */
+    &:has(.online-chat-duel, .autobattle-button, .cheat-button) .turn {
       display: grid;
       grid-template-columns: auto auto;
       align-content: center;
@@ -883,6 +883,15 @@ $ratio: 1.447;
         grid-row: 2;
         align-self: end;
       }
+    }
+    /* With both, the four buttons are smaller. */
+    &:has(.autobattle-button):has(.cheat-button)
+      .duel-tools-right
+      > .duel-square-button,
+    &:has(.autobattle-button) .duel-tools-right > .cheat-button {
+      width: 36px;
+      min-width: 0;
+      margin-inline: -2px;
     }
     .phases {
       position: absolute;

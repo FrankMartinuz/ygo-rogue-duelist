@@ -71,6 +71,7 @@ const BUCKET_PAGE = 100;
 // One page of a bucket's export ends after this many bytes or rows (a bucket is larger than an object's memory).
 const EXPORT_PAGE_BYTES = 8000000;
 const EXPORT_PAGE_ROWS = 1000;
+const DAY_MS = 86400000;
 // Most ids and bytes of one delete request, and how many keys Durable Object storage takes in one call.
 export const MAX_DELETE_IDS = 1000;
 const MAX_DELETE_BYTES = 100000;

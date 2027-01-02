@@ -1,3 +1,4 @@
+@use "palette";
 /* Pack tear (Discord 2026-11-15, mockup approved): the pack art is two copies clipped along one jagged line; opening shakes
    the pack, flashes a seam, rips the top strip off up-right and drops the rest before the cards deal. Transforms and
    opacity only. Reduced motion and iOS web keep their existing no-animation rules. */
@@ -274,7 +275,7 @@
   font-style: normal;
 }
 .inspect-step .inspect-mark.yes {
-  color: #06121a;
+  color: palette.$ink;
   border-color: #ffffff;
   background: var(--ui-accent);
   box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
@@ -323,9 +324,9 @@
   font-size: 17px;
   background: var(--ui-accent);
   border-color: #ffffff;
-  color: #06121a;
+  color: palette.$ink;
   box-shadow:
-    0 0 0 1px #06121a,
+    0 0 0 1px palette.$ink,
     0 0 9px rgba(var(--ui-accent-rgb), 0.8);
 }
 .cardbtn .card-mark.no {

@@ -1383,8 +1383,8 @@ button.fusion-hint:focus-visible b {
   opacity: 0.75;
 }
 .duel .duel-tools.duel-tools-right > .autobattle-button[aria-pressed="true"] {
-  border-color: #bcdff6;
-  color: #bcdff6;
+  border-color: palette.$blue;
+  color: palette.$blue;
   opacity: 1;
 }
 /* Collection › My decks (Dec 23, collection-decks.js): saved decks as tiles, "+ New Deck" first, × deletes. */

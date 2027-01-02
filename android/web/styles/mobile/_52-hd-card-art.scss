@@ -1,5 +1,7 @@
 /* HD card art (hd-card-art-window.js): the space a download takes and its progress, in the window opened from
    Settings > Display. The bar itself is .mod-work-bar (_39-chat.scss). */
+@use "palette";
+
 .hd-art {
   display: grid;
   gap: 12px;
@@ -15,7 +17,7 @@
   gap: 6px 16px;
   margin: 0;
   padding: 10px 14px;
-  border: 1px solid #bcdff666;
+  border: 1px solid palette.$line;
   border-radius: 8px;
 }
 .hd-art-space dd {

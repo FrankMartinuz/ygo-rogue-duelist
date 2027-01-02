@@ -13,6 +13,7 @@ import storage
 import campaign as g
 
 YUGI = 0
+SYNCHRO_DUELIST = 1000
 
 
 def play(run, won=True, lp=8000, rng=None):
@@ -155,7 +156,6 @@ def test_codes_unlock_every_duelist(code):
     mobile_backend.dispatch(json.dumps(dict(action="cheat", value=code)))
     unlocked = storage.profile()["unlocked"]
     assert set(content.PLAYABLE_IDS) <= set(unlocked)
-    names = {content.CHARACTERS[i]["name"] for i in content.PLAYABLE_IDS}
-    assert {"Astra Voss", "Arkana"} <= names
+    assert SYNCHRO_DUELIST in content.PLAYABLE_IDS
     for character in content.PLAYABLE_IDS:
         assert g.new_run(character)["character"] == character

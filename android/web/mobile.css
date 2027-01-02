@@ -32937,7 +32937,7 @@ textarea) {
 }
 
 .inspect-step .inspect-mark.yes {
-  color: #06121a;
+  color: #1c1e2b;
   border-color: #ffffff;
   background: var(--ui-accent);
   box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.53);
@@ -32988,8 +32988,8 @@ textarea) {
   font-size: 17px;
   background: var(--ui-accent);
   border-color: #ffffff;
-  color: #06121a;
-  box-shadow: 0 0 0 1px #06121a, 0 0 9px rgba(var(--ui-accent-rgb), 0.8);
+  color: #1c1e2b;
+  box-shadow: 0 0 0 1px #1c1e2b, 0 0 9px rgba(var(--ui-accent-rgb), 0.8);
 }
 
 .cardbtn .card-mark.no {
@@ -38466,8 +38466,8 @@ button.fusion-hint:focus-visible b {
 }
 
 .duel .duel-tools.duel-tools-right > .autobattle-button[aria-pressed=true] {
-  border-color: #bcdff6;
-  color: #bcdff6;
+  border-color: #a9cff9;
+  color: #a9cff9;
   opacity: 1;
 }
 
@@ -45055,61 +45055,6 @@ small) {
   font-size: 13px;
 }
 
-/* The popup that offers the closed poll's results (survey-150k-results.js): one big button, and a plain way past it. */
-.results-popup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  max-width: 460px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.results-popup p {
-  margin: 0;
-}
-
-.results-popup-sea {
-  width: 100%;
-  height: 170px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: linear-gradient(#57b6e3, #145a8f 45%, #041428);
-}
-
-.results-popup-sea img {
-  height: 300px;
-}
-
-.results-popup .results-popup-play {
-  width: 100%;
-  min-height: 62px;
-  font-size: 21px;
-  font-weight: 700;
-}
-
-.results-popup .results-popup-skip {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  color: var(--muted, #b9cedd);
-  font-size: 13px;
-  text-decoration: underline;
-}
-
-@media (max-width: 520px) {
-  .poll-banner .survey-banner-actions {
-    display: flex;
-    gap: 8px;
-  }
-  .poll-banner .survey-banner-actions button {
-    flex: 1;
-    margin: 0;
-  }
-}
 /* Spin to Win (shadow relic, relics_dec25): the 3-reel slot machine on the victory window (src/rewards/spin-to-win.js).
    Each reel has the basic look of the card "7"'s artwork (user, 2026-12-27): a white drum with sun rays between dark
    rails, red pointer arrows, red "YGO Matrix Book" numbers with a yellow outline. The frame around the reels stays
@@ -45856,7 +45801,7 @@ img.card-loading {
   gap: 6px 16px;
   margin: 0;
   padding: 10px 14px;
-  border: 1px solid rgba(188, 223, 246, 0.4);
+  border: 1px solid #4b5070;
   border-radius: 8px;
 }
 
@@ -49240,9 +49185,9 @@ dialog:has(.reward-tally)::backdrop,
     font-size: clamp(14px, 2.4cqh, 22px);
   }
   .duel:not(.cpu-watch, #_) {
-    /* Three buttons beside it in an online room: the number goes under the word. */
+    /* Three buttons beside it, in an online room or while the CPU may play for you: the number goes under the word. */
   }
-  .duel:not(.cpu-watch, #_):has(.online-chat-duel) .turn {
+  .duel:not(.cpu-watch, #_):has(.online-chat-duel, .autobattle-button, .cheat-button) .turn {
     display: grid;
     grid-template-columns: auto auto;
     align-content: center;
@@ -49252,14 +49197,22 @@ dialog:has(.reward-tally)::backdrop,
     line-height: 1.1;
     text-transform: uppercase;
   }
-  .duel:not(.cpu-watch, #_):has(.online-chat-duel) .turn > b {
+  .duel:not(.cpu-watch, #_):has(.online-chat-duel, .autobattle-button, .cheat-button) .turn > b {
     grid-row: 2;
     margin: 0;
     font-size: 1.7em;
   }
-  .duel:not(.cpu-watch, #_):has(.online-chat-duel) .turn > small {
+  .duel:not(.cpu-watch, #_):has(.online-chat-duel, .autobattle-button, .cheat-button) .turn > small {
     grid-row: 2;
     align-self: end;
+  }
+  .duel:not(.cpu-watch, #_) {
+    /* With both, the four buttons are smaller. */
+  }
+  .duel:not(.cpu-watch, #_):has(.autobattle-button):has(.cheat-button) .duel-tools-right > .duel-square-button, .duel:not(.cpu-watch, #_):has(.autobattle-button) .duel-tools-right > .cheat-button {
+    width: 36px;
+    min-width: 0;
+    margin-inline: -2px;
   }
   .duel:not(.cpu-watch, #_) .phases {
     position: absolute;
