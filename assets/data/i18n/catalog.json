@@ -1225,7 +1225,7 @@
  },
  {
   "group": "ui",
-  "en": "Duel with any deck, any relics and against any opponent. Nothing is saved. Free Duels open after your first won run. Easy runs do not count.",
+  "en": "Duel with any deck, any relics and against any opponent. Nothing is saved.",
   "kind": "exact",
   "ctx": "How to Play page: More ways to play, section text"
  },

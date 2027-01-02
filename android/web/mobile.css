@@ -37018,6 +37018,10 @@ dialog.sandbox-relic-picker {
   line-height: 1;
 }
 
+.cardgrid > p.muted:only-child {
+  grid-column: 1/-1;
+}
+
 .cpu-setup .roster.cpu-own-roster {
   grid-template-rows: auto repeat(var(--roster-rows), minmax(0, 1fr));
 }
@@ -62879,6 +62883,9 @@ input.switch:not(#_):checked::after {
   text-shadow: none;
   background: #1c1e2b;
 }
+.cpu-setup:not(#_#_) .cpu-new-deck {
+  grid-column: auto;
+}
 .cpu-setup:not(#_#_) .cpu-new-deck > b {
   position: absolute;
   inset: 0 0 24px;
@@ -63294,6 +63301,9 @@ input.switch:not(#_):checked::after {
   .cpu-setup:not(#_#_) .roster {
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
+  }
+  .cpu-setup:not(#_#_) .cpu-own-roster {
+    grid-template-columns: repeat(3, 1fr);
   }
   .cpu-setup:not(#_#_) .cpu-poster-side {
     height: 132px;

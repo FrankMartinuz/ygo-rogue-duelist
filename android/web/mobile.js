@@ -4826,7 +4826,6 @@ function renderTitle() {
             item[4] !== "achievements" &&
             (item[4] !== "duel-bets" ||
               state.profile.shadow_betting_unlocked) &&
-            (item[4] !== "sandbox" || sandboxUnlocked()) &&
             (item[4] !== "continue" || hasSave),
         );
   if (menuPage === "main" && state.profile.gallery_unlocked)
@@ -8202,7 +8201,7 @@ let tutorialPage = 0,
 
 // Draws the How to Play page from content.tutorial, topic tutorialPage (modes/how-to-play.js).
 function renderTutorial() {
-  const unlocked = new Set(sandboxUnlocked() ? ["sandbox"] : []);
+  const unlocked = new Set(["sandbox"]);
   shell(
     "How to play",
     howToPlayMarkup(content.tutorial, tutorialPage, {
@@ -10330,23 +10329,7 @@ async function finishLesson(winner) {
 // Like the tutorial: while one runs, `sandbox` holds the real saved state and state.run is a stand-in that never reaches
 // the backend. No response, result, stat, play time, replay, coin, achievement or cloud save is written.
 let sandbox = null;
-// Unlocked by the first completed (won) run (user, 2026-11-25).
-// The unlock-everything test codes (heartofthecards, touchgrass) open Free Duels too (user testing, 2026-11-25).
-// Any run already won counts, nothing to win again (user, 2026-11-25): the profile's run wins (kept from before Run History
-// existed) or a completed row in Run History, solo or Tag. Easy runs don't unlock anything. `victories` counts duels won,
-// so it is not used.
-function sandboxUnlocked() {
-  const profile = state.profile || {};
-  return (
-    Number(profile.wins) > 0 ||
-    (profile.won_as || []).length > 0 ||
-    (state.history || profile.run_history || []).some(
-      (entry) => entry?.result === "complete" && !entry.easy,
-    ) ||
-    !!profile.unlock_all ||
-    !!profile.testing_all_clears
-  );
-}
+// Open to everyone from the start, without a won run first (2027-01-02).
 // bracket: back from a Free Duels tournament duel, straight to the bracket (sandbox-setup.js openBracket).
 async function openSandbox({ bracket = false } = {}) {
   if (sandbox || lesson || tagUI) return;
@@ -18034,9 +18017,9 @@ async function action(a, el = { dataset: {} }, silent = false) {
     if (state.profile.shadow_betting_unlocked) await openDuelBets();
     return;
   }
-  // Opens Free Duels once unlocked.
+  // Opens Free Duels.
   if (a === "sandbox") {
-    if (sandboxUnlocked()) await openSandbox();
+    await openSandbox();
     return;
   }
   // Opens the Tag Duel lobby.
