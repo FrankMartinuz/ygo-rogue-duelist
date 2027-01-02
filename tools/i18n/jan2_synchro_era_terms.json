@@ -32,7 +32,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "Puoi Evocare tramite Synchro solo una volta per turno, e quel Mostro Synchro non può attaccare in quel turno.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis** (2008). Il primo set con **Tuner** e **Mostri Synchro**: **Drago Polvere di Stelle**, **Arcidemone Drago Rosso** e **Guerriero Rottame**, più i primi mostri **Psichici**.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos** (2008). Altri **Mostri Synchro** con **Drago Rosa Nera**, **Turbo Guerriero** e **Regina delle Spine**, più molte **Piante**.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Le carte di **Astra Voss**. Piccoli **Guerrieri** e **Tuner** per rapide **Evocazioni Synchro**: **Guerriero Rottame**, **Turbo Guerriero** e **Drago Polvere di Stelle**."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Le carte di **Astra Voss**. Piccoli **Guerrieri** e **Tuner** per rapide **Evocazioni Synchro**: **Guerriero Rottame**, **Turbo Guerriero** e **Drago Polvere di Stelle**.",
+  "Tuner Monster": "Mostro Tuner"
  },
  "de": {
   "Engine Revs": "Motordrehzahl",
@@ -67,7 +68,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "Du kannst nur einmal pro Spielzug eine Synchrobeschwörung durchführen, und dieses Synchromonster kann in diesem Spielzug nicht angreifen.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis** (2008). Das erste Set mit **Empfängern** und **Synchromonstern**: **Sternenstaubdrache**, **Rotdrachen-Erzunterweltler** und **Gerümpelkrieger**, dazu die ersten **Psi**-Monster.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos** (2008). Weitere **Synchromonster** mit **Schwarzer Rosendrache**, **Turbokrieger** und **Königin der Dornen**, dazu viele **Pflanzen**.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Die Karten von **Astra Voss**. Kleine **Krieger** und **Empfänger** für schnelle **Synchrobeschwörungen**: **Gerümpelkrieger**, **Turbokrieger** und **Sternenstaubdrache**."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Die Karten von **Astra Voss**. Kleine **Krieger** und **Empfänger** für schnelle **Synchrobeschwörungen**: **Gerümpelkrieger**, **Turbokrieger** und **Sternenstaubdrache**.",
+  "Tuner Monster": "Empfänger-Monster"
  },
  "es": {
   "Engine Revs": "Revoluciones del Motor",
@@ -102,7 +104,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "Solo puedes realizar una Invocación por Sincronía una vez por turno, y ese Monstruo de Sincronía no puede atacar ese turno.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis** (2008). El primer set con **Cantantes** y **Monstruos de Sincronía**: **Dragón de Polvo de Estrellas**, **Dragón Rojo Archidemonio** y **Guerrero de Basura**, además de los primeros monstruos **Psíquicos**.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos** (2008). Más **Monstruos de Sincronía** con **Dragón de la Rosa Negra**, **Guerrero Turbo** y **Reina de las Espinas**, además de muchas **Plantas**.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Las cartas de **Astra Voss**. Pequeños **Guerreros** y **Cantantes** para rápidas **Invocaciones por Sincronía**: **Guerrero de Basura**, **Guerrero Turbo** y **Dragón de Polvo de Estrellas**."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Las cartas de **Astra Voss**. Pequeños **Guerreros** y **Cantantes** para rápidas **Invocaciones por Sincronía**: **Guerrero de Basura**, **Guerrero Turbo** y **Dragón de Polvo de Estrellas**.",
+  "Tuner Monster": "Monstruo Cantante"
  },
  "fr": {
   "Engine Revs": "Tours de Moteur",
@@ -137,7 +140,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "Vous ne pouvez faire qu'une Invocation Synchro par tour, et ce Monstre Synchro ne peut pas attaquer ce tour.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis** (2008). Le premier set avec des **Syntoniseurs** et des **Monstres Synchro** : **Dragon Poussière d'Étoile**, **Dragon Rouge Archdémon** et **Robot Guerrier**, plus les premiers monstres **Psychiques**.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos** (2008). D'autres **Monstres Synchro** avec **Dragon Rose Noire**, **Guerrier Turbo** et **Reine des Épines**, plus de nombreuses **Plantes**.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Les cartes d'**Astra Voss**. De petits **Guerriers** et **Syntoniseurs** pour des **Invocations Synchro** rapides : **Robot Guerrier**, **Guerrier Turbo** et **Dragon Poussière d'Étoile**."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Les cartes d'**Astra Voss**. De petits **Guerriers** et **Syntoniseurs** pour des **Invocations Synchro** rapides : **Robot Guerrier**, **Guerrier Turbo** et **Dragon Poussière d'Étoile**.",
+  "Tuner Monster": "Monstre Syntoniseur"
  },
  "pt": {
   "Engine Revs": "Giros do Motor",
@@ -172,7 +176,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "Você só pode fazer uma Invocação-Sincro por turno, e esse Monstro Sincro não pode atacar nesse turno.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis** (2008). A primeira coleção com **Reguladores** e **Monstros Sincro**: **Dragão da Poeira Estelar**, **Dragão Vermelho Arquidemônio** e **Guerreiro Sucata**, além dos primeiros monstros **Psíquicos**.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos** (2008). Mais **Monstros Sincro** com **Dragão da Rosa Negra**, **Guerreiro Turbo** e **Rainha dos Espinhos**, além de muitas **Plantas**.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Os cards de **Astra Voss**. Pequenos **Guerreiros** e **Reguladores** para **Invocações-Sincro** rápidas: **Guerreiro Sucata**, **Guerreiro Turbo** e **Dragão da Poeira Estelar**."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Os cards de **Astra Voss**. Pequenos **Guerreiros** e **Reguladores** para **Invocações-Sincro** rápidas: **Guerreiro Sucata**, **Guerreiro Turbo** e **Dragão da Poeira Estelar**.",
+  "Tuner Monster": "Monstro Regulador"
  },
  "id": {
   "Engine Revs": "Putaran Mesin",
@@ -207,7 +212,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "Kamu hanya dapat melakukan Synchro Summon sekali per giliran, dan Monster Synchro itu tidak dapat menyerang pada giliran itu.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis** (2008). Set pertama dengan **Tuner** dan **Monster Synchro**: **Stardust Dragon**, **Red Dragon Archfiend**, dan **Junk Warrior**, ditambah monster **Psychic** pertama.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos** (2008). Lebih banyak **Monster Synchro** dengan **Black Rose Dragon**, **Turbo Warrior**, dan **Queen of Thorns**, ditambah banyak **Plant**.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Kartu **Astra Voss**. **Warrior** kecil dan **Tuner** untuk **Synchro Summon** cepat: **Junk Warrior**, **Turbo Warrior**, dan **Stardust Dragon**."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "Kartu **Astra Voss**. **Warrior** kecil dan **Tuner** untuk **Synchro Summon** cepat: **Junk Warrior**, **Turbo Warrior**, dan **Stardust Dragon**.",
+  "Tuner Monster": "Monster Tuner"
  },
  "tr": {
   "Engine Revs": "Motor Devri",
@@ -242,7 +248,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "Tur başına yalnızca bir kez Senkro Çağırabilirsin ve o Senkro Canavarı o tur saldıramaz.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis** (2008). **Ayarlayıcı** ve **Senkro Canavarı** içeren ilk set: **Stardust Dragon**, **Red Dragon Archfiend** ve **Junk Warrior**, ayrıca ilk **Psişik** canavarlar.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos** (2008). **Black Rose Dragon**, **Turbo Warrior** ve **Queen of Thorns** ile daha fazla **Senkro Canavarı**, ayrıca birçok **Bitki**.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**'un kartları. Hızlı **Senkro Çağırmaları** için küçük **Savaşçılar** ve **Ayarlayıcılar**: **Junk Warrior**, **Turbo Warrior** ve **Stardust Dragon**."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**'un kartları. Hızlı **Senkro Çağırmaları** için küçük **Savaşçılar** ve **Ayarlayıcılar**: **Junk Warrior**, **Turbo Warrior** ve **Stardust Dragon**.",
+  "Tuner Monster": "Ayarlayıcı Canavar"
  },
  "ja": {
   "Engine Revs": "エンジン回転数",
@@ -277,7 +284,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "自分は1ターンに1度しかＳ召喚できず、そのＳモンスターはそのターン攻撃できない。",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis**（2008年）。**チューナー**と**シンクロモンスター**が初めて登場したセット。**スターダスト・ドラゴン**、**レッド・デーモンズ・ドラゴン**、**ジャンク・ウォリアー**に加え、最初の**サイキック族**モンスターも収録。",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos**（2008年）。**ブラック・ローズ・ドラゴン**、**ターボ・ウォリアー**、**ヘル・ブランブル**などの**シンクロモンスター**と、多くの**植物族**を収録。",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**のカード。素早い**シンクロ召喚**のための小さな**戦士族**と**チューナー**。**ジャンク・ウォリアー**、**ターボ・ウォリアー**、**スターダスト・ドラゴン**を狙う。"
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**のカード。素早い**シンクロ召喚**のための小さな**戦士族**と**チューナー**。**ジャンク・ウォリアー**、**ターボ・ウォリアー**、**スターダスト・ドラゴン**を狙う。",
+  "Tuner Monster": "チューナーモンスター"
  },
  "ko": {
   "Engine Revs": "엔진 회전수",
@@ -312,7 +320,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "자신은 1턴에 1번밖에 싱크로 소환할 수 없으며, 그 싱크로 몬스터는 그 턴에 공격할 수 없다.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis**(2008). **튜너**와 **싱크로 몬스터**가 처음 등장한 세트. **스타더스트 드래곤**, **레드 데몬즈 드래곤**, **정크 워리어**와 최초의 **사이킥족** 몬스터를 수록.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos**(2008). **블랙 로즈 드래곤**, **터보 워리어**, **헬 브랜블** 등의 **싱크로 몬스터**와 많은 **식물족**을 수록.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**의 카드. 빠른 **싱크로 소환**을 위한 작은 **전사족**과 **튜너**. **정크 워리어**, **터보 워리어**, **스타더스트 드래곤**을 노린다."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**의 카드. 빠른 **싱크로 소환**을 위한 작은 **전사족**과 **튜너**. **정크 워리어**, **터보 워리어**, **스타더스트 드래곤**을 노린다.",
+  "Tuner Monster": "튜너 몬스터"
  },
  "zh": {
   "Engine Revs": "引擎转速",
@@ -347,7 +356,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "自己1回合只能进行1次同调召唤，那只同调怪兽那个回合不能攻击。",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis**（2008年）。首个收录**调整**和**同调怪兽**的卡包：**星尘龙**、**红莲魔龙**、**废品战士**，还有最初的**念动力族**怪兽。",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos**（2008年）。更多**同调怪兽**：**黑蔷薇龙**、**涡轮战士**、**地狱荆棘**，还有许多**植物族**怪兽。",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**的卡。用小型**战士族**和**调整**快速**同调召唤**：**废品战士**、**涡轮战士**、**星尘龙**。"
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**的卡。用小型**战士族**和**调整**快速**同调召唤**：**废品战士**、**涡轮战士**、**星尘龙**。",
+  "Tuner Monster": "调整怪兽"
  },
  "zh-tw": {
   "Engine Revs": "引擎轉速",
@@ -382,7 +392,8 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "我方1回合只能進行1次同步召喚，該同步怪獸該回合不能攻擊。",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis**（2008年）。首個收錄**調整**和**同步怪獸**的卡包：**Stardust Dragon**、**Red Dragon Archfiend**、**Junk Warrior**，還有最初的**念動力族**怪獸。",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos**（2008年）。更多**同步怪獸**：**Black Rose Dragon**、**Turbo Warrior**、**Queen of Thorns**，還有許多**植物族**怪獸。",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**的卡。用小型**戰士族**和**調整**快速**同步召喚**：**Junk Warrior**、**Turbo Warrior**、**Stardust Dragon**。"
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "**Astra Voss**的卡。用小型**戰士族**和**調整**快速**同步召喚**：**Junk Warrior**、**Turbo Warrior**、**Stardust Dragon**。",
+  "Tuner Monster": "調整怪獸"
  },
  "ar": {
   "Engine Revs": "دورات المحرك",
@@ -417,6 +428,7 @@
   "You can only Synchro Summon once per turn, and that Synchro Monster cannot attack that turn.": "يمكنك استدعاء التزامن مرة واحدة فقط كل دور، ولا يمكن لوحش التزامن ذاك الهجوم في ذلك الدور.",
   "**The Duelist Genesis** (2008). The first set with **Tuners** and **Synchro Monsters**: **Stardust Dragon**, **Red Dragon Archfiend** and **Junk Warrior**, plus the first **Psychic** monsters.": "**The Duelist Genesis** (2008). أول مجموعة تضم **الموالفات** و**وحوش التزامن**: **Stardust Dragon** و**Red Dragon Archfiend** و**Junk Warrior**، إضافة إلى أول الوحوش **النفسية**.",
   "**Crossroads of Chaos** (2008). More **Synchro Monsters** with **Black Rose Dragon**, **Turbo Warrior** and **Queen of Thorns**, plus many **Plants**.": "**Crossroads of Chaos** (2008). المزيد من **وحوش التزامن** مع **Black Rose Dragon** و**Turbo Warrior** و**Queen of Thorns**، إضافة إلى الكثير من **النباتات**.",
-  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "بطاقات **Astra Voss**. **محاربون** صغار و**موالفات** لـ**استدعاء تزامن** سريع: **Junk Warrior** و**Turbo Warrior** و**Stardust Dragon**."
+  "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.": "بطاقات **Astra Voss**. **محاربون** صغار و**موالفات** لـ**استدعاء تزامن** سريع: **Junk Warrior** و**Turbo Warrior** و**Stardust Dragon**.",
+  "Tuner Monster": "وحش موالف"
  }
 }

@@ -42,9 +42,9 @@ def test_other_relics_and_tag_duels_are_untouched(switched_off):
 
 
 def random_pack_shops(run):
-    """How many of 30 freshly stocked shops sell a Random Pack."""
+    """How many of 100 freshly stocked shops sell a Random Pack."""
     found = 0
-    for seed in range(30):
+    for seed in range(100):
         campaign.restock(run, random.Random(seed))
         found += any(item["id"] == random_cards.RANDOM_PACK for item in run["shop"])
     return found

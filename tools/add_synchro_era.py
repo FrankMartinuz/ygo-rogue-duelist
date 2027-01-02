@@ -105,6 +105,8 @@ def setcodes_of(packed):
 def frame_name(card_type):
     if card_type & TYPE_SYNCHRO:
         return "Synchro Monster"
+    if card_type & TYPE_TUNER:
+        return "Tuner Monster"
     return toon["kind"](card_type)
 
 

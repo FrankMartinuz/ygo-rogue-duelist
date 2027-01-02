@@ -25,7 +25,7 @@ def group(en):
     """The catalog group of one string."""
     if en in CHARACTER:
         return "character"
-    if en.startswith("**") or en == "Synchro cards":
+    if en.startswith("**") or en in {"Synchro cards", "Tuner Monster"}:
         return "ui"
     return "curse" if any(w in en for w in CURSE_WORDS) else "relic"
 

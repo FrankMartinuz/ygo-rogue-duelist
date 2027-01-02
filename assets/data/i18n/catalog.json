@@ -47956,5 +47956,11 @@
   "en": "**Astra Voss**'s cards. Small **Warriors** and **Tuners** for quick **Synchro Summons**: **Junk Warrior**, **Turbo Warrior** and **Stardust Dragon**.",
   "kind": "exact",
   "ctx": "Synchro era (synchro_relics)"
+ },
+ {
+  "group": "ui",
+  "en": "Tuner Monster",
+  "kind": "exact",
+  "ctx": "Synchro era (synchro_relics)"
  }
 ]

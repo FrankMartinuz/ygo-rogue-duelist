@@ -33,9 +33,11 @@ const TYPE_MONSTER = 0x1;
 const TYPE_EFFECT = 0x20;
 const TYPE_FUSION = 0x40;
 const TYPE_RITUAL = 0x80;
-const TYPE_FUSION_OR_RITUAL = 0xc0; // TYPE_FUSION | TYPE_RITUAL
+const TYPE_NOT_FLAVOR = 0x20c0; // TYPE_FUSION | TYPE_RITUAL | TYPE_SYNCHRO: the text names their materials
 const TYPE_SPIRIT = 0x200;
 const TYPE_UNION = 0x400;
+const TYPE_TUNER = 0x1000;
+const TYPE_SYNCHRO = 0x2000;
 const TYPE_TOKEN = 0x4000;
 const TYPE_FLIP = 0x200000;
 const TYPE_TOON = 0x400000;
@@ -206,10 +208,12 @@ export function printedText(card) {
   if (sub) parts.push(own);
   for (const [bit, word] of [
     [TYPE_FUSION, "Fusion"],
+    [TYPE_SYNCHRO, "Synchro"],
     [TYPE_RITUAL, "Ritual"],
     [TYPE_TOON, "Toon"],
     [TYPE_SPIRIT, "Spirit"],
     [TYPE_UNION, "Union"],
+    [TYPE_TUNER, "Tuner"],
     [TYPE_FLIP, "Flip"],
   ])
     if (type & bit) parts.push(t(word));
@@ -222,11 +226,11 @@ export function printedText(card) {
     name: local.name,
     desc: local.desc,
     line: parts.join(cjk ? "／" : "/"),
-    // Normal monsters (no effect, not Fusion/Ritual) print their text as italic flavor text.
+    // Normal monsters (no effect, not Fusion/Ritual/Synchro) print their text as italic flavor text.
     flavor:
       !(type & TYPE_EFFECT) &&
       parts.length === 2 + sub &&
-      !(type & TYPE_FUSION_OR_RITUAL),
+      !(type & TYPE_NOT_FLAVOR),
   };
 }
 // FNV-1a: a changed translation gets a new cache entry instead of the old picture.

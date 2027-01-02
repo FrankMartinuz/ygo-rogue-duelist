@@ -493,6 +493,11 @@ $ratio: 1.447;
     border-color: transparent;
     background: palette.$raised;
   }
+  /* A card of this pile can be Summoned now, such as a Synchro Monster in the Extra Deck. */
+  .zone.pile.summon-ready:not(.selectable) {
+    border-color: palette.$gold;
+    box-shadow: 0 0 0 2px palette.$gold;
+  }
   .field-spell-zone.empty {
     color: palette.$blue;
   }
