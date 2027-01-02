@@ -71,6 +71,16 @@
       color: palette.$muted;
       opacity: 1;
     }
+    // Autoplay (autobattle.js): filled and ticked while it is on.
+    > .autoplay-option[aria-pressed="true"] {
+      background: palette.$blue;
+    }
+    > .autoplay-option[aria-pressed="true"]::after {
+      width: 7px;
+      height: 13px;
+      border-color: palette.$ink;
+      border-width: 0 3px 3px 0;
+    }
     .option-icon {
       @include cut.corners(7px);
       display: grid;

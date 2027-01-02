@@ -32,6 +32,7 @@ import {
 import { acceptedReplayRules } from "./replay-rules.js";
 import { deckPolicy, GADGETS } from "./deck_policy.js";
 import { fusionGain } from "./fusion-gain.js";
+import { isSacrificeHeal, sacrificePick } from "./sacrifice-heal.js";
 import { cpuHints, hasCpuHints } from "./cpu-hints.js";
 import {
   attacksBurn,
@@ -53,6 +54,7 @@ import {
   heartHold,
   raigekiHold,
   dusterOpensAttack,
+  riskyAttacker,
 } from "./human-rules.js";
 // Shared vintage policy. Adapted decision principles from the supplied Classic2004SmartExecutor
 // and WindBot DefaultExecutor; see data/ai-source for attribution and the original source.
@@ -121,6 +123,9 @@ const TRYCE_ATTACK_LOSS = 500;
 const SPENT_FLIP_ATTACK = 1000;
 // Scores at or below this line are vetoes: a score above it is a choice the CPU may take.
 const VETO_LINE = -99999;
+// Altar for Tribute / Mystik Wok: activation score, and the pick score of the monster given up.
+const SACRIFICE_HEAL_SCORE = 88;
+const SACRIFICE_PICK_SCORE = 20000;
 // ATK that Kunai with Chain gives the monster it equips.
 const KUNAI_ATTACK_BONUS = 500;
 // Least ATK of a monster Normal Summoned only to attack with Riryoku: it deals this much, then must stand on its own.
@@ -142,6 +147,14 @@ const GUARDIAN_TRYCE_KEEP = 5000;
 const EQUIP_ATTACK_GAIN = /(?:gains|increases? its ATK by) (\d+)/i;
 // targetScore: a card that must never be picked, below every hard veto.
 const NEVER_TARGET = -1000000000;
+// targetScore: an Equip Spell on a monster whose battles it does not change; above the cards it is wasted on.
+const IDLE_EQUIP_TARGET = -800000000;
+// Cards that destroy every monster on the field, a Trap Monster just Summoned to it included.
+const FIELD_WIPES = new Set([
+  "Dark Hole",
+  "Torrential Tribute",
+  "Final Destiny",
+]);
 // Burn trap thresholds (cpu-decks forum review Dec 24, g3, Neku): Cemetary Bomb fires once it deals this much, and Skull
 // Invitation goes up with this LP lead, or with any lead once their LP is at most SKULL_INVITATION_FINISH.
 const CEMETARY_BOMB_MIN_BURN = 1200;
@@ -2735,6 +2748,7 @@ export function smartContext(e, p, L, prompt = null) {
             "De-Spell",
             "Remove Trap",
             "Old Vindictive Magician" /* flag Dec 11 (dc3cfe46) */,
+            "Phoenix Wing Wind Blast",
           ].includes(linkName)) &&
         (link.targets || []).some(
           (target) =>
@@ -5952,6 +5966,23 @@ export function smartContext(e, p, L, prompt = null) {
       return -1;
     return 98 + Math.min(15, best / 400);
   }
+  // Altar for Tribute pays the original ATK, Mystik Wok the higher of the current ATK and DEF.
+  function sacrificeNow(cardName) {
+    return sacrificePick({
+      e,
+      p,
+      own,
+      same,
+      gain: (c) =>
+        cardName === "Mystik Wok"
+          ? Math.max(atk(c), def(c))
+          : Math.max(0, data(c).attack || 0),
+      incoming: () =>
+        e.player !== p && e.attackCard && !e.attackTarget
+          ? battleDamage(atk(e.attackCard), 1 - p)
+          : 0,
+    });
+  }
   // True when our face-up Exiled Force would be destroyed in battle next turn with no ally able to answer the attacker.
   function exiledForceAtRisk() {
     if (e.player !== p || e.phase >= PHASE_MAIN2) return false;
@@ -7146,6 +7177,24 @@ export function smartContext(e, p, L, prompt = null) {
       (idleNow()?.pos_changes || []).some((x) => same(x, target)) &&
       attackOpportunity(target, 400)
     );
+  }
+  // flags Jan 1 (three reports): Beast Fangs and Power of Kaishin went on a Lamb Token and on a wall in Defense Position that
+  // would not attack and still lost to everything. A monster in Attack Position, or one we can still turn and attack with,
+  // uses the ATK. Any other uses the DEF, and only when it then holds an attacker that beat it.
+  function equipChangesBattle(source, target) {
+    if (target.position & POS_FACEUP_ATTACK) return true;
+    if (
+      e.phase < PHASE_BATTLE_START &&
+      atk(target) > 0 &&
+      (idleNow()?.pos_changes || []).some((x) => same(x, target))
+    )
+      return true;
+    const text = e.cards.get(source.code)?.desc || "";
+    const gain = /ATK (?:and|or) DEF/.test(text)
+      ? Number(/\d{3,}/.exec(text)?.[0] || 0)
+      : 0;
+    const wall = def(target);
+    return enemy.some((x) => face(x) && atk(x) >= wall && atk(x) < wall + gain);
   }
   // Gearfried the Iron Knight (or any monster that destroys Equip Cards put on it) breaks equip steals and boosts.
   // equipBreaker(c): the monster destroys Equip Cards put on it.
@@ -9794,6 +9843,15 @@ export function smartContext(e, p, L, prompt = null) {
         !grave.some((x) => (data(x).type & TYPE_NORMAL_MONSTER) === 0x11)
       )
         return -1;
+      // flag Jan 1: it was chained to our own Call of the Haunted on the same monster. One revival at a time.
+      const revivals = ["Call of the Haunted", cardName];
+      if (
+        (e.activeChain || []).some(
+          (x) =>
+            !x.inactive && x.player === p && revivals.includes(e.name(x.code)),
+        )
+      )
+        return -1;
       const direct =
         e.attackCard?.controller === 1 - p &&
         !e.attackTarget &&
@@ -11064,6 +11122,11 @@ export function smartContext(e, p, L, prompt = null) {
       )
     )
       return -1;
+    if (
+      (equipRaces[cardName] || equipAttributes[cardName]) &&
+      !own.some((x) => face(x) && equipUseful(c, x) && equipChangesBattle(c, x))
+    )
+      return -1;
     // Fish Force deck review round 2, 2026-11-30b (Nazz): Steel Shell, Power of Kaishin and Stim-Pack from the hand in our Main
     // Phase 1 wait for a monster whose bonus wins a battle it would not win without it (or attacks an empty field): Power of
     // Kaishin and Steel Shell both went on a Kappa Avenger that destroyed a Set Rogue Doll (1000 DEF) anyway, Steel Shell and
@@ -12268,6 +12331,19 @@ export function smartContext(e, p, L, prompt = null) {
       const room = Math.min(5, kaiser ? enemy.length : 5) - own.length;
       if (pending && pending >= room) return -1;
     }
+    // flags Jan 1: our Tiki Peace was chained to our own Dark Hole (Tiki Soul too) and died to it. No Trap Monster comes into a
+    // card already in the chain, theirs or ours, that destroys every monster.
+    if (
+      chain &&
+      trapMonster(c) &&
+      (e.activeChain || []).some(
+        (x) => !x.inactive && FIELD_WIPES.has(e.name(x.code)),
+      )
+    )
+      return -1;
+    // flags Jan 1: Pandemonium went over our own The Sanctuary in the Sky, and The Agent of Force - Mars fell from 6000 to
+    // 300 ATK. Asked here because the deck rules answer for Pandemonium before the Field Spell rules further down.
+    if (cardName === "Pandemonium" && ownFieldEffectLost(c)) return -1;
     // Resolved protection survives CHAIN_END; do not spend another pure battle stopper.
     if (
       chain &&
@@ -15542,6 +15618,9 @@ export function smartContext(e, p, L, prompt = null) {
       )
         return gain >= e.lp[1 - p] ? 140 : 75;
     }
+    // flag Jan 1: as the only card in our hand it gives us nothing and the opponent a fresh hand.
+    if (cardName === "Card Destruction" && !hand.some((x) => !same(x, c)))
+      return -1;
     if (necross && cardName === "Card Destruction") {
       const rest = hand.filter((x) => !same(x, c));
       return rest.length && rest.every((x) => exodiaPieces.has(x.code))
@@ -17290,6 +17369,10 @@ export function smartContext(e, p, L, prompt = null) {
         : -1;
     }
     // Gift of The Mystical Elf, Red Medicine and similar LP gain: low-priority, used when threatened with removal or the board is crowded.
+    if (isSacrificeHeal(cardName))
+      return !spellNegated && healingAllowed(p) && sacrificeNow(cardName)
+        ? SACRIFICE_HEAL_SCORE
+        : -1;
     if (cardName === "Gift of The Mystical Elf") {
       if (
         !healingAllowed(p) ||
@@ -20187,7 +20270,8 @@ export function smartContext(e, p, L, prompt = null) {
       !live?.attack_disabled &&
       !(live?.attack_count > 0) &&
       !attackBlocked(live, p, true) &&
-      !theirBack.some((x) => !face(x))
+      // Their Set card costs little more than a small body: players attacked with it in 29% of the Duels they drew it.
+      (!theirBack.some((x) => !face(x)) || humanRule(e, p, "reaperDirect"))
     );
   }
   // Spirit Reaper with relic-boosted ATK can win a battle this turn: stay in Attack Position when it beats a visible
@@ -24832,6 +24916,15 @@ export function smartContext(e, p, L, prompt = null) {
       others.every((x) => !face(x) || atk(x) < atk(target))
     )
       return true;
+    // Player deck 465 (Dec 31): with 2 or more face-up Attack Position monsters, the lowest ATK behind The Seal of Orichalcos
+    // cannot be attacked. We Summoned a weaker monster in Attack Position each turn to attack it.
+    if (
+      face(target) &&
+      field.some((x) => enabled(x) && name(x) === "The Seal of Orichalcos") &&
+      side.filter((x) => x.position & POS_FACEUP_ATTACK).length > 1 &&
+      others.every((x) => !face(x) || atk(x) >= atk(target))
+    )
+      return true;
     const guard = (card, covers) =>
       covers && others.some((x) => name(x) === card && enabled(x));
     if (!face(target))
@@ -24940,6 +25033,19 @@ export function smartContext(e, p, L, prompt = null) {
     )
       return HARD_VETO;
     if (!trapNegated && notes.halvedAttackLoses(attacker, target))
+      return HARD_VETO;
+    if (
+      e.player === p &&
+      !trapNegated &&
+      theirBack.some((x) => !face(x)) &&
+      !((ctx?.dmg || 0) >= e.lp[1 - p]) &&
+      riskyAttacker(e, p, {
+        attack: atk(attacker),
+        others: remainingAttackers()
+          .map(atk)
+          .filter((attack) => !target || attack > power(target)),
+      })
+    )
       return HARD_VETO;
     const score = printedAttackScore(attacker, target, ctx);
     return hint === "first" && score > VETO_LINE ? score + 3000 : score;
@@ -26083,6 +26189,10 @@ export function smartContext(e, p, L, prompt = null) {
       cand.location === L.HAND
     )
       return 10000 + projectedAttack(cand);
+    if (isSacrificeHeal(effectName) && cand.controller === p)
+      return same(cand, sacrificeNow(effectName))
+        ? SACRIFICE_PICK_SCORE
+        : -targetValue(cand);
     // cpu-decks forum review 2026-12-14 (elements group, Judge Man T1): Light of Judgment sends their best card: on the field
     // their strongest monster (or best Spell/Trap), from the hand their strongest monster or else a Spell/Trap.
     if (effectName === "Light of Judgment" && cand.controller !== p)
@@ -27203,6 +27313,12 @@ export function smartContext(e, p, L, prompt = null) {
       if (cand.controller !== p) return NEVER_TARGET;
       if (doomed(cand) || equipBreaker(cand) || !equipUseful(equipSource, cand))
         return -900000000;
+      // Only behind every monster the Equip Spell does something for (flags Jan 1: Beast Fangs on a Lamb Token).
+      if (
+        (equipRaces[effectName] || equipAttributes[effectName]) &&
+        !equipChangesBattle(equipSource, cand)
+      )
+        return IDLE_EQUIP_TARGET;
       const fixed = {
         "Axe of Despair": 1000,
         "Malevolent Nuzzler": 700,

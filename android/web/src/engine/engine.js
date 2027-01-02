@@ -5,6 +5,7 @@
 // Player 0 is the human (or the first CPU), player 1 the opponent.
 import { trapReturnCompatibility } from "./trap-return-compat.js";
 import { lpCapRules } from "./lp-cap.js";
+import { coreAnswer, withoutLastStep } from "./last-step.js";
 import { winSourceRules, parseWinSource } from "./win-source.js"; // Dec 23b
 import {
   forcedSourceRules,
@@ -530,7 +531,7 @@ export class DuelEngine {
             type === "sort_chain" ||
             type === "rock_paper_scissors")
         )
-          this.pending = m;
+          this.pending = withoutLastStep(m);
       }
       this.logs = this.logs.slice(0, LOG_LINES);
       this.logCodes = this.logCodes.slice(0, LOG_LINES);
@@ -559,7 +560,7 @@ export class DuelEngine {
   // Answers the pending prompt and advances. If the core rejects the answer, the prompt stays pending and the error is thrown.
   respond(response) {
     const previous = this.pending;
-    this.core.duelSetResponse(this.h, response);
+    this.core.duelSetResponse(this.h, coreAnswer(previous, response));
     try {
       const result = this.advance();
       recordResponse(this, response);

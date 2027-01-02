@@ -71,16 +71,17 @@ export const phasePlace = (settings) =>
  * one the duel is in. The strip between the fields ends with Battle and, apart from it, End turn. Upright screens always
  * show the first strip alone, without those buttons (_56-duel-board.scss).
  */
-export function phaseStripsMarkup(phases, lit, open, place) {
+export function phaseStripsMarkup(phases, lit, open, place, spent = false) {
   const strip = phases
       .map(
         ([phase, label, name]) =>
           `<button data-phase="${phase}" class="${lit(phase) ? "active" : ""}" ${open(phase) ? "" : "disabled"}><span class="phase-short">${label}</span><span class="phase-full">${name}</span></button>`,
       )
       .join(""),
-    center = `<div class="phases center-phases">${strip}${turnButtonsMarkup(open)}</div>`;
+    hint = spent ? " attacks-spent" : "",
+    center = `<div class="phases center-phases${hint}">${strip}${turnButtonsMarkup(open)}</div>`;
   return (
-    (place === "center" ? "" : `<div class="phases">${strip}</div>`) +
+    (place === "center" ? "" : `<div class="phases${hint}">${strip}</div>`) +
     (place === "side" ? "" : center)
   );
 }

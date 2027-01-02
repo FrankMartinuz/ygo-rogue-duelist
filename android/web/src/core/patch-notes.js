@@ -10,6 +10,7 @@ import {
   maybeShowSurvey150k,
   queueSurvey150k,
 } from "../survey/survey-150k.js";
+// The results of the original author's poll (survey-150k-results.js, Deep Dive) are not offered in this edition.
 // localStorage: the last version whose notes the player closed; the name must stay.
 const SEEN_KEY = "ygo-patch-notes-seen";
 // The sheets are laid out 1400 px wide, like the image; the window zooms them to fit.

@@ -56,9 +56,9 @@ export function logCards(text, cards, codes = null) {
     ),
   ];
 }
-// CSS class for who acted, from the line's first word ("You ..." or "Opponent ...").
+// CSS class for who acted, from the line's first word ("You ...", "Your ..." or "Opponent ...").
 const side = (text) =>
-  /^You\b/.test(text)
+  /^Your?\b/.test(text)
     ? " log-you"
     : /^Opponent\b/.test(text)
       ? " log-opponent"
