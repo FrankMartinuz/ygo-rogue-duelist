@@ -37,6 +37,7 @@ const ICONS = {
   "coin-bonuses": COINS,
   "flag-behaviour": REPORT,
   surrender: FLAG,
+  "draft-surrender": FLAG,
   pause: LEAVE,
   "lesson-leave": LEAVE,
   "sandbox-leave": LEAVE,
@@ -44,7 +45,7 @@ const ICONS = {
   "sandbox-rematch": AGAIN,
   "sandbox-setup": SLIDERS,
 };
-const DANGER = new Set(["surrender"]);
+const DANGER = new Set(["surrender", "draft-surrender"]);
 
 /** One row of the window: icon, name, what it is for, arrow. */
 export const optionRow = (label, action, note = "") =>

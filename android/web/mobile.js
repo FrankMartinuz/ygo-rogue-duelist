@@ -1088,6 +1088,7 @@ import {
   loadSandboxSetup,
   recordFreeTournamentDuel,
 } from "./src/modes/sandbox-setup.js";
+import { CPUDraft, DRAFT_ACTION } from "./src/modes/cpu-draft-view.js";
 import {
   turnLimitResult,
   entryName as tournamentEntryName,
@@ -1688,6 +1689,13 @@ const baseMenu = [
     "spell",
     "Any deck, any opponent, any relics. Nothing is saved.",
     "sandbox",
+  ],
+  [
+    "CPU Draft",
+    3549275,
+    "effect",
+    "Build a deck pair by pair, then win five duels.",
+    "cpu-draft",
   ],
   [
     "Cosmetics",
@@ -2559,7 +2567,7 @@ function screenMusic() {
     return state.run?.stage === "complete" ? "victory" : "defeat";
   if (screen === "characters") return "characters";
   if (screen === "routes") return isBossRound(state.run) ? "boss" : "draft";
-  if (screen === "draft") return "draft";
+  if (screen === "draft" || screen === "cpu-draft") return "draft";
   if (screen === "shop") return state.run?.cursed_offer ? "boss" : "shop";
   if (screen === "settings") return musicContext || "title";
   if (
@@ -4672,6 +4680,7 @@ function render() {
     ending: renderEnding,
     duel: renderDuel,
     "mod-page": renderModPage,
+    "cpu-draft": () => cpuDraft.render(),
   })[screen]();
   track(screenMusic());
   observeModEvents(screen, state);
@@ -10347,31 +10356,58 @@ function sandboxUnlocked() {
     !!profile.testing_all_clears
   );
 }
+// The CPU decks, their duelists and the relics a Free Duel offers: from content.json, or from the backend without them.
+async function freeDuelCatalog() {
+  const hasBundledCPUDecks =
+    Object.keys(content.cpuWatchDecks || {}).length > 0 &&
+    Object.keys(content.cpuWatchOpponents || {}).length > 0;
+  const { cpuWatchDecks, cpuWatchOpponents } = hasBundledCPUDecks
+    ? content
+    : await command("cpu-catalog");
+  return {
+    cpuWatchDecks,
+    cpuWatchOpponents,
+    sandboxRelics: content.sandboxRelics || (await command("sandbox-relics")),
+  };
+}
+// ---- CPU Draft (cpu-draft.js, cpu-draft-view.js) ----
+// Its duels are Free Duels with setup.cpuDraft; the draft itself is saved on this device by cpu-draft.js.
+let cpuDraft = null;
+async function openCPUDraft() {
+  if (sandbox || lesson || tagUI) return;
+  const catalog = await freeDuelCatalog();
+  cpuDraft = new CPUDraft({
+    content: {
+      ...content,
+      ...catalog,
+      characters: content.characters,
+      cpuDecks: catalog.cpuWatchDecks,
+    },
+    esc,
+    image,
+    cardTile: (id) => cardButton(id, `data-inspect="${id}"`),
+    page: (title, body) => shell(title, body, "", "cpu-draft-page"),
+    dialog,
+    closeDialog,
+    character: () => content.characters.indexOf(titleDuelist()),
+    duel: startSandbox,
+  });
+  go("cpu-draft");
+}
 // bracket: back from a Free Duels tournament duel, straight to the bracket (sandbox-setup.js openBracket).
 async function openSandbox({ bracket = false } = {}) {
   if (sandbox || lesson || tagUI) return;
   screen = "cpu";
   clearTimeout(aiTimer);
   track("duel");
-  const hasBundledCPUDecks =
-    Object.keys(content.cpuWatchDecks || {}).length > 0 &&
-    Object.keys(content.cpuWatchOpponents || {}).length > 0;
-  const catalog = hasBundledCPUDecks
-    ? {
-        cpuWatchDecks: content.cpuWatchDecks,
-        cpuWatchOpponents: content.cpuWatchOpponents,
-      }
-    : await command("cpu-catalog");
-  const relics = content.sandboxRelics
-    ? {}
-    : { sandboxRelics: await command("sandbox-relics") };
+  const catalog = await freeDuelCatalog();
   if (screen !== "cpu" || cpuViewer) return;
   // The presenter shows a tournament's CPU matches on the duel screen, as in Watch CPU duel (it also adds the Tournament
   // button to the header).
   useSavedRandomCards();
   cpuViewer = new SandboxSetup({
     root: app,
-    content: { ...content, ...catalog, ...relics },
+    content: { ...content, ...catalog },
     inspect,
     dialog,
     presenter: watchPresenter,
@@ -10659,6 +10695,7 @@ async function startSandbox(setup) {
           duelResult(null, 0, { error: setup.modDuel.error }),
         );
       else if (setup.destiny) await openDuelBets();
+      else if (setup.cpuDraft) go("cpu-draft");
       else await openSandbox({ bracket: !!setup.tournament });
     }
     toast("Free Duel could not start: " + engineErrorText(e, engine));
@@ -10779,6 +10816,19 @@ async function finishSandbox(winner) {
     );
     return;
   }
+  if (sandbox.setup.cpuDraft) {
+    dialog(
+      winner === 0 ? "Victory" : winner === 1 ? "Defeat" : "Draw",
+      `<div class="lesson-done sandbox-done">${cpuDraft
+        .finishDuel(winner)
+        .map((line) => `<p>${esc(line)}</p>`)
+        .join(
+          "",
+        )}${btn("Back to the draft", "sandbox-draft", "", "primary")}</div>`,
+      false,
+    );
+    return;
+  }
   dialog(
     winner === 0 ? "Victory" : winner === 1 ? "Defeat" : "Draw",
     `<div class="lesson-done sandbox-done"><p>Free Duel · Nothing was saved.</p>${btn("Rematch", "sandbox-rematch", "", "primary")}${btn("Change setup", "sandbox-setup")}${btn("Main menu", "sandbox-leave")}</div>`,
@@ -10811,7 +10861,7 @@ function freeTurnLimit() {
   const r = turnLimitResult(snapshot, limit);
   if (r) snapshot = { ...snapshot, finished: r };
 }
-// Puts the real state back; next is 'leave' (main menu), 'setup', 'rematch' or 'bracket' (a tournament duel).
+// Puts the real state back; next is 'leave' (main menu), 'setup', 'rematch', 'bracket' (a tournament duel) or 'draft'.
 async function leaveSandbox(next = "leave") {
   const session = sandbox;
   if (!session) return;
@@ -10856,6 +10906,7 @@ async function leaveSandbox(next = "leave") {
       );
     return;
   }
+  if (session.setup.cpuDraft) return go("cpu-draft");
   if (next === "rematch") return startSandbox(session.setup);
   if (next === "setup") return openSandbox();
   if (next === "bracket") return openSandbox({ bracket: true });
@@ -17802,21 +17853,45 @@ async function action(a, el = { dataset: {} }, silent = false) {
     a === "sandbox-leave" ||
     a === "sandbox-setup" ||
     a === "sandbox-rematch" ||
-    a === "sandbox-bracket"
+    a === "sandbox-bracket" ||
+    a === "sandbox-draft"
   ) {
     closeDialog();
     await leaveSandbox(a.slice(8));
     return;
   }
   if (sandbox && screen === "duel") {
+    // A CPU Draft duel can only be given up, as a defeat.
+    if (a === "draft-surrender") {
+      modal.dataset.duelOptionsPause = "1";
+      dialog(
+        "Surrender",
+        surrenderMarkup(
+          "Surrender this duel?",
+          "It counts as a defeat in your draft.",
+          "resume-duel",
+        ),
+      );
+      return;
+    }
+    if (a === "confirm-surrender" && sandbox.setup.cpuDraft) {
+      closeDialog();
+      cpuDraft.finishDuel(1);
+      await leaveSandbox("draft");
+      return;
+    }
     if (["duel-options", "pause", "title", "surrender"].includes(a)) {
       if (a !== "duel-options") modal.dataset.duelOptionsPause = "1";
       clearTimeout(aiTimer);
       dialog(
-        sandbox.setup.modDuel ? "Duel" : "Free Duel",
+        sandbox.setup.modDuel
+          ? "Duel"
+          : sandbox.setup.cpuDraft
+            ? "CPU Draft"
+            : "Free Duel",
         duelOptionsMarkup(
           quickSoundSettings(),
-          `${sandbox.setup.tournament ? "" : `${optionRow("Your relics", "relic-ledger")}${optionRow("Opponent relics", "active-curses")}`}${optionRow("Log", "log")}${optionRow("Send a Flag", "flag-behaviour")}${optionRow("Settings", "duel-settings")}${sandbox.setup.destiny ? "" : sandbox.setup.tournament ? `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Back to the bracket", "sandbox-bracket")}${optionRow("Leave Free Duels", "sandbox-leave")}` : sandbox.setup.modDuel ? `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Leave duel", "sandbox-leave")}` : `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Change setup", "sandbox-setup")}${optionRow("Leave Free Duels", "sandbox-leave")}`}`,
+          `${sandbox.setup.tournament ? "" : `${optionRow("Your relics", "relic-ledger")}${optionRow("Opponent relics", "active-curses")}`}${optionRow("Log", "log")}${optionRow("Send a Flag", "flag-behaviour")}${optionRow("Settings", "duel-settings")}${sandbox.setup.destiny ? "" : sandbox.setup.cpuDraft ? optionRow("Surrender", "draft-surrender") : sandbox.setup.tournament ? `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Back to the bracket", "sandbox-bracket")}${optionRow("Leave Free Duels", "sandbox-leave")}` : sandbox.setup.modDuel ? `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Leave duel", "sandbox-leave")}` : `${optionRow("Restart duel", "sandbox-rematch")}${optionRow("Change setup", "sandbox-setup")}${optionRow("Leave Free Duels", "sandbox-leave")}`}`,
           { toggles: duelQuickToggles(), resume: "resume-duel" },
         ),
       );
@@ -18032,6 +18107,15 @@ async function action(a, el = { dataset: {} }, silent = false) {
   // Opens the Shadow Betting minigame.
   if (a === "duel-bets") {
     if (state.profile.shadow_betting_unlocked) await openDuelBets();
+    return;
+  }
+  // Opens CPU Draft, and its buttons.
+  if (a === "cpu-draft") {
+    await openCPUDraft();
+    return;
+  }
+  if (typeof a === "string" && a.startsWith(DRAFT_ACTION)) {
+    await cpuDraft?.act(a.slice(DRAFT_ACTION.length), el);
     return;
   }
   // Opens Free Duels once unlocked.

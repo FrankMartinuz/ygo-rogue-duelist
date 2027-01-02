@@ -14,6 +14,10 @@ const ICONS = {
     "blue",
     '<path d="m14.5 17.5-11-11V3h3.5l11 11"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m14.5 6.5 3.5-3.5h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/>',
   ],
+  "cpu-draft": [
+    "gold",
+    '<rect width="8" height="12" x="2" y="6" rx="1"/><rect width="8" height="12" x="14" y="6" rx="1"/><path d="M4.5 10h3"/><path d="M16.5 10h3"/>',
+  ],
   online: [
     "green",
     '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
