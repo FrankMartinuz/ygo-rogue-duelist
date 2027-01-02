@@ -4,7 +4,6 @@ The bests to beat come from profile['run_history'], where every finished run is 
 need no change. A record needs an earlier completed run to beat: a first win shows none.
 """
 
-import autobattle
 from game_types import Profile, Run
 
 # Each record: its id (the client names and formats it), and whether the smaller value is the better one.
@@ -34,7 +33,6 @@ def comparable(row, run: Run, length: int) -> bool:
     return (
         row.get("result") == "complete"
         and not row.get("easy")
-        and not autobattle.played(row)
         and not row.get("secret_challenge")
         and str(row.get("id", "")).split(":")[0] != run.get("history_id")
         and (row.get("mode") or "solo") == (run.get("history_mode") or "solo")
@@ -57,8 +55,6 @@ def observe(profile: Profile, run: Run) -> None:
     ]
     reached = values(run)
     run["run_records"] = []
-    if autobattle.played(run):
-        return
     for key, smaller_wins in RECORDS:
         known = [row[key] for row in earlier if key in row]
         if key not in reached or not known:

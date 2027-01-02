@@ -1,4 +1,4 @@
-"""The Autobattle setting and its Duel button (2026-12-31) in the 12 game languages.
+"""Autoplay in a duel's Options window and the Auto button (2026-12-31) in the 12 game languages.
 Translations in dec31_autobattle_terms.json ({English: {lang: text}}). Never overwrites an existing translation.
 
 Run: python tools/i18n/add_dec31_autobattle_terms.py [i18n folder]
@@ -26,7 +26,7 @@ def save(path, data):
 
 def main(base=ROOT / "assets/data/i18n"):
     base = Path(base)
-    for lang in TERMS["Autobattle"]:
+    for lang in TERMS["Autoplay"]:
         path = base / f"ui/{lang}.json"
         table = json.loads(path.read_text(encoding="utf-8-sig"))
         missing = {en: row[lang] for en, row in TERMS.items() if en not in table}
@@ -40,7 +40,7 @@ def main(base=ROOT / "assets/data/i18n"):
             "group": "ui",
             "en": en,
             "kind": "pattern" if "{0}" in en else "exact",
-            "ctx": "Autobattle setting and Duel button (2026-12-31)",
+            "ctx": "Autoplay in duel Options and the Auto button (autobattle.js)",
         }
         for en in TERMS
         if ("ui", en) not in have

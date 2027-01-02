@@ -8133,12 +8133,8 @@
  "Compatibility Mode is on, so cards keep the normal pictures. Turn it off to use HD card art.": "O Modo de Compatibilidade está ativado, então os cards mantêm as imagens normais. Desative-o para usar as artes HD.",
  "This device has little memory, so cards keep the normal pictures.": "Este dispositivo tem pouca memória, então os cards mantêm as imagens normais.",
  "HD card art is ready.": "As artes HD estão prontas.",
- "Autobattle": "Batalha automática",
- "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays set no records, and their run cannot enter Ultimate Collector.": "A CPU joga seus Duelos da campanha e Duelos livres. Toque em Auto durante um Duelo para assumir o controle. Os Duelos que ela joga não dão recordes, e a partida deles não pode entrar no Ultimate Collector.",
  "Play this Duel yourself": "Jogar este Duelo você mesmo",
  "Let the CPU play": "Deixar a CPU jogar",
- "Runs that used Autobattle cannot enter Ultimate Collector.": "Partidas que usaram a batalha automática não podem entrar no Ultimate Collector.",
- "Used Autobattle: cannot be imported": "Usou a batalha automática: não pode ser importada",
  "AFK? Change a card or press Ready · {0} left": "Ausente? Troque uma carta ou pressione Pronto · restam {0}",
  "AFK limit {0} min": "Limite de ausência {0} min",
  "AFK while building the deck": "Ausente durante a montagem do Deck",
@@ -8206,5 +8202,6 @@
  "Favourite booster pack": "Pacote favorito",
  "Favourite curse": "Maldição favorita",
  "Favourite loadout": "Conjunto favorito",
- "Favourite card sleeve": "Capa de carta favorita"
+ "Favourite card sleeve": "Capa de carta favorita",
+ "Autoplay": "Jogo automático"
 }

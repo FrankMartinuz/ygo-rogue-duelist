@@ -2510,7 +2510,7 @@ freezes the game, so keep loops short; phones are several times slower than a PC
 
 It plays the CPU's side in the campaign, Free Duels, Tag, Watch CPU Duel and the Mod Maker's "Test against…", where it
 plays only the tested deck, so the win rate compares it with the game's CPU. It does not play in Draft Duels, Shadow
-Betting, the tutorial, or for the player (Autobattle, Millennium Puzzlebox).
+Betting, the tutorial, or for the player (Autoplay, Millennium Puzzlebox).
 
 ## Mods made with the Mod Studio
 

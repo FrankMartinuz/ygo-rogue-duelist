@@ -40,7 +40,6 @@ const SAVED_CONTROLS = {
   "[data-performance-mode]": "performanceMode",
   "[data-simple-backgrounds]": "simpleBackgrounds",
   "[data-spin-effects]": "spinEffects",
-  "[data-autobattle]": "autobattle",
   "[data-legacy-animations]": "legacyAnimations",
   "[data-randomized-cards]": "randomizedCards",
 };

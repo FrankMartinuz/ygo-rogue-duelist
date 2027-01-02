@@ -1,8 +1,8 @@
 """Autobattle (user, 2026-12-31): the CPU plays the player's Duels (android/web/src/duel/autobattle.js).
 
 A Duel in which the CPU answered even one prompt counts for the run, its coins and every achievement and card sleeve, like
-the player's own (user, 2027-01-01). It sets no records and its run cannot enter Ultimate Collector, where players compare
-results. Millennium Puzzlebox does not count as Autobattle.
+the player's own (user, 2027-01-01), and for records and Ultimate Collector too (user, 2027-01-02). Only the global win
+rates leave its run out (global-stats.js runResult). Millennium Puzzlebox does not count as Autobattle.
 
 The client marks the answer it sends (mobile_backend "response"); the mark stays on the saved Duel, so closing the game
 does not lose it.
@@ -10,7 +10,7 @@ does not lose it.
 
 from game_types import Run
 
-MARK = "autobattled"  # on run["mobile_duel"], the Duel's result, its timeline row, the run and its Run History row
+MARK = "autobattled"  # on run["mobile_duel"], the Duel's result and the run
 
 
 def mark_duel(run: Run) -> None:
@@ -23,6 +23,6 @@ def duel_marked(run: Run) -> bool:
     return bool((run.get("mobile_duel") or {}).get(MARK))
 
 
-def played(row) -> bool:
-    """Whether Autobattle played this Duel (its result or timeline row) or any Duel of this run (or its history row)."""
-    return bool(row and row.get(MARK))
+def played(result) -> bool:
+    """Whether the CPU answered a prompt of this finished Duel."""
+    return bool(result.get(MARK))

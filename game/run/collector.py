@@ -9,7 +9,6 @@ import copy
 import time
 import uuid
 
-import autobattle
 import content
 import random_cards
 import storage
@@ -46,8 +45,6 @@ BETWEEN_DUELS = "You can only import a run between duels, not during a duel. Fin
 EMPTY_SLOT = "This save slot has no run to import. Choose another saved run."
 # Cheat mode (user, 2026-11-29): a run changed with the cheat menu is marked cheated and never enters Ultimate Collector.
 CHEATED = "Runs changed with the cheat menu cannot enter Ultimate Collector."
-# A run the CPU played Duels of (autobattle.py).
-AUTOBATTLED = "Runs that used Autobattle cannot enter Ultimate Collector."
 RUN_OVER = (
     "This run has ended and cannot be imported. Choose a run that is still going."
 )
@@ -87,8 +84,6 @@ def dispatch(action, value):
             raise ValueError("Randomizer saves cannot enter Ultimate Collector.")
         if source.get("cheated"):
             raise ValueError(CHEATED)
-        if autobattle.played(source):
-            raise ValueError(AUTOBATTLED)
         source_pool = [cid for cid in source["pool"] if not random_cards.is_random(cid)]
         name = str(value.get("name", "")).strip()
         if not name or len(name) > MAX_NAME_LENGTH:

@@ -46753,18 +46753,6 @@
  },
  {
   "group": "ui",
-  "en": "Autobattle",
-  "kind": "exact",
-  "ctx": "Autobattle setting and Duel button (2026-12-31)"
- },
- {
-  "group": "ui",
-  "en": "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays set no records, and their run cannot enter Ultimate Collector.",
-  "kind": "exact",
-  "ctx": "Autobattle setting and Duel button (2026-12-31)"
- },
- {
-  "group": "ui",
   "en": "Play this Duel yourself",
   "kind": "exact",
   "ctx": "Autobattle setting and Duel button (2026-12-31)"
@@ -46772,18 +46760,6 @@
  {
   "group": "ui",
   "en": "Let the CPU play",
-  "kind": "exact",
-  "ctx": "Autobattle setting and Duel button (2026-12-31)"
- },
- {
-  "group": "ui",
-  "en": "Runs that used Autobattle cannot enter Ultimate Collector.",
-  "kind": "exact",
-  "ctx": "Autobattle setting and Duel button (2026-12-31)"
- },
- {
-  "group": "ui",
-  "en": "Used Autobattle: cannot be imported",
   "kind": "exact",
   "ctx": "Autobattle setting and Duel button (2026-12-31)"
  },
@@ -47194,5 +47170,11 @@
   "en": "Favourite card sleeve",
   "kind": "exact",
   "ctx": "Deep Dive minigame, poll results popup and results page (2027-01-02)"
+ },
+ {
+  "group": "ui",
+  "en": "Autoplay",
+  "kind": "exact",
+  "ctx": "Autoplay in duel Options and the Auto button (autobattle.js)"
  }
 ]

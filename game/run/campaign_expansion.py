@@ -2665,7 +2665,7 @@ def install(g) -> None:
                     else 1
                 )
         run["personal_bests"] = []
-        if won and not mod_modes.no_progress(run) and not autobattle.played(result):
+        if won and not mod_modes.no_progress(run):
             # A first win only sets the records: there is nothing to beat yet.
             p = storage.profile()
             hit = max(
@@ -2730,7 +2730,6 @@ def install(g) -> None:
                     ),
                     0,
                 ),
-                **({autobattle.MARK: True} if autobattle.played(result) else {}),
             )
         )
         run["last_healing"] = {"before": int(result.get("lp", 0)), "after": run["lp"]}

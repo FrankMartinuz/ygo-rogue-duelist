@@ -8124,12 +8124,8 @@
  "Compatibility Mode is on, so cards keep the normal pictures. Turn it off to use HD card art.": "وضع التوافق مفعّل، لذلك تحتفظ البطاقات بالصور العادية. أوقفه لاستخدام الصور عالية الدقة.",
  "This device has little memory, so cards keep the normal pictures.": "ذاكرة هذا الجهاز صغيرة، لذلك تحتفظ البطاقات بالصور العادية.",
  "HD card art is ready.": "صور البطاقات عالية الدقة جاهزة.",
- "Autobattle": "قتال تلقائي",
- "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays set no records, and their run cannot enter Ultimate Collector.": "يلعب الحاسوب مبارزاتك في الحملة والمبارزات الحرة. اضغط «تلقائي» أثناء المبارزة لتلعب بنفسك. المبارزات التي يلعبها لا تُسجّل أرقامًا قياسية، ولا يمكن لجولتها دخول الجامع الأعظم.",
  "Play this Duel yourself": "العب هذه المبارزة بنفسك",
  "Let the CPU play": "دع الحاسوب يلعب",
- "Runs that used Autobattle cannot enter Ultimate Collector.": "لا يمكن للجولات التي استُخدم فيها القتال التلقائي دخول الجامع الأعظم.",
- "Used Autobattle: cannot be imported": "استُخدم القتال التلقائي: لا يمكن استيرادها",
  "AFK? Change a card or press Ready · {0} left": "هل ما زلت هنا؟ غيّر بطاقة أو اضغط «جاهز» · المتبقي {0}",
  "AFK limit {0} min": "حد الغياب {0} د",
  "AFK while building the deck": "غياب أثناء بناء المجموعة",
@@ -8197,5 +8193,6 @@
  "Favourite booster pack": "حزمة التعزيز المفضلة",
  "Favourite curse": "اللعنة المفضلة",
  "Favourite loadout": "النسخة المفضلة",
- "Favourite card sleeve": "غلاف البطاقات المفضل"
+ "Favourite card sleeve": "غلاف البطاقات المفضل",
+ "Autoplay": "لعب تلقائي"
 }

@@ -1,8 +1,9 @@
-// Autobattle (src/duel/autobattle.js, user 2026-12-31): where the CPU may play for the player, and what its Duels leave out.
+// Autobattle (src/duel/autobattle.js, user 2026-12-31): where the CPU may play for the player, and what the global win rates leave out.
 import { describe, expect, it, vi } from "vitest";
 import {
   autobattleAllowed,
   autobattleButton,
+  autoplayButton,
   updateAutobattleButton,
 } from "../../android/web/src/duel/autobattle.js";
 import { PUZZLEBOX } from "../../android/web/src/relics/puzzlebox.js";
@@ -52,7 +53,12 @@ describe("Autobattle", () => {
     expect(() => updateAutobattleButton(null, true)).not.toThrow();
   });
 
-  it("keeps its runs out of the win rates", () => {
+  it("shows in Options whether Autoplay is on", () => {
+    expect(autoplayButton(true)).toContain('aria-pressed="true"');
+    expect(autoplayButton(false)).toContain('aria-pressed="false"');
+  });
+
+  it("keeps its runs out of the global win rates", () => {
     const won = { character: 3, challenge_level: 2, stage: "complete" };
     expect(runResult(won)).toBe("3:2:w");
     expect(runResult({ ...won, autobattled: true })).toBeNull();

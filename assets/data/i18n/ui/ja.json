@@ -8194,12 +8194,8 @@
  "Compatibility Mode is on, so cards keep the normal pictures. Turn it off to use HD card art.": "互換モードがオンのため、カードは通常の画像のままです。HDカード画像を使うにはオフにしてください。",
  "This device has little memory, so cards keep the normal pictures.": "この端末はメモリが少ないため、カードは通常の画像のままです。",
  "HD card art is ready.": "HDカード画像の準備ができました。",
- "Autobattle": "オートバトル",
- "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays set no records, and their run cannot enter Ultimate Collector.": "CPUがキャンペーンのデュエルとフリーデュエルを代わりにプレイします。デュエル中に「自動」を押すと自分で操作できます。CPUがプレイしたデュエルでは記録は残らず、そのランはアルティメット・コレクターに入れません。",
  "Play this Duel yourself": "このデュエルを自分でプレイ",
  "Let the CPU play": "CPUに任せる",
- "Runs that used Autobattle cannot enter Ultimate Collector.": "オートバトルを使ったランはアルティメット・コレクターに入れません。",
- "Used Autobattle: cannot be imported": "オートバトル使用済み：インポートできません",
  "AFK? Change a card or press Ready · {0} left": "離席中？カードを変更するか準備完了を押してください · 残り{0}",
  "AFK limit {0} min": "離席制限 {0}分",
  "AFK while building the deck": "デッキ構築中に離席",
@@ -8267,5 +8263,6 @@
  "Favourite booster pack": "一番好きなブースターパック",
  "Favourite curse": "一番好きな呪い",
  "Favourite loadout": "一番好きなロードアウト",
- "Favourite card sleeve": "一番好きなカードスリーブ"
+ "Favourite card sleeve": "一番好きなカードスリーブ",
+ "Autoplay": "オートプレイ"
 }

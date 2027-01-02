@@ -1,4 +1,4 @@
-"""Autobattle (game/run/autobattle.py, user 2026-12-31): Duels the CPU played count for everything but records and Ultimate Collector."""
+"""Autobattle (game/run/autobattle.py, user 2026-12-31): Duels the CPU played count like the player's own, records and Ultimate Collector included."""
 
 import random
 
@@ -6,7 +6,6 @@ import autobattle
 import campaign as g
 import campaign_expansion  # noqa: F401  (adds new_run and the run rules to campaign)
 import collector
-import pytest
 import run_records
 import sleeve_progress
 import storage
@@ -58,17 +57,16 @@ def test_the_answer_marks_the_saved_duel():
     assert not autobattle.duel_marked({})
 
 
-def test_a_marked_win_earns_achievements_but_no_personal_best():
+def test_a_marked_win_earns_achievements_and_a_personal_best():
     run = finish(marked=True)
     profile = storage.profile()
     assert run["stage"] == "complete" and run["autobattled"]
     assert run["last_gold"] > 0
-    assert run["timeline"][-1]["autobattled"]
     assert profile["wins"] == 1 and profile["victories"] == 1
     assert "normal_win" in run["character_challenges"]
     assert profile["sleeve_stats"]["coinsTossed"] == 3
     assert profile["relicless_shop"] == 1 and profile["frugal_run"] == 1
-    assert not profile.get("best_hit")
+    assert profile["best_hit"] == 8000
 
 
 def test_its_coins_count_towards_the_coin_sleeves():
@@ -78,17 +76,17 @@ def test_its_coins_count_towards_the_coin_sleeves():
     assert profile["sleeve_stats"]["coins"] == run["last_gold"] > 0
 
 
-def test_the_player_s_own_win_also_sets_a_personal_best():
+def test_the_player_s_own_win_is_not_marked():
     run = finish(marked=False)
     profile = storage.profile()
-    assert "autobattled" not in run and "autobattled" not in run["timeline"][-1]
+    assert "autobattled" not in run
     assert "normal_win" in run["character_challenges"]
     assert profile["sleeve_stats"]["coinsTossed"] == 3
     assert profile["best_hit"] == 8000
     assert profile["relicless_shop"] == 1
 
 
-def test_no_records_and_nothing_to_beat():
+def test_its_run_sets_records():
     earlier = {
         "id": "earlier:0",
         "result": "complete",
@@ -97,21 +95,13 @@ def test_no_records_and_nothing_to_beat():
         "stats": {"damage_dealt": 10},
     }
     run = {"stage": "complete", "active_seconds": 60, "stats": {}, "artifacts": []}
-    marked = dict(run, autobattled=True)
-    run_records.observe({"run_history": [earlier]}, marked)
-    assert marked["run_records"] == []
-    run_records.observe({"run_history": [dict(earlier, autobattled=True)]}, run)
-    assert run["run_records"] == []
+    run[autobattle.MARK] = True
+    run_records.observe({"run_history": [earlier]}, run)
+    assert [row["id"] for row in run["run_records"]] == ["seconds"]
 
 
-def test_the_history_row_and_save_slot_carry_the_mark():
-    run = finish(marked=True)
-    storage.archive_run(run)
-    assert storage.profile()["run_history"][-1]["autobattled"]
-
-
-def test_the_run_cannot_enter_ultimate_collector():
+def test_its_run_can_enter_ultimate_collector():
     run = finish(marked=True, round_number=3)
     storage.write(storage.run_path(1), run)
-    with pytest.raises(ValueError, match="Autobattle"):
-        collector.dispatch("import", {"source": 1, "slot": 1, "name": "Tester"})
+    data = collector.dispatch("import", {"source": 1, "slot": 1, "name": "Tester"})
+    assert data["duelists"][-1]["name"] == "Tester"

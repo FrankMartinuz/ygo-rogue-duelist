@@ -539,6 +539,7 @@ import { cpuAnswers, cpuPlaysForYou } from "./src/relics/puzzlebox.js";
 import {
   autobattleAllowed,
   autobattleButton,
+  autoplayButton,
   updateAutobattleButton,
 } from "./src/duel/autobattle.js";
 
@@ -2085,7 +2086,7 @@ async function executeCommand(payload) {
   if (statsRequest.action === "finish") resetDraftFilters(false);
   if (statsRequest.action === "finish" && statsDuel) {
     recordStat("duels", statsDuel);
-    // Win rates are the players' own: a Duel the CPU played (autobattle.js) counts as a Duel only.
+    // The global win rates judge duelists by the players' own Duels: one the CPU played counts as a Duel only.
     if (!duelAutobattled) {
       recordStat(
         statsRequest.value.winner === 0 ? "wins" : "losses",
@@ -8146,15 +8147,6 @@ document.addEventListener("change", async (e) => {
   applyDisplayOptions(state.settings);
   await command("settings", state.settings);
 });
-// Autobattle checkbox. In a Duel it takes effect once the settings window closes.
-document.addEventListener("change", async (e) => {
-  if (!e.target.matches("[data-autobattle]")) return;
-  state.settings.autobattle = e.target.checked;
-  autobattlePaused = false;
-  if (screen === "duel")
-    modal.addEventListener("close", refreshAutobattle, { once: true });
-  await command("settings", state.settings);
-});
 // Randomized Cards checkbox (random_cards.py allowed).
 document.addEventListener("change", async (e) => {
   if (!e.target.matches("[data-randomized-cards]")) return;
@@ -8947,12 +8939,6 @@ function manualResponseWindowSetting() {
 // The gameplay options group of the settings screen.
 function gameplaySettings() {
   return (
-    settingToggle(
-      "Autobattle",
-      "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays set no records, and their run cannot enter Ultimate Collector.",
-      "data-autobattle",
-      !!state.settings.autobattle,
-    ) +
     settingToggle(
       "Stack Duplicate Cards",
       "Copies of a card show as one card in the deck editor.",
@@ -15708,14 +15694,17 @@ const CPU_REVEAL_MS = 1600; // how long cards revealed in a Duel the CPU plays f
 const puzzleboxContext = () => ({ sandbox, tag: tagUI, lesson });
 const puzzleboxDuel = () =>
   screen === "duel" && cpuPlaysForYou(state.run, puzzleboxContext());
-// Autobattle (autobattle.js): the CPU answers the player's prompts the same way while the setting is on, until the player
+// Autobattle (autobattle.js): the CPU answers the player's prompts the same way while Autoplay is on, until the player
 // presses Auto. Each new Duel starts with the CPU playing again.
 let autobattlePaused = false,
   duelAutobattled = false; // the CPU answered at least one prompt of this Duel
+const autobattleOffered = () =>
+  screen === "duel" && autobattleAllowed(state.run, puzzleboxContext());
 const autobattleShown = () =>
-  screen === "duel" &&
-  !!state.settings.autobattle &&
-  autobattleAllowed(state.run, puzzleboxContext());
+  !!state.settings.autobattle && autobattleOffered();
+// The Autoplay button of a duel's Options window, where the CPU may play.
+const autoplayOption = () =>
+  autobattleOffered() ? autoplayButton(!!state.settings.autobattle) : "";
 const autobattling = () => autobattleShown() && !autobattlePaused;
 const cpuPlaysDuel = () => puzzleboxDuel() || autobattling();
 // Marks this Duel as played by Autobattle; its replay too, so a study of the players' own moves can leave it out.
@@ -15727,10 +15716,9 @@ function markAutobattled() {
 function refreshAutobattle() {
   if (screen !== "duel" || !engine || duelEnding) return;
   if (busy) {
-    updateAutobattleButton(
-      app.querySelector(".autobattle-button"),
-      !autobattlePaused,
-    );
+    const button = app.querySelector(".autobattle-button");
+    if (autobattleShown()) updateAutobattleButton(button, !autobattlePaused);
+    else button?.remove();
     return;
   }
   clearTimeout(aiTimer);
@@ -17464,7 +17452,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
         sandbox.setup.modDuel ? "Duel" : "Free Duel",
         duelOptionsMarkup(
           quickSoundSettings(),
-          `${sandbox.setup.tournament ? "" : `${btn("Your relics", "relic-ledger")}${btn("Opponent relics", "active-curses")}`}${btn("Log", "log")}${btn("Send a Flag", "flag-behaviour")}${btn("Settings", "duel-settings")}${sandbox.setup.destiny ? "" : sandbox.setup.tournament ? `${btn("Restart duel", "sandbox-rematch")}${btn("Back to the bracket", "sandbox-bracket")}${btn("Leave Free Duels", "sandbox-leave")}` : sandbox.setup.modDuel ? `${btn("Restart duel", "sandbox-rematch")}${btn("Leave duel", "sandbox-leave")}` : `${btn("Restart duel", "sandbox-rematch")}${btn("Change setup", "sandbox-setup")}${btn("Leave Free Duels", "sandbox-leave")}`}`,
+          `${autoplayOption()}${sandbox.setup.tournament ? "" : `${btn("Your relics", "relic-ledger")}${btn("Opponent relics", "active-curses")}`}${btn("Log", "log")}${btn("Send a Flag", "flag-behaviour")}${btn("Settings", "duel-settings")}${sandbox.setup.destiny ? "" : sandbox.setup.tournament ? `${btn("Restart duel", "sandbox-rematch")}${btn("Back to the bracket", "sandbox-bracket")}${btn("Leave Free Duels", "sandbox-leave")}` : sandbox.setup.modDuel ? `${btn("Restart duel", "sandbox-rematch")}${btn("Leave duel", "sandbox-leave")}` : `${btn("Restart duel", "sandbox-rematch")}${btn("Change setup", "sandbox-setup")}${btn("Leave Free Duels", "sandbox-leave")}`}`,
         ),
       );
       return;
@@ -17516,7 +17504,8 @@ async function action(a, el = { dataset: {} }, silent = false) {
       "Options",
       duelOptionsMarkup(
         quickSoundSettings(),
-        btn("Relics", "relic-ledger") +
+        autoplayOption() +
+          btn("Relics", "relic-ledger") +
           btn("Log", "log") +
           btn("Coin bonuses", "coin-bonuses") +
           btn("Settings", "duel-settings") +
@@ -17727,6 +17716,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
       "close",
       "toggle-chain",
       "toggle-autobattle",
+      "toggle-autoplay",
       "choose-monster-type",
       "golden-card",
       "relic-pick",
@@ -18167,6 +18157,15 @@ async function action(a, el = { dataset: {} }, silent = false) {
   if (a === "toggle-autobattle") {
     autobattlePaused = !autobattlePaused;
     refreshAutobattle();
+    return;
+  }
+  // Autoplay in duel Options: turns Autobattle and its Auto button on the Duel screen on or off, for later Duels too.
+  if (a === "toggle-autoplay") {
+    state.settings.autobattle = !state.settings.autobattle;
+    autobattlePaused = false;
+    modal.close();
+    refreshAutobattle();
+    await command("settings", state.settings);
     return;
   }
   // Cycles the chain mode always, sometimes, never (button in the duel).
@@ -23710,12 +23709,11 @@ function renderPersonalStats() {
 }
 
 let deviceStatsTab = "collectors";
-// Wins and losses per opponent from Run History timelines, without the Duels Autobattle played. Runs saved before timelines were recorded can't add to it.
+// Wins and losses per opponent from Run History timelines. Runs saved before timelines were recorded can't add to it.
 function opponentRecords(rows) {
   const tally = new Map();
   for (const row of rows)
     for (const x of row.timeline || []) {
-      if (x.autobattled) continue; // the CPU's result, not the player's
       const total = tally.get(x.opponent) || {
         opponent: x.opponent,
         w: 0,

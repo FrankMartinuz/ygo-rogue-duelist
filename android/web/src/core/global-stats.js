@@ -173,7 +173,7 @@ export function recordStat(kind, id) {
 // The result token for a finished run ("<character>:<challenge level>:w|l"), or null when the run does not count.
 export function runResult(run) {
   // Easy runs (easy_mode.py) stay out of the per-duelist and relic win rates.
-  // Nor do runs with Duels the CPU played (autobattle.py).
+  // Nor do runs with Duels the CPU played (autobattle.py): these rates show how well players do with a duelist.
   if (
     !run ||
     run.secret_challenge ||

@@ -1,7 +1,7 @@
-// Autobattle (Settings › Gameplay; user, 2026-12-31): the CPU plays the player's Duels for people who want to watch. It
+// Autobattle ("Autoplay" in a duel's Options window; user, 2026-12-31): the CPU plays the player's Duels for people who want to watch. It
 // answers the player's prompts the way Millennium Puzzlebox does (mobile.js partnerHolds and schedulePartner). The
-// "Auto" button on the Duel screen gives control back and hands it over again. A Duel in which the CPU answered even once
-// is marked, and game/run/autobattle.py leaves it out of records.
+// "Auto" button on the Duel screen gives control back and hands it over again. Its Duels
+// count like the player's own (user, 2027-01-02); only the global win rates leave them out (global-stats.js runResult).
 import { cpuPlaysForYou } from "../relics/puzzlebox.js";
 
 /**
@@ -18,6 +18,10 @@ export function autobattleAllowed(run, { sandbox, tag, lesson } = {}) {
 
 const buttonHint = (playing) =>
   playing ? "Play this Duel yourself" : "Let the CPU play";
+
+/** "Autoplay" in a duel's Options window: pressed while Autobattle and its button on the Duel screen are on. */
+export const autoplayButton = (on) =>
+  `<button type="button" class="autoplay-option" data-do="toggle-autoplay" aria-pressed="${on}">Autoplay</button>`;
 
 /** The Duel screen's "Auto" button: pressed while the CPU plays. */
 export function autobattleButton(playing) {

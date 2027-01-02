@@ -1,31 +1,17 @@
 {
- "Autobattle": {
-  "ar": "قتال تلقائي",
-  "de": "Autokampf",
-  "es": "Combate automático",
-  "fr": "Combat automatique",
-  "id": "Pertarungan Otomatis",
-  "it": "Battaglia automatica",
-  "ja": "オートバトル",
-  "ko": "자동 전투",
-  "pt": "Batalha automática",
-  "tr": "Otomatik Savaş",
+ "Autoplay": {
+  "ar": "لعب تلقائي",
+  "de": "Autospiel",
+  "es": "Juego automático",
+  "fr": "Jeu automatique",
+  "id": "Main Otomatis",
+  "it": "Gioco automatico",
+  "ja": "オートプレイ",
+  "ko": "자동 플레이",
+  "pt": "Jogo automático",
+  "tr": "Otomatik Oynatma",
   "zh": "自动战斗",
   "zh-tw": "自動戰鬥"
- },
- "The CPU plays your campaign Duels and Free Duels. Press Auto in a Duel to take over. Duels it plays set no records, and their run cannot enter Ultimate Collector.": {
-  "ar": "يلعب الحاسوب مبارزاتك في الحملة والمبارزات الحرة. اضغط «تلقائي» أثناء المبارزة لتلعب بنفسك. المبارزات التي يلعبها لا تُسجّل أرقامًا قياسية، ولا يمكن لجولتها دخول الجامع الأعظم.",
-  "de": "Die CPU spielt deine Kampagnen-Duelle und Freien Duelle. Drücke im Duell auf Auto, um selbst zu übernehmen. Von ihr gespielte Duelle bringen keine Rekorde, und ihr Run kann nicht in den Ultimate Collector.",
-  "es": "La CPU juega tus Duelos de campaña y Duelos libres. Pulsa Auto en un Duelo para tomar el control. Los Duelos que juega no dan récords, y su partida no puede entrar en Ultimate Collector.",
-  "fr": "Le CPU joue vos Duels de campagne et vos Duels libres. Appuyez sur Auto pendant un Duel pour reprendre la main. Les Duels qu'il joue ne donnent pas de records, et leur partie ne peut pas entrer dans Ultimate Collector.",
-  "id": "CPU memainkan Duel kampanye dan Duel Bebas Anda. Tekan Otomatis dalam Duel untuk mengambil alih. Duel yang dimainkannya tidak memberi rekor, dan run-nya tidak dapat masuk ke Kolektor Pamungkas.",
-  "it": "La CPU gioca i tuoi Duelli della campagna e i Duelli liberi. Premi Auto in un Duello per prendere il controllo. I Duelli che gioca non danno record, e la loro partita non può entrare in Ultimate Collector.",
-  "ja": "CPUがキャンペーンのデュエルとフリーデュエルを代わりにプレイします。デュエル中に「自動」を押すと自分で操作できます。CPUがプレイしたデュエルでは記録は残らず、そのランはアルティメット・コレクターに入れません。",
-  "ko": "CPU가 캠페인 듀얼과 프리 듀얼을 대신 플레이합니다. 듀얼 중 '자동'을 누르면 직접 플레이할 수 있습니다. CPU가 플레이한 듀얼은 기록에 남지 않으며, 그 런은 얼티밋 컬렉터에 들어갈 수 없습니다.",
-  "pt": "A CPU joga seus Duelos da campanha e Duelos livres. Toque em Auto durante um Duelo para assumir o controle. Os Duelos que ela joga não dão recordes, e a partida deles não pode entrar no Ultimate Collector.",
-  "tr": "CPU, sefer Düellolarını ve Serbest Düelloları senin yerine oynar. Kontrolü almak için Düelloda Otomatik'e bas. Oynadığı Düellolar rekor kazandırmaz ve serüvenleri Nihai Koleksiyoncu'ya giremez.",
-  "zh": "由CPU代打你的战役决斗和自由决斗。决斗中按“自动”即可自己接手。CPU代打的决斗不会计入纪录，其流程也无法进入终极收藏家。",
-  "zh-tw": "由CPU代打你的戰役決鬥和自由決鬥。決鬥中按「自動」即可自己接手。CPU代打的決鬥不會計入紀錄，其流程也無法進入終極收藏家。"
  },
  "Play this Duel yourself": {
   "ar": "العب هذه المبارزة بنفسك",
@@ -54,33 +40,5 @@
   "tr": "CPU oynasın",
   "zh": "让CPU代打",
   "zh-tw": "讓CPU代打"
- },
- "Runs that used Autobattle cannot enter Ultimate Collector.": {
-  "ar": "لا يمكن للجولات التي استُخدم فيها القتال التلقائي دخول الجامع الأعظم.",
-  "de": "Runs mit Autokampf können nicht in den Ultimate Collector.",
-  "es": "Las partidas que usaron el combate automático no pueden entrar en Ultimate Collector.",
-  "fr": "Les parties ayant utilisé le combat automatique ne peuvent pas entrer dans Ultimate Collector.",
-  "id": "Run yang memakai Pertarungan Otomatis tidak dapat masuk ke Kolektor Pamungkas.",
-  "it": "Le partite che hanno usato la battaglia automatica non possono entrare in Ultimate Collector.",
-  "ja": "オートバトルを使ったランはアルティメット・コレクターに入れません。",
-  "ko": "자동 전투를 사용한 런은 얼티밋 컬렉터에 들어갈 수 없습니다.",
-  "pt": "Partidas que usaram a batalha automática não podem entrar no Ultimate Collector.",
-  "tr": "Otomatik Savaş kullanılan serüvenler Nihai Koleksiyoncu'ya giremez.",
-  "zh": "使用过自动战斗的流程无法进入终极收藏家。",
-  "zh-tw": "使用過自動戰鬥的流程無法進入終極收藏家。"
- },
- "Used Autobattle: cannot be imported": {
-  "ar": "استُخدم القتال التلقائي: لا يمكن استيرادها",
-  "de": "Autokampf benutzt: kann nicht importiert werden",
-  "es": "Usó el combate automático: no se puede importar",
-  "fr": "Combat automatique utilisé : importation impossible",
-  "id": "Memakai Pertarungan Otomatis: tidak dapat diimpor",
-  "it": "Ha usato la battaglia automatica: non si può importare",
-  "ja": "オートバトル使用済み：インポートできません",
-  "ko": "자동 전투 사용됨: 가져올 수 없음",
-  "pt": "Usou a batalha automática: não pode ser importada",
-  "tr": "Otomatik Savaş kullanıldı: içe aktarılamaz",
-  "zh": "已使用自动战斗：无法导入",
-  "zh-tw": "已使用自動戰鬥：無法匯入"
  }
 }

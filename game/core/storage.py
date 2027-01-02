@@ -682,7 +682,6 @@ def run_slots():
                     "easy",
                     "last_played_at",
                     "cheated",
-                    "autobattled",
                 )
             }
             if isinstance(run, dict)
@@ -837,8 +836,6 @@ def archive_run(run: Run) -> None:
     )
     if run.get("easy"):
         row["easy"] = True
-    if run.get("autobattled"):  # autobattle.py: its times and damage are no records
-        row["autobattled"] = True
     if run.get("mode"):
         row["run_mode"] = run[
             "mode"
