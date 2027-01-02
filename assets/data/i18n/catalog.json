@@ -47761,6 +47761,54 @@
  },
  {
   "group": "ui",
+  "en": "Legal and privacy",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Unofficial fan project, not affiliated with Konami",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Report a problem",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Opens a report on GitHub, already filled in",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Report on GitHub",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Reports on GitHub are public and need a GitHub account. You read them there before sending.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "Players' chat",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
+  "en": "The server can't take new saves today. Try again tomorrow.",
+  "kind": "exact",
+  "ctx": "interface"
+ },
+ {
+  "group": "ui",
   "en": "Look further ahead",
   "kind": "exact",
   "ctx": "interface"

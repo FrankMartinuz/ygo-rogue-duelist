@@ -12,6 +12,7 @@
 // Answer: {record, seat, room, now} (record = the player without token) or {error} with status 400. Storage rows (live data, names must stay):
 // 'collector:<players|rooms>:<id>:<n>' text chunks of 30,000 characters, '...:meta' {count}, 'collector:timing:<code>' (clock fields kept apart
 // because they change often), 'draftprune:budget'. Writes are saved only when the text changed, to spare the daily row allowance.
+import { acceptsNew, FULL } from "../shared/open-limits.mjs";
 import {
   draftPool,
   draftOffer,
@@ -991,6 +992,8 @@ export class CollectorRegistry {
             v.token.length < 40
           )
             throw Error("Invalid Collector.");
+          if (!(await acceptsNew(this.ctx.storage, this.env)))
+            throw Error(FULL);
           p = this.data.players[v.id] = {
             id: v.id,
             token: v.token,

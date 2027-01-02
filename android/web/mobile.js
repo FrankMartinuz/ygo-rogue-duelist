@@ -631,6 +631,13 @@ import {
   flagWindowMarkup,
   toggleFlagKind,
 } from "./src/replays/flag-window.js";
+import {
+  deviceSummary,
+  githubReportButton,
+  watchGithubReports,
+} from "./src/replays/github-report.js";
+import { EDITION } from "./src/core/edition.js";
+import { legalMarkup } from "./src/core/legal.js";
 
 import { equippedTarget } from "./src/duel/equip-target.js";
 
@@ -4835,7 +4842,7 @@ function renderTitle() {
     app.innerHTML = `<div class="title title-online">${onlinePageMarkup(menu, { text: (label) => esc(tr(label)), characters: content.characters })}</div>`;
     return;
   }
-  app.innerHTML = `<div class="title"><div class="title-top"><a class="discord-link" href="https://discord.gg/QD36Q3VG7F" target="_blank" rel="noopener noreferrer" aria-label="Join YGO Rogue Duelist on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a20 20 0 0 0-4.9 1.5C.6 9 .1 13.5.4 18a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4c3.8 1.8 7.9 1.8 11.6 0l.5.4-1.9.9 1.2 2a20 20 0 0 0 6-3c.4-5.2-.7-9.6-3.3-13.6ZM8.3 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>${modsReleased() ? `<button class="mods-button" data-do="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>${modsActive() ? `<b class="mods-count">${modsInfo().mods.length}</b>` : ""}</button>` : ""}<button class="patch-notes-button" data-do="patch-notes" aria-label="Patch notes" title="Patch notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}</button><button class="close-game-button" data-do="close-game" aria-label="Close the game" title="Close the game">×</button>${titleSettingsMarkup(menu)}</div>${titleStageMarkup("assets/" + titleDuelist().sprite)}<div class="title-side">${titleButtonsMarkup(menu, { text: (label) => esc(tr(label)), progress: titleProgress() })}<div class="title-meta"><small class="title-version">v${esc(replayVersion)}</small>${titleCompletion()}</div>${cloudSaveNotice()}${launcherNotice()}<small class="title-credit">Fan Experiment · EDOPro core · Progress saved on this device</small></div></div>`;
+  app.innerHTML = `<div class="title"><div class="title-top">${EDITION.community ? `<a class="discord-link" href="${esc(EDITION.community)}" target="_blank" rel="noopener noreferrer" aria-label="Players' chat" title="Players' chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a20 20 0 0 0-4.9 1.5C.6 9 .1 13.5.4 18a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4c3.8 1.8 7.9 1.8 11.6 0l.5.4-1.9.9 1.2 2a20 20 0 0 0 6-3c.4-5.2-.7-9.6-3.3-13.6ZM8.3 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>` : ""}${modsReleased() ? `<button class="mods-button" data-do="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>${modsActive() ? `<b class="mods-count">${modsInfo().mods.length}</b>` : ""}</button>` : ""}<button class="patch-notes-button" data-do="patch-notes" aria-label="Patch notes" title="Patch notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="language-button" data-do="language" aria-label="Language" title="Language">${flagSvg(currentLanguage())}</button><button class="close-game-button" data-do="close-game" aria-label="Close the game" title="Close the game">×</button>${titleSettingsMarkup(menu)}</div>${titleStageMarkup("assets/" + titleDuelist().sprite)}<div class="title-side">${titleButtonsMarkup(menu, { text: (label) => esc(tr(label)), progress: titleProgress() })}<div class="title-meta"><small class="title-version">v${esc(replayVersion)}</small>${titleCompletion()}</div>${cloudSaveNotice()}${launcherNotice()}<button class="title-credit" data-do="legal">Unofficial fan project, not affiliated with Konami</button></div></div>`;
   initSurvey150k(dialog, content, { unmodded: resultsAllowed });
   void maybeShowNewPatchNotes(dialog, () => screen === "title" && !modal.open);
 }
@@ -9776,7 +9783,16 @@ const helpRows = () =>
     text: `<span data-no-i18n>v${esc(replayVersion)}</span>`,
     action: "patch-notes",
   }) +
+  (EDITION.repository
+    ? deskRow({
+        icon: "help",
+        title: "Report a problem",
+        text: "Opens a report on GitHub, already filled in",
+        action: "report-problem",
+      })
+    : "") +
   deskRow({ icon: "credits", title: "Credits", action: "credits" }) +
+  deskRow({ icon: "read", title: "Legal and privacy", action: "legal" }) +
   deskFold(
     {
       icon: "advanced",
@@ -9799,7 +9815,7 @@ function renderSettings() {
     saves: `<h3 class="saved-data-head">Saved Data</h3><p class="muted">Your progress is always saved on this device, and updating the app keeps it.</p><div class="set-group">${cloudSettingsMarkup({ enabled: deviceBackup.isEnabled(), ...deviceBackup.status() }, btn, esc)}</div>${deskRow({ icon: "key", title: "Restore from code", text: "Brings your cloud save to this device.", action: "cloud-restore-open" })}${deskFold({ icon: "file", title: "Other recovery options" }, `<label class="set-file">Import a save file <input id="device-recovery-file" type="file" accept=".json,application/json"></label><p class="muted">A save backup exported from the browser version, or a recovery file from the admin.</p>${damagedCopyKept() ? `<p class="muted">A damaged save is kept on this device.</p><div class="settings-actions"><button type="button" data-damaged-save>${window.ShadowNative ? "Copy the damaged save" : "Download the damaged save"}</button></div>` : ""}`)}<h3 class="saved-data-head">Danger zone</h3>${deskFold({ icon: "remove", tone: "red", cls: "settings-danger", title: "Reset Progress", text: "Remove all saved progress on this device." }, `${btn("Delete All Progress", "reset-progress", "", "danger")}${deviceBackup.status().code ? `<p>Remove your cloud save from the server. Progress on this device stays.</p>${btn("Delete My Cloud Save", "cloud-delete", "", "danger")}` : ""}`)}`,
     devices: `${settingsPaneHead("Devices &amp; App", "devices")}${window.ShadowNative?.openUpdate || window.ShadowDesktop?.checkForUpdates ? deskRow({ icon: "update", title: "Check for Updates", action: window.ShadowNative?.openUpdate ? "android-update" : "desktop-update" }) : ""}${deskRow({ icon: "link", title: "Link Devices", text: "Shares unlocks, achievements, card sleeves and challenge levels.", action: "device-sync-open" })}${autoUpdateSetting(settingToggle)}${dataFolderSection()}`,
     replays: `${settingsPaneHead("Replays &amp; Stats", "replays")}${replayBox(null, KEPT_DUELS, "")}${deskRow({ icon: "cloud", title: "Upload Replays", text: "Your last 100 duels. Uploading them helps improve the CPU; no account details are sent.", action: "upload-replays" })}<p id="replay-status" role="status" aria-live="polite"></p><div class="set-box">${settingToggle("Save Replays on This Device", "Keeps your last 100 duels for Run History and uploading. Off, new duels are not saved; the ones already saved stay.", "data-local-replays", localReplaysOn())}${settingToggle("Share Global Statistics", "Anonymous totals only.", "data-usage-stats", statsEnabled())}</div>${deskFold({ icon: "help", title: "Where are my replays kept?" }, `<p class="muted">${esc("Replays are kept in the game's own storage on this device. The Windows, Linux and Android apps also save each duel as a file in their Replays folder. Clearing the game's data deletes the replays kept in the game. They are only uploaded when you press Upload Replays or send a flag.")}</p>`)}`,
-    about: `${settingsPaneHead("About and Tutorial", "about")}${helpRows()}<p class="notice settings-about">Yu-Gi-Oh: Rogue Duelist · A private fan experiment.<br>Card and character artwork © Konami. Duel rules: Project Ignis / ocgcore-wasm.</p>`,
+    about: `${settingsPaneHead("About and Tutorial", "about")}${helpRows()}<p class="notice settings-about"><span data-no-i18n>${esc(EDITION.name)}</span><br>Unofficial fan project, not affiliated with Konami</p>`,
   };
   panes.devices += panes.saves;
   // On show on phones too (user, 2026-12-31: always eight sections); a keyboard can be connected to them.
@@ -15314,7 +15330,18 @@ function advancedMarkup(pending) {
 
 let behaviourDraft = null,
   behaviourSending = false,
-  behaviourSession = null;
+  behaviourSession = null,
+  // Id of the replay the open window has sent, which a GitHub report then names.
+  behaviourReplay = "";
+const GITHUB_NOTE =
+  "Reports on GitHub are public and need a GitHub account. You read them there before sending.";
+watchGithubReports(() => ({
+  kind: chosenFlagKind(),
+  text: document.querySelector("#behaviour-description")?.value || "",
+  version: replayVersion,
+  device: deviceSummary(),
+  replay: behaviourReplay,
+}));
 
 // Opens the "Send a Flag" window with a draft (from the live duel, or a capture); the report is sent by
 // sendBehaviourReport(). kind and text fill the window in at the start (the stuck-duel offer does).
@@ -15340,6 +15367,7 @@ async function openBehaviourReport(
 
   behaviourDraft = draft;
   behaviourSession = session;
+  behaviourReplay = "";
 
   dialog(
     "Send a Flag",
@@ -15354,8 +15382,10 @@ async function openBehaviourReport(
           "send-behaviour",
           session ? "disabled" : "",
           "primary",
-        ),
+        ) +
+        githubReportButton(),
       unsent: btn("Send unsent flags", "send-unsent-flags"),
+      note: EDITION.repository ? GITHUB_NOTE : "",
     }),
   );
 
@@ -15405,6 +15435,7 @@ async function sendBehaviourReport() {
         })
       : await uploadBehaviour(draft.capture, description);
     if (behaviourDraft === draft) {
+      behaviourReplay = result.id || "";
       status.textContent = result.pending
         ? `Flag saved ${draft.session ? "on the host device" : "offline"}. ${result.pending} unsent flag(s). Use Send unsent flags to retry. ${result.error || ""}`
         : "Report sent. Thank you!";
@@ -18516,6 +18547,26 @@ async function action(a, el = { dataset: {} }, silent = false) {
     tutorialReturn = screen;
     tutorialOpen = false;
     go("tutorial");
+    return;
+  }
+  // Rights, removal requests, source code and what the servers keep (core/legal.js).
+  if (a === "legal") {
+    dialog("Legal and privacy", legalMarkup(currentLanguage()));
+    return;
+  }
+  // A report without a Duel's replay, for GitHub only.
+  if (a === "report-problem") {
+    behaviourDraft = behaviourSession = null;
+    behaviourReplay = "";
+    dialog(
+      "Report a problem",
+      flagWindowMarkup({
+        status: "",
+        replay: false,
+        note: GITHUB_NOTE,
+        buttons: btn("Cancel", "close") + githubReportButton(),
+      }),
+    );
     return;
   }
   if (a === "credits") {

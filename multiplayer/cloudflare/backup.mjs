@@ -12,6 +12,8 @@
 //   export  {code, revision?} maintainer only, same token: the full legacy backup.
 // Storage keys (live data, names must stay): 'enc:<id>' meta of an encrypted save; 'one:<id>' or 'blob:<id>:<rev>:<n>' its text; 'sweep:after'
 // retention cursor; legacy 'meta:<code>' and 'data:<code>:<revision>:<n>'. Saves not updated for a year are deleted by a daily alarm.
+import { acceptsNew, FULL, limitOf } from "../shared/open-limits.mjs";
+
 const headers = {
   "Content-Type": "application/json",
   "Access-Control-Allow-Origin": "*",
@@ -445,6 +447,11 @@ export class BackupRegistry {
       return reply({ error: "Retry later" }, 429);
     if (typeof body.blob !== "string" || !BLOB.test(body.blob))
       throw Error("Invalid cloud save");
+    const largest = limitOf(this.env, "MAX_SAVE_KB") * 1024;
+    if (largest && body.blob.length > largest)
+      return reply({ error: "Backup too large" }, 413);
+    if (!known && !(await acceptsNew(storage, this.env, now)))
+      return reply({ error: FULL }, 503);
     // Rows written are the scarce daily allowance (2026-11-11). A save is one value overwritten in place plus its small
     // meta row: 2 rows, where the old layout wrote every 24,000-character part and deleted the previous ones
     // (2 x parts + 1). Only saves too big for one value still use parts, each as large as one value allows.
