@@ -31,7 +31,24 @@ const TRIBUTE_CHANCE = 0.45;
 const DRAFT_KEY = "ygo-cpu-draft-v1",
   RECORD_KEY = "ygo-cpu-draft-record-v1";
 // EDOPro card type bits.
-const TYPE = { monster: 1, spell: 2, normal: 16, ritual: 128 };
+const TYPE = {
+  monster: 1,
+  spell: 2,
+  normal: 16,
+  ritual: 128,
+  tuner: 0x1000,
+  synchro: 0x2000,
+};
+
+const ATTRIBUTES = [
+  "EARTH",
+  "WATER",
+  "FIRE",
+  "WIND",
+  "LIGHT",
+  "DARK",
+  "DIVINE",
+];
 
 const pick = (list, random) => list[Math.floor(random() * list.length)];
 const shuffled = (list, random) => {
@@ -73,7 +90,46 @@ function fusionMaterials(card) {
     ? [...line.matchAll(/"([^"]+)"/g)].map((match) => match[1])
     : null;
 }
-/** The Extra Deck a Main Deck comes with: every Fusion Monster whose named materials are all in it. */
+// Whether a material of a Synchro Monster ('1 EARTH Tuner', '"Junk Synchron"', '1+ non-Tuner Zombie monsters') can be
+// this card.
+function isMaterial(text, card) {
+  const name = text.match(/"([^"]+)"/)?.[1];
+  if (name) return card.name === name;
+  const word = (value) => new RegExp(`\\b${value}\\b`).test(text),
+    attribute = ATTRIBUTES.find(word);
+  if (attribute && card.attribute !== attribute) return false;
+  const race = text.match(/non-Tuner (.+?)(?:-Type)? monsters?$/)?.[1];
+  return !race || race === attribute || card.race === race;
+}
+// True when a Tuner and other monsters of the Main Deck add up to this Synchro Monster's Level, as its first line asks.
+function canSynchro(card, main) {
+  const line = card.desc.split("\n")[0].trim(),
+    [tunerText, othersText] = line.split(/\s\+\s/);
+  if (!othersText || !/non-Tuner/.test(othersText)) return false;
+  const level = (monster) => monster.level || 0,
+    isTuner = (monster) => !!(monster.data.type & TYPE.tuner);
+  const sums = new Set([0]);
+  for (const monster of main)
+    if (
+      isMonster(monster) &&
+      !isTuner(monster) &&
+      level(monster) &&
+      isMaterial(othersText, monster)
+    )
+      for (const sum of [...sums])
+        if (sum + level(monster) < level(card)) sums.add(sum + level(monster));
+  return main.some(
+    (tuner) =>
+      isTuner(tuner) &&
+      isMaterial(tunerText, tuner) &&
+      level(tuner) < level(card) &&
+      sums.has(level(card) - level(tuner)),
+  );
+}
+/**
+ * The Extra Deck a Main Deck comes with: every Fusion Monster whose named materials are all in it, and every Synchro
+ * Monster a Tuner and other monsters in it can make.
+ */
 export function extraDeckFor(main, cards) {
   const names = new Map();
   for (const card of main)
@@ -84,6 +140,7 @@ export function extraDeckFor(main, cards) {
     if (!isExtraDeckCard(card) || taken.has(card.name)) continue;
     const materials = fusionMaterials(card);
     if (
+      !(card.data.type & TYPE.synchro && canSynchro(card, main)) &&
       !materials?.every(
         (name) =>
           (names.get(name) || 0) >=
@@ -126,13 +183,24 @@ function fits(pair, owned, cards, rules) {
     )
   )
     return false;
+  const extraNames = () => {
+    const extra = new Set(extraDeckFor(all, cards));
+    return cards.filter((card) => extra.has(card.id)).map((card) => card.name);
+  };
   const names = (self) => all.filter((x) => x !== self).map((x) => x.name);
   for (const card of pair) {
     const wanted = namedCards(card),
       others = names(card);
     if (
       wanted.length &&
-      !wanted.some((name) => others.some((other) => other.includes(name)))
+      !wanted.some((name) => others.some((other) => other.includes(name))) &&
+      // A Tuner may name the Synchro Monster it is for, which the Extra Deck then holds.
+      !(
+        card.data.type & TYPE.tuner &&
+        extraNames().some((other) =>
+          wanted.some((name) => other.includes(name)),
+        )
+      )
     )
       return false;
     if (

@@ -66880,3 +66880,413 @@ dialog:is(.cde-picker, .cde-name, .cde-export):not(#_) .cde-tier-picker {
     text-align: center;
   }
 }
+/* ==== Raider mode (src/modes/raider-mode.js) ====
+   The steal after a win: wheel and odds, then three cards. One column on upright phones, two on wider screens. */
+/* One colour for each rarity, as text and as a fill of the wheel. */
+.raid-common {
+  color: #bcc2da;
+  fill: #bcc2da;
+}
+
+.raid-steal[data-rarity=common] .raid-card[aria-pressed=true] {
+  background: #bcc2da;
+}
+
+.raid-rare {
+  color: #a9cff9;
+  fill: #a9cff9;
+}
+
+.raid-steal[data-rarity=rare] .raid-card[aria-pressed=true] {
+  background: #a9cff9;
+}
+
+.raid-super {
+  color: #cfbff7;
+  fill: #cfbff7;
+}
+
+.raid-steal[data-rarity=super] .raid-card[aria-pressed=true] {
+  background: #cfbff7;
+}
+
+.raid-ultra {
+  color: #f7dfa0;
+  fill: #f7dfa0;
+}
+
+.raid-steal[data-rarity=ultra] .raid-card[aria-pressed=true] {
+  background: #f7dfa0;
+}
+
+.raid-rules {
+  display: grid;
+  gap: 8px;
+  max-width: 460px;
+  padding: 0 0 0 20px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.raid-losses {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+.raid-losses i {
+  width: 12px;
+  height: 12px;
+  background: #b2e5c4;
+  transform: rotate(45deg);
+}
+.raid-losses i.lost {
+  background: #7b4457;
+}
+
+.raid-loot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 15px;
+}
+.raid-loot small {
+  font-size: 13px;
+  color: #bcc2da;
+}
+
+.raid-page.raid-page {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: #272a3b;
+}
+.raid-page.raid-page > header {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 10px 16px;
+  margin: 0;
+  background: #1c1e2b;
+  border: 0;
+}
+.raid-page.raid-page > header :is(h1, h2) {
+  flex: 1;
+  width: auto;
+  display: block;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6f4fb;
+  text-align: left;
+  letter-spacing: 0;
+  text-shadow: none;
+  text-transform: none;
+}
+.raid-page.raid-page > header .tools {
+  position: static;
+  display: flex;
+  gap: 8px;
+  width: auto;
+}
+.raid-page.raid-page > header button {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.raid-page.raid-page > header .navigation-icon-button {
+  width: 44px;
+  padding: 0;
+}
+.raid-page.raid-page > header .navigation-icon-button > svg {
+  width: 22px;
+  height: 22px;
+}
+.raid-page.raid-page > header {
+  padding-top: calc(10px + env(safe-area-inset-top));
+}
+
+.raid-steal {
+  display: grid;
+  flex: 1;
+  grid-template: minmax(0, 1fr) auto/minmax(260px, 2fr) 3fr;
+  min-height: 0;
+}
+.raid-steal :is(h3, p, ul) {
+  padding: 0;
+  margin: 0;
+}
+.raid-steal .raid-spin {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 16px;
+  background: #1c1e2b;
+}
+.raid-steal .raid-rival {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.raid-steal .raid-rival img {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  object-position: top;
+  background: #7b4457;
+}
+.raid-steal .raid-rival h3 {
+  font-size: 17px;
+  color: #f6f4fb;
+}
+.raid-steal .raid-rival p {
+  font-size: 14px;
+  color: #bcc2da;
+}
+.raid-steal .raid-rival .raid-brilliant {
+  color: #f7dfa0;
+}
+.raid-steal .raid-wheel {
+  position: relative;
+  flex: 0 1 300px;
+  min-height: 0;
+  aspect-ratio: 1;
+  max-width: 100%;
+}
+.raid-steal .raid-wheel > svg:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.raid-steal .raid-wheel .rim {
+  fill: #353950;
+}
+.raid-steal .raid-wheel .hub {
+  fill: #ffbf9f;
+}
+.raid-steal .raid-wheel .raid-disc {
+  transform-origin: 100px 100px;
+}
+.raid-steal .raid-wheel .raid-disc path {
+  stroke: #1c1e2b;
+  stroke-width: 2;
+}
+.raid-steal .raid-pointer {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 24px;
+  height: 20px;
+  fill: #ffbf9f;
+  transform: translateX(-50%);
+}
+.raid-steal .raid-odds {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+}
+.raid-steal .raid-odds li {
+  display: grid;
+  justify-items: center;
+  font-size: 13px;
+}
+.raid-steal .raid-odds b {
+  font-size: 16px;
+}
+.raid-steal .raid-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+.raid-steal .raid-status {
+  flex: none;
+  font-size: 16px;
+  text-align: center;
+}
+.raid-steal .raid-status b {
+  display: block;
+  font-size: 20px;
+}
+.raid-steal .raid-cards {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, minmax(0, 170px));
+  gap: 12px;
+  justify-content: center;
+}
+.raid-steal .raid-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 4px;
+  margin: 0;
+  background: #353950;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.raid-steal .raid-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 59/86;
+}
+.raid-steal .raid-card small {
+  display: block;
+  padding-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.raid-steal .raid-card[aria-pressed=true] small {
+  color: #33201c;
+}
+.raid-steal .raid-detail {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #f6f4fb;
+}
+.raid-steal .raid-detail .inspect-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 6px 0 10px;
+}
+.raid-steal .raid-detail .inspect-facts > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+}
+.raid-steal .raid-detail .inspect-facts > div > :not(span) {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.raid-steal .raid-detail .inspect-facts small {
+  display: block;
+  font-size: 12px;
+  color: #bcc2da;
+}
+.raid-steal .raid-detail h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+.raid-steal > footer {
+  display: flex;
+  grid-column: 1/-1;
+  justify-content: center;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: #1c1e2b;
+}
+.raid-steal > footer button {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #f6f4fb;
+  background: #353950;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #33201c;
+  background: #ffbf9f;
+  width: min(100%, 420px);
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.raid-steal > footer button[hidden] {
+  display: none;
+}
+.raid-steal > footer button:disabled {
+  color: #bcc2da;
+  background: #353950;
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  .raid-steal {
+    grid-template: auto minmax(0, 1fr) auto/minmax(0, 1fr);
+  }
+  .raid-steal .raid-wheel {
+    flex: none;
+    width: min(62vw, 32vh);
+  }
+  .raid-steal .raid-pick {
+    padding: 16px;
+  }
+  .raid-steal {
+    /* The wheel has done its part: the cards take its room. */
+  }
+  .raid-steal[data-step=cards] :is(.raid-wheel, .raid-odds) {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .raid-steal .raid-spin {
+    gap: 8px;
+    padding: 8px;
+  }
+  .raid-steal .raid-cards {
+    grid-template-columns: repeat(3, minmax(0, 100px));
+  }
+  .raid-steal > footer {
+    padding-block: 6px;
+  }
+  .raid-steal > footer button {
+    min-height: 44px;
+  }
+}

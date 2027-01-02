@@ -105,6 +105,35 @@ it("adds a Fusion Monster only with every named material, copies included", () =
   expect(extraDeckFor([cards[0], cards[0]], [twin])).toEqual([9100]);
 });
 
+it("adds a Synchro Monster a Tuner and other monsters can make", () => {
+  const TUNER = 0x1000,
+    monster = (id, level, race, tuner = 0) =>
+      card(id, MONSTER | tuner, { level, race, attribute: "EARTH" }),
+    synchro = (id, level, desc) =>
+      card(id, MONSTER | 0x2000, { level, desc: `${desc}\nText` }),
+    main = [
+      monster(1, 2, "Warrior", TUNER),
+      monster(2, 3, "Plant"),
+      monster(3, 2, "Warrior"),
+    ],
+    made = (extra) => extraDeckFor(main, [extra]).length === 1;
+  expect(made(synchro(9200, 5, "1 Tuner + 1+ non-Tuner monsters"))).toBe(true);
+  expect(made(synchro(9200, 7, "1 Tuner + 1+ non-Tuner monsters"))).toBe(true);
+  expect(made(synchro(9200, 8, "1 Tuner + 1+ non-Tuner monsters"))).toBe(false);
+  const plants = "1 Tuner + 1 or more non-Tuner Plant-Type monsters";
+  expect(made(synchro(9200, 5, plants))).toBe(true);
+  expect(made(synchro(9200, 7, plants))).toBe(false);
+  expect(made(synchro(9200, 5, "1 DARK Tuner + 1+ non-Tuner monsters"))).toBe(
+    false,
+  );
+  expect(
+    made(synchro(9200, 5, '"Card 1" + 1 or more non-Tuner monsters')),
+  ).toBe(true);
+  expect(
+    made(synchro(9200, 5, '"Card 7" + 1 or more non-Tuner monsters')),
+  ).toBe(false);
+});
+
 describe("the duels", () => {
   it("go up in tier against five different duelists", () => {
     const { opponents } = newDraft(content);

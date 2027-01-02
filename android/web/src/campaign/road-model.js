@@ -16,6 +16,8 @@ export function roadModel(content, run) {
     run.encore_active
   )
     return null;
+  // Raider runs (raider_mode.py) have no shops, so a stop ahead holds no pack or boost.
+  const raid = !!run.raid;
   const beaten = new Set(run.defeated_opponents || []),
     boss = nextBoss(run),
     packName = (id) => content.packs.find((pack) => pack.id === id)?.name || "";
@@ -33,7 +35,7 @@ export function roadModel(content, run) {
           note: `${title} · ${character.name}`,
         };
       }
-      if (!node?.key || index < here)
+      if (!node?.key || raid || index < here)
         return { id: node?.opponent, note: title };
       return {
         id: node.opponent,
@@ -45,6 +47,7 @@ export function roadModel(content, run) {
     });
     return {
       boss: isBoss,
+      shop: !raid,
       stops,
       links: row.links,
       event: row.event,

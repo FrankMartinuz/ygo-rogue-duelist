@@ -239,6 +239,7 @@ def roll(run: Run, rng: Rng, want: int, free: bool = True, planned=None) -> bool
         or run_timeline.journey(run)
         or run.get("secret_challenge")
         or run.get("encore_active")
+        or run.get("raid")
         or run.get("history_mode") == "tag"
         or log.get("stretch") == _stretch(run)
         or (rng.random() >= CHANCE if planned is None else not planned)

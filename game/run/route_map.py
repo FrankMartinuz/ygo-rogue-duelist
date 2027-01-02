@@ -137,14 +137,15 @@ def _second_row(rng: Rng, parents, event_allowed):
 
 
 def _shape(run: Run, rng: Rng):
-    rows, event_met, opening = [], False, True
+    rows, opening = [], True
+    event_met = bool(run.get("raid"))  # Raider runs (raider_mode.py) meet no events
     for index in range(_length(run)):
         if _is_boss(run, index):
             before = rows[-1]["width"] if rows else 1
             rows.append(
                 {"boss": True, "width": 1, "links": [[0, 0]] * before, "event": []}
             )
-            event_met, opening = False, True
+            event_met, opening = bool(run.get("raid")), True
             continue
         allowed = index > 0 and not event_met
         row = (

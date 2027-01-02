@@ -559,6 +559,17 @@ import {
   updateAutobattleButton,
 } from "./src/duel/autobattle.js";
 
+import {
+  RAID_LOSSES,
+  isRaid,
+  mountRaidSteal,
+  openSteal,
+  raidLootMarkup,
+  raidLossesMarkup,
+  raidRowMarkup,
+  raidRulesMarkup,
+  raidStealMarkup,
+} from "./src/modes/raider-mode.js";
 import { DraftUI } from "./src/draft/draft-ui.js";
 import {
   setOnlineResultSink,
@@ -2668,6 +2679,7 @@ function screenMusic() {
   if (screen === "characters") return "characters";
   if (screen === "routes") return isBossRound(state.run) ? "boss" : "draft";
   if (screen === "draft" || screen === "cpu-draft") return "draft";
+  if (screen === "raid") return "packs";
   if (screen === "shop") return state.run?.cursed_offer ? "boss" : "shop";
   if (screen === "settings") return musicContext || "title";
   if (
@@ -3011,7 +3023,7 @@ function shell(title, body, tools = "", cls = "") {
   const slots =
       screen === "draft" && state.run && !fixedDeck(state.run, character()),
     copy = runSnapshotButton();
-  app.innerHTML = `<div class="page ${cls}${slots ? " has-deck-slots" : ""}${copy ? " has-run-snapshot" : ""}"><header><h2>${title}</h2><div class="tools">${tools}${copy}${slots ? btn("Saved decks", "deck-slots") : ""}${screen === "draft" || screen === "routes" ? btn(relicEyeIcon, "relic-ledger", 'aria-label="Relics" title="Relics"', "navigation-icon-button") : ""}${cheatVisible() ? cheatButton() : ""}${lookupOnScreen() ? lookupButton("header-lookup navigation-icon-button") : ""}${screen === "settings" ? "" : btn("Settings", "settings")}${btn('<svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="main-menu-label">Main menu</span>', "title", 'aria-label="Main menu" title="Main menu"', "navigation-icon-button main-menu-button")}</div></header>${body}</div>`;
+  app.innerHTML = `<div class="page ${cls}${slots ? " has-deck-slots" : ""}${copy ? " has-run-snapshot" : ""}"><header><h2>${title}</h2><div class="tools">${tools}${copy}${slots ? btn("Saved decks", "deck-slots") : ""}${(screen === "draft" || screen === "routes") && !isRaid(state.run) ? btn(relicEyeIcon, "relic-ledger", 'aria-label="Relics" title="Relics"', "navigation-icon-button") : ""}${cheatVisible() ? cheatButton() : ""}${lookupOnScreen() ? lookupButton("header-lookup navigation-icon-button") : ""}${screen === "settings" ? "" : btn("Settings", "settings")}${btn('<svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="main-menu-label">Main menu</span>', "title", 'aria-label="Main menu" title="Main menu"', "navigation-icon-button main-menu-button")}</div></header>${body}</div>`;
 }
 // The X says "Main menu" on wide landscape screens (Discord UI notes, Dec 20: in the shop it read as "exit the shop" and
 // in the deck editor as "close the filters"). Phones keep the bare X.
@@ -4799,6 +4811,7 @@ function render() {
     characters: renderCharacters,
     draft: renderDraft,
     routes: renderRoutes,
+    raid: renderRaidSteal,
     shop: renderShop,
     achievements: renderAchievements,
     relics: renderRelics,
@@ -4820,6 +4833,8 @@ function render() {
 // Switches to another screen by name and redraws; handles the leaving cleanup (gallery) and redirects while a reward is pending.
 function go(name) {
   if (collectionDeckEditor) closeCollectionDeckEditor();
+  // A Raider run goes on once the card won is stolen.
+  if (["routes", "draft"].includes(name) && openSteal(state.run)) name = "raid";
   if (name === "title" && SB_MODE) {
     void openDuelBets();
     return;
@@ -5829,13 +5844,14 @@ function showRunSlots(
 // Difficulty before the save slot (user's pick 2026-11-24, option D): Normal is the main choice on the right; Easy
 // (easy_mode.py) is a small, quiet button on the left.
 let newRunEasy = false,
+  newRunRaid = false, // Raider mode (raider-mode.js)
   newRunMode = "";
 // Modes from mods (mod-modes-ui.js, modes.json) sit under Easy; Easy's row follows a mod's tuning.
 async function newRun() {
   const level = selectedLevels[selected] || 0;
   dialog(
     "New run",
-    `<div class="difficulty-choice">${easyRowMarkup(content)}${modeRowsMarkup(content)}<div class="difficulty-or" role="separator">or</div><div class="difficulty-normal-row"><button class="difficulty-level" data-do="difficulty-level" title="Choose challenge level" aria-label="Choose challenge level">${levelBadge(level)}<small>Challenge level</small></button><button class="difficulty-normal primary" data-do="difficulty" data-easy="0">Start a normal run</button></div></div>`,
+    `<div class="difficulty-choice">${easyRowMarkup(content)}${raidRowMarkup(content.characters[selected])}${modeRowsMarkup(content)}<div class="difficulty-or" role="separator">or</div><div class="difficulty-normal-row"><button class="difficulty-level" data-do="difficulty-level" title="Choose challenge level" aria-label="Choose challenge level">${levelBadge(level)}<small>Challenge level</small></button><button class="difficulty-normal primary" data-do="difficulty" data-easy="0">Start a normal run</button></div></div>`,
   );
 }
 // The save slot list for another run with the duelist, loadout and mode of a finished run.
@@ -5844,6 +5860,7 @@ function askSameDuelistRun(run, level) {
   selectedLevels[selected] = level;
   selectedVariants[selected] = run.variant || 0;
   newRunEasy = !!run.easy;
+  newRunRaid = isRaid(run);
   newRunMode = run.mode || "";
   if (runModeName(run, content)) showRunSlots(true);
   else showRunSlots(true, `Start a new run on Level ${level}?`);
@@ -5876,9 +5893,11 @@ async function beginNew(slot, replace = false) {
         slot,
         replace,
         easy: newRunEasy,
+        ...(newRunRaid ? { raid: true } : {}),
         ...(newRunMode ? { mode: newRunMode } : {}),
       });
     if (
+      !newRunRaid &&
       content.characters[selected]?.alternate?.randomized &&
       (selectedVariants[selected] || 0) === 1
     ) {
@@ -7203,8 +7222,8 @@ function renderRoutes() {
   ]);
   shell(
     `Loop ${(run.loop || 0) + 1} · Duel ${run.round + 1} / ${runLength(run)}${duelName(run) ? ` · ${esc(duelName(run))}` : ""}${boss ? '<span class="header-extra"> — BOSS ENCOUNTER</span>' : ""}`,
-    `${boss ? bossBanner(run) : ""}<div class="routes" style="--route-rows:${run.routes.length + (crossroadsEvent(run) ? 1 : 0)}">${run.routes.map((i) => encounterCard(content, run, i, { button: btn, curseIcons })).join("")}${eventLane(content, run, { button: btn, cardName: (id) => card(id)?.name || "" })}</div>${boss ? bossControls(run) : ""}`,
-    `<span class="route-stats"><span class="route-lp"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span><span class="route-coins"><img src="assets/ui/coins.png" alt="Coins"><b>${coinLabel(run.gold)}</b></span></span>${run.stage === "shop" && shopOpen(run) ? btn("Back to shop", "shop", "", "route-shop-back") : ""}${deckIconButton(run)}`,
+    `${boss ? bossBanner(run) : ""}<div class="routes" style="--route-rows:${run.routes.length + (crossroadsEvent(run) ? 1 : 0)}">${run.routes.map((i) => encounterCard(content, run, i, { button: btn, curseIcons, extra: raidLootMarkup(run, i) })).join("")}${eventLane(content, run, { button: btn, cardName: (id) => card(id)?.name || "" })}</div>${boss && !isRaid(run) ? bossControls(run) : ""}`,
+    `<span class="route-stats"><span class="route-lp"><b>${Number(run.lp || 0).toLocaleString()}</b> LP</span>${isRaid(run) ? raidLossesMarkup(run) : `<span class="route-coins"><img src="assets/ui/coins.png" alt="Coins"><b>${coinLabel(run.gold)}</b></span>`}</span>${run.stage === "shop" && shopOpen(run) ? btn("Back to shop", "shop", "", "route-shop-back") : ""}${deckIconButton(run)}`,
     `route-page${boss ? " boss" : ""}`,
   );
   if (hasRouteAddons()) drawRouteAddons(app.querySelector(".route-page"));
@@ -7235,10 +7254,37 @@ function renderRoutes() {
   }
   // First-visit tour of this screen (user, Dec 23), after any boss reveal and with no dialog open.
   setTimeout(() => {
-    if (screen === "routes" && state.run)
+    // The tour explains shop rewards, which a Raider run does not have.
+    if (screen === "routes" && state.run && !isRaid(state.run))
       routesTourAfterRender(
         modal.open || busy || !!document.querySelector(".encounter-cinematic"),
       );
+  });
+}
+
+// Draws a Raider run's steal after a win: the wheel, then the card to take (raider-mode.js).
+function renderRaidSteal() {
+  const run = state.run;
+  shell(
+    "Steal a card",
+    raidStealMarkup(run, { content, esc }),
+    "",
+    "raid-page",
+  );
+  mountRaidSteal(app.querySelector(".raid-steal"), openSteal(run), {
+    card,
+    image,
+    esc,
+    details: (cardInfo) =>
+      `${cardFacts(cardInfo)}<p>${esc(displayCardText(cardInfo.desc))}</p>`,
+    sound: (moment) =>
+      moment === "land" ? duelSound("specialsummon", 0.5) : playRerollSound(),
+    reduced:
+      spinOff() || matchMedia("(prefers-reduced-motion: reduce)").matches,
+    take: async (index) => {
+      await command("raid-steal", index);
+      go("routes");
+    },
   });
 }
 
@@ -10042,6 +10088,7 @@ function renderEnding() {
     won &&
     !run.secret_challenge &&
     !run.easy &&
+    !isRaid(run) &&
     run.challenge_level >= 0 &&
     run.challenge_level < 6
       ? run.challenge_level + 1
@@ -10063,7 +10110,9 @@ function renderEnding() {
         .join("") ||
       (run.easy
         ? '<p class="muted">Easy runs earn no achievements or unlocks.</p>'
-        : '<p class="muted">No new unlocks this run.</p>')
+        : isRaid(run)
+          ? '<p class="muted">Raider runs earn no achievements or unlocks.</p>'
+          : '<p class="muted">No new unlocks this run.</p>')
     }</div></section>${won ? newRecordsMarkup(run) : ""}</div>${runCardFigure()}<div class="run-end-right">${won ? "" : `<div class="run-end-next">${runAgainMarkup(run, content, { esc, btn })}</div>`}${runCardShare(runDeckSaveButton(run), won)}${won ? afterWinMarkup(run, next) : ""}</div></div></div>`,
   );
   mountEndingCard(run);
@@ -16632,8 +16681,20 @@ async function completeDuel(winner) {
       console.error("Next Endless loop failed:", error);
     }
   }
+  if (isRaid(r) && r.stage === "draft") {
+    go("routes");
+    if (winner !== 0)
+      toast(`Defeat ${r.raid.losses} of ${RAID_LOSSES}. Try this duel again.`);
+    shinyPopup(shinyCode);
+    await notices();
+    return;
+  }
   go(state.run.stage === "shop" ? "shop" : "ending");
-  if (winner === 0 && !modal.querySelector(".reward-screen,.reward-tally"))
+  if (
+    winner === 0 &&
+    !isRaid(r) &&
+    !modal.querySelector(".reward-screen,.reward-tally")
+  )
     showVictoryReceipt();
   shinyPopup(shinyCode);
   await notices();
@@ -18719,6 +18780,11 @@ async function action(a, el = { dataset: {} }, silent = false) {
     confirmEasyRun();
     return;
   }
+  // Shows Raider mode's rules in the difficulty dialog.
+  if (a === "difficulty-raid") {
+    dialog("Raider mode", raidRulesMarkup(btn));
+    return;
+  }
   // Chooses a special run mode in the difficulty dialog.
   if (a === "difficulty-mode") {
     confirmModeRun(content, el.dataset.mode, { dialog, btn });
@@ -19153,6 +19219,7 @@ async function action(a, el = { dataset: {} }, silent = false) {
   // Stores the Easy/mode choice and opens the save slot list.
   if (a === "difficulty") {
     newRunEasy = el.dataset.easy === "1";
+    newRunRaid = el.dataset.raid === "1";
     newRunMode = el.dataset.mode || "";
     return showRunSlots(true);
   }
@@ -23321,7 +23388,7 @@ function characterRecordsMarkup(rows) {
   const byCharacter = new Map();
   for (const row of rows) {
     const duelist = content.characters[row.character];
-    if (!duelist) continue;
+    if (!duelist || isRaid(row)) continue; // Raider runs have no level
     const record = byCharacter.get(row.character) || {
       id: row.character,
       name: duelist.name,

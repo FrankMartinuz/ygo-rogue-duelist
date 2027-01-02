@@ -49,6 +49,7 @@ import cursed_relics
 import encounters
 import endless
 import passives
+import raider_mode
 import random_cards
 import relic_fusions
 import relics_dec24
@@ -1932,6 +1933,7 @@ def install(g) -> None:
             or run.get("encore_active")
             or run.get("secret_challenge")
             or easy_mode.active(run)
+            or raider_mode.active(run)
             or run.get("history_mode") == "tag"
         ):
             request["cpu_tier"] = (
@@ -2357,6 +2359,8 @@ def install(g) -> None:
             raise ValueError("Duel result does not belong to this run.")
         if run["stage"] != "duel":
             raise ValueError("Result already processed.")
+        if raider_mode.active(run):
+            return raider_mode.finish(g, run, result, rng)
         minimum_before = ar.minimum(run)
         run["new_cards_from"] = len(run["pool"])
         # The deck this duel was played with: Doppelganger copies from it, so emptying the Deck first gains nothing.

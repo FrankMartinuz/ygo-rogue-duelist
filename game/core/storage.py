@@ -690,6 +690,7 @@ def run_slots():
                     "gold",
                     "challenge_level",
                     "easy",
+                    "raid",
                     "last_played_at",
                     "cheated",
                 )
@@ -846,6 +847,8 @@ def archive_run(run: Run) -> None:
     )
     if run.get("easy"):
         row["easy"] = True
+    if run.get("raid"):  # raider_mode.py
+        row["raid"] = {k: run["raid"][k] for k in ("losses", "stolen")}
     if run.get("mode"):
         row["run_mode"] = run[
             "mode"

@@ -9,6 +9,7 @@ import autobattle
 import campaign as g
 import content
 import passives
+import raider_mode
 import random_cards
 import storage
 import warm_up
@@ -496,13 +497,16 @@ def dispatch(raw):
         # Easy mode (easy_mode.py): value['easy'] from the difficulty prompt before the save slot (mobile.js newRun).
         easy = bool(value.get("easy"))
         # A mod mode (modes.json, mod_modes.py): value['mode'] is its id ("easy" is Easy).
-        candidate = g.new_run(
-            int(value["character"]),
-            level=int(value.get("level", 0)),
-            variant=int(value.get("variant", 0)),
-            easy=easy,
-            mode=value.get("mode") or None,
-        )
+        if value.get("raid"):
+            candidate = raider_mode.new_run(g, int(value["character"]))
+        else:
+            candidate = g.new_run(
+                int(value["character"]),
+                level=int(value.get("level", 0)),
+                variant=int(value.get("variant", 0)),
+                easy=easy,
+                mode=value.get("mode") or None,
+            )
         candidate["_save_slot"] = slot
         # The character's saved card marks (Character settings) start every new run.
         if storage.saved_marks(candidate["character"], candidate.get("variant", 0)):
@@ -513,8 +517,10 @@ def dispatch(raw):
         storage.record_run_start(candidate)
         storage.select_slot(slot)
         run = candidate
-        # An easy run keeps the duelist's remembered Challenge Level.
-        if not candidate.get("easy") and not candidate.get("mode"):
+        # An easy or Raider run keeps the duelist's remembered Challenge Level.
+        if not (
+            candidate.get("easy") or candidate.get("mode") or candidate.get("raid")
+        ):
             profile = storage.profile()
             profile.setdefault("character_last_levels", {})[
                 str(candidate["character"])
@@ -530,13 +536,16 @@ def dispatch(raw):
         ):
             raise ValueError("Confirm before restarting this run.")
         slot = storage.active_slot()
-        candidate = g.new_run(
-            int(run["character"]),
-            level=int(run.get("challenge_level", 0)),
-            variant=int(run.get("variant", 0)),
-            easy=bool(run.get("easy")),
-            mode=run.get("mode"),
-        )
+        if raider_mode.active(run):
+            candidate = raider_mode.new_run(g, int(run["character"]))
+        else:
+            candidate = g.new_run(
+                int(run["character"]),
+                level=int(run.get("challenge_level", 0)),
+                variant=int(run.get("variant", 0)),
+                easy=bool(run.get("easy")),
+                mode=run.get("mode"),
+            )
         candidate["_save_slot"] = slot
         # The character's saved card marks (Character settings) start every new run.
         if storage.saved_marks(candidate["character"], candidate.get("variant", 0)):
@@ -650,6 +659,9 @@ def dispatch(raw):
                 )
             selected.append(index)
         run["selected"] = selected
+    elif action == "raid-steal":
+        # Raider mode (raider_mode.py): the card picked after the wheel, by its place among the choices.
+        result = raider_mode.steal(g, run, value)
     elif action == "choose":
         if int(value) not in run["routes"]:
             raise ValueError("Unavailable opponent")

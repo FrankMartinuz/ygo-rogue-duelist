@@ -5,11 +5,12 @@ import { escapeEncounter as esc } from "./encounter-reveal.js";
 import { levelBadge } from "./challenge-level.js";
 import { runProgressMarkup } from "./run-progress.js";
 import { runLength } from "./run-shape.js";
+import { isRaid, raidLossesMarkup } from "../modes/raider-mode.js";
 
-// The portrait's corner: the run's Challenge Level, or "Easy" for a run without one.
+// The portrait's corner: the run's Challenge Level, or "Easy" or "Raider" for a run without one.
 const difficultyBadge = (run) =>
-  run.easy
-    ? '<span class="level-badge easy-badge">Easy</span>'
+  run.easy || isRaid(run)
+    ? `<span class="level-badge easy-badge">${run.easy ? "Easy" : "Raider"}</span>`
     : levelBadge(run.challenge_level ?? 0);
 
 function savedRunMarkup(slot, action, content) {
@@ -20,7 +21,7 @@ function savedRunMarkup(slot, action, content) {
   return `<span class="slot-portrait">${duelist ? `<img src="assets/${esc(duelist.sprite)}" alt="">` : ""}${difficultyBadge(run)}</span>
   <span class="slot-detail"><span class="slot-title"><b class="slot-name">${name}</b> <span class="slot-number">Slot ${slot.slot}</span></span>
   <span class="slot-duel">Loop ${(run.loop || 0) + 1} · Duel ${Math.min(duels, (run.round || 0) + 1)}/${duels}</span>${runProgressMarkup(run, { content }, { compact: true })}
-  <span class="slot-means">${Number(run.lp || 0).toLocaleString()} LP · ${Number(run.gold || 0).toLocaleString()} coins</span>
+  <span class="slot-means">${Number(run.lp || 0).toLocaleString()} LP · ${isRaid(run) ? raidLossesMarkup(run) : `${Number(run.gold || 0).toLocaleString()} coins`}</span>
   <small>Last played: ${esc(lastPlayed(run.last_played_at))}</small></span><b class="slot-action">${action}</b>`;
 }
 

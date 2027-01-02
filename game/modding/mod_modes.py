@@ -467,6 +467,10 @@ def setting(run: Run, key: str):
     mode_spec = spec(run)
     if mode_spec:
         return mode_spec.get(key, NORMAL[key])
+    import raider_mode
+
+    if raider_mode.active(run):
+        return raider_mode.SETTINGS[key]
     if (run or {}).get("easy"):
         import easy_mode
 
