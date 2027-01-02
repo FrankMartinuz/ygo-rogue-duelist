@@ -1225,7 +1225,7 @@
  },
  {
   "group": "ui",
-  "en": "Duel with any deck, any relics and against any opponent. Nothing is saved. Free Duels open after your first won run. Easy runs do not count.",
+  "en": "Duel with any deck, any relics and against any opponent. Nothing is saved.",
   "kind": "exact",
   "ctx": "How to Play page: More ways to play, section text"
  },
@@ -11869,13 +11869,13 @@
  },
  {
   "group": "ui",
-  "en": "YGO Rogue Duelist - {0} - {1}",
+  "en": "YGO Nitro Duelist - {0} - {1}",
   "kind": "pattern",
   "ctx": "run-card.js"
  },
  {
   "group": "ui",
-  "en": "YGO Rogue Duelist - {0} and {1} - Tag {2}",
+  "en": "YGO Nitro Duelist - {0} and {1} - Tag {2}",
   "kind": "pattern",
   "ctx": "run-card.js"
  },
@@ -11887,19 +11887,19 @@
  },
  {
   "group": "ui",
-  "en": "YGO Rogue Duelist cloud save code",
+  "en": "YGO Nitro Duelist cloud save code",
   "kind": "exact",
   "ctx": "cloud-save-ui.js"
  },
  {
   "group": "ui",
-  "en": "YGO Rogue Duelist cloud save code: {0} To get your save back, open Settings, Saved Data, Restore from code and type it in. Keep this code private: anyone with it can open your save.",
+  "en": "YGO Nitro Duelist cloud save code: {0} To get your save back, open Settings, Saved Data, Restore from code and type it in. Keep this code private: anyone with it can open your save.",
   "kind": "pattern",
   "ctx": "cloud-save-ui.js"
  },
  {
   "group": "ui",
-  "en": "YGO Rogue Duelist run",
+  "en": "YGO Nitro Duelist run",
   "kind": "exact",
   "ctx": "run-card.js"
  },

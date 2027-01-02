@@ -184,6 +184,7 @@ export class SandboxSetup extends CPUViewer {
       this.restore(this.options?.initial);
       this.tournament = loadTournament((e) => this.validEntry(e));
     }
+    this.seatNewDeck();
     // A Tag Duel's partner and second opponent start random.
     if (this.tag)
       for (const seat of [2, 3])
@@ -270,9 +271,35 @@ export class SandboxSetup extends CPUViewer {
       info = this.content.artifactInfo?.[key];
     return `<span class="sandbox-relic-icon" title="${esc(artifact?.[0] || key)}">${relicIconArt(info?.art, 'loading="lazy" decoding="async"')}</span>`;
   }
-  // The modes, the seats and the relics of both sides.
+  // The player's own decks: a first one is named and built at once, later the saved ones are on show with "New Deck".
+  buildDeck() {
+    this.editSide = 0;
+    const keys = this.ownDeckList().map((entry) => entry.key);
+    if (keys.length) {
+      this.category = "mine";
+      this.choosing = this.phoneRoster;
+      return this.setup();
+    }
+    this.decksBefore = new Set(keys);
+    return super.action("new-deck");
+  }
+  // Back from the editor, a deck just built takes the player's seat.
+  seatNewDeck() {
+    const before = this.decksBefore;
+    this.decksBefore = null;
+    const built =
+      before &&
+      this.ownDeckList().find(
+        (entry) => !before.has(entry.key) && entry.deck.main.length,
+      );
+    if (!built) return;
+    this.ownDecks[0] = { ...built, deck: structuredClone(built.deck) };
+    this.editSide = 0;
+    this.category = "mine";
+  }
+  // The modes, the seats, the player's own deck and the relics of both sides.
   seatPanel() {
-    return `${this.modeTabs()}${super.seatPanel()}<div class="sandbox-relics">${this.relicButton(0)}${this.relicButton(1)}</div>`;
+    return `${this.modeTabs()}${super.seatPanel()}<div class="sandbox-relics"><button class="sandbox-relic-button" data-cpu="build-deck"><strong>Build your deck</strong><i>${setupIcon("editor")}</i></button>${this.relicButton(0)}${this.relicButton(1)}</div>`;
   }
   // The relic row of a side; in a Tag Duel both partners share them.
   relicButton(team) {
@@ -321,6 +348,7 @@ export class SandboxSetup extends CPUViewer {
   }
   // Handles the data-cpu buttons of this screen (relics, tag, random, start, character, own); others go to CPUViewer.
   async action(action, button) {
+    if (action === "build-deck") return this.buildDeck();
     if (action === "relics")
       return this.chooseRelics(Number(button.dataset.team) & 1);
     if (action === "tag") {

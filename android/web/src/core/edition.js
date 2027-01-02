@@ -7,8 +7,8 @@
 //   repository        https://github.com/<owner>/<name>, for the source code and the players' reports
 //   community         invitation link of a chat for players, shown on the title screen
 export const EDITION = {
-  name: "Yu-Gi-Oh: Rogue Duelist",
-  shortName: "YGO Rogue",
+  name: "YGO Nitro Duelist",
+  shortName: "Nitro Duelist",
   site: "",
   contact: "",
   repository: "",

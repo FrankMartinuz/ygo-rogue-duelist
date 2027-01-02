@@ -171,6 +171,9 @@
     background: palette.$ink;
   }
   .cpu-new-deck {
+    // One tile among the decks: it once had a row of its own.
+    grid-column: auto;
+
     > b {
       position: absolute;
       inset: 0 0 24px;
@@ -507,6 +510,9 @@
     .roster {
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
+    }
+    .cpu-own-roster {
+      grid-template-columns: repeat(3, 1fr);
     }
     .cpu-poster-side {
       height: 132px;

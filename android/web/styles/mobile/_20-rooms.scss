@@ -709,6 +709,11 @@ button.navigation-icon-button > .navigation-icon {
   height: 80px;
   margin: 8px auto;
 }
+.loading-legal {
+  margin: 0;
+  font-size: 13px;
+  color: palette.$muted;
+}
 /* Phone landscape: room for the tip panel without scrolling. */
 @media (max-height: 480px) {
   .startup-loading > .game-logo {
